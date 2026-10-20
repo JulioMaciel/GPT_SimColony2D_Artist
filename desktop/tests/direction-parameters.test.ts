@@ -5,10 +5,11 @@ import os from "node:os";
 import path from "node:path";
 import { CONTROLS, DEFAULT_WEIGHTS, normalizeWeights } from "../src/shared/art";
 import { CREATURE_CONTROLS, CREATURE_WEIGHTS, creatureBrief, normalizeCreatureWeights, resolveCreature } from "../src/shared/creatures";
+import { CONTROL_SEMANTICS, controlDescription, controlStrength } from "../src/shared/control-semantics";
 import { SCENE_DIRECTION_PARAMETERS, SHARED_DIRECTION_PARAMETERS } from "../src/shared/direction-parameters";
-import { directionParameterInstructions } from "../src/main/direction-parameters";
-import { compose } from "../src/main/prompts";
-import { composeCreature } from "../src/main/creature-prompts";
+import { controlInstructions, controlSuggestionGuidance, directionParameterInstructions } from "../src/main/direction-parameters";
+import { annotationPrompt, compose } from "../src/main/prompts";
+import { composeCreature, creatureAnnotationPrompt } from "../src/main/creature-prompts";
 import { LibraryStore, hash, pngHeader } from "../src/main/library";
 import { Studio } from "../src/main/studio";
 import type { Provider } from "../src/main/provider";
@@ -42,12 +43,12 @@ test("inherit keeps new and refinement prompts stable for the version 3 composer
   const s = { title: "Old abbey", brief: "A stone abbey", aspect: "1536x1024" } as Scene;
   const design = resolveCreature({ kind: "pawn", species: "human", gender: "female", profession: "farmer" });
   const c = { creature: design, brief: creatureBrief(design), aspect: "768x512" } as Scene;
-  // These snapshots intentionally changed when stable policy moved to the developer block.
-  assert.equal(hash(compose(s, undefined, DEFAULT_WEIGHTS, "", [], [])), "26246dbfc5ce2e70d13a22f52e4f56084ced3863f18e249c8a58771425dda1f1");
-  assert.equal(hash(compose(s, { targets: DEFAULT_WEIGHTS } as Revision, DEFAULT_WEIGHTS, "", [], [])), "28f88ede30392d2152538a6589204449eef4a493c88a7b1ca84b984d0d4ef8c9");
+  // Intentional snapshot change: numeric control lists were replaced by semantic directions.
+  assert.equal(hash(compose(s, undefined, DEFAULT_WEIGHTS, "", [], [])), "913bb020409fdceb38165554d0a943bc26b87c31f1c9ec58fc160d9af7f7cf12");
+  assert.equal(hash(compose(s, { targets: DEFAULT_WEIGHTS } as Revision, DEFAULT_WEIGHTS, "", [], [])), "c7e5d281c6a569341b6186ce326d048742798ea0a6d9f6bc55198a52b94cdd2a");
   // The shared clothing control now includes existing monster outfits.
-  assert.equal(hash(composeCreature(c, undefined, CREATURE_WEIGHTS, "", [], [], [])), "27e5fe746c34aeba92318c121f28e965f3dced2ea60aedf28f0a4fba49058d13");
-  assert.equal(hash(composeCreature(c, { targets: CREATURE_WEIGHTS } as Revision, CREATURE_WEIGHTS, "", [], [], [])), "8313141dd8f0fcff1ade54017a34dfbbb4e8cd5d3a9625b4e357d408296eb725");
+  assert.equal(hash(composeCreature(c, undefined, CREATURE_WEIGHTS, "", [], [], [])), "fa87fdc848468446728d78f301833ac75bf13f08296a3d0ea952b9ffe2abab3e");
+  assert.equal(hash(composeCreature(c, { targets: CREATURE_WEIGHTS } as Revision, CREATURE_WEIGHTS, "", [], [], [])), "bbf65971428d478d317d40244af3915ecea45409c54186e5b2d03a43bba37e6b");
 });
 
 test("each signed parameter has independent direction, scope, inherited reset and parent change instructions", () => {
@@ -55,21 +56,82 @@ test("each signed parameter has independent direction, scope, inherited reset an
     const more = { ...DEFAULT_WEIGHTS, [parameter.key]: 12.5 };
     const positive = directionParameterInstructions("scenes", more, DEFAULT_WEIGHTS);
     assert.ok(positive.includes(parameter.more)); assert.ok(positive.includes(parameter.scope));
-    assert.match(positive, /take precedence over conflicting fixed style/);
+    assert.match(positive, /overrides conflicting guide wording only for its named property/);
     assert.match(positive, /Never override camera/);
-    assert.match(positive, /Parent offset 0; change: \+12.5 weight units/);
+    assert.match(positive, /increase relative to the Parent/);
+    assert.doesNotMatch(positive, /12\.5|signed offset|weight units/);
     const negative = directionParameterInstructions("scenes", { ...DEFAULT_WEIGHTS, [parameter.key]: -14 }, more);
     assert.ok(negative.includes(parameter.less));
-    assert.match(negative, /change: -26.5 weight units/);
-    assert.match(directionParameterInstructions("scenes", more, more), /change: unchanged/);
-    assert.equal(directionParameterInstructions("scenes", DEFAULT_WEIGHTS, more), "");
+    assert.match(negative, /decrease relative to the Parent/);
+    assert.doesNotMatch(negative, /-14|-26\.5|weight units/);
+    assert.equal(directionParameterInstructions("scenes", more, more), "");
+    const reset = directionParameterInstructions("scenes", DEFAULT_WEIGHTS, more);
+    assert.match(reset, /withdraw this explicit adjustment and use Current \/ inherit/);
+    assert.match(reset, /zero does not mean to undo or reverse an earlier image change/);
     for (const other of SCENE_DIRECTION_PARAMETERS.filter((p) => p.key !== parameter.key))
-      assert.ok(!positive.includes(`- ${other.label}: signed offset`));
+      assert.ok(!positive.includes(`- ${other.label}:`));
   }
-  for (const key of ["svg_style", "variation", "texture", "shading", "gradient_colors", "outlines"]) {
-    const text = directionParameterInstructions("scenes", { ...DEFAULT_WEIGHTS, [key]: DEFAULT_WEIGHTS[key] + 1 });
-    assert.match(text, /EXPLICIT ART-DIRECTION PARAMETER SCOPE/);
+});
+
+test("absolute controls distinguish base style, parent change and the final baseline position", () => {
+  const newScene = controlInstructions("scenes", { ...DEFAULT_WEIGHTS, shading: 15 });
+  assert.match(newScene, /Shading depth: use a pronounced adjustment toward flatter color planes with shallower form shadows compared with the documented base style/);
+  assert.doesNotMatch(newScene, /Shading depth:.*\b15\b|Target weight|weight units/);
+
+  const defaultParent = { ...DEFAULT_WEIGHTS, shading: 40 };
+  const flatter = controlInstructions("scenes", { ...DEFAULT_WEIGHTS, shading: 15 }, defaultParent);
+  assert.match(flatter, /Shading depth: make a pronounced decrease relative to the Parent/);
+  assert.match(flatter, /finish below the documented base-style level/);
+
+  const lowParent = { ...DEFAULT_WEIGHTS, shading: 10 };
+  const slightlyDeeper = controlInstructions("scenes", { ...DEFAULT_WEIGHTS, shading: 15 }, lowParent);
+  assert.match(slightlyDeeper, /Shading depth: make a slight increase relative to the Parent/);
+  assert.match(slightlyDeeper, /finish below the documented base-style level/);
+
+  assert.equal(controlInstructions("scenes", lowParent, lowParent), "");
+  const restored = controlInstructions("scenes", defaultParent, lowParent);
+  assert.match(restored, /return to the documented base-style level/);
+  assert.match(restored, /increase relative to the Parent/);
+});
+
+test("control semantics cover large legacy values, material precedence, and module scope", () => {
+  for (const [key, , , fallback] of CONTROLS) {
+    assert.ok(CONTROL_SEMANTICS[key] || fallback.includes("Current / inherit"), `${key} needs a semantic contract`);
+    assert.match(controlDescription(key, fallback), /Base:|Current \/ inherit/);
+    assert.match(controlDescription(key, fallback), /Less:|less:/i);
+    assert.match(controlDescription(key, fallback), /More:|more:/i);
+    assert.match(controlDescription(key, fallback), /Scope:|scope:/i);
   }
+  const legacy = controlInstructions("scenes", { ...DEFAULT_WEIGHTS, texture: -125, structure: 730 });
+  assert.match(legacy, /Surface texture: use a pronounced adjustment toward fewer, quieter surface marks/);
+  assert.match(legacy, /Structural detail: use a pronounced adjustment toward more readable construction details/);
+  assert.doesNotMatch(legacy, /-125|\b730\b|Target weight|signed offset/);
+
+  const material = controlInstructions("scenes", { ...DEFAULT_WEIGHTS, texture: 24, ground_detail: 3 }, DEFAULT_WEIGHTS,
+    { keys: ["texture", "ground_detail"] });
+  assert.match(material, /Ground-specific detail takes precedence over general Surface texture on natural ground/);
+
+  const creature = controlInstructions("creatures", { ...CREATURE_WEIGHTS, face: 38, contact_shadows: 9 });
+  assert.match(creature, /Face detail:/);
+  assert.doesNotMatch(creature, /Contact-shadow strength|Ground detail density/);
+  assert.match(controlStrength("shading", 5), /slight/);
+  assert.match(controlStrength("wear", 4), /clear/);
+});
+
+test("highlight prompts share semantic controls while returning saved numeric targets", () => {
+  const annotation: any = { base_targets: { ...DEFAULT_WEIGHTS }, points: [], comment: "Make all buildings flatter", turns: [] };
+  const scene = annotationPrompt(annotation, "Guide");
+  assert.match(scene, /finite integer saved targets/);
+  assert.match(scene, /absolute targets around their documented base-style treatment/);
+  assert.match(scene, /signed offsets, and zero means Current \/ inherit/);
+  assert.match(scene, /shading \(Shading depth\): absolute saved target/);
+  assert.match(scene, /ground_detail \(Ground detail density\): signed offset/);
+  assert.match(scene, /current saved targets/i);
+
+  const creature = creatureAnnotationPrompt({ ...annotation, base_targets: { ...CREATURE_WEIGHTS } }, "Creature guide");
+  assert.match(creature, /face \(Face detail\): absolute saved target/);
+  assert.match(creature, /interior_lines \(Interior-line emphasis\): signed offset/);
+  assert.doesNotMatch(creature, /ground_detail|contact_shadows/);
 });
 
 test("every optional control persists in drafts and freezes authority without modifying saved guides", () => {
@@ -86,11 +148,15 @@ test("every optional control persists in drafts and freezes authority without mo
     f.store.saveDraft(s.id, parent.id, targets, "", []);
     const job = studio.prepare({ sceneId: s.id, parentId: parent.id, targets, note: "", annotationIds: [] });
     const frozen = JSON.parse(fs.readFileSync(path.join(f.root, "jobs", job.id, "request.json"), "utf8"));
-    for (const { key, label } of SCENE_DIRECTION_PARAMETERS) {
+    for (const parameter of SCENE_DIRECTION_PARAMETERS) {
+      const { key, label } = parameter;
       assert.equal(f.store.data.refinement_drafts.at(-1)!.targets[key], targets[key]);
       assert.equal(frozen.targets[key], targets[key]);
-      assert.ok(job.prompt.includes(`${label}: signed offset ${targets[key]}`));
-      assert.ok(frozen.prompt_structure.user_content.includes(`${label}: signed offset ${targets[key]}`));
+      const direction = targets[key] > 0 ? parameter.more : parameter.less;
+      assert.ok(job.prompt.includes(`${label}:`));
+      assert.ok(job.prompt.includes(direction));
+      assert.ok(frozen.prompt_structure.user_content.includes(direction));
+      assert.doesNotMatch(job.prompt, new RegExp(`${key}[^\\n]*(?:${targets[key]}|weight units)`));
       assert.doesNotMatch(frozen.prompt_structure.developer_policy, /EXPLICIT ART-DIRECTION PARAMETER SCOPE/);
     }
     assert.deepEqual(f.store.data.guides, before);
@@ -113,8 +179,9 @@ test("provider receives frozen parameter authority on retry and creature request
     await studio.pending;
     const job = f.store.find("jobs", jobId);
     assert.equal(job.targets.contact_shadows, undefined);
-    assert.match(job.prompt, /Interior-line emphasis: signed offset -2/);
-    assert.match(job.prompt, /Accent-color amount: signed offset 5/);
+    assert.match(job.prompt, /Interior-line emphasis: make a slight decrease relative to the Current \/ inherit treatment/);
+    assert.match(job.prompt, /Accent-color amount: make a clear increase relative to the Current \/ inherit treatment/);
+    assert.doesNotMatch(job.prompt, /Interior-line emphasis:.*-2|Accent-color amount:.*5/);
     assert.doesNotMatch(job.prompt, /Contact-shadow strength:|Ground tonal variation:|Water surface detail:/);
     const frozenInstructions = job.prompt_structure;
     f.store.saveGuide("A later creature guide must not change this request.", "creature");
@@ -122,8 +189,8 @@ test("provider receives frozen parameter authority on retry and creature request
     assert.equal(job.state, "imported");
     assert.deepEqual(requestInputs[0], requestInputs[1]);
     assert.ok(JSON.stringify(requestInputs[1][0]).includes("PROMPT AUTHORITY — VERSION 3"));
-    assert.ok(JSON.stringify(requestInputs[1][1]).includes("EXPLICIT ART-DIRECTION PARAMETER SCOPE"));
-    assert.ok(!JSON.stringify(requestInputs[1][0]).includes("EXPLICIT ART-DIRECTION PARAMETER SCOPE"));
+    assert.ok(JSON.stringify(requestInputs[1][1]).includes("ART-DIRECTION CONTROL INTENT"));
+    assert.ok(!JSON.stringify(requestInputs[1][0]).includes("ART-DIRECTION CONTROL INTENT"));
     assert.deepEqual(job.prompt_structure, frozenInstructions);
   } finally { f.close(); }
 });

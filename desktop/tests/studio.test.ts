@@ -168,7 +168,7 @@ test("latest-rule redraw uses the brief and base controls, preserving version ed
       assert.match(sent, /Latest global drawing rule/);
       assert.match(sent, /Environment drawing rule/);
       assert.match(sent, /Scene content rule/);
-      assert.match(sent, /Outline emphasis: 60/);
+      assert.doesNotMatch(sent, /Outline emphasis:\s*60|Shading depth:\s*40/);
       assert.doesNotMatch(sent, /version-only|REQUIRED HIGHLIGHTED CORRECTIONS|PARENT IMAGE/);
       return result({ image: png });
     } }, () => {}, () => { throw Error("Redraw must not change saved global controls"); });
@@ -319,8 +319,9 @@ test("version 3 prompts freeze authority, keep dynamic evidence once, and invali
     order.push(structure.developer_policy.lastIndexOf("baseline style"));
     assert.ok(order.every((index) => index >= 0));
     assert.ok(order.every((index, position) => position === 0 || order[position - 1] < index));
-    assert.match(structure.user_content, /SVG drawing style controls vector-like drawing language, not file format/);
-    assert.match(structure.user_content, /Shading depth controls matte form-shadow contrast.*Target weight 15/);
+    assert.match(structure.user_content, /SVG drawing style: make a slight decrease relative to the Parent, toward more hand-inked, irregular drawing paths/);
+    assert.match(structure.user_content, /drawing treatment, not a file-format control/);
+    assert.match(structure.user_content, /Shading depth: make a pronounced decrease relative to the Parent.*finish below the documented base-style level/);
     assert.match(structure.user_content, /Never override camera/);
     assert.equal((structure.user_content.match(/Turn the chest north and remove its raised lid\./g) || []).length, 1);
     assert.equal((structure.user_content.match(/Keep the square camera and brighten the existing stone lines\./g) || []).length, 1);
@@ -919,7 +920,7 @@ test("unfinished reviews keep their status when excluded and corrupt highlight s
     assert.equal(store.data.jobs.length, count);
   } finally { fixture.close(); }
 });
-test("inherited outline hierarchy preserves the exact pre-control new and refinement prompts", () => {
+test("inherited outline hierarchy adds no prompt change to default controls", () => {
   const f = setup();
   try {
     const s = scene(f.store), parent = imported(f.store, s.id);
@@ -928,11 +929,11 @@ test("inherited outline hierarchy preserves the exact pre-control new and refine
     delete parent.targets.outline_hierarchy;
     assert.equal(normalizeWeights(legacy).outline_hierarchy, 0);
     assert.equal(normalizeWeights({ outline_hierarchy: NaN }).outline_hierarchy, 0);
-    // Intentional snapshot change: stable policy and baseline style now live in the frozen developer request.
+    // Intentional snapshot change: numeric control lists now compile to semantic directions.
     assert.equal(hash(compose(s, undefined, legacy, "", [], [])),
-      "26246dbfc5ce2e70d13a22f52e4f56084ced3863f18e249c8a58771425dda1f1");
+      "913bb020409fdceb38165554d0a943bc26b87c31f1c9ec58fc160d9af7f7cf12");
     assert.equal(hash(compose(s, parent, normalizeWeights(legacy), "", [], [])),
-      "28f88ede30392d2152538a6589204449eef4a493c88a7b1ca84b984d0d4ef8c9");
+      "c7e5d281c6a569341b6186ce326d048742798ea0a6d9f6bc55198a52b94cdd2a");
     parent.targets.outline_hierarchy = 12;
     assert.doesNotMatch(compose(s, parent, DEFAULT_WEIGHTS, "", [], []), /OUTLINE HIERARCHY|Signed hierarchy offset/);
   } finally { f.close(); }
@@ -950,22 +951,24 @@ test("explicit outline hierarchy survives drafts and frozen requests without cha
     assert.equal(saved.refinement_drafts.at(-1).targets.outline_hierarchy, 6.125);
     const studio = new Studio(f.store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
     const job = studio.prepare({ sceneId: s.id, parentId: parent.id, targets, note: "", annotationIds: [] });
-    assert.match(job.prompt, /Signed hierarchy offset: 6.125/);
-    assert.match(job.prompt, /Parent offset: 0/);
-    assert.match(job.prompt, /Outline emphasis: 60;[^\n]*relative request: unchanged/);
+    assert.match(job.prompt, /Outline hierarchy: make a clear increase relative to the Parent/);
+    assert.match(job.prompt, /clearer gameplay-object contours against quieter background foliage and terrain/);
+    assert.doesNotMatch(job.prompt, /Signed hierarchy offset: 6\.125|Parent offset: 0/);
     assert.match(job.prompt, /no isometric view/i);
     const frozen = JSON.parse(fs.readFileSync(path.join(f.root, "jobs", job.id, "request.json"), "utf8"));
     assert.equal(frozen.targets.outline_hierarchy, 6.125);
     assert.equal(frozen.prompt, job.prompt);
     const activeParent = f.store.importResult(job.id, png);
     const unchanged = studio.prepare({ sceneId: s.id, parentId: activeParent.id, targets, note: "", annotationIds: [] });
-    assert.match(unchanged.prompt, /Parent offset: 6.125; change: unchanged/);
+    assert.doesNotMatch(unchanged.prompt, /Outline hierarchy:/);
     const less = studio.prepare({ sceneId: s.id, parentId: activeParent.id,
       targets: { ...targets, outline_hierarchy: -3 }, note: "", annotationIds: [] });
-    assert.match(less.prompt, /Signed hierarchy offset: -3/);
+    assert.match(less.prompt, /Outline hierarchy: make a pronounced decrease relative to the Parent/);
+    assert.match(less.prompt, /more even contour prominence across gameplay objects and background/);
     const inherit = studio.prepare({ sceneId: s.id, parentId: activeParent.id,
       targets: { ...targets, outline_hierarchy: 0 }, note: "", annotationIds: [] });
-    assert.doesNotMatch(inherit.prompt, /OUTLINE HIERARCHY|Signed hierarchy offset/);
+    assert.match(inherit.prompt, /Outline hierarchy: withdraw this explicit adjustment and use Current \/ inherit/);
+    assert.match(inherit.prompt, /zero does not mean to undo or reverse an earlier image change/);
     assert.equal(activeParent.targets.outline_hierarchy, 6.125);
     assert.deepEqual(f.store.data.guides, guidesBefore);
   } finally { f.close(); }
@@ -1028,9 +1031,10 @@ test("new drawing controls survive old drafts, prompt assembly, and frozen reque
     assert.deepEqual(store.data.refinement_drafts.at(-1)?.targets, targets);
     const studio = new Studio(store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
     const job = studio.prepare({ sceneId: s.id, parentId: parent.id, targets, note: "", annotationIds: [] });
-    assert.match(job.prompt, /SVG drawing style: 38;[^\n]*relative request: \+3 weight units/);
-    assert.match(job.prompt, /Gradient colors: 19;[^\n]*relative request: -1 weight unit/);
-    assert.match(job.prompt, /SVG drawing style controls vector-like drawing language, not file format; still return a PNG/);
+    assert.match(job.prompt, /SVG drawing style: make a slight increase relative to the Parent/);
+    assert.match(job.prompt, /Gradient colors: make a slight decrease relative to the Parent/);
+    assert.doesNotMatch(job.prompt, /SVG drawing style:.*\b38\b|Gradient colors:.*\b19\b/);
+    assert.match(job.prompt, /drawing treatment, not a file-format control/);
     const frozen = JSON.parse(fs.readFileSync(path.join(fixture.root, "jobs", job.id, "request.json"), "utf8"));
     assert.equal(frozen.targets.svg_style, targets.svg_style);
     assert.equal(frozen.targets.gradient_colors, targets.gradient_colors);

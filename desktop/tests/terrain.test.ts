@@ -91,6 +91,8 @@ test("terrain generation, refinement, immutable export and restart retain the se
     await studio.pending;
     assert.equal(calls[1].options.edit, true);
     assert.match(f.store.find("jobs", refinement).prompt, /Finer grass/);
+    assert.match(f.store.find("jobs", refinement).prompt, /Surface texture: make a slight increase relative to the Parent/);
+    assert.doesNotMatch(f.store.find("jobs", refinement).prompt, /Surface texture:.*\b23\b/);
     assert.equal(f.store.revision(f.store.find("jobs", refinement).result_revision_id).width, 1024);
     const file = f.store.exportRevision(revision.id, path.join(f.root, "grass.png"));
     const metadata = JSON.parse(fs.readFileSync(file + ".json", "utf8"));

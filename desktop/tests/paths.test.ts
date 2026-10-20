@@ -118,6 +118,8 @@ test("path generation, refinement, immutable export and restart retain source an
     await studio.pending;
     assert.equal(calls[1].options.edit, true); assert.equal(calls[1].options.transparent, true);
     assert.match(f.store.find("jobs", refinement).prompt, /Finer paving/);
+    assert.match(f.store.find("jobs", refinement).prompt, /Surface texture: make a slight increase relative to the Parent/);
+    assert.doesNotMatch(f.store.find("jobs", refinement).prompt, /Surface texture:.*\b23\b/);
     const file = f.store.exportRevision(revision.id, path.join(f.root, "cobblestones.png"));
     const metadata = JSON.parse(fs.readFileSync(file + ".json", "utf8"));
     assert.equal(metadata.paths.source_revision_id, f.original.id); assert.equal(metadata.tilemap.transparent_background, true);

@@ -108,7 +108,7 @@ test("wall generation, refinement, export and restart preserve wall rules, exact
     assert.equal(walls.walls!.layout, WALL_LAYOUT); assert.equal(walls.walls!.source_sha256, f.original.sha256);
     assert.equal(f.store.data.annotations.length, 0); assert.equal(job.generation_instructions, WALL_INSTRUCTIONS);
     assert.match(job.prompt, /Weathered masonry only/); assert.match(job.prompt, /BOTH north-south and east-west/);
-    assert.match(job.prompt, /Cell 15/); assert.match(job.prompt, /Wear & damage:/);
+    assert.match(job.prompt, /Cell 15/); assert.doesNotMatch(job.prompt, /Wear & damage:/);
     assert.doesNotMatch(job.prompt, /SCENE BRIEF|Prop density:|Ground detail density:|Water surface detail:/);
     assert.equal(calls[0].options.aspect, "1024x1024"); assert.equal(calls[0].options.transparent, true); assert.equal(calls[0].options.edit, false);
     assert.ok(job.references.some((r) => r.role.startsWith("Wall connection layout")));
@@ -117,6 +117,8 @@ test("wall generation, refinement, export and restart preserve wall rules, exact
     await studio.pending;
     assert.equal(calls[1].options.edit, true); assert.equal(calls[1].options.transparent, true);
     assert.match(f.store.find("jobs", refinement).prompt, /Finer wall cracks/);
+    assert.match(f.store.find("jobs", refinement).prompt, /Wear & damage: make a pronounced increase relative to the Parent/);
+    assert.doesNotMatch(f.store.find("jobs", refinement).prompt, /Wear & damage:.*\b30\b/);
     const file = f.store.exportRevision(revision.id, path.join(f.root, "masonry.png"));
     const metadata = JSON.parse(fs.readFileSync(file + ".json", "utf8"));
     assert.equal(metadata.walls.source_revision_id, f.original.id); assert.equal(metadata.tilemap.layout, WALL_LAYOUT);

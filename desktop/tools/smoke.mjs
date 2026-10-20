@@ -390,15 +390,19 @@ try {
   assert.equal(drawingJob.targets.svg_style, 38);
   assert.equal(drawingJob.targets.gradient_colors, 21);
   assert.equal(drawingJob.targets.outline_hierarchy, 2);
-  assert.match(drawingJob.prompt, /SVG drawing style: 38/);
-  assert.match(drawingJob.prompt, /Gradient colors: 21/);
-  assert.match(drawingJob.prompt, /Signed hierarchy offset: 2/);
+  assert.match(drawingJob.prompt, /SVG drawing style: make a slight increase relative to the Parent/);
+  assert.match(drawingJob.prompt, /Gradient colors: make a slight increase relative to the Parent/);
+  assert.match(drawingJob.prompt, /Outline hierarchy: make a slight increase relative to the Parent/);
+  assert.doesNotMatch(drawingJob.prompt, /SVG drawing style:.*\b38\b|Gradient colors:.*\b21\b|Signed hierarchy offset: 2/);
   assert.equal(drawingJob.targets.lighting_direction, 4);
-  assert.match(drawingJob.prompt_structure.user_content, /light direction: from South-east/);
-  for (const { key, label } of SCENE_DIRECTION_PARAMETERS) {
+  assert.match(drawingJob.prompt_structure.user_content, /form-shading direction: from South-east/);
+  for (const parameter of SCENE_DIRECTION_PARAMETERS) {
+    const { key, label } = parameter;
     assert.equal(drawingJob.targets[key], 1);
-    assert.ok(drawingJob.prompt_structure.user_content.includes(`${label}: signed offset 1`));
-    assert.ok(!drawingJob.prompt_structure.developer_policy.includes(`${label}: signed offset 1`));
+    assert.ok(drawingJob.prompt_structure.user_content.includes(`${label}: make a slight increase relative to the Parent`));
+    assert.ok(drawingJob.prompt_structure.user_content.includes(parameter.more));
+    assert.doesNotMatch(drawingJob.prompt_structure.user_content, new RegExp(`${label}:.*\\b1\\b`));
+    assert.ok(!drawingJob.prompt_structure.developer_policy.includes(`${label}: make a slight increase`));
   }
   assert.equal(await page.getByRole("button", { name: "Redraw with latest art rules", exact: true }).isDisabled(), true);
   await page.locator(".revision-card").first().click();

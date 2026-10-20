@@ -138,7 +138,8 @@ test("creature requests freeze their own rules and weights without environment g
     assert.deepEqual(job.guide_ids, [f.store.guide("creature")!.id]);
     assert.equal(job.targets.face, 38); assert.equal(job.targets.density, undefined);
     assert.equal(job.targets.outline_hierarchy, undefined);
-    assert.match(job.prompt, /Face detail: 38/);
+    assert.match(job.prompt, /Face detail: use a slight adjustment toward clearer brows, muzzle and readable expression details/);
+    assert.doesNotMatch(job.prompt, /Face detail:.*\b38\b/);
     assert.ok(job.references.some((r) => /Master/.test(r.role)));
     assert.ok(!job.references.some((r) => r.role === "Environment layout"));
     assert.equal(calls[0].options.transparent, true);
@@ -146,7 +147,8 @@ test("creature requests freeze their own rules and weights without environment g
     f.store.saveDraft(c.id, rev.id, { ...CREATURE_WEIGHTS, face: 39 }, "A plainer apron", []);
     assert.equal(f.store.data.refinement_drafts[0].targets.face, 39);
     const refinement = studio.prepare({ sceneId: c.id, parentId: rev.id, targets: { ...CREATURE_WEIGHTS, face: 39 }, note: "", annotationIds: [] });
-    assert.match(refinement.prompt, /Face detail: 39;[^\n]*parent weight 38; request: \+1 weight unit/);
+    assert.match(refinement.prompt, /Face detail: make a slight increase relative to the Parent/);
+    assert.doesNotMatch(refinement.prompt, /Face detail:.*\b39\b|parent weight 38/);
     assert.equal(migrate(f.store.data).scenes.find((s) => s.id === c.id)?.creature?.age, "adult");
   } finally { f.close(); }
 });

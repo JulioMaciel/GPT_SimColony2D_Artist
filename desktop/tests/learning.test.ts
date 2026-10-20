@@ -312,12 +312,13 @@ test("generation drops application policy while retaining appended explicit pref
   const f = setup();
   try {
     const prompt = compose(f.scene, undefined, DEFAULT_WEIGHTS, "", f.store.guides(f.scene.id), []);
-    assert.match(prompt, /Explicit preferences and corrections take precedence/);
-    assert.match(prompt, /Tile patterns apply only to constructed paving/);
+    assert.match(prompt, /Visible masonry seams belong only to constructed walls and paving/);
+    assert.doesNotMatch(prompt, /GLOBAL ART-DIRECTION WEIGHTS|Explicit preferences and corrections take precedence/);
     assert.doesNotMatch(prompt, /more visible square tile patterns|subscription-only/);
     const parent = f.add("", "", { ...DEFAULT_WEIGHTS, texture: -50 });
     const signed = compose(f.scene, parent, { ...DEFAULT_WEIGHTS, texture: -70 }, "", f.store.guides(f.scene.id), []);
-    assert.match(signed, /parent weight -50; relative request: -20 weight units/);
+    assert.match(signed, /Surface texture: make a pronounced decrease relative to the Parent/);
+    assert.doesNotMatch(signed, /parent weight -50|relative request: -20/);
   } finally { f.close(); }
 });
 

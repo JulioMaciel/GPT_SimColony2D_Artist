@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "Shading direction and style separation",
+  "repetitions": 2,
+  "maximum_paid_images": 12,
+  "control_metric": {
+    "key": "shading",
+    "label": "Visible shading depth",
+    "lower_condition": "flatter",
+    "higher_condition": "deeper",
+    "lower_label": "Flatter",
+    "higher_label": "Deeper"
+  },
+  "conditions": [
+    { "id": "flatter", "guide_file": "resources/ART_DIRECTION.md", "targets": { "shading": 15 } },
+    { "id": "deeper", "guide_file": "resources/ART_DIRECTION.md", "targets": { "shading": 60 } }
+  ],
+  "cases": [
+    {
+      "id": "marsh",
+      "title": "Marsh stone crossing",
+      "brief": "A small medieval marsh crossing with one roofless stone tollhouse beside a timber walkway, low stone boundary walls, reeds and a contained shallow-water channel. Keep walkable areas connected and retain natural shoreline silhouettes. No people or creatures.",
+      "aspect": "1536x1024"
+    },
+    {
+      "id": "tundra",
+      "title": "Tundra storehouse court",
+      "brief": "A compact tundra settlement fragment with two roofless stone-and-timber storehouses, a low masonry boundary wall, a paved courtyard, patches of snow and natural rocky ground. Keep footprints and walking routes readable. No people or creatures.",
+      "aspect": "1536x1024"
+    },
+    {
+      "id": "catacombs",
+      "title": "Catacombs chamber",
+      "brief": "A single-level roofless catacombs chamber built from squared stone blocks, with two short masonry partitions, a stone gateway and a few sealed burial urns. Connect the doorway and central floor with clear paving; keep the room compact and readable. No people or creatures.",
+      "aspect": "1536x1024"
+    }
+  ]
+}

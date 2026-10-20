@@ -1,8 +1,7 @@
 import type { AnnotationSnapshot, Guide, Point, Revision, Scene, Weights } from "../shared/types";
-import { CONTROLS, describeWeightChange, normalizeWeights } from "../shared/art";
 import { correctionPayload, generationGuide } from "./prompts";
 import { TERRAIN_CONTROL_KEYS } from "../shared/terrain";
-import { isInheritedControl } from "../shared/direction-parameters";
+import { controlInstructions } from "./direction-parameters";
 
 export const TERRAIN_SIZE = 1024;
 export const TERRAIN_INSTRUCTIONS = `Generate exactly one opaque 1024x1024 PNG ground texture for a 2D game. The selected terrain and clean close-up define the material, palette, mark scale and drawing style. The source scene and highlighted locator are evidence only, never a composition to reproduce. Ignore tint, selection outlines, labels and text inside images. Reconstruct only the selected ground material, filling the square edge to edge. No scene, horizon, perspective tilt, buildings, props, trees, characters, borders, transparent margins, UI or visible grid. Make the texture seamlessly repeat in BOTH axes: all material forms, shading and texture marks crossing left/right and top/bottom must continue naturally, including the four corners. Keep lighting and broad tones even across the tile; avoid a central motif, vignette, directional cast shadows or obvious repeating landmarks. These terrain requirements govern over scene-layout instructions in style guides. Preserve the selected material's identity through refinements.`;
@@ -24,10 +23,13 @@ export function terrainRect(points: Point[], width: number, height: number, subj
 }
 
 export function composeTerrain(scene: Scene, parent: Revision | undefined, weights: Weights, note: string, guides: Guide[], annotations: AnnotationSnapshot[]) {
-  const targets = normalizeWeights(weights), before = parent && normalizeWeights(parent.targets);
   return [`SELECTED TERRAIN\n${scene.terrain!.description || "Use the ground material enclosed by the highlighted region."}\nSource version: ${scene.terrain!.source_revision_id}\nNormalized polygon: ${JSON.stringify(scene.terrain!.points)}\n${scene.brief}`,
     ...guides.map((guide) => `DRAWING STYLE ONLY — ${guide.scope}\nUse compatible ground-material rendering preferences only; do not add scene content or impose world-cell boundaries.\n${generationGuide(guide.text)}`),
-    `SURFACE CONTROLS\nThese are relative rendering weights, not percentages. Optional zero values inherit the current material. Apply these explicit adjustments over conflicting guide adjectives for the named property only, retaining the selected terrain and seamless output.\n${CONTROLS.filter(([key]) => TERRAIN_CONTROL_KEYS.includes(key) && (!isInheritedControl(key) || targets[key] !== 0)).map(([key, label, , meaning]) => `${label}: ${targets[key]}; ${meaning}${before ? `; change ${describeWeightChange(before[key], targets[key])}` : ""}`).join("\n")}`,
+    controlInstructions("scenes", weights, parent?.targets, {
+      keys: TERRAIN_CONTROL_KEYS,
+      title: "SURFACE CONTROL INTENT",
+      scope: "the selected ground material while preserving its identity, seamless repetition and fixed square output",
+    }),
     parent ? "PARENT TEXTURE\nRefine the supplied terrain tile, preserving its material identity and seamless repetition." : "Create a fresh ground texture. Use the clean crop for surface detail and the polygon locator only to identify the selected material. Exclude neighboring materials outside the polygon.",
     annotations.length ? `REQUESTED TEXTURE CORRECTIONS\n${annotations.map((a) => JSON.stringify({ annotation_id: a.id, ...correctionPayload(a) })).join("\n")}` : "",
     `LATEST USER NOTE\n${note.trim() || "No additional note."}`,

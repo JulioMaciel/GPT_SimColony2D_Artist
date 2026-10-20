@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { CREATURE_CONTROLS, CREATURE_WEIGHTS } from "../shared/creatures";
 import type { Weights } from "../shared/types";
 import { WeightControl } from "./WeightControl";
+import { controlDescription } from "../shared/control-semantics";
 import { inheritedValueLabel, isDirectionParameter } from "../shared/direction-parameters";
 import { ParameterSample } from "./ParameterSample";
 import { fitSamplePair } from "./sample-layout";
@@ -114,14 +115,14 @@ export function CreatureControls({ baseline, targets, onChange }: {
           description={description}
           onSample={(element) => showSample(key, element.closest<HTMLElement>(".creature-slider")!, 0)}
           onChange={(value) => onChange({ ...targets, [key]: value })} />
-        <small id={helpId}>{meaning}</small>
+        <small id={helpId}>{controlDescription(key, meaning)}</small>
       </div>;
     })}
     {preview && control && createPortal(<div ref={popover} id={tooltipId}
       className="property-sample-popover creature-sample-popover" role="tooltip" data-control={preview.key}
       style={{ left: preview.left, top: preview.top }}>
       <span className="eyebrow">CREATURE VISUAL SAMPLE</span>
-      <h3>{control[1]}</h3><p>{control[3]}</p>
+      <h3>{control[1]}</h3><p>{controlDescription(preview.key, control[3])}</p>
       <div className="property-sample-pair">
         <figure><figcaption>MIN · LESS</figcaption><Sample property={preview.key} more={false} /></figure>
         <figure><figcaption>MAX · MORE</figcaption><Sample property={preview.key} more /></figure>

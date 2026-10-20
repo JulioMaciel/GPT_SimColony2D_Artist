@@ -4,6 +4,7 @@ import { GripVertical, RotateCcw } from "lucide-react";
 import { CONTROLS } from "../shared/art";
 import type { Weights } from "../shared/types";
 import { WeightControl } from "./WeightControl";
+import { controlDescription } from "../shared/control-semantics";
 import { inheritedValueLabel, isDirectionParameter, isInheritedControl, LIGHTING_DIRECTIONS } from "../shared/direction-parameters";
 import { ParameterSample } from "./ParameterSample";
 import { fitSamplePair } from "./sample-layout";
@@ -231,7 +232,7 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
     {preview && control && createPortal(<div ref={popover} id={previewId} className="property-sample-popover" role="tooltip" data-control={preview.key}
       style={{ left: preview.left, top: preview.top }}>
       <span className="eyebrow">VISUAL SAMPLE</span>
-      <h3>{control[1]}</h3><p>{control[3]}</p>
+      <h3>{control[1]}</h3><p>{controlDescription(preview.key, control[3])}</p>
       <div className={`property-sample-pair${preview.key === "wall_faces" ? " wall-face-sample-pair" : ""}`}>
         <figure><figcaption>LESS</figcaption><Sample property={preview.key} more={false} /></figure>
         <figure><figcaption>MORE</figcaption><Sample property={preview.key} more /></figure>

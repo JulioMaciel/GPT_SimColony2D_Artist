@@ -142,10 +142,13 @@ try {
   await page.getByRole("button", { name: "Generate refinement", exact: true }).click(); await idle();
   assert.equal((await snapshot()).library.revisions.length, 2);
   const parameterJob = (await snapshot()).library.jobs.at(-1);
-  for (const { key, label } of SHARED_DIRECTION_PARAMETERS) {
+  for (const parameter of SHARED_DIRECTION_PARAMETERS) {
+    const { key, label } = parameter;
     assert.equal(parameterJob.targets[key], 1);
-    assert.ok(parameterJob.prompt_structure.user_content.includes(`${label}: signed offset 1`));
-    assert.ok(!parameterJob.prompt_structure.developer_policy.includes(`${label}: signed offset 1`));
+    assert.ok(parameterJob.prompt_structure.user_content.includes(`${label}: make a slight increase relative to the Parent`));
+    assert.ok(parameterJob.prompt_structure.user_content.includes(parameter.more));
+    assert.doesNotMatch(parameterJob.prompt_structure.user_content, new RegExp(`${label}:.*\\b1\\b`));
+    assert.ok(!parameterJob.prompt_structure.developer_policy.includes(`${label}: make a slight increase`));
   }
   await page.getByRole("button", { name: "Keep version", exact: true }).click();
   await page.getByRole("button", { name: "Score 8", exact: true }).click();

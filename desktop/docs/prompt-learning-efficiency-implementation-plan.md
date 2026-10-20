@@ -289,7 +289,7 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | 2 | Implemented | Sanitized per-attempt provider evidence, image-tool usage, retry accounting and scoped usage display; 110 tests and UI checks pass. See the dated completion record. |
 | 3 | Implemented | Stable prompt structure and authority; live cache-read/write evaluation remains pending. |
 | 4 | Implemented | Explicit score learning; live art-quality evaluation remains unperformed. See the dated completion record. |
-| 5 | Planned | Semantic control translation |
+| 5 | Implemented / rollout pending | Semantic control translation and paired shading-direction benchmark preparation; live visual reliability evaluation remains pending. See the dated completion record. |
 | 6 | Planned | Highlight analysis efficiency |
 | 7 | Planned | Rule context and provenance |
 | 8 | Planned | Conditional checks; default rollout requires evaluation |
@@ -329,6 +329,15 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - Validation: the focused learning suite passed (15 tests); `npm.cmd test` passed (116 tests); `npm.cmd run test:ui` and `npm.cmd run test:creatures` passed. Coverage includes Keep without a request, explicit learning, selected branches, missing/cyclic parents, no-change deduplication, deliberate re-review, changed evidence, failure, cancellation, restart recovery, usage preservation and practice completion.
 - `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`. The final documentation update is followed by the required final packaging run.
 - No billable provider calls, live artwork evaluations or production-library changes were made. Live evaluation of whether learned preferences improve artwork remains pending; no quality claim is made from mocked checks.
+
+### Phase 5 — implemented 20 October 2026; visual rollout pending
+
+- Added a shared semantic dictionary for applicable scene and creature controls, their scope, baseline behavior and per-control strength thresholds. New and refinement prompts now state direction explicitly, distinguish the final treatment from the change relative to a parent, avoid cumulative instructions for unchanged values, and explain that withdrawing an optional setting returns it to Current/inherit without undoing pixels already in the parent image. Control instructions omit raw numeric weights. Provisional thresholds remain subject to paired art evaluation.
+- Applied the shared compiler across scene, creature, terrain, path and wall prompts. Creature requests exclude scene-only controls; structural controls remain subordinate to required construction geometry. Highlight suggestions use the same semantics while requesting valid saved numeric targets. UI hover descriptions now explain less/more, Current/inherit and scope; numeric controls, saved values, single-unit adjustments and existing hover examples remain intact. Existing frozen prompts and retries keep their original instructions.
+- Prepared `tools/art-benchmark-control-direction.config.json`: three fresh scene briefs, two repetitions and two matched shading targets (15 and 60) under the same guide, for 12 planned images. Its gallery and report rate visible shading direction separately from overall style fit and summarize aligned, tied, reversed and unrated pairs. The configuration prepares offline; live generation has not been run.
+- Validation: `npm.cmd test` passed (123 tests); `node tools/check-art-benchmark.mjs` passed and recorded no human ratings. The app, creature, terrain, path and wall UI smoke checks passed. Coverage includes absolute shading 40→15, parent changes 40→15 and 10→15, inherited reset, signed parameters, large/negative legacy values, control scope, persistence and frozen requests, plus separate benchmark score import and paired summaries.
+- Final package validation after this completion-record update: `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`.
+- No billable image calls, live visual evaluations or production-library changes were made. The provisional strength mapping and actual visual distinction between the paired shading targets remain unverified; wording tests do not establish image quality.
 
 ## Copyable assignment for a future coding agent
 

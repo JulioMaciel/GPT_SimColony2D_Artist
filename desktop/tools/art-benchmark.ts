@@ -19,6 +19,17 @@ export async function main({ app, safeStorage, nativeImage }: any) {
   assert.ok(Number.isInteger(config.repetitions) && config.repetitions >= 2);
   assert.equal(config.cases.length * config.conditions.length * config.repetitions, config.maximum_paid_images);
   assert.ok(config.maximum_paid_images <= 12, "This runner caps each benchmark at 12 paid images");
+  if (config.control_metric) {
+    assert.ok(config.conditions.some((condition: any) => condition.id === config.control_metric.lower_condition));
+    assert.ok(config.conditions.some((condition: any) => condition.id === config.control_metric.higher_condition));
+    assert.notEqual(config.control_metric.lower_condition, config.control_metric.higher_condition);
+    for (const condition of config.conditions) {
+      assert.ok(condition.targets && Number.isFinite(condition.targets[config.control_metric.key]),
+        `Each condition needs an explicit ${config.control_metric.key} target`);
+      for (const [key, value] of Object.entries(condition.targets))
+        assert.ok(key in DEFAULT_WEIGHTS && Number.isFinite(value), `Invalid condition target ${key}`);
+    }
+  }
   const profile = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
   const settings = JSON.parse(fs.readFileSync(path.join(profile, "settings.json"), "utf8"));
   const sourceFile = path.join(settings.libraryPath, "library.json"), sourceBytes = fs.readFileSync(sourceFile);
@@ -29,7 +40,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
     atomicJson(manifest, { id: hash(configBytes + now()).slice(0, 20), created_at: now(), config,
       config_sha256: hash(configBytes), source_manifest_sha256: sourceHash, main_model: MAIN_MODEL, image_model: IMAGE_MODEL,
       jobs: [], blind_reviews: [], human_ratings: [],
-      design: "Three cases: one focused historical refinement and two fresh biomes, two repetitions of each guide. Within each pair only guide text differs. Alternating execution and blind-label order. No seed control. Same production composer/provider/medium image settings. Model assessments and actual human ratings are separate. No scores or Keep choices are written to the source library." });
+      design: "Prepare paired conditions using only the inputs declared by the configuration. Alternating execution and blind-label order. No seed control. Same production composer/provider/medium image settings. Model assessments and actual human ratings are separate. No scores or Keep choices are written to the source library." });
   }
   const run = JSON.parse(fs.readFileSync(manifest, "utf8"));
   assert.equal(run.config_sha256, hash(configBytes), "Configuration changed; use a new output folder");
@@ -52,7 +63,8 @@ export async function main({ app, safeStorage, nativeImage }: any) {
             const guideText = fs.readFileSync(path.resolve(condition.guide_file), "utf8");
             store.saveGuide(guideText, "global", "", { benchmark_condition: condition.id });
             const parent = c.parent_id ? store.revision(c.parent_id) : undefined;
-            const job = studio.prepare({ sceneId: scene.id, parentId: parent?.id || "", targets: parent?.targets || DEFAULT_WEIGHTS,
+            const targets = { ...(parent?.targets || DEFAULT_WEIGHTS), ...(condition.targets || {}) };
+            const job = studio.prepare({ sceneId: scene.id, parentId: parent?.id || "", targets,
               note: "", annotationIds: [], focusAnnotationId: c.focus_annotation_id });
             const opaque = hash(`${run.id}:${c.id}:${repetition}:${condition.id}`).slice(0, 14);
             run.jobs.push({ id: opaque, case_id: c.id, title: c.title, repetition, condition: condition.id, job_id: job.id,
@@ -63,6 +75,12 @@ export async function main({ app, safeStorage, nativeImage }: any) {
           const pair = run.jobs.filter((j: any) => j.case_id === c.id && j.repetition === repetition);
           assert.deepEqual(pair[0].reference_hashes, pair[1].reference_hashes);
           assert.deepEqual(pair[0].correction_ids, pair[1].correction_ids);
+          if (config.control_metric) {
+            assert.equal(pair[0].guide_sha256, pair[1].guide_sha256, "Control conditions must share the same guide");
+            const left = store.find("jobs", pair[0].job_id), right = store.find("jobs", pair[1].job_id);
+            const changed = Object.keys(DEFAULT_WEIGHTS).filter((key) => left.targets[key] !== right.targets[key]);
+            assert.deepEqual(changed, [config.control_metric.key], "A direction pair may vary only its named control");
+          }
         }
       }
       run.prepared = true; save();

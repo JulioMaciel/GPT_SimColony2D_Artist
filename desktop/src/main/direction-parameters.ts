@@ -1,36 +1,130 @@
-import { DEFAULT_WEIGHTS, describeWeightChange, normalizeWeights } from "../shared/art";
-import { CREATURE_WEIGHTS, normalizeCreatureWeights, type StudioModule } from "../shared/creatures";
-import { LIGHTING_DIRECTIONS, SCENE_DIRECTION_PARAMETERS, SHARED_DIRECTION_PARAMETERS } from "../shared/direction-parameters";
+import { CONTROLS, DEFAULT_WEIGHTS, normalizeWeights } from "../shared/art";
+import { CREATURE_CONTROLS, CREATURE_WEIGHTS, normalizeCreatureWeights, type StudioModule } from "../shared/creatures";
+import { CONTROL_SEMANTICS, controlStrength } from "../shared/control-semantics";
+import { isInheritedControl, LIGHTING_DIRECTIONS, SCENE_DIRECTION_PARAMETERS, SHARED_DIRECTION_PARAMETERS } from "../shared/direction-parameters";
 import type { Weights } from "../shared/types";
 
-const legacyScopes: Record<string, string> = {
-  svg_style: "SVG drawing style controls contour/path cleanliness: its explicit setting supersedes hand-inked irregularity qualifiers, while preserving master shape identity and PNG output",
-  variation: "Hand-drawn variation controls contour irregularity within fixed footprints; SVG drawing style controls path cleanliness, so reconcile both without changing construction geometry",
-  texture: "Surface texture controls the amount of selective drawn marks instead of a fixed sparse-mark amount; keep marks crisp and material-specific, with no photographic grain, blur or noise replacing structure",
-  shading: "Shading depth controls matte form-shadow contrast instead of a fixed modest depth; preserve legible midtones, ambient lighting and the matte drawing language",
-  gradient_colors: "Gradient colors controls restrained matte transitions within existing forms instead of mandatory flat fills; no gloss, blur, glow or new illumination",
-  outlines: "Outline emphasis controls overall outer-contour strength instead of a fixed stronger-outline preference; preserve crisp, readable silhouettes and existing material colors",
+type ControlRow = readonly [string, string, number, string?];
+type ControlInstructionsOptions = {
+  keys?: readonly string[];
+  title?: string;
+  scope?: string;
 };
 
-// Freeze the same scoped authority into the image brief and developer instructions.
-// Zero optional offsets add no text; saved guide documents remain unchanged.
-export function directionParameterInstructions(module: StudioModule, values: Weights, parent?: Weights) {
-  const creature = module === "creatures";
-  const normalize = creature ? normalizeCreatureWeights : normalizeWeights;
-  const targets = normalize(values), base = parent ? normalize(parent) : undefined;
-  const defaults = creature ? CREATURE_WEIGHTS : DEFAULT_WEIGHTS;
-  const parameters = creature ? SHARED_DIRECTION_PARAMETERS : SCENE_DIRECTION_PARAMETERS;
-  const optional = parameters.filter(({ key }) => targets[key] !== 0);
-  const legacy = Object.entries(legacyScopes).filter(([key]) => key in defaults &&
-    (targets[key] !== defaults[key] || !!base && targets[key] !== base[key]));
-  if (!optional.length && !legacy.length) return "";
-  const lines = optional.map((parameter) => {
-    const value = targets[parameter.key];
-    return `- ${parameter.label}: signed offset ${value}; ${value > 0 ? parameter.more : parameter.less}. Replaces only ${parameter.replaces}. ${parameter.scope}${base ? ` Parent offset ${base[parameter.key]}; change: ${describeWeightChange(base[parameter.key], value)}. An unchanged offset preserves the parent's treatment.` : ""}`;
+function rowsFor(module: StudioModule): readonly ControlRow[] {
+  return (module === "creatures" ? CREATURE_CONTROLS : CONTROLS) as readonly ControlRow[];
+}
+function defaultsFor(module: StudioModule) {
+  return module === "creatures" ? CREATURE_WEIGHTS : DEFAULT_WEIGHTS;
+}
+function optionalParameters(module: StudioModule) {
+  return module === "creatures" ? SHARED_DIRECTION_PARAMETERS : SCENE_DIRECTION_PARAMETERS;
+}
+function optionalInstruction(key: string, label: string, value: number, parent: number | undefined) {
+  const parameter = optionalParametersForKey(key);
+  const semantic = CONTROL_SEMANTICS[key];
+  const less = parameter?.less || semantic?.less || "less emphasis";
+  const more = parameter?.more || semantic?.more || "more emphasis";
+  const scope = parameter?.scope || semantic?.scope || "Apply only to this named drawing property.";
+  const replaces = parameter?.replaces;
+
+  if (value === 0) {
+    if (parent === undefined || parent === 0) return "";
+    return `- ${label}: withdraw this explicit adjustment and use Current / inherit. Preserve the Parent's visible treatment; zero does not mean to undo or reverse an earlier image change. ${scope}`;
+  }
+  if (parent !== undefined && value === parent) return "";
+
+  const delta = value - (parent ?? 0);
+  const strength = controlStrength(key, delta);
+  const direction = delta > 0 ? "increase" : "decrease";
+  const toward = delta > 0 ? more : less;
+  const parentPhrase = parent === undefined ? "the Current / inherit treatment" : "the Parent";
+  const finalPosition = value > 0
+    ? "the more-emphasized side of Current / inherit"
+    : "the less-emphasized side of Current / inherit";
+  return `- ${label}: make a ${strength} ${direction} relative to ${parentPhrase}, toward ${toward}; the selected treatment remains on ${finalPosition}.${replaces ? ` This replaces only ${replaces}.` : ""} ${scope}`;
+}
+
+function optionalParametersForKey(key: string) {
+  return [...SCENE_DIRECTION_PARAMETERS, ...SHARED_DIRECTION_PARAMETERS].find((parameter) => parameter.key === key);
+}
+
+function standardInstruction(key: string, label: string, value: number, baseline: number, parent: number | undefined) {
+  const semantic = CONTROL_SEMANTICS[key];
+  if (!semantic) return "";
+  if (parent === undefined && value === baseline) return "";
+  if (parent !== undefined && value === parent) return "";
+
+  const toward = value < baseline ? semantic.less : semantic.more;
+  const scope = semantic.scope;
+
+  if (parent === undefined) {
+    return `- ${label}: use a ${controlStrength(key, value - baseline)} adjustment toward ${toward} compared with the documented base style (${semantic.baseline}). ${scope}`;
+  }
+  const delta = value - parent;
+  const movement = delta > 0 ? "increase" : "decrease";
+  const strength = controlStrength(key, delta);
+  const finalRelation = value === baseline
+    ? `return to the documented base-style level (${semantic.baseline})`
+    : value < baseline
+      ? `finish below the documented base-style level (${semantic.baseline}) with ${semantic.less}`
+      : `finish above the documented base-style level (${semantic.baseline}) with ${semantic.more}`;
+  return `- ${label}: make a ${strength} ${movement} relative to the Parent, toward ${delta > 0 ? semantic.more : semantic.less}; ${finalRelation}. ${scope}`;
+}
+
+/** Compile saved numeric controls into property-scoped directions for image requests. */
+export function controlInstructions(
+  module: StudioModule,
+  values: Weights,
+  parent?: Weights,
+  options: ControlInstructionsOptions = {},
+) {
+  const normalize = module === "creatures" ? normalizeCreatureWeights : normalizeWeights;
+  const targets = normalize(values), before = parent ? normalize(parent) : undefined;
+  const defaults = defaultsFor(module);
+  const allowed = options.keys ? new Set(options.keys) : undefined;
+  const lines = rowsFor(module).flatMap(([key, label]) => {
+    if (allowed && !allowed.has(key)) return [];
+    const target = targets[key];
+    const prior = before?.[key];
+    const instruction = isInheritedControl(key)
+      ? optionalInstruction(key, label, target, before ? prior : undefined)
+      : standardInstruction(key, label, target, defaults[key], before ? prior : undefined);
+    return instruction ? [instruction] : [];
   });
-  if (!creature && targets.lighting_directionality > 0) lines.push(targets.lighting_direction
-    ? `- Shared form-shading light direction: from ${LIGHTING_DIRECTIONS[targets.lighting_direction]}. Use the same direction on all structures and orientations; this is not a new light source.`
-    : "- Shared form-shading light direction: retain the existing scene's consistent direction; if none is established, use north-west consistently. Do not change camera or add a light source.");
-  lines.push(...legacy.map(([key, scope]) => `- ${scope}. Target weight ${targets[key]}${base ? `; parent weight ${base[key]}; change: ${describeWeightChange(base[key], targets[key])}` : ""}.`));
-  return `EXPLICIT ART-DIRECTION PARAMETER SCOPE\nThe user explicitly selected the listed drawing adjustments. For these specific properties only, the listed controls take precedence over conflicting fixed style adjectives or quantities in the baseline guide, learned preferences, master-style description and style clauses of the locked rules. The latest user note and highlighted corrections still take precedence. Every unlisted guide rule stays in force. Zero optional offsets mean Current / inherit and request no adjustment; signed offsets express relative emphasis, not measured visual percentages. Preserve the dark medieval master identity, material palette, crispness, readability and all subject exclusions. Never override camera, cardinal orientation, square grid, footprints, required wall planes, connected paths, anatomy, adult identity, asset type, directional views, anchors or transparency. Apply no repeated change when an offset is unchanged. Scene-specific material controls govern their material only and take precedence over general shape/detail controls within that scope.\n${lines.join("\n")}\n${creature ? "CREATURE SCOPE: Apply matching rendering changes consistently across north, east and south, including separate equipment where applicable. Keep species, gender, outfit identity, source garment alignment and natural species colors. Add no scenery, ground, shadows, limbs, weapons, garments or extra subjects." : "SCENE SCOPE: Controls affect existing relevant materials and assets only. Add no absent rocks, water, foliage, accents or gameplay objects; keep biome and explicit scene content. Shape abstraction cannot remove required construction planes or merge gameplay objects."}`;
+  if (!lines.length) return "";
+
+  const title = options.title || "ART-DIRECTION CONTROL INTENT";
+  const scope = options.scope ? ` Apply these changes only to ${options.scope}.` : "";
+  const base = `A selected control direction overrides conflicting guide wording only for its named property and scope; every unlisted guide rule stays in force. For a new image, a standard control's saved default means the documented base-style treatment. For a refinement, compare changed standard controls with the Parent and preserve every unchanged control's visible treatment. Optional controls use Current / inherit at zero; when an active Parent adjustment is reset to zero, inherit its visible treatment instead of trying to reverse it. Latest user notes and corrections still take precedence. Never override camera, cardinal orientation, square grid, footprints, required wall planes, connected paths, anatomy, identity, asset type, directional views, anchors or transparency. Strength words are provisional per-control descriptions, not visual percentages.${scope}`;
+  const lighting = module === "scenes" && targets.lighting_directionality > 0 &&
+    (!before || targets.lighting_directionality !== before.lighting_directionality || targets.lighting_direction !== before.lighting_direction)
+    ? `\n- Shared form-shading direction: from ${LIGHTING_DIRECTIONS[targets.lighting_direction]}. Use it consistently on structures; it is not a new light source.`
+    : "";
+  return `${title}\n${base}\n${lines.join("\n")}${lighting}`;
+}
+
+/** Kept as a focused helper for callers and tests that need only signed parameters. */
+export function directionParameterInstructions(module: StudioModule, values: Weights, parent?: Weights) {
+  const keys = ["outline_hierarchy", ...optionalParameters(module).map(({ key }) => key)];
+  return controlInstructions(module, values, parent, {
+    keys,
+    title: "EXPLICIT ART-DIRECTION PARAMETER SCOPE",
+  });
+}
+
+/** Instructions used by highlight reviewers to return targets in the saved control contract. */
+export function controlSuggestionGuidance(module: StudioModule) {
+  return rowsFor(module).map(([key, label]) => {
+    const parameter = optionalParametersForKey(key);
+    const semantic = CONTROL_SEMANTICS[key];
+    if (isInheritedControl(key)) {
+      const less = parameter?.less || semantic?.less || "less emphasis";
+      const more = parameter?.more || semantic?.more || "more emphasis";
+      const scope = parameter?.scope || semantic?.scope || "Apply only to the named property.";
+      return `- ${key} (${label}): signed offset; 0 means Current / inherit, negative moves toward ${less}, and positive moves toward ${more}. ${scope}`;
+    }
+    if (!semantic) return "";
+    return `- ${key} (${label}): absolute saved target; the control default is the base-style level (${semantic.baseline}); lower moves toward ${semantic.less}, higher toward ${semantic.more}. ${semantic.scope}`;
+  }).filter(Boolean).join("\n");
 }

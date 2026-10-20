@@ -34,8 +34,8 @@ test("lighting direction is scoped, inactive while inherited, and consistent acr
   const direction = { ...DEFAULT_WEIGHTS, lighting_direction: 4 };
   assert.equal(directionParameterInstructions("scenes", direction), "");
   const active = directionParameterInstructions("scenes", { ...direction, lighting_directionality: 3 });
-  assert.match(active, /light direction: from South-east/);
-  assert.match(active, /Use the same direction on all structures and orientations/);
+  assert.match(active, /form-shading direction: from South-east/);
+  assert.match(active, /Use it consistently on structures/);
   assert.match(active, /No new light sources/);
   assert.doesNotMatch(directionParameterInstructions("scenes", { ...direction, lighting_directionality: -3 }), /light direction: from South-east/);
   assert.equal(directionParameterInstructions("creatures", { ...direction, lighting_directionality: 3 }), "");

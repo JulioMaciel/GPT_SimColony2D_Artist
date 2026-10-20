@@ -61,7 +61,7 @@ export const SCENE_DIRECTION_PARAMETERS = [
 
 export type DirectionParameterKey = (typeof SCENE_DIRECTION_PARAMETERS)[number]["key"];
 const parameterControl = <T extends (typeof SCENE_DIRECTION_PARAMETERS)[number]>(parameter: T) =>
-  [parameter.key, parameter.label, 0, `Current / inherit preserves the current look. Less → ${parameter.less.toLowerCase()}; more → ${parameter.more.toLowerCase()}. ${parameter.scope}`] as const;
+  [parameter.key, parameter.label, 0, `Current / inherit: preserve the established guide or parent treatment. Less: ${parameter.less}. More: ${parameter.more}. Scope: ${parameter.scope}`] as const;
 export const SCENE_PARAMETER_CONTROLS = SCENE_DIRECTION_PARAMETERS.map(parameterControl);
 export const CREATURE_PARAMETER_CONTROLS = SHARED_DIRECTION_PARAMETERS.map(parameterControl);
 
