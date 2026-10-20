@@ -286,7 +286,7 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | Phase | Status | Evidence / pending work |
 | --- | --- | --- |
 | 1 | Implemented | Shared canonical ledger and read-only report; 386 attempts, 377 recorded response scopes, 9 unknown; 104 tests and UI checks pass. See the dated completion record and report. |
-| 2 | Planned | Provider evidence and image usage |
+| 2 | Implemented | Sanitized per-attempt provider evidence, image-tool usage, retry accounting and scoped usage display; 110 tests and UI checks pass. See the dated completion record. |
 | 3 | Planned | Stable prompt structure and authority |
 | 4 | Planned | Explicit score learning |
 | 5 | Planned | Semantic control translation |
@@ -302,6 +302,15 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - Read-only baseline report: desktop/output/usage-baseline-2026-10-20/usage-baseline-2026-10-20T18-12-03-017Z.md and the adjacent JSON. It records the manifest hash above and verifies the source remained unchanged. Billing completeness is marked incomplete; 95 image-tool scopes are unavailable, and no image costs are inferred.
 - Validation: npm.cmd test passed (104 tests); npm.cmd run test:ui passed; npm.cmd run build passed. npm.cmd run package succeeded and produced desktop/release/Stronghold-Art-Studio-Next.exe.
 - Remaining coverage gap: 9 attempts have no response usage, including 5 failed attempts with unknown usage. The 139 saved USD estimates are all incomplete. No later phase, billable evaluation, guide rewrite or live-library migration was started.
+
+### Phase 2 — completed 20 October 2026
+
+- Added a sanitized Responses API envelope for each provider attempt. It keeps the response ID and status, HTTP status, raw response and image-tool usage blocks, image-tool call IDs and metadata, and revised prompt. Image result bytes, encoded image data and credential fields are removed. The provider callback saves the envelope before response interpretation; unreadable, failed and incomplete HTTP responses also leave a status record when the HTTP response is available.
+- Studio requests attach each evidence file to its existing attempt record under `provider-responses/<request-category>/<owner-id>/<attempt-id>.json`. Generation also keeps the backward-compatible `jobs/<job-id>/response.json` metadata shape and writes the PNG to the existing generated-image path. Retries retain earlier response IDs and usage as separate ledger attempts. A saved generated PNG is reused after restart without another provider call.
+- The image parser now reads `image_generation_call.usage` even if that tool call has no usable PNG. Unfamiliar usage fields remain intact; absent usage remains unavailable. No alternate image-usage extraction path or cost is inferred.
+- The Usage screen labels main-model response usage and image-tool usage as separate scopes. It displays dollar estimates only when all requests in that period have a complete estimate; current image costs remain unavailable without an established price source.
+- Validation: `npm.cmd test` passed (110 tests); `npm.cmd run test:ui` passed; `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`. Regression coverage includes sanitized success and failure envelopes, missing and unfamiliar image-tool usage, usage retention through later validation failure, explicit retries, restart recovery and ledger deduplication.
+- No billable API requests or production-library changes were made. No live sanitized response was available for inspection, so support remains limited to the already parsed `image_generation_call.usage` field pending real evidence.
 
 ## Copyable assignment for a future coding agent
 

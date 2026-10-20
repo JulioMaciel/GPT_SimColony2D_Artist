@@ -307,6 +307,12 @@ export function collectUsageLedger(library: Library | PlainRecord): UsageLedger 
     const hasResponse = hasUsageEvidence(job);
     const sceneTitle = sceneTitles.get(text(job.scene_id));
     const title = sceneTitle ? `${sceneTitle} generation` : "Scene generation";
+    const responseRuns = records(job.provider_response_runs);
+    if (responseRuns.length) {
+      for (const [runIndex, run] of responseRuns.entries())
+        push(run, "image_generation", `${jobId}:generation-attempt:${attemptRecordIdentity(run, runIndex)}`,
+          title, candidates.length, { createdAt: text(run.created_at) || undefined });
+    }
     const hasRequestRecord = !!started || !!responded || hasResponse ||
       ["generating", "generation_failed", "import_failed"].includes(text(job.state));
 
@@ -314,13 +320,13 @@ export function collectUsageLedger(library: Library | PlainRecord): UsageLedger 
     // previous response metadata. Keep that saved response and the newer
     // unmeasured attempt as two distinct requests.
     const startedMs = Date.parse(started), respondedMs = Date.parse(responded);
-    if (started && responded && Number.isFinite(startedMs) && Number.isFinite(respondedMs) &&
+    if (!responseRuns.length && started && responded && Number.isFinite(startedMs) && Number.isFinite(respondedMs) &&
       startedMs > respondedMs && hasResponse) {
       push(job, "image_generation", jobId + ":generation-response:" + responded, title, candidates.length,
         { createdAt: responded, forcedStatus: "succeeded" });
       push(job, "image_generation", jobId + ":generation-attempt:" + started, title, candidates.length,
         { createdAt: started, forcedStatus: statusOf(job), omitUsage: true, responseId: "" });
-    } else if (hasRequestRecord) {
+    } else if (!responseRuns.length && hasRequestRecord) {
       push(job, "image_generation", jobId + ":generation:" + (started || responded || "legacy"), title, candidates.length,
         { createdAt: responded || started || undefined });
     }
@@ -353,7 +359,8 @@ export function collectUsageLedger(library: Library | PlainRecord): UsageLedger 
     const runs = records(annotation.analysis_runs);
     for (const [runIndex, run] of runs.entries())
       push(run, "highlight_analysis", `${ownerId}:analysis:${attemptRecordIdentity(run, runIndex)}`,
-        "Highlighted-region review", candidates.length, { forcedStatus: "succeeded" });
+        "Highlighted-region review", candidates.length,
+        { forcedStatus: statusOf(run) === "unknown" ? "succeeded" : undefined });
 
     const started = text(annotation.analysis_started_at);
     const latestRun = latestAttemptTimestamp(runs);
@@ -427,9 +434,9 @@ export function collectUsageLedger(library: Library | PlainRecord): UsageLedger 
     for (const [requestIndex, request] of requests.entries())
       push(request, "reference_discussion", `${ownerId}:discussion:${attemptRecordIdentity(request, requestIndex)}`,
         text(session.reference_name) || "Reference discussion", candidates.length, {
-          forcedStatus: "succeeded",
+          forcedStatus: statusOf(request) === "unknown" ? "succeeded" : undefined,
           toolApplicable: Object.keys(numericLeaves(splitUsage(request).toolRaw)).length > 0 ||
-            !!text(assistantMessages[requestIndex]?.example_path),
+            (typeof request.sample === "boolean" ? request.sample : !!text(assistantMessages[requestIndex]?.example_path)),
         });
     const updated = text(session.updated_at);
     const latestRequest = latestAttemptTimestamp(requests);

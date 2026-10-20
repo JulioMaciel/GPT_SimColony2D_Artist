@@ -1,5 +1,16 @@
 import { IMAGE_MODEL, MAIN_MODEL } from "../shared/art";
 import type { Usage } from "../shared/types";
+export interface ProviderEvidence {
+  responseId: string;
+  status: string;
+  httpStatus?: number;
+  usage: Usage;
+  imageUsage: Usage;
+  revisedPrompt: string;
+  imageToolCallIds: string[];
+  imageToolCalls: Record<string, unknown>[];
+  envelope: Record<string, unknown>;
+}
 export interface ProviderResult {
   responseId: string;
   text: string;
@@ -7,6 +18,7 @@ export interface ProviderResult {
   usage: Usage;
   imageUsage: Usage;
   revisedPrompt: string;
+  evidence?: ProviderEvidence;
 }
 export interface Provider {
   request(
@@ -19,11 +31,70 @@ export interface Provider {
       json?: boolean;
       mask?: Buffer;
       signal: AbortSignal;
+      onResponseEvidence?: (evidence: ProviderEvidence) => void;
     },
   ): Promise<ProviderResult>;
 }
-export function parseResponse(body: unknown): ProviderResult {
-  const response = body as {
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === "object" && !Array.isArray(value);
+
+function safeString(value: string, secrets: string[]) {
+  let safe = value;
+  for (const secret of secrets) if (secret) safe = safe.replaceAll(secret, "[redacted]");
+  return safe
+    .replace(/data:image\/[^;,]+;base64,[A-Za-z0-9+/=\r\n]+/gi, "[redacted image data]")
+    .replace(/\bsk-[A-Za-z0-9_-]+/g, "[redacted]");
+}
+
+function sanitizeValue(value: unknown, key: string, secrets: string[], toolType = ""): unknown {
+  if (/^(?:authorization|auth|api[_-]?key|(?:(?:access|refresh|bearer)[_-]?)?token|password|secret|credentials?|private[_-]?key|cookie|set-cookie|headers?)$/i.test(key)) return undefined;
+  if (toolType === "image_generation_call" && key === "result") return undefined;
+  if (typeof value === "string") {
+    const safe = safeString(value, secrets);
+    // Image tool results can be returned as bare base64, without a data URL.
+    if (safe.length >= 128 && /^[A-Za-z0-9+/=\r\n]+$/.test(safe)) return "[redacted encoded data]";
+    return safe;
+  }
+  if (Array.isArray(value))
+    return value.map((item) => sanitizeValue(item, "", secrets, toolType)).filter((item) => item !== undefined);
+  if (isRecord(value)) {
+    const next: Record<string, unknown> = {};
+    const contextType = typeof value.type === "string" ? value.type : toolType;
+    for (const [childKey, child] of Object.entries(value)) {
+      const sanitized = sanitizeValue(child, childKey, secrets, contextType);
+      if (sanitized !== undefined) next[childKey] = sanitized;
+    }
+    return next;
+  }
+  return value;
+}
+
+export function sanitizeProviderResponse(body: unknown, httpStatus?: number, secrets: string[] = []): ProviderEvidence {
+  const response = isRecord(body) ? body : {};
+  const output = Array.isArray(response.output) ? response.output.filter(isRecord) : [];
+  const imageTools = output.filter((item) => item.type === "image_generation_call");
+  const envelope = (sanitizeValue(response, "", secrets) || {}) as Record<string, unknown>;
+  const safeOutput = Array.isArray(envelope.output) ? envelope.output.filter(isRecord) : [];
+  const safeImageTools = safeOutput.filter((item) => item.type === "image_generation_call");
+  const firstUsage = safeImageTools.find((item) => isRecord(item.usage))?.usage;
+  const imageToolCalls = safeImageTools;
+  return {
+    responseId: typeof response.id === "string" ? safeString(response.id, secrets) : "",
+    status: typeof response.status === "string" ? safeString(response.status, secrets) : "unknown",
+    ...(httpStatus === undefined ? {} : { httpStatus }),
+    usage: isRecord(envelope.usage) ? structuredClone(envelope.usage) as Usage : {},
+    imageUsage: isRecord(firstUsage) ? structuredClone(firstUsage) as Usage : {},
+    revisedPrompt: typeof imageTools.find((item) => typeof item.revised_prompt === "string")?.revised_prompt === "string"
+      ? safeString(String(imageTools.find((item) => typeof item.revised_prompt === "string")!.revised_prompt), secrets)
+      : "",
+    imageToolCallIds: imageTools.flatMap((item) => typeof item.id === "string" ? [safeString(item.id, secrets)] : []),
+    imageToolCalls,
+    envelope,
+  };
+}
+
+export function parseResponse(body: unknown, httpStatus?: number, secrets: string[] = []): ProviderResult {
+  const response = isRecord(body) ? body as {
     id?: string;
     status?: string;
     error?: { message?: string };
@@ -35,17 +106,19 @@ export function parseResponse(body: unknown): ProviderResult {
       content?: { type: string; text?: string }[];
     }[];
     usage?: Usage;
-  };
+  } : {};
+  const evidence = sanitizeProviderResponse(body, httpStatus, secrets);
   if (
     response.error ||
     response.status === "failed" ||
     response.status === "incomplete"
   )
     throw Error(
-      response.error?.message || "The provider did not complete this response.",
+      safeString(response.error?.message || "The provider did not complete this response.", secrets),
     );
   const output = response.output || [],
-    images = output.filter(
+    imageTools = output.filter((x) => x.type === "image_generation_call"),
+    images = imageTools.filter(
       (x) => x.type === "image_generation_call" && x.result,
     );
   const image = images[0];
@@ -58,8 +131,10 @@ export function parseResponse(body: unknown): ProviderResult {
       .join("\n"),
     image: image?.result ? Buffer.from(image.result, "base64") : undefined,
     usage: response.usage || {},
-    imageUsage: image?.usage || {},
-    revisedPrompt: image?.revised_prompt || "",
+    // A tool can report usage even when it did not return a usable image.
+    imageUsage: imageTools.find((tool) => tool.usage)?.usage || {},
+    revisedPrompt: imageTools.find((tool) => tool.revised_prompt)?.revised_prompt || "",
+    evidence,
   };
 }
 export function jsonObject(text: string): Record<string, unknown> {
@@ -91,6 +166,7 @@ export class OpenAIProvider implements Provider {
       json?: boolean;
       mask?: Buffer;
       signal: AbortSignal;
+      onResponseEvidence?: (evidence: ProviderEvidence) => void;
     },
   ) {
     const apiKey = this.key();
@@ -140,16 +216,25 @@ export class OpenAIProvider implements Provider {
         AbortSignal.timeout(options.image ? 300_000 : 180_000),
       ]),
     });
+    const reportUnreadable = (message: string) => options.onResponseEvidence?.(
+      sanitizeProviderResponse({ status: "unreadable", error: { message } }, response.status, [apiKey]),
+    );
     const length = Number(response.headers.get("content-length"));
-    if (length > 256 * 1024 * 1024)
+    if (length > 256 * 1024 * 1024) {
+      reportUnreadable("The provider response exceeded the size limit.");
       throw Error("The provider response exceeded the size limit.");
-    if (!response.body) throw Error("The provider returned an empty response.");
+    }
+    if (!response.body) {
+      reportUnreadable("The provider returned an empty response.");
+      throw Error("The provider returned an empty response.");
+    }
     const chunks: Uint8Array[] = [];
     let count = 0;
     for await (const chunk of response.body) {
       count += chunk.length;
       if (count > 256 * 1024 * 1024) {
         await response.body.cancel().catch(() => {});
+        reportUnreadable("The provider response exceeded the size limit.");
         throw Error("The provider response exceeded the size limit.");
       }
       chunks.push(chunk);
@@ -158,10 +243,13 @@ export class OpenAIProvider implements Provider {
     try {
       body = JSON.parse(Buffer.concat(chunks).toString());
     } catch {
+      reportUnreadable(`The provider returned an unreadable response (${response.status}).`);
       throw Error(
         `The provider returned an unreadable response (${response.status}).`,
       );
     }
+    const evidence = sanitizeProviderResponse(body, response.status, [apiKey]);
+    options.onResponseEvidence?.(evidence);
     if (!response.ok) {
       const message =
         (body as { error?: { message?: string } }).error?.message ||
@@ -172,7 +260,7 @@ export class OpenAIProvider implements Provider {
           .replace(/sk-[A-Za-z0-9_-]+/g, "[redacted]"),
       );
     }
-    const result = parseResponse(body);
+    const result = parseResponse(body, response.status, [apiKey]);
     if (options.image && !result.image)
       throw Error(
         "The provider returned no PNG. The request was saved and can be retried.",

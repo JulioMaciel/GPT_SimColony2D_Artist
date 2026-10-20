@@ -148,6 +148,33 @@ test("response IDs deduplicate conflicts while distinct and legacy attempts rema
   assert.equal(ledger.entries.filter((entry) => !entry.responseId).length, 2);
 });
 
+test("provider response attempt files keep retries distinct without double counting the job summary", () => {
+  const data = {
+    jobs: [{
+      id: "generation-with-evidence",
+      state: "generation_failed",
+      generation_started_at: "2026-10-20T12:00:00Z",
+      response_id: "response-second",
+      usage: { input_tokens: 19, output_tokens: 4 },
+      image_usage: { output_tokens: 8 },
+      provider_response_runs: [
+        { id: "attempt-one", created_at: "2026-10-20T11:59:00Z", status: "failed",
+          provider_status: "incomplete", response_id: "response-first",
+          usage: { input_tokens: 11, output_tokens: 2 }, image_usage: { output_tokens: 5 } },
+        { id: "attempt-two", created_at: "2026-10-20T12:01:00Z", status: "completed",
+          provider_status: "completed", response_id: "response-second",
+          usage: { input_tokens: 19, output_tokens: 4 }, image_usage: { output_tokens: 8 } },
+      ],
+    }],
+  } as unknown as Library;
+  const ledger = collectUsageLedger(data);
+  assert.equal(ledger.entries.length, 2);
+  assert.equal(ledger.duplicateResponseRecords, 0);
+  assert.deepEqual(ledger.entries.map((entry) => entry.responseId), ["response-first", "response-second"]);
+  assert.equal(summarizeUsage(ledger.entries).responseUsage.inputTokens, 30);
+  assert.equal(summarizeUsage(ledger.entries).toolUsage.outputTokens, 13);
+});
+
 test("text-only requests mark image-tool usage not applicable instead of missing", () => {
   const data = {
     learn_sessions: [{

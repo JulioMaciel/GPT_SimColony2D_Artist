@@ -46,6 +46,7 @@ import {
   inputImage,
   inputText,
   jsonObject,
+  type ProviderEvidence,
   type Provider,
   type ProviderResult,
 } from "./provider";
@@ -64,6 +65,37 @@ export class Studio {
     private changed: () => void,
     private saveWeights: (weights: Weights, module?: StudioModule) => void,
   ) {}
+  private async requestWithEvidence(
+    input: unknown[],
+    options: Parameters<Provider["request"]>[1],
+    category: string,
+    ownerId: string,
+    attemptId: string,
+    onEvidence: (evidence: ProviderEvidence, file: string) => void,
+  ) {
+    const file = path.join(this.store.root, "provider-responses", category, ownerId, `${attemptId}.json`);
+    let persisted = false;
+    const persist = (evidence: ProviderEvidence) => {
+      atomicJson(file, evidence);
+      onEvidence(evidence, file);
+      persisted = true;
+    };
+    const result = await this.provider.request(input, { ...options, onResponseEvidence: persist });
+    // Test doubles and compatible providers may return evidence without using the callback.
+    if (!persisted && result.evidence) persist(result.evidence);
+    return result;
+  }
+  private applyEvidence(record: object, evidence: ProviderEvidence, file: string) {
+    Object.assign(record, {
+      response_id: evidence.responseId,
+      provider_status: evidence.status,
+      ...(evidence.httpStatus === undefined ? {} : { provider_http_status: evidence.httpStatus }),
+      usage: evidence.usage,
+      image_usage: evidence.imageUsage,
+      revised_prompt: evidence.revisedPrompt,
+      provider_response_file: file,
+    });
+  }
   ensureIdle() {
     if (this.busy)
       throw Error(
@@ -134,7 +166,14 @@ export class Studio {
         if (source.kind === "highlight") { owner.global_guide_learning_status = "updating"; owner.global_guide_learning_error = ""; }
       });
       try {
-        const result = await this.provider.request([{ role: "user", content: [inputText(prompt)] }], { json: true, signal });
+        const result = await this.requestWithEvidence([{ role: "user", content: [inputText(prompt)] }], { json: true, signal },
+          "reusable-rule-check", String(owner.id || "unknown"), String(review.id), (evidence, file) => {
+            this.applyEvidence(review, evidence, file);
+            this.store.commit(() => Object.assign(review, {
+              response_id: evidence.responseId, usage: evidence.usage, image_usage: evidence.imageUsage,
+              provider_status: evidence.status, provider_response_file: file,
+            }));
+          });
         this.store.commit(() => Object.assign(review, { response_text: result.text, response_id: result.responseId, usage: result.usage }));
         const checked = parsePreferenceReview(result.text, context, proposal, source, catalogRules(context));
         if (checked.decision === "replace" && !base.includes(checked.existing_rule)) checked.decision = "conflict";
@@ -331,6 +370,10 @@ export class Studio {
         this.store.commit(() => {
           job.state = "generation_failed";
           job.generation_error = message;
+          const latestAttempt = job.provider_response_runs?.at(-1);
+          if (latestAttempt?.status === "in_progress") Object.assign(latestAttempt, {
+            status: "failed", error: message,
+          });
           if (job.automatic_correction)
             job.automatic_correction.stop_reason = this.controller?.signal.aborted ? "cancelled" : "generation_failed";
           if (job.style_session_id) {
@@ -415,24 +458,71 @@ export class Studio {
         mask && ref.role === "Parent image" ? { ...ref, image_path: job.repaint_plan!.canvas_path!,
           title: "Current scene working canvas with defective wall pixels cleared; reconstruct the transparent wall regions using the positive construction target" } : ref)),
     ];
-    const result = await this.provider.request(
+    const attemptId = id();
+    const attemptEvidenceFile = path.join(this.store.root, "provider-responses", "image-generation", jobId, `${attemptId}.json`);
+    const attempt: NonNullable<Job["provider_response_runs"]>[number] = {
+      id: attemptId, created_at: now(), status: "in_progress",
+      provider_response_file: attemptEvidenceFile,
+    };
+    const knownFiles = job.provider_response_files ||= [];
+    if (!knownFiles.includes(attemptEvidenceFile)) knownFiles.push(attemptEvidenceFile);
+    this.store.commit(() => { (job.provider_response_runs ||= []).push(attempt); });
+    const result = await this.requestWithEvidence(
       [
         { role: "developer", content: [inputText(job.generation_instructions || (isCreature(job.scene_snapshot) ? CREATURE_GENERATION_INSTRUCTIONS : GENERATION_INSTRUCTIONS))] },
         { role: "user", content },
       ],
       { image: true, transparent: isCreature(job.scene_snapshot) || !!job.scene_snapshot.paths || !!job.scene_snapshot.walls, edit: (!!job.parent_id || !!job.scene_snapshot.creature?.source_revision_id) && job.generation_strategy !== "redraw", mask, aspect: job.scene_snapshot.aspect, signal },
+      "image-generation", jobId, attempt.id, (evidence, file) => {
+        const failed = evidence.status === "failed" || evidence.status === "incomplete" ||
+          (evidence.httpStatus !== undefined && evidence.httpStatus >= 400);
+        this.applyEvidence(job, evidence, file);
+        Object.assign(attempt, {
+          status: failed ? "failed" : "completed",
+          response_id: evidence.responseId,
+          provider_status: evidence.status,
+          ...(evidence.httpStatus === undefined ? {} : { http_status: evidence.httpStatus }),
+          usage: evidence.usage,
+          image_usage: evidence.imageUsage,
+          revised_prompt: evidence.revisedPrompt,
+          provider_response_file: file,
+          created_at: now(),
+        });
+        const files = job.provider_response_files ||= [];
+        if (!files.includes(file)) files.push(file);
+        const metadata = {
+          response_id: evidence.responseId,
+          provider_status: evidence.status,
+          ...(evidence.httpStatus === undefined ? {} : { provider_http_status: evidence.httpStatus }),
+          usage: evidence.usage,
+          image_usage: evidence.imageUsage,
+          revised_prompt: evidence.revisedPrompt,
+          provider_response_file: file,
+          generated_at: now(),
+          cost_usd_estimate: null,
+          cost_estimate_complete: false,
+        };
+        atomicJson(responseFile, metadata);
+        this.store.commit(() => Object.assign(job, metadata));
+      },
     );
     if (!result.image) throw Error("No PNG was returned.");
+    Object.assign(attempt, {
+      status: "completed", response_id: result.responseId, usage: result.usage,
+      image_usage: result.imageUsage,
+    });
     const metadata = {
       response_id: result.responseId,
+      provider_status: result.evidence?.status || "completed",
       usage: result.usage,
       image_usage: result.imageUsage,
       revised_prompt: result.revisedPrompt,
-      generated_at: now(),
+      generated_at: job.generated_at || now(),
       cost_usd_estimate: null,
       cost_estimate_complete: false,
+      ...(result.evidence ? { provider_response_file: attempt.provider_response_file } : {}),
     };
-    atomicJson(responseFile, metadata);
+    if (!fs.existsSync(responseFile)) atomicJson(responseFile, metadata);
     this.store.commit(() => Object.assign(job, metadata));
     if (job.scene_snapshot.paths || job.scene_snapshot.walls) {
       const kind = job.scene_snapshot.walls ? "wall" : "path";
@@ -471,11 +561,22 @@ export class Studio {
       const cardinal = job.references.some((ref) => ref.role === "Wall construction target" && ref.wall_targets?.length);
       const scope = cardinal ? "requested north–south and/or east–west wall run, restricted to the orientations and wall materials in each original request" : "north–south STONE wall run";
       const prompt = `LOCATE WALLS FOR TARGETED REPAINT\nThis is text-only localization, not an image request. The current full Parent is ${parent.width} by ${parent.height} pixels. Locate EVERY ${scope} matching the supplied correction requests, including matching building walls and freestanding wall segments across the whole scene. Do not select unrelated walls, fences, paths or furniture. Return JSON {regions: [{annotation_ids: [correction IDs], rect: {x,y,width,height}}]}. Use integer pixel coordinates of the CURRENT Parent, never the construction diagram. Enclose each uninterrupted wall run and its required opposite faces, with a small margin inside its wall footprint. Split regions at door openings; keep open door gaps out of masks. Handle corners and intersections with separate compact regions for their exposed planes. Keep rectangles narrow and separate rather than selecting whole buildings. Include short matching wall segments too. Overlapping correction requests can share a region: list every applicable annotation ID. Maximum 48 rectangles; all IDs must be covered.\nThe positive construction target shows the intended geometry only. ${wallTargetInstruction(job.references)}\nREQUIRED PER-CORRECTION FEATURES\n${JSON.stringify(targets)}\nUSER NOTE\n${job.note}\nWALL CORRECTIONS\n${JSON.stringify(job.annotation_snapshots?.filter((annotation) => ids.includes(annotation.id)))}`;
-      const plan: NonNullable<Job["repaint_plan"]> = { created_at: now(), status: "failed", prompt, regions: [] };
+      const plan: NonNullable<Job["repaint_plan"]> = { id: id(), created_at: now(), status: "failed", prompt, regions: [] };
+      this.store.commit(() => {
+        job.repaint_plan = plan;
+        (job.repaint_plan_runs ||= []).push(plan);
+      });
       try {
-        const result = await this.provider.request([{ role: "user", content: [inputText(prompt),
+        const result = await this.requestWithEvidence([{ role: "user", content: [inputText(prompt),
           ...this.images(job.references.filter((ref) => ["Parent image", "Wall construction target"].includes(ref.role))),
-        ] }], { json: true, signal });
+        ] }], { json: true, signal }, "wall-localization", job.id, plan.id!, (evidence, evidenceFile) => {
+          this.applyEvidence(plan, evidence, evidenceFile);
+          atomicJson(file, plan);
+          this.store.commit(() => Object.assign(plan, {
+            response_id: evidence.responseId, usage: evidence.usage, image_usage: evidence.imageUsage,
+            provider_status: evidence.status, provider_response_file: evidenceFile,
+          }));
+        });
         Object.assign(plan, { response_text: result.text, response_id: result.responseId, usage: result.usage });
         plan.regions = parseRepaintPlan(result.text, ids, parent.width, parent.height);
         const mask = this.store.repaintMask(parent.width, parent.height, plan.regions.map((region) => region.rect));
@@ -486,9 +587,9 @@ export class Studio {
         plan.mask_sha256 = hash(mask);
         plan.status = "completed";
       } catch (error) { plan.error = cleanError(error); }
-      atomicJson(path.join(folder, `repaint-plan-${id()}.json`), plan);
+      atomicJson(path.join(folder, `repaint-plan-${plan.id}.json`), plan);
       atomicJson(file, plan);
-      this.store.commit(() => { job.repaint_plan = plan; (job.repaint_plan_runs ||= []).push(plan); });
+      this.store.commit(() => { job.repaint_plan = plan; });
       if (plan.status !== "completed") throw Error(plan.error || "The wall repaint plan could not finish.");
     }
     const mask = this.store.image(job.repaint_plan!.mask_path!);
@@ -514,6 +615,11 @@ export class Studio {
     const review: CorrectionReview = !force && fs.existsSync(reviewFile)
       ? JSON.parse(fs.readFileSync(reviewFile, "utf8"))
       : { id: id(), created_at: now(), status: "failed", corrections: [], assessments: [], crops: [] };
+    this.store.commit(() => {
+      job.correction_review = review;
+      const runs = job.correction_review_runs ||= [];
+      if (!runs.some((run) => run.id === review.id)) runs.push(review);
+    });
     if (review.assessments) {
       const parent = job.references.find((ref) => ref.role === "Parent image");
       if (!parent) throw Error("The saved request has no clean Parent image for comparison.");
@@ -541,20 +647,24 @@ export class Studio {
         const prompt = (pass === "overview"
           ? "\nINDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success."
           : "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.") + "\n" + (isCreature(job.scene_snapshot) ? creatureCorrectionPrompt(annotations, job.note) : correctionReviewPrompt(annotations, job.note, visualTargetRequirements(job.references)));
-        const assessment: NonNullable<CorrectionReview["assessments"]>[number] = { pass, prompt, status: "failed", corrections: [] };
+        const assessment: NonNullable<CorrectionReview["assessments"]>[number] = { id: id(), pass, prompt, status: "failed", corrections: [] };
+        review.assessments.push(assessment);
         try {
           if (signal.aborted) throw Error("The correction check was cancelled. The generated image was saved.");
-          const result = await this.provider.request([{ role: "user", content: [
+          const result = await this.requestWithEvidence([{ role: "user", content: [
             inputText(prompt), ...overviewImages,
             ...(pass === "detail" ? (review.crops || []).flatMap((crop) => this.images([
               { image_path: crop.parent_path, role: "Parent close-up", title: `${crop.annotation_id}; ${JSON.stringify(crop.rect)}${crop.inherited_locator ? "; approximate inherited locator: verify the feature's current position in the whole image" : ""}` },
               { image_path: crop.result_path, role: "Result close-up", title: `${crop.annotation_id}; identical rectangle, native pixels${crop.inherited_locator ? "; inherited location may miss moved geometry; inspect the full result too" : ""}${crop.parent_sha256 === crop.result_sha256 ? "; pixel-identical to Parent close-up: do not claim a visible change here; satisfied is possible only if the requested outcome was already present" : ""}` },
             ])) : []),
-          ] }], { json: true, signal });
+          ] }], { json: true, signal }, "correction-assessment", job.id, assessment.id!, (evidence, evidenceFile) => {
+            this.applyEvidence(assessment, evidence, evidenceFile);
+            atomicJson(reviewFile, review);
+            this.store.commit(() => { job.correction_review = review; });
+          });
           Object.assign(assessment, { usage: result.usage, response_id: result.responseId, response_text: result.text });
           Object.assign(assessment, parseCorrectionReview(result.text, annotations, visualTargetRequirements(job.references)));
         } catch (error) { assessment.error = cleanError(error); }
-        review.assessments.push(assessment);
         Object.assign(review, reconcileCorrections(review.assessments, annotations));
         review.error = review.assessments.filter((a) => a.error).map((a) => a.error).join("\n") || undefined;
         // Each completed billed assessment survives an import failure or process restart.
@@ -706,7 +816,7 @@ export class Studio {
           !ref.scene_id && ref.active !== false && /master/i.test(ref.role));
         let result: ProviderResult;
         try {
-          result = await this.provider.request(
+          result = await this.requestWithEvidence(
           [
             {
               role: "user",
@@ -724,6 +834,19 @@ export class Studio {
             },
           ],
           { json: true, signal },
+          kind === "practice" ? "practice-learning" : "score-learning",
+          recordId,
+          String(run.id),
+          (evidence, file) => {
+            this.applyEvidence(run, evidence, file);
+            const failed = evidence.status === "failed" || evidence.status === "incomplete" ||
+              (evidence.httpStatus !== undefined && evidence.httpStatus >= 400);
+            Object.assign(run, { status: failed ? "failed" : "reviewing" });
+            this.store.commit(() => Object.assign(run, {
+              response_id: evidence.responseId, usage: evidence.usage, image_usage: evidence.imageUsage,
+              provider_status: evidence.status, provider_response_file: file,
+            }));
+          },
         );
         } catch (error) {
           this.store.commit(() => Object.assign(run, { status: "failed", error: cleanError(error) }));
@@ -814,6 +937,7 @@ export class Studio {
       annotation.analysis_error = "";
       annotation.analysis_started_at = now();
     });
+    let activeAnalysisRun: Record<string, unknown> | undefined;
     this.launch(
       annotationId,
       "Reviewing highlighted region",
@@ -825,7 +949,12 @@ export class Studio {
         const reusePreference = annotation.global_rule_context_signature === preferenceSignature &&
           !!learnedSection(this.store.guide(scope)?.text || "", `HIGHLIGHT LEARNING ${annotationId}`);
         const previousRule = annotation.global_rule || "";
-        const result = await this.provider.request(
+        const analysisRun: Record<string, unknown> = { id: id(), created_at: now(), status: "analyzing" };
+        activeAnalysisRun = analysisRun;
+        this.store.commit(() => {
+          ((annotation.analysis_runs ||= []) as Record<string, unknown>[]).push(analysisRun);
+        });
+        const result = await this.requestWithEvidence(
           [
             {
               role: "user",
@@ -847,6 +976,16 @@ export class Studio {
             },
           ],
           { json: true, signal },
+          "highlight-analysis", annotationId, String(analysisRun.id), (evidence, file) => {
+            this.applyEvidence(analysisRun, evidence, file);
+            const failed = evidence.status === "failed" || evidence.status === "incomplete" ||
+              (evidence.httpStatus !== undefined && evidence.httpStatus >= 400);
+            Object.assign(analysisRun, { status: failed ? "failed" : "analyzing" });
+            this.store.commit(() => Object.assign(analysisRun, {
+              response_id: evidence.responseId, usage: evidence.usage, image_usage: evidence.imageUsage,
+              provider_status: evidence.status, provider_response_file: file,
+            }));
+          },
         );
         const value = jsonObject(result.text);
         if (
@@ -882,6 +1021,12 @@ export class Studio {
             usage: result.usage,
             updated_at: now(),
           });
+          Object.assign(analysisRun, {
+            status: "completed", usage: result.usage, image_usage: result.imageUsage,
+            response_id: result.responseId,
+            proposed_global_rule: String(value.global_rule || "").trim(),
+            reused_existing_preference: reusePreference && value.status === "ready",
+          });
           annotation.turns.push({
             role: "assistant",
             text:
@@ -889,19 +1034,6 @@ export class Studio {
                 ? annotation.clarifying_question
                 : annotation.instruction,
           });
-          const runs = (annotation.analysis_runs || []) as Record<
-            string,
-            unknown
-          >[];
-          runs.push({
-            id: id(),
-            created_at: now(),
-            usage: result.usage,
-            response_id: result.responseId,
-            proposed_global_rule: String(value.global_rule || "").trim(),
-            reused_existing_preference: reusePreference && value.status === "ready",
-          });
-          annotation.analysis_runs = runs;
         });
         if (annotation.status === "ready") {
           const base = this.store.guide(scope)?.text || "";
@@ -936,6 +1068,9 @@ export class Studio {
           const current = this.store.find("annotations", annotationId);
           current.status = "analysis_failed";
           current.analysis_error = message;
+          if (activeAnalysisRun && activeAnalysisRun.status === "analyzing") Object.assign(activeAnalysisRun, {
+            status: "failed", error: message, finished_at: now(),
+          });
         }),
     );
   }
@@ -1083,6 +1218,10 @@ export class Studio {
       sessionId,
       sample ? "Creating a visual example" : "Studying the reference",
       async (signal) => {
+        const requestRecord = {
+          id: id(), created_at: now(), status: "thinking", sample,
+        };
+        this.store.commit(() => { session.requests.push(requestRecord); });
         const input: unknown[] = [
           {
             role: "developer",
@@ -1136,12 +1275,21 @@ export class Studio {
               ),
             ],
           });
-        const result = await this.provider.request(input, {
+        const result = await this.requestWithEvidence(input, {
           json: !sample,
           image: sample,
           transparent: scope === "creature",
           aspect: "1024x1024",
           signal,
+        }, "reference-discussion", sessionId, String(requestRecord.id), (evidence, file) => {
+          this.applyEvidence(requestRecord, evidence, file);
+          const failed = evidence.status === "failed" || evidence.status === "incomplete" ||
+            (evidence.httpStatus !== undefined && evidence.httpStatus >= 400);
+          Object.assign(requestRecord, { status: failed ? "failed" : "thinking" });
+          this.store.commit(() => Object.assign(requestRecord, {
+            response_id: evidence.responseId, usage: evidence.usage, image_usage: evidence.imageUsage,
+            provider_status: evidence.status, provider_response_file: file,
+          }));
         });
         let value: Record<string, unknown>;
         if (sample) {
@@ -1203,12 +1351,9 @@ export class Studio {
           });
           if (!sample && typeof value.instruction_proposals === "string")
             session.instruction_proposals = value.instruction_proposals;
-          session.requests.push({
-            created_at: now(),
-            usage: result.usage,
-            image_usage: result.imageUsage,
-            response_id: result.responseId,
-            cost_usd_estimate: null,
+          Object.assign(requestRecord, {
+            status: "completed", usage: result.usage, image_usage: result.imageUsage,
+            response_id: result.responseId, cost_usd_estimate: null,
           });
           session.status = "ready";
           session.updated_at = now();
@@ -1217,6 +1362,8 @@ export class Studio {
       (message) =>
         this.store.commit(() => {
           const current = this.store.find("learn_sessions", sessionId);
+          const latest = current.requests.at(-1);
+          if (latest?.status === "thinking") Object.assign(latest, { status: "failed", error: message });
           current.status = "failed";
           current.last_error = message;
         }),

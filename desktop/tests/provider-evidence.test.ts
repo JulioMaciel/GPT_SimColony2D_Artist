@@ -1,0 +1,104 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  OpenAIProvider,
+  parseResponse,
+  type ProviderEvidence,
+} from "../src/main/provider";
+
+const png = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=",
+  "base64",
+);
+
+test("sanitized provider evidence keeps usage and tool metadata while dropping image bytes and credentials", () => {
+  const parsed = parseResponse({
+    id: "response-evidence",
+    status: "completed",
+    usage: { input_tokens: 18, output_tokens: 7, input_tokens_details: { cached_tokens: 4 } },
+    api_key: "sk-test-secret",
+    output: [{
+      type: "image_generation_call",
+      id: "ig_call_1",
+      status: "completed",
+      model: "gpt-image-1",
+      revised_prompt: "A quiet stone courtyard",
+      usage: { input_tokens: 9, output_tokens: 2, vendor_detail: { reused: 3 } },
+      result: png.toString("base64"),
+      authorization: "Bearer sk-test-secret",
+    }],
+  }, 200, ["sk-test-secret"]);
+
+  assert.equal(parsed.image?.equals(png), true);
+  assert.deepEqual(parsed.usage.input_tokens_details, { cached_tokens: 4 });
+  assert.deepEqual(parsed.imageUsage.vendor_detail, { reused: 3 });
+  assert.equal(parsed.evidence?.usage.input_tokens, 18);
+  assert.equal(parsed.evidence?.imageUsage.output_tokens, 2);
+  assert.equal(parsed.evidence?.imageToolCallIds[0], "ig_call_1");
+  assert.equal(parsed.evidence?.imageToolCalls[0].model, "gpt-image-1");
+  assert.equal(parsed.revisedPrompt, "A quiet stone courtyard");
+  const sanitized = JSON.stringify(parsed.evidence);
+  assert.doesNotMatch(sanitized, /sk-test-secret|authorization|iVBORw0KGgo/);
+  assert.equal("result" in parsed.evidence!.imageToolCalls[0], false);
+  assert.deepEqual(parsed.evidence?.imageToolCalls[0].usage, parsed.imageUsage);
+});
+
+test("image tool usage is read without an image result and stays unavailable when absent", () => {
+  const withoutImage = parseResponse({
+    id: "tool-without-result",
+    status: "completed",
+    output: [{ type: "image_generation_call", id: "ig_no_result", usage: { output_tokens: 5 } }],
+  });
+  assert.equal(withoutImage.image, undefined);
+  assert.deepEqual(withoutImage.imageUsage, { output_tokens: 5 });
+
+  const unfamiliar = parseResponse({
+    id: "tool-unfamiliar",
+    status: "completed",
+    output: [{ type: "image_generation_call", vendor_field: { sample_count: 2 }, usage: { future_tool_units: 4 } }],
+  });
+  assert.deepEqual(unfamiliar.imageUsage, { future_tool_units: 4 });
+  assert.deepEqual(unfamiliar.evidence?.imageToolCalls[0].vendor_field, { sample_count: 2 });
+
+  const absent = parseResponse({
+    id: "tool-usage-absent",
+    status: "completed",
+    output: [{ type: "image_generation_call", id: "ig-absent" }],
+  });
+  assert.deepEqual(absent.imageUsage, {});
+});
+
+test("incomplete and failed provider responses report evidence before parse errors", async () => {
+  const originalFetch = globalThis.fetch;
+  const cases = [
+    { status: 200, body: { id: "response-incomplete", status: "incomplete", usage: { input_tokens: 11 }, output: [{ type: "image_generation_call", id: "ig_incomplete", usage: { output_tokens: 2 } }] } },
+    { status: 500, body: { id: "response-failed", status: "failed", usage: { input_tokens: 13 }, error: { message: "Provider failed" } } },
+  ];
+  const seen: ProviderEvidence[] = [];
+  let current = 0;
+  globalThis.fetch = async () => {
+    const item = cases[current++];
+    return new Response(JSON.stringify(item.body), { status: item.status });
+  };
+  try {
+    const provider = new OpenAIProvider(() => "sk-test-secret");
+    for (let index = 0; index < cases.length; index++) {
+      await assert.rejects(provider.request([], {
+        signal: new AbortController().signal,
+        onResponseEvidence: (evidence) => seen.push(evidence),
+      }));
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  assert.equal(seen.length, 2);
+  assert.equal(seen[0].responseId, "response-incomplete");
+  assert.equal(seen[0].status, "incomplete");
+  assert.equal(seen[0].usage.input_tokens, 11);
+  assert.equal(seen[0].imageUsage.output_tokens, 2);
+  assert.equal(seen[1].responseId, "response-failed");
+  assert.equal(seen[1].status, "failed");
+  assert.equal(seen[1].httpStatus, 500);
+  assert.equal(seen[1].usage.input_tokens, 13);
+  assert.doesNotMatch(JSON.stringify(seen), /sk-test-secret/);
+});

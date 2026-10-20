@@ -90,6 +90,10 @@ export interface Job extends RecordBase {
   style_session_id?: string;
   generation_error?: string;
   usage?: Usage;
+  image_usage?: Usage;
+  provider_response_file?: string;
+  provider_response_files?: string[];
+  provider_response_runs?: ProviderResponseAttempt[];
   annotation_snapshots?: AnnotationSnapshot[];
   correction_review?: CorrectionReview;
   correction_review_runs?: CorrectionReview[];
@@ -98,6 +102,7 @@ export interface Job extends RecordBase {
   generation_strategy?: "edit" | "redraw" | "masked_edit";
   generation_instructions?: string;
   repaint_plan?: {
+    id?: string;
     created_at: string;
     status: "completed" | "failed";
     prompt: string;
@@ -105,6 +110,9 @@ export interface Job extends RecordBase {
     response_text?: string;
     response_id?: string;
     usage?: Usage;
+    image_usage?: Usage;
+    provider_status?: string;
+    provider_response_file?: string;
     mask_path?: string;
     mask_sha256?: string;
     canvas_path?: string;
@@ -126,6 +134,7 @@ export type AnnotationSnapshot = Pick<Annotation,
 > & { label?: string; region_label?: string; points?: Point[]; image_hash?: string };
 export interface PixelRect { x: number; y: number; width: number; height: number }
 export interface CorrectionAssessment {
+  id?: string;
   pass: "overview" | "detail";
   status: CorrectionReview["status"];
   corrections: CorrectionReview["corrections"];
@@ -133,6 +142,22 @@ export interface CorrectionAssessment {
   response_text?: string;
   response_id?: string;
   usage?: Usage;
+  image_usage?: Usage;
+  provider_status?: string;
+  provider_response_file?: string;
+  error?: string;
+}
+export interface ProviderResponseAttempt {
+  id: string;
+  created_at: string;
+  status: string;
+  response_id?: string;
+  provider_status?: string;
+  http_status?: number;
+  usage?: Usage;
+  image_usage?: Usage;
+  revised_prompt?: string;
+  provider_response_file?: string;
   error?: string;
 }
 export interface CorrectionReview {

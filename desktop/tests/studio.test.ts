@@ -13,6 +13,7 @@ import {
 } from "../src/main/library";
 import { Studio } from "../src/main/studio";
 import {
+  sanitizeProviderResponse,
   parseResponse,
   jsonObject,
   type Provider,
@@ -30,6 +31,7 @@ import { compose, resolveMentions } from "../src/main/prompts";
 import { branchAnnotations, includesAnnotation } from "../src/shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../src/shared/guides";
 import { WALL_FEATURES } from "../src/shared/wall-target";
+import { collectUsageLedger, summarizeUsage } from "../src/shared/usage";
 const resources = path.resolve("resources");
 const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=",
@@ -1408,6 +1410,131 @@ test("reference learning stays a draft until explicitly saved", async () => {
     fixture.close();
   }
 });
+test("provider response evidence survives failure, import error, restart and explicit retry", async () => {
+  let failImport = false;
+  const importCodec: ImageCodec = {
+    inspect(bytes) {
+      if (failImport) { failImport = false; throw Error("Temporary image import failure"); }
+      return { ...pngHeader(bytes), thumbnail: bytes };
+    },
+  };
+  const f = setup(importCodec);
+  let store = f.store;
+  let closed = false;
+  let calls = 0;
+  let reopened: LibraryStore | undefined;
+  try {
+    const s = scene(store);
+    const job = store.prepare(s.id, "", DEFAULT_WEIGHTS, "", "frozen request", []);
+    const provider: Provider = {
+      async request(_input, options) {
+        calls++;
+        if (calls === 1) {
+          const incomplete = sanitizeProviderResponse({
+            id: "response-incomplete-studio",
+            status: "incomplete",
+            usage: { input_tokens: 11, output_tokens: 2 },
+            output: [{ type: "image_generation_call", id: "ig-incomplete", usage: { output_tokens: 5 } }],
+          }, 200);
+          options.onResponseEvidence?.(incomplete);
+          throw Error("The provider did not complete this response.");
+        }
+        const response = parseResponse({
+          id: "response-import-error",
+          status: "completed",
+          usage: { input_tokens: 19, output_tokens: 4 },
+          output: [{ type: "image_generation_call", id: "ig-import", usage: { output_tokens: 8 }, result: png.toString("base64") }],
+        }, 200);
+        options.onResponseEvidence?.(response.evidence!);
+        return response;
+      },
+    };
+    const studio = new Studio(store, provider, () => {}, () => {});
+    studio.runJob(job.id);
+    await studio.pending;
+    assert.equal(job.state, "generation_failed");
+    assert.equal(job.response_id, "response-incomplete-studio");
+    assert.equal(job.usage?.input_tokens, 11);
+    assert.equal(job.image_usage?.output_tokens, 5);
+    const firstEvidence = job.provider_response_runs?.[0].provider_response_file!;
+    assert.ok(fs.existsSync(firstEvidence));
+    assert.equal(JSON.parse(fs.readFileSync(firstEvidence, "utf8")).status, "incomplete");
+
+    // The retry is an explicit new attempt. Its response evidence is saved before
+    // the local image import fails, and the generated PNG is reusable after restart.
+    failImport = true;
+    studio.runJob(job.id);
+    await studio.pending;
+    assert.equal(job.state, "generation_failed");
+    assert.match(job.generation_error!, /Temporary image import failure/);
+    assert.equal(job.provider_response_runs?.length, 2);
+    assert.ok(fs.existsSync(path.join(f.root, "jobs", job.id, "generated.png")));
+    const secondEvidence = job.provider_response_runs?.[1].provider_response_file!;
+    const evidenceText = fs.readFileSync(secondEvidence, "utf8");
+    assert.match(evidenceText, /ig-import/);
+    assert.doesNotMatch(evidenceText, /iVBORw0KGgo/);
+
+    store.close();
+    closed = true;
+    reopened = new LibraryStore(f.root, resources, codec);
+    const restored = reopened.find("jobs", job.id);
+    const restarted = new Studio(reopened, provider, () => {}, () => {});
+    restarted.runJob(job.id);
+    await restarted.pending;
+    assert.equal(restored.state, "imported");
+    assert.equal(calls, 2);
+    const ledger = collectUsageLedger(reopened.data);
+    const attempts = ledger.entries.filter((entry) => entry.category === "image_generation");
+    assert.equal(attempts.length, 2);
+    assert.equal(summarizeUsage(attempts).responseUsage.inputTokens, 30);
+    assert.equal(summarizeUsage(attempts).toolUsage.outputTokens, 13);
+    assert.ok(fs.existsSync(firstEvidence));
+    assert.ok(fs.existsSync(secondEvidence));
+  } finally {
+    reopened?.close();
+    if (!closed) store.close();
+    fs.rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test("a completed response keeps its usage when later highlight validation fails", async () => {
+  const f = setup();
+  try {
+    const s = scene(f.store);
+    const parent = imported(f.store, s.id);
+    const annotation = highlight(f.store, s.id, parent.id, "Clarify the roof edge");
+    const evidence = sanitizeProviderResponse({
+      id: "response-invalid-highlight-json",
+      status: "completed",
+      usage: { input_tokens: 27, output_tokens: 6 },
+      output: [{ type: "message", content: [{ type: "output_text", text: "not json" }] }],
+    }, 200);
+    const provider: Provider = {
+      async request(_input, options) {
+        options.onResponseEvidence?.(evidence);
+        return {
+          responseId: evidence.responseId, text: "not json", usage: evidence.usage,
+          imageUsage: evidence.imageUsage, revisedPrompt: "", evidence,
+        };
+      },
+    };
+    const studio = new Studio(f.store, provider, () => {}, () => {});
+    studio.analyzeAnnotation(annotation.id);
+    await studio.pending;
+    assert.equal(annotation.status, "analysis_failed");
+    const run = (annotation.analysis_runs as Record<string, unknown>[])[0];
+    assert.equal(run.response_id, evidence.responseId);
+    assert.equal((run.usage as { input_tokens: number }).input_tokens, 27);
+    assert.ok(fs.existsSync(String(run.provider_response_file)));
+    const ledger = collectUsageLedger(f.store.data);
+    const attempt = ledger.entries.find((entry) => entry.category === "highlight_analysis");
+    assert.equal(attempt?.status, "failed");
+    assert.equal(attempt?.responseUsage.inputTokens, 27);
+  } finally {
+    f.close();
+  }
+});
+
 test("provider parsing requires valid JSON and extracts PNG and reported usage", () => {
   const parsed = parseResponse({
     id: "test",

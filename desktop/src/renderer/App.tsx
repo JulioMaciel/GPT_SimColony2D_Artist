@@ -2746,13 +2746,10 @@ function UsageScreen() {
               </strong>
               <p>{formatTokens(total)} response tokens reported</p>
               <span className="muted small">
-                {summary.costEstimates.totalUsd !== null
-                  ? "$" + summary.costEstimates.totalUsd.toFixed(4) + " recorded estimate"
+                {summary.costEstimates.totalUsd !== null &&
+                summary.costEstimates.completeRequests === summary.requestCount
+                  ? "$" + summary.costEstimates.totalUsd.toFixed(4) + " complete estimate"
                   : "Cost unavailable"}
-                {summary.costEstimates.recordedRequests > 0 &&
-                summary.costEstimates.recordedRequests < summary.requestCount
-                  ? " · partial"
-                  : ""}
               </span>
               <span className="muted small">
                 {summary.responseUsage.recordedRequests.toLocaleString()} response usage recorded ·{" "}
@@ -2765,9 +2762,9 @@ function UsageScreen() {
       <div className="usage-note">
         <BookOpen size={20} />
         <p>
-          Response and image-tool usage are shown separately. A recorded zero differs from unavailable usage;
+          Response (main model) and image-tool usage are separate accounting scopes. A recorded zero differs from unavailable usage;
           missing measurements are not treated as zero. These local records may omit provider usage and are not
-          an account bill. Costs appear only when an estimate was already recorded; image costs are never inferred.
+          an account bill. Dollar estimates appear only when every request has a complete estimate; no image price is inferred.
           Cached input: {formatTokens(allTime.responseUsage.cacheReadTokens)} across{" "}
           {allTime.responseUsage.cacheReadRequests.toLocaleString()} requests · cache writes:{" "}
           {formatTokens(allTime.responseUsage.cacheWriteTokens)} across{" "}
@@ -2781,7 +2778,7 @@ function UsageScreen() {
         <div className="activity-header">
           <span>Request</span>
           <span>Type / result</span>
-          <span>Response / tool usage</span>
+          <span>Response / image-tool usage</span>
           <span>Date</span>
         </div>
         {records
@@ -2797,7 +2794,7 @@ function UsageScreen() {
                 {usageCategoryLabel(item.category)} · {item.status.replaceAll("_", " ")}
               </span>
               <span>
-                Response {formatScope(item.responseUsage)} · tool {formatScope(item.toolUsage)}
+                Response {formatScope(item.responseUsage)} · image tool {formatScope(item.toolUsage)}
                 {item.responseUsage.cacheReadTokens !== null
                   ? " · cached " + item.responseUsage.cacheReadTokens.toLocaleString()
                   : ""}
