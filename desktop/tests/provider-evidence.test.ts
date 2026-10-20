@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   OpenAIProvider,
+  inputImage,
   inputText,
   parseResponse,
   type ProviderEvidence,
@@ -11,6 +12,14 @@ const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=",
   "base64",
 );
+
+test("image detail is validated and existing callers keep high detail by default", () => {
+  assert.equal(inputImage(png).detail, "high");
+  assert.equal(inputImage(png, "low").detail, "low");
+  assert.equal(inputImage(png, "auto").detail, "auto");
+  assert.equal(inputImage(png, "original").detail, "original");
+  assert.throws(() => inputImage(png, "ultra" as any), /supported image detail level/);
+});
 
 test("sanitized provider evidence keeps usage and tool metadata while dropping image bytes and credentials", () => {
   const parsed = parseResponse({

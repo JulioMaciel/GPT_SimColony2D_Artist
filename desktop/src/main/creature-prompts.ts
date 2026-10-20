@@ -1,7 +1,8 @@
 import { CREATURE_RULES, EQUIPMENT_SLOTS } from "../shared/creatures";
 import type { Annotation, AnnotationSnapshot, CorrectionReview, Guide, Reference, Revision, Scene, Weights } from "../shared/types";
 import { controlInstructions, controlSuggestionGuidance } from "./direction-parameters";
-import { correctionPayload } from "./prompts";
+import type { HighlightGuideContextMode } from "./highlight-context";
+import { correctionPayload, GENERATION_AUTHORITY_POLICY } from "./prompts";
 
 export const CREATURE_GENERATION_INSTRUCTIONS = `Generate exactly one PNG creature sheet with the image generation tool. Carry the creature rules, structured specification, requested asset type, north/east/south order and explicit corrections into the image-tool prompt. No arms or legs, including on wild species. Never copy extra characters or weapons from the reference collage. Preserve identity and alignment through every view. The latest explicit edit can change a targeted feature; do not freeze defects with preservation wording. ${CREATURE_RULES}`;
 
@@ -34,12 +35,20 @@ export function composeCreature(scene: Scene, parent: Revision | undefined, weig
   ].filter(Boolean).join("\n\n");
 }
 
-export function creatureAnnotationPrompt(annotation: Annotation, guide: string) {
-  return `Interpret the user's image edit. Text-only analysis of a three-view creature sheet. Inspect matching features in all views; the locator limits scope only if the user says so. ${CREATURE_RULES}
+export function creatureAnnotationPrompt(annotation: Annotation, guide: string, options: {
+  guideContextMode?: HighlightGuideContextMode;
+  cropRect?: { x: number; y: number; width: number; height: number };
+  cropDimensions?: { width: number; height: number };
+} = {}) {
+  const guideMode = options.guideContextMode || "targeted";
+  const cropContext = options.cropRect && options.cropDimensions
+    ? `A bounded clean close-up is supplied (${options.cropDimensions.width}×${options.cropDimensions.height} pixels from source rectangle ${JSON.stringify(options.cropRect)}). It is detail evidence only; inspect the full sheet and locator for matching features in every relevant view, including views outside the crop.`
+    : "No clean close-up is available; inspect the full sheet and locator.";
+  return `Interpret the user's image edit. Text-only analysis of a three-view creature sheet. The first image is the complete clean parent; the second is a highlight locator; an optional clean close-up follows. ${cropContext} Inspect matching features in all relevant views; the locator limits scope only if the user says so. ${GENERATION_AUTHORITY_POLICY}\n${CREATURE_RULES}
 Suggest slider_targets only for clearly requested sheet-wide changes; local corrections leave slider_targets empty. Return a partial object of finite integer saved targets using only the listed keys. Standard controls are absolute targets around their documented base-style treatment; optional controls are signed offsets, and zero means Current / inherit. Values may be negative or above usual defaults; do not clamp them. Keep each suggestion within the user's scope and apply it consistently across relevant views. Current saved targets: ${JSON.stringify(annotation.base_targets)}.
 CONTROL SUGGESTION CONTRACT
 Use only controls that directly match an explicitly requested sheet-wide property. The meanings and scopes below are the same ones used to compile image requests. ${controlSuggestionGuidance("creatures")}. Scene-only controls are not available.
-Return JSON with status (ready or needs_clarification), clarification_question, instruction, global_rule, slider_targets and reasoning. A reusable global_rule must be supported by the user's words and apply only to relevant future creatures. Otherwise use an empty string. Keep the original requested degree and scope. Ask one focused question only if needed. CURRENT GUIDE\n${guide}\nUSER FEEDBACK\n${JSON.stringify({ comment: annotation.comment, turns: annotation.turns, targets: annotation.base_targets })}`;
+Return JSON with status (ready or needs_clarification), clarification_question, instruction, global_rule, slider_targets and reasoning. A concise reusable global_rule candidate must be supported by the user's words and apply only to relevant future creatures. Otherwise use an empty string. Keep the original requested degree and scope. Ask one focused question only if needed. Do not decide novelty or conflicts here; a separate follow-up checks any candidate against the complete guide before it can be saved. STYLE GUIDE CONTEXT (${guideMode})\n${guide || "No targeted guide passage was selected."}\nUSER FEEDBACK\n${JSON.stringify({ points: annotation.points, comment: annotation.comment, turns: annotation.turns, targets: annotation.base_targets })}`;
 }
 
 export function creatureCorrectionPrompt(annotations: AnnotationSnapshot[], note: string, legacy = false) {

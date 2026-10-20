@@ -1,7 +1,7 @@
 # Prompt, learning and cost improvements — ordered coding plan
 
 Date: 20 October 2026
-Status: Phases 1–4 implemented; phases 5–9 planned
+Status: Phases 1–6 implemented; visual rollout pending where recorded; phases 7–9 planned
 Audience: Coding agents implementing this plan one phase at a time
 
 ## Objective
@@ -290,7 +290,7 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | 3 | Implemented | Stable prompt structure and authority; live cache-read/write evaluation remains pending. |
 | 4 | Implemented | Explicit score learning; live art-quality evaluation remains unperformed. See the dated completion record. |
 | 5 | Implemented / rollout pending | Semantic control translation and paired shading-direction benchmark preparation; live visual reliability evaluation remains pending. See the dated completion record. |
-| 6 | Planned | Highlight analysis efficiency |
+| 6 | Implemented / rollout pending | Highlight interpretation uses targeted guide context and a bounded high-detail crop while retaining full-scene scope; lower-detail overview coverage remains unverified. See the dated completion record. |
 | 7 | Planned | Rule context and provenance |
 | 8 | Planned | Conditional checks; default rollout requires evaluation |
 | 9 | Planned | Storage profiling and migration |
@@ -338,6 +338,16 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - Validation: `npm.cmd test` passed (123 tests); `node tools/check-art-benchmark.mjs` passed and recorded no human ratings. The app, creature, terrain, path and wall UI smoke checks passed. Coverage includes absolute shading 40→15, parent changes 40→15 and 10→15, inherited reset, signed parameters, large/negative legacy values, control scope, persistence and frozen requests, plus separate benchmark score import and paired summaries.
 - Final package validation after this completion-record update: `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`.
 - No billable image calls, live visual evaluations or production-library changes were made. The provisional strength mapping and actual visual distinction between the paired shading targets remain unverified; wording tests do not establish image quality.
+
+### Phase 6 — implemented 20 October 2026; lower-detail visual rollout pending
+
+- Highlight interpretation now receives the authority policy, protected art constraints and up to four exact guide lines matched to the original comment and user clarifications (maximum 1,800 characters). An explicit mention of a guide, rule, preference or guideline selects the complete guide. The later reusable-rule check still receives the complete guide after interpretation returns a candidate, so novelty and conflict review remain separate. Original feedback and clarifications stay in the interpretation evidence.
+- Added validated Responses API image detail values (`auto`, `low`, `high`, `original`) while preserving the existing `high` default for other callers, following the [official Responses API image input reference](https://developers.openai.com/api/reference/resources/responses/methods/create). When a bounded crop is available, highlight analysis sends the full scene and locator at `low` detail plus a clean source crop at `high` detail. If the selection is invalid, its padded crop exceeds 768 × 768 pixels, or cropping fails or is unavailable, it safely sends the full scene and locator at `high` detail without a crop.
+- Full-scene matching remains required across the scene or every relevant creature view unless the user explicitly asks for a local edit. Prompts label crops as detail evidence only and direct the model to inspect matching instances outside the crop. Each run stores its prompt, guide version and hash, guide-context character counts, image dimensions and detail levels, crop rectangle and hash when present, and fallback reason.
+- A repeatable guide-context fixture measured 152 characters in the full guide versus 58 in the selected passage: 94 fewer characters (61.8%). This measures guide text only, not total request tokens or cost. The `low`-detail overview and added crop may change image-token use; no provider usage or visual matching result was measured.
+- Validation: focused highlight/provider checks passed; `npm.cmd test` passed (129 tests); `npm.cmd run test:ui` and `npm.cmd run test:creatures` passed. Coverage includes boundary, invalid and oversized locators, small close-ups, scene-wide and local instructions, explicit guide references, rule-review ordering, crop fallback, clarification and cancellation/retry.
+- `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`. The required package run after this completion-record update is performed before finishing.
+- No billable provider requests or production-library changes were made. The lower-detail overview's ability to find small features and matching instances outside the crop remains pending visual evaluation; implementation and prompt tests do not establish that result.
 
 ## Copyable assignment for a future coding agent
 

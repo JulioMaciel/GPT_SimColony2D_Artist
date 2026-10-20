@@ -276,8 +276,13 @@ export const inputText = (text: string, cacheBreakpoint = false) => ({
   text,
   ...(cacheBreakpoint ? { prompt_cache_breakpoint: { mode: "explicit" as const } } : {}),
 });
-export const inputImage = (bytes: Buffer) => ({
-  type: "input_image",
-  image_url: `data:image/png;base64,${bytes.toString("base64")}`,
-  detail: "high",
-});
+export type ImageDetail = "auto" | "low" | "high" | "original";
+const IMAGE_DETAILS = new Set<ImageDetail>(["auto", "low", "high", "original"]);
+export const inputImage = (bytes: Buffer, detail: ImageDetail = "high") => {
+  if (!IMAGE_DETAILS.has(detail)) throw Error("Choose a supported image detail level: auto, low, high or original.");
+  return {
+    type: "input_image",
+    image_url: `data:image/png;base64,${bytes.toString("base64")}`,
+    detail,
+  };
+};
