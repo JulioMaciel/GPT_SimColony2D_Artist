@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-10-20T18:12:03.017Z",
+  "sourceManifestSha256": "3756d673918da59ada637754d6eb13c2ddf4e3f0a9cfb6017156cf62c5fe70fd",
+  "sourceManifestReadOnlyVerified": true,
+  "accountingMethod": [
+    "Count top-level provider attempts only; do not count parent snapshots, revision copies, histories, references, or embedded correction assessments as extra requests.",
+    "Deduplicate records with a provider response ID. Prefer attempt records over owner summaries and flag conflicting duplicate usage or categories.",
+    "For legacy attempts without a response ID, use the owning record ID plus attempt ID, creation/start timestamp, or stable array index. Similar prompts are never a deduplication key.",
+    "Keep response/mainline usage separate from image-tool usage. Empty or absent usage is unavailable, not zero. Numeric fields are preserved and summed by their original paths.",
+    "Image-tool usage is not applicable when the saved workflow has no image-generation result. It remains unavailable for image-generation or discussion records where image-tool use is evidenced but usage was absent.",
+    "Provider-reported usage is not a complete billing statement. Costs are included only when an explicit numeric estimate is already recorded; image costs are never inferred."
+  ],
+  "billingCompleteness": "incomplete",
+  "requests": {
+    "total": 386,
+    "byCategory": {
+      "image_generation": {
+        "requestCount": 95,
+        "statuses": {
+          "succeeded": 92,
+          "failed": 3,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 92,
+          "unavailableRequests": 3,
+          "notApplicableRequests": 0,
+          "inputTokens": 1039364,
+          "outputTokens": 84023,
+          "cacheReadTokens": 0,
+          "cacheReadRequests": 92,
+          "cacheWriteTokens": 774518,
+          "cacheWriteRequests": 92,
+          "fieldTotals": {
+            "input_tokens": 1039364,
+            "input_tokens_details.cache_write_tokens": 774518,
+            "input_tokens_details.cached_tokens": 0,
+            "output_tokens": 84023,
+            "output_tokens_details.reasoning_tokens": 21240,
+            "total_tokens": 1123387
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 95,
+          "notApplicableRequests": 0,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 3,
+        "failedRequestsWithoutResponseUsage": 3,
+        "failedRequestsWithoutToolUsage": 3,
+        "costEstimates": {
+          "recordedRequests": 28,
+          "completeRequests": 0,
+          "totalUsd": 0.0389305
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      },
+      "highlight_analysis": {
+        "requestCount": 93,
+        "statuses": {
+          "succeeded": 92,
+          "failed": 1,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 92,
+          "unavailableRequests": 1,
+          "notApplicableRequests": 0,
+          "inputTokens": 840254,
+          "outputTokens": 63505,
+          "cacheReadTokens": 0,
+          "cacheReadRequests": 92,
+          "cacheWriteTokens": 839978,
+          "cacheWriteRequests": 92,
+          "fieldTotals": {
+            "input_tokens": 840254,
+            "input_tokens_details.cache_write_tokens": 839978,
+            "input_tokens_details.cached_tokens": 0,
+            "output_tokens": 63505,
+            "output_tokens_details.reasoning_tokens": 49044,
+            "total_tokens": 903759
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 93,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 1,
+        "failedRequestsWithoutResponseUsage": 1,
+        "failedRequestsWithoutToolUsage": 0,
+        "costEstimates": {
+          "recordedRequests": 35,
+          "completeRequests": 0,
+          "totalUsd": 0.03481900000000002
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      },
+      "correction_assessment": {
+        "requestCount": 58,
+        "statuses": {
+          "succeeded": 57,
+          "failed": 1,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 58,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 0,
+          "inputTokens": 613297,
+          "outputTokens": 73827,
+          "cacheReadTokens": 20664,
+          "cacheReadRequests": 58,
+          "cacheWriteTokens": 592459,
+          "cacheWriteRequests": 58,
+          "fieldTotals": {
+            "input_tokens": 613297,
+            "input_tokens_details.cache_write_tokens": 592459,
+            "input_tokens_details.cached_tokens": 20664,
+            "output_tokens": 73827,
+            "output_tokens_details.reasoning_tokens": 49659,
+            "total_tokens": 687124
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 58,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 0,
+        "failedRequestsWithoutResponseUsage": 0,
+        "failedRequestsWithoutToolUsage": 0,
+        "costEstimates": {
+          "recordedRequests": 0,
+          "completeRequests": 0,
+          "totalUsd": null
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      },
+      "wall_localization": {
+        "requestCount": 2,
+        "statuses": {
+          "succeeded": 2,
+          "failed": 0,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 2,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 0,
+          "inputTokens": 16716,
+          "outputTokens": 6076,
+          "cacheReadTokens": 0,
+          "cacheReadRequests": 2,
+          "cacheWriteTokens": 16710,
+          "cacheWriteRequests": 2,
+          "fieldTotals": {
+            "input_tokens": 16716,
+            "input_tokens_details.cache_write_tokens": 16710,
+            "input_tokens_details.cached_tokens": 0,
+            "output_tokens": 6076,
+            "output_tokens_details.reasoning_tokens": 3757,
+            "total_tokens": 22792
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 2,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 0,
+        "failedRequestsWithoutResponseUsage": 0,
+        "failedRequestsWithoutToolUsage": 0,
+        "costEstimates": {
+          "recordedRequests": 0,
+          "completeRequests": 0,
+          "totalUsd": null
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      },
+      "score_learning": {
+        "requestCount": 22,
+        "statuses": {
+          "succeeded": 20,
+          "failed": 2,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 17,
+          "unavailableRequests": 5,
+          "notApplicableRequests": 0,
+          "inputTokens": 358794,
+          "outputTokens": 17469,
+          "cacheReadTokens": 0,
+          "cacheReadRequests": 17,
+          "cacheWriteTokens": 358743,
+          "cacheWriteRequests": 17,
+          "fieldTotals": {
+            "input_tokens": 358794,
+            "input_tokens_details.cache_write_tokens": 358743,
+            "input_tokens_details.cached_tokens": 0,
+            "output_tokens": 17469,
+            "output_tokens_details.reasoning_tokens": 14051,
+            "total_tokens": 376263
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 22,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 5,
+        "failedRequestsWithoutResponseUsage": 1,
+        "failedRequestsWithoutToolUsage": 0,
+        "costEstimates": {
+          "recordedRequests": 0,
+          "completeRequests": 0,
+          "totalUsd": null
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      },
+      "practice_learning": {
+        "requestCount": 1,
+        "statuses": {
+          "succeeded": 1,
+          "failed": 0,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 1,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 0,
+          "inputTokens": 1917,
+          "outputTokens": 627,
+          "cacheReadTokens": 0,
+          "cacheReadRequests": 1,
+          "cacheWriteTokens": 1914,
+          "cacheWriteRequests": 1,
+          "fieldTotals": {
+            "input_tokens": 1917,
+            "input_tokens_details.cache_write_tokens": 1914,
+            "input_tokens_details.cached_tokens": 0,
+            "output_tokens": 627,
+            "output_tokens_details.reasoning_tokens": 424,
+            "total_tokens": 2544
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 1,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 0,
+        "failedRequestsWithoutResponseUsage": 0,
+        "failedRequestsWithoutToolUsage": 0,
+        "costEstimates": {
+          "recordedRequests": 0,
+          "completeRequests": 0,
+          "totalUsd": null
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      },
+      "reusable_rule_check": {
+        "requestCount": 29,
+        "statuses": {
+          "succeeded": 28,
+          "failed": 1,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 29,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 0,
+          "inputTokens": 94870,
+          "outputTokens": 10140,
+          "cacheReadTokens": 0,
+          "cacheReadRequests": 29,
+          "cacheWriteTokens": 94783,
+          "cacheWriteRequests": 29,
+          "fieldTotals": {
+            "input_tokens": 94870,
+            "input_tokens_details.cache_write_tokens": 94783,
+            "input_tokens_details.cached_tokens": 0,
+            "output_tokens": 10140,
+            "output_tokens_details.reasoning_tokens": 7904,
+            "total_tokens": 105010
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 29,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 0,
+        "failedRequestsWithoutResponseUsage": 0,
+        "failedRequestsWithoutToolUsage": 0,
+        "costEstimates": {
+          "recordedRequests": 0,
+          "completeRequests": 0,
+          "totalUsd": null
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      },
+      "historical_guide_proposal": {
+        "requestCount": 4,
+        "statuses": {
+          "succeeded": 4,
+          "failed": 0,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 4,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 0,
+          "inputTokens": 20445,
+          "outputTokens": 2444,
+          "cacheReadTokens": 0,
+          "cacheReadRequests": 4,
+          "cacheWriteTokens": 20433,
+          "cacheWriteRequests": 4,
+          "fieldTotals": {
+            "input_tokens": 20445,
+            "input_tokens_details.cache_write_tokens": 20433,
+            "input_tokens_details.cached_tokens": 0,
+            "output_tokens": 2444,
+            "output_tokens_details.reasoning_tokens": 1481,
+            "total_tokens": 22889
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 4,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 0,
+        "failedRequestsWithoutResponseUsage": 0,
+        "failedRequestsWithoutToolUsage": 0,
+        "costEstimates": {
+          "recordedRequests": 0,
+          "completeRequests": 0,
+          "totalUsd": null
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      },
+      "reference_discussion": {
+        "requestCount": 82,
+        "statuses": {
+          "succeeded": 82,
+          "failed": 0,
+          "in_progress": 0,
+          "unknown": 0
+        },
+        "responseUsage": {
+          "recordedRequests": 82,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 0,
+          "inputTokens": 396206,
+          "outputTokens": 63414,
+          "cacheReadTokens": 141328,
+          "cacheReadRequests": 82,
+          "cacheWriteTokens": 254632,
+          "cacheWriteRequests": 82,
+          "fieldTotals": {
+            "input_tokens": 396206,
+            "input_tokens_details.cache_write_tokens": 254632,
+            "input_tokens_details.cached_tokens": 141328,
+            "output_tokens": 63414,
+            "output_tokens_details.reasoning_tokens": 46049,
+            "total_tokens": 459620
+          }
+        },
+        "toolUsage": {
+          "recordedRequests": 0,
+          "unavailableRequests": 0,
+          "notApplicableRequests": 82,
+          "inputTokens": null,
+          "outputTokens": null,
+          "cacheReadTokens": null,
+          "cacheReadRequests": 0,
+          "cacheWriteTokens": null,
+          "cacheWriteRequests": 0,
+          "fieldTotals": {}
+        },
+        "requestsWithoutResponseId": 0,
+        "failedRequestsWithoutResponseUsage": 0,
+        "failedRequestsWithoutToolUsage": 0,
+        "costEstimates": {
+          "recordedRequests": 76,
+          "completeRequests": 0,
+          "totalUsd": 0.06692130000000002
+        },
+        "duplicateResponseRecords": 0,
+        "conflictingDuplicateRecords": 0
+      }
+    },
+    "statuses": {
+      "succeeded": 378,
+      "failed": 8,
+      "in_progress": 0,
+      "unknown": 0
+    }
+  },
+  "responseUsage": {
+    "recordedRequests": 377,
+    "unavailableRequests": 9,
+    "notApplicableRequests": 0,
+    "inputTokens": 3381863,
+    "outputTokens": 321525,
+    "cacheReadTokens": 161992,
+    "cacheReadRequests": 377,
+    "cacheWriteTokens": 2954170,
+    "cacheWriteRequests": 377,
+    "fieldTotals": {
+      "input_tokens": 3381863,
+      "input_tokens_details.cache_write_tokens": 2954170,
+      "input_tokens_details.cached_tokens": 161992,
+      "output_tokens": 321525,
+      "output_tokens_details.reasoning_tokens": 193609,
+      "total_tokens": 3703388
+    }
+  },
+  "toolUsage": {
+    "recordedRequests": 0,
+    "unavailableRequests": 95,
+    "notApplicableRequests": 291,
+    "inputTokens": null,
+    "outputTokens": null,
+    "cacheReadTokens": null,
+    "cacheReadRequests": 0,
+    "cacheWriteTokens": null,
+    "cacheWriteRequests": 0,
+    "fieldTotals": {}
+  },
+  "costEstimates": {
+    "recordedRequests": 139,
+    "completeRequests": 0,
+    "totalUsd": 0.14067079999999993
+  },
+  "coverageGaps": {
+    "responseUsageUnavailable": 9,
+    "toolUsageUnavailable": 95,
+    "toolUsageNotApplicable": 291,
+    "missingResponseIds": 9,
+    "failedRequestsWithoutResponseUsage": 5,
+    "failedRequestsWithoutToolUsage": 3,
+    "byCategory": {
+      "image_generation": {
+        "requests": 95,
+        "responseUsageUnavailable": 3,
+        "toolUsageUnavailable": 95,
+        "toolUsageNotApplicable": 0,
+        "missingResponseIds": 3
+      },
+      "highlight_analysis": {
+        "requests": 93,
+        "responseUsageUnavailable": 1,
+        "toolUsageUnavailable": 0,
+        "toolUsageNotApplicable": 93,
+        "missingResponseIds": 1
+      },
+      "correction_assessment": {
+        "requests": 58,
+        "responseUsageUnavailable": 0,
+        "toolUsageUnavailable": 0,
+        "toolUsageNotApplicable": 58,
+        "missingResponseIds": 0
+      },
+      "wall_localization": {
+        "requests": 2,
+        "responseUsageUnavailable": 0,
+        "toolUsageUnavailable": 0,
+        "toolUsageNotApplicable": 2,
+        "missingResponseIds": 0
+      },
+      "score_learning": {
+        "requests": 22,
+        "responseUsageUnavailable": 5,
+        "toolUsageUnavailable": 0,
+        "toolUsageNotApplicable": 22,
+        "missingResponseIds": 5
+      },
+      "practice_learning": {
+        "requests": 1,
+        "responseUsageUnavailable": 0,
+        "toolUsageUnavailable": 0,
+        "toolUsageNotApplicable": 1,
+        "missingResponseIds": 0
+      },
+      "reusable_rule_check": {
+        "requests": 29,
+        "responseUsageUnavailable": 0,
+        "toolUsageUnavailable": 0,
+        "toolUsageNotApplicable": 29,
+        "missingResponseIds": 0
+      },
+      "historical_guide_proposal": {
+        "requests": 4,
+        "responseUsageUnavailable": 0,
+        "toolUsageUnavailable": 0,
+        "toolUsageNotApplicable": 4,
+        "missingResponseIds": 0
+      },
+      "reference_discussion": {
+        "requests": 82,
+        "responseUsageUnavailable": 0,
+        "toolUsageUnavailable": 0,
+        "toolUsageNotApplicable": 82,
+        "missingResponseIds": 0
+      }
+    }
+  },
+  "duplicateResponseRecords": 0,
+  "inconsistentDuplicateRecords": 0,
+  "conflictsByKind": {}
+}

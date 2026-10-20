@@ -65,6 +65,11 @@ import { branchAnnotations, includesAnnotation } from "../shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../shared/guides";
 import { MAX_AUTOMATIC_CORRECTIONS, refinementStrategy, unresolvedCorrections } from "../shared/corrections";
 import { usesWallSideTarget, wallTargetSpec } from "../shared/wall-target";
+import {
+  collectUsageLedger,
+  summarizeUsage,
+  usageCategoryLabel,
+} from "../shared/usage";
 import wallTargetUrl from "../../resources/references/north-south-wall-faces.png";
 import cardinalWallTargetUrl from "../../resources/references/cardinal-wall-faces.png";
 type Run = <K extends Command>(
@@ -2666,96 +2671,8 @@ function SettingsScreen() {
 function UsageScreen() {
   const { snapshot } = useStudio(),
     { library } = snapshot;
-  const records: {
-    id: string;
-    title: string;
-    kind: string;
-    created: string;
-    input: number;
-    output: number;
-    cost: number | null;
-  }[] = [];
-  const add = (
-    record: Record<string, unknown>,
-    title: string,
-    kind: string,
-    created: string,
-  ) => {
-    const usage = (record.usage ||
-      record.guide_update_usage ||
-      record.guide_learning_usage ||
-      {}) as Record<string, unknown>;
-    records.push({
-      id: String(record.id || created + records.length),
-      title,
-      kind,
-      created,
-      input: Number(usage.input_tokens || 0),
-      output: Number(usage.output_tokens || 0),
-      cost:
-        typeof record.cost_usd_estimate === "number"
-          ? record.cost_usd_estimate
-          : null,
-    });
-  };
-  for (const job of library.jobs)
-    if (job.generation_started_at)
-      add(
-        job,
-        library.scenes.find((x) => x.id === job.scene_id)?.title ||
-          "Scene generation",
-        "Image",
-        String(job.generation_started_at),
-      );
-  for (const job of library.jobs)
-    for (const plan of job.repaint_plan_runs || (job.repaint_plan ? [job.repaint_plan] : []))
-      add(plan as unknown as Record<string, unknown>, "Wall repaint localization", "Review", plan.created_at || job.created_at);
-  for (const job of library.jobs)
-    for (const review of job.correction_review_runs || [])
-      if (review.assessments) for (const assessment of review.assessments)
-        add(assessment as unknown as Record<string, unknown>, `Correction ${assessment.pass} check`, "Review", review.created_at);
-      else add(review as unknown as Record<string, unknown>, "Highlighted correction check", "Review", review.created_at);
-  for (const annotation of library.annotations)
-    for (const run of (annotation.analysis_runs || []) as Record<
-      string,
-      unknown
-    >[])
-      add(
-        run,
-        "Highlighted-region review",
-        "Review",
-        String(run.created_at || annotation.created_at),
-      );
-  for (const owner of [...library.annotations, ...library.feedback, ...library.style_sessions, ...library.learn_sessions])
-    for (const review of (owner.guide_rule_reviews || []) as Record<string, unknown>[])
-      add(review, "Reusable preference check", "Review", String(review.created_at));
-  for (const session of library.style_sessions) {
-    const runs = session.guide_learning_runs as Record<string, unknown>[] | undefined;
-    if (runs?.length)
-      for (const run of runs) add(run, "Practice style learning", "Learning", String(run.created_at));
-    else if (session.guide_update_started_at)
-      add(
-        session,
-        "Practice style learning",
-        "Learning",
-        String(session.guide_update_started_at),
-      );
-  }
-  for (const feedback of library.feedback) {
-    const runs = feedback.guide_learning_runs as Record<string, unknown>[] | undefined;
-    if (runs?.length)
-      for (const run of runs) add(run, "Kept-version style learning", "Learning", String(run.created_at));
-    else if (feedback.guide_learning_updated_at)
-      add(
-        feedback,
-        "Kept-version style learning",
-        "Learning",
-        String(feedback.guide_learning_updated_at),
-      );
-  }
-  for (const session of library.learn_sessions)
-    for (const request of session.requests)
-      add(request, session.reference_name, "Discussion", request.created_at);
+  const ledger = collectUsageLedger(library);
+  const records = ledger.entries;
   const localDay = (text: string) =>
     new Intl.DateTimeFormat("en-CA", {
       timeZone: "America/Sao_Paulo",
@@ -2771,19 +2688,36 @@ function UsageScreen() {
       .toISOString()
       .slice(0, 10);
   const periods = [
-    ["Today", records.filter((x) => localDay(x.created) === today)],
+    ["Today", records.filter((x) => x.createdAt && localDay(x.createdAt) === today)],
     [
       "This week",
       records.filter(
-        (x) => localDay(x.created) >= weekStart && localDay(x.created) <= today,
+        (x) => x.createdAt && localDay(x.createdAt) >= weekStart && localDay(x.createdAt) <= today,
       ),
     ],
     [
       "This month",
-      records.filter((x) => localDay(x.created).startsWith(month)),
+      records.filter((x) => x.createdAt && localDay(x.createdAt).startsWith(month)),
     ],
     ["All time", records],
   ] as const;
+  const formatTokens = (value: number | null) =>
+    value === null ? "Unavailable" : value.toLocaleString();
+  const tokenTotal = (summary: ReturnType<typeof summarizeUsage>) => {
+    const { inputTokens, outputTokens, fieldTotals } = summary.responseUsage;
+    if (inputTokens !== null || outputTokens !== null)
+      return (inputTokens ?? 0) + (outputTokens ?? 0);
+    return fieldTotals.total_tokens ?? null;
+  };
+  const formatScope = (scope: (typeof records)[number]["responseUsage"]) => {
+    if (scope.availability === "unavailable") return "Usage unavailable";
+    if (scope.availability === "not_applicable") return "Not applicable";
+    if (scope.inputTokens !== null || scope.outputTokens !== null)
+      return "in " + formatTokens(scope.inputTokens) + " / out " + formatTokens(scope.outputTokens);
+    const total = scope.fields.total_tokens;
+    return total === undefined ? "Usage recorded" : total.toLocaleString() + " total";
+  };
+  const allTime = summarizeUsage(records, ledger);
   return (
     <div className="page usage-page">
       <div className="page-heading">
@@ -2793,70 +2727,89 @@ function UsageScreen() {
             Studio usage<span className="heading-dot">.</span>
           </h1>
           <p>Local records, grouped in São Paulo time.</p>
+          <p className="field-help">
+            {ledger.duplicateResponseRecords.toLocaleString()} duplicate response records removed ·{" "}
+            {ledger.inconsistentDuplicateRecords.toLocaleString()} inconsistent duplicate groups flagged
+          </p>
         </div>
       </div>
       <div className="usage-cards">
-        {periods.map(([label, items]) => (
-          <div key={label}>
-            <span className="eyebrow">{label.toUpperCase()}</span>
-            <strong>
-              {items.length}
-              <small>requests</small>
-            </strong>
-            <p>
-              {items
-                .reduce((sum, x) => sum + x.input + x.output, 0)
-                .toLocaleString()}{" "}
-              reported tokens
-            </p>
-            <span className="muted small">
-              {items.some((x) => x.cost !== null)
-                ? `$${items.reduce((sum, x) => sum + (x.cost || 0), 0).toFixed(4)} recorded estimate`
-                : "Cost unavailable"}
-              {items.some((x) => x.cost !== null) &&
-              items.some((x) => x.cost === null)
-                ? " · partial"
-                : ""}
-            </span>
-          </div>
-        ))}
+        {periods.map(([label, items]) => {
+          const summary = summarizeUsage(items, ledger);
+          const total = tokenTotal(summary);
+          return (
+            <div key={label}>
+              <span className="eyebrow">{label.toUpperCase()}</span>
+              <strong>
+                {summary.requestCount.toLocaleString()}
+                <small>requests</small>
+              </strong>
+              <p>{formatTokens(total)} response tokens reported</p>
+              <span className="muted small">
+                {summary.costEstimates.totalUsd !== null
+                  ? "$" + summary.costEstimates.totalUsd.toFixed(4) + " recorded estimate"
+                  : "Cost unavailable"}
+                {summary.costEstimates.recordedRequests > 0 &&
+                summary.costEstimates.recordedRequests < summary.requestCount
+                  ? " · partial"
+                  : ""}
+              </span>
+              <span className="muted small">
+                {summary.responseUsage.recordedRequests.toLocaleString()} response usage recorded ·{" "}
+                {summary.responseUsage.unavailableRequests.toLocaleString()} unavailable
+              </span>
+            </div>
+          );
+        })}
       </div>
       <div className="usage-note">
         <BookOpen size={20} />
         <p>
-          Usage depends on what the provider reports. New requests record actual
-          token usage; this app does not invent missing image costs. Historical
-          estimates are preserved. The OpenAI dashboard remains the source for
-          account billing.
+          Response and image-tool usage are shown separately. A recorded zero differs from unavailable usage;
+          missing measurements are not treated as zero. These local records may omit provider usage and are not
+          an account bill. Costs appear only when an estimate was already recorded; image costs are never inferred.
+          Cached input: {formatTokens(allTime.responseUsage.cacheReadTokens)} across{" "}
+          {allTime.responseUsage.cacheReadRequests.toLocaleString()} requests · cache writes:{" "}
+          {formatTokens(allTime.responseUsage.cacheWriteTokens)} across{" "}
+          {allTime.responseUsage.cacheWriteRequests.toLocaleString()} requests. Image-tool usage:{" "}
+          {allTime.toolUsage.unavailableRequests.toLocaleString()} unavailable and{" "}
+          {allTime.toolUsage.notApplicableRequests.toLocaleString()} not applicable.
         </p>
       </div>
       <h2 className="section-title">Recent activity</h2>
       <div className="activity-table">
         <div className="activity-header">
           <span>Request</span>
-          <span>Type</span>
-          <span>Reported tokens</span>
+          <span>Type / result</span>
+          <span>Response / tool usage</span>
           <span>Date</span>
         </div>
         {records
-          .sort((a, b) => b.created.localeCompare(a.created))
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
           .slice(0, 40)
-          .map((item, index) => (
-            <div key={item.id + index}>
+          .map((item) => (
+            <div key={item.key}>
               <span>
                 <Sparkles size={15} />
                 {item.title}
               </span>
-              <span>{item.kind}</span>
-              <span>{(item.input + item.output).toLocaleString()}</span>
               <span>
-                {new Date(item.created).toLocaleString(undefined, {
+                {usageCategoryLabel(item.category)} · {item.status.replaceAll("_", " ")}
+              </span>
+              <span>
+                Response {formatScope(item.responseUsage)} · tool {formatScope(item.toolUsage)}
+                {item.responseUsage.cacheReadTokens !== null
+                  ? " · cached " + item.responseUsage.cacheReadTokens.toLocaleString()
+                  : ""}
+              </span>
+              <span>
+                {item.createdAt ? new Date(item.createdAt).toLocaleString(undefined, {
                   timeZone: "America/Sao_Paulo",
                   month: "short",
                   day: "numeric",
                   hour: "2-digit",
                   minute: "2-digit",
-                })}
+                }) : "Date unavailable"}
               </span>
             </div>
           ))}
