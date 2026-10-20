@@ -878,6 +878,7 @@ export class LibraryStore {
     generationStrategy: Job["generation_strategy"] = "edit",
     generationInstructions?: string,
     promptStructure?: Job["prompt_structure"],
+    correctionCheckPolicy: Job["correction_check_policy"] = { version: 1, mode: "dual" },
   ) {
     const scene = this.scene(sceneId),
       parent = parentId ? this.revision(parentId) : undefined;
@@ -949,6 +950,7 @@ export class LibraryStore {
       note,
       prompt,
       ...(promptStructure ? { prompt_structure: structuredClone(promptStructure) } : {}),
+      ...(correctionCheckPolicy ? { correction_check_policy: structuredClone(correctionCheckPolicy) } : {}),
       references,
       reference_ids: references.map((x) => x.id).filter(Boolean),
       guide_ids: guides.map((x) => x.id),

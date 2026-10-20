@@ -1,6 +1,6 @@
 import type { AnnotationSnapshot, CorrectionReview, CorrectionAssessment } from "../shared/types";
 import { jsonObject } from "./provider";
-import { unresolvedCorrections } from "../shared/corrections";
+import { shouldSkipCorrectionDetail, unresolvedCorrections } from "../shared/corrections";
 export { sameCorrection } from "../shared/corrections";
 
 // A partial, duplicated or malformed review cannot certify the whole request.
@@ -53,12 +53,19 @@ export function parseCorrectionReview(text: string, annotations: AnnotationSnaps
   return { status, corrections };
 }
 
-export function reconcileCorrections(assessments: CorrectionAssessment[], annotations: AnnotationSnapshot[]) {
+export function reconcileCorrections(
+  assessments: CorrectionAssessment[],
+  annotations: AnnotationSnapshot[],
+  options: { conditionalOverviewOnly?: boolean } = {},
+) {
   const disagreements: string[] = [];
+  const onePassUnmet = options.conditionalOverviewOnly && assessments.length === 1 &&
+    shouldSkipCorrectionDetail(assessments[0], annotations.map((annotation) => annotation.id), false);
   const observationsByCorrection: CorrectionReview["corrections"] = annotations.map((annotation) => {
     const observations = assessments.map((pass) => pass.corrections.find((c) => c.annotation_id === annotation.id));
-    const agree = observations.length === 2 && observations.every(Boolean) && observations[0]!.status === observations[1]!.status;
-    if (!agree) disagreements.push(annotation.id);
+    const agree = observations.length === 2 && observations.every(Boolean) && observations[0]!.status === observations[1]!.status ||
+      !!onePassUnmet && observations.length === 1 && observations[0]?.status === "unmet";
+    if (assessments.length === 2 && !agree) disagreements.push(annotation.id);
     const featureNames = [...new Set(observations.flatMap((observation) => observation?.features?.map((feature) => feature.name) || []))];
     const features = featureNames.map((name) => {
       const pairs = observations.map((observation) => observation?.features?.find((feature) => feature.name === name));
@@ -67,7 +74,7 @@ export function reconcileCorrections(assessments: CorrectionAssessment[], annota
     });
     return { annotation_id: annotation.id, status: agree ? observations[0]!.status : "uncertain",
       evidence: assessments.map((pass, index) => `${pass.pass}: ${observations[index]?.evidence || pass.error || "No usable assessment."}`).join("\n"),
-      visible_change: agree && observations[0]!.visible_change && observations[0]!.visible_change === observations[1]!.visible_change
+      visible_change: assessments.length === 2 && agree && observations[0]!.visible_change && observations[0]!.visible_change === observations[1]!.visible_change
         ? observations[0]!.visible_change : "uncertain",
       ...(features.length ? { features } : {}),
       repair_instruction: agree && observations[0]!.status === "unmet" ? observations[0]!.repair_instruction : "" };

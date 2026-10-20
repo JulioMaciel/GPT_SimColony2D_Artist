@@ -842,6 +842,119 @@ test("import recovery reuses both the saved image and correction check after res
   } finally { reopened?.close(); fixture.close(); }
 });
 
+test("conditional checks persist their skip, freeze the policy into follow-ups and reuse it on a recheck after restart", async () => {
+  const fixture = setup();
+  let reopened: LibraryStore | undefined;
+  let images = 0, checks = 0, automaticStarted!: () => void;
+  const automaticWait = new Promise<void>((resolve) => { automaticStarted = resolve; });
+  const mark = (() => {
+    const s = scene(fixture.store), parent = imported(fixture.store, s.id);
+    return { s, parent, mark: highlight(fixture.store, s.id, parent.id, "Align the chest with the camera grid") };
+  })();
+  const provider: Provider = { async request(_input, options) {
+    if (options.image) {
+      images++;
+      if (images === 1) throw Error("Temporary mocked image failure");
+      if (images === 2) return result({ image: png });
+      return new Promise<ProviderResult>((_resolve, reject) => {
+        options.signal!.addEventListener("abort", () => reject(Error("Cancelled mock automatic generation")), { once: true });
+        automaticStarted();
+      });
+    }
+    checks++;
+    return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.mark.id, status: "unmet",
+      evidence: "The chest still points diagonally to the camera.", repair_instruction: "Rebuild the chest with camera-aligned edges." }] }) });
+  } };
+  try {
+    const studio = new Studio(fixture.store, provider, () => {}, () => {});
+    const rootId = studio.generate({ sceneId: mark.s.id, parentId: mark.parent.id, targets: DEFAULT_WEIGHTS,
+      note: "", annotationIds: [], correctionCheckPolicy: "conditional" });
+    await studio.pending;
+    assert.equal(fixture.store.find("jobs", rootId).state, "generation_failed");
+    assert.equal(fixture.store.find("jobs", rootId).correction_check_policy?.mode, "conditional");
+    studio.runJob(rootId);
+    await automaticWait;
+    studio.cancel();
+    await studio.pending;
+    const root = fixture.store.find("jobs", rootId);
+    const child = fixture.store.find("jobs", root.automatic_correction!.next_job_id!);
+    assert.deepEqual(root.correction_check_policy, { version: 1, mode: "conditional" });
+    assert.deepEqual(child.correction_check_policy, { version: 1, mode: "conditional" });
+    assert.equal(root.correction_review?.status, "needs_changes");
+    assert.equal(root.correction_review?.assessments?.length, 1);
+    assert.equal(root.correction_review?.assessments?.[0].pass, "overview");
+    assert.deepEqual(root.correction_review?.skipped_passes?.map((item) => [item.pass, item.reason]), [
+      ["detail", "conditional_all_required_corrections_unmet"],
+    ]);
+    assert.equal(child.automatic_correction?.stop_reason, "cancelled");
+    assert.equal(checks, 1);
+
+    fixture.store.close();
+    reopened = new LibraryStore(fixture.root, resources, codec);
+    const restored = new Studio(reopened, provider, () => {}, () => {});
+    restored.checkCorrections(rootId);
+    await restored.pending;
+    const rechecked = reopened.find("jobs", rootId);
+    assert.deepEqual(rechecked.correction_check_policy, { version: 1, mode: "conditional" });
+    assert.equal(rechecked.correction_review_runs?.length, 2);
+    assert.ok(rechecked.correction_review_runs?.every((run) => run.assessments?.length === 1 && run.skipped_passes?.length === 1));
+    assert.equal(checks, 2);
+    assert.equal(images, 3);
+  } finally { reopened?.close(); fixture.close(); }
+});
+
+test("new jobs default to frozen dual checks and malformed conditional overviews still run detail", async () => {
+  const fixture = setup();
+  try {
+    const store = fixture.store, s = scene(store), parent = imported(store, s.id);
+    const mark = highlight(store, s.id, parent.id, "Remove the extra doorway");
+    const provider: Provider = { async request(_input, options) {
+      if (options.image) return result({ image: png });
+      if (JSON.stringify(_input).includes("INDEPENDENT OVERVIEW")) return result({ text: "{\"corrections\":[]}" });
+      return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id, status: "unmet",
+        evidence: "The extra doorway remains.", repair_instruction: "Remove the doorway." }] }) });
+    } };
+    const studio = new Studio(store, provider, () => {}, () => {});
+    const defaultJob = studio.prepare({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] });
+    assert.deepEqual(defaultJob.correction_check_policy, { version: 1, mode: "dual" });
+    // Keep the mock sequence focused on the explicitly selected conditional request.
+    store.commit(() => { defaultJob.state = "archived"; });
+    const jobId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS,
+      note: "", annotationIds: [], correctionCheckPolicy: "conditional" });
+    await studio.pending;
+    const job = store.find("jobs", jobId);
+    assert.equal(job.correction_check_policy?.mode, "conditional");
+    assert.equal(job.correction_review?.assessments?.length, 2);
+    assert.equal(job.correction_review?.assessments?.[0].error?.includes("omitted"), true);
+    assert.equal(job.correction_review?.assessments?.[1].pass, "detail");
+    assert.equal(job.correction_review?.skipped_passes?.length || 0, 0);
+  } finally { fixture.close(); }
+});
+
+test("legacy jobs without a frozen check policy continue to use both independent passes", async () => {
+  const fixture = setup();
+  try {
+    const store = fixture.store, s = scene(store), parent = imported(store, s.id);
+    const mark = highlight(store, s.id, parent.id, "Show the missing stone lintel");
+    let images = 0, checks = 0;
+    const studio = new Studio(store, { async request(_input, options) {
+      if (options.image) { images++; return result({ image: png }); }
+      checks++;
+      return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id, status: "satisfied",
+        evidence: "The lintel spans the doorway in the result.", repair_instruction: "" }] }) });
+    } }, () => {}, () => {});
+    const job = studio.prepare({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] });
+    store.commit(() => { delete job.correction_check_policy; });
+    studio.runJob(job.id);
+    await studio.pending;
+    assert.equal(job.correction_check_policy, undefined);
+    assert.equal(job.correction_review?.assessments?.length, 2);
+    assert.deepEqual(job.correction_review?.assessments?.map((assessment) => assessment.pass), ["overview", "detail"]);
+    assert.equal(images, 1);
+    assert.equal(checks, 2);
+  } finally { fixture.close(); }
+});
+
 test("refinements carry ancestor highlights only on their branch and preserve exclusion across restart", () => {
   const fixture = setup();
   let reopened: LibraryStore | undefined;

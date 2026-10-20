@@ -1830,6 +1830,8 @@ function CorrectionCheck({ job }: { job: Job }) {
         review.status === "needs_changes" ? "Visual check: highlighted corrections still need changes" :
         review.status === "uncertain" ? "Visual check could not confirm every correction" : "Highlighted correction check could not finish"}</strong>
       {review?.error && <p>{review.error}</p>}
+      {review?.skipped_passes?.some((item) => item.pass === "detail" && item.reason === "conditional_all_required_corrections_unmet") &&
+        <p role="status">The detail check was deliberately skipped by the experimental policy because the complete overview marked every correction unmet. This is one model assessment; no second check confirmed it.</p>}
       {job.generation_strategy === "redraw" && <p role="status">This version used a fresh redraw to address corrections missed by the previous edit.</p>}
       {job.generation_strategy === "masked_edit" && <p role="status">This version used a targeted wall repaint mask and the both-sided construction example.</p>}
       {job.repaint_plan?.error && <p>{job.repaint_plan.error}</p>}
@@ -1878,7 +1880,9 @@ function CorrectionCheck({ job }: { job: Job }) {
         onClick={() => void run("checkCorrections", job.id)}>
         {review ? "Retry correction check" : "Check highlighted corrections"}
       </button>}
-      <small>Two independent visual checks compare the whole images and clean details. These are model assessments. API usage is billed separately.</small>
+      <small>{review?.skipped_passes?.some((item) => item.pass === "detail")
+        ? "The experimental conditional policy may skip the detail pass only when every required correction is marked unmet in a complete overview. This single assessment is not independent confirmation."
+        : "Two independent visual checks compare the whole images and clean details. These are model assessments. API usage is billed separately."}</small>
     </section>
   );
 }

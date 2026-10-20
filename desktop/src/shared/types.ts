@@ -121,6 +121,8 @@ export interface Job extends RecordBase {
   provider_response_files?: string[];
   provider_response_runs?: ProviderResponseAttempt[];
   annotation_snapshots?: AnnotationSnapshot[];
+  /** Frozen for this job. Missing on legacy jobs means the original dual-check policy. */
+  correction_check_policy?: CorrectionCheckPolicy;
   correction_review?: CorrectionReview;
   correction_review_runs?: CorrectionReview[];
   focus_annotation_id?: string;
@@ -174,6 +176,15 @@ export interface CorrectionAssessment {
   provider_response_file?: string;
   error?: string;
 }
+export interface CorrectionCheckPolicy {
+  version: 1;
+  mode: "dual" | "conditional";
+}
+export interface CorrectionSkippedPass {
+  pass: "detail";
+  reason: "conditional_all_required_corrections_unmet";
+  created_at: string;
+}
 export interface ProviderResponseAttempt {
   id: string;
   created_at: string;
@@ -205,6 +216,8 @@ export interface CorrectionReview {
   usage?: Usage;
   response_id?: string;
   assessments?: CorrectionAssessment[];
+  /** Explicitly records a policy decision; this is not a failed or missing assessment. */
+  skipped_passes?: CorrectionSkippedPass[];
   disagreements?: string[];
   crops?: { annotation_id: string; rect: PixelRect; parent_path: string; result_path: string; parent_sha256: string; result_sha256: string; inherited_locator?: boolean }[];
 }
@@ -322,6 +335,8 @@ export interface GenerateInput {
   annotationIds: string[];
   sessionId?: string;
   focusAnnotationId?: string;
+  /** Opt in to the phase 8 experiment for this new job. Omission preserves dual checks. */
+  correctionCheckPolicy?: "dual" | "conditional";
 }
 export interface CommandMap {
   deriveWalls: {

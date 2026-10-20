@@ -23,7 +23,7 @@ import { LibraryStore, atomicJson, hash, id, now, pngHeader, writeNew } from "./
 import { branchAnnotations, includesAnnotation } from "../shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../shared/guides";
 import { parseCorrectionReview, reconcileCorrections, sameCorrection } from "./corrections";
-import { correctionsStalled, currentUnresolvedCorrections, refinementStrategy, MAX_AUTOMATIC_CORRECTIONS } from "../shared/corrections";
+import { correctionsStalled, currentUnresolvedCorrections, refinementStrategy, shouldSkipCorrectionDetail, MAX_AUTOMATIC_CORRECTIONS } from "../shared/corrections";
 import { boundedRegionRect, MAX_HIGHLIGHT_CROP_SIDE, regionRect } from "./regions";
 import { highlightGuideContext } from "./highlight-context";
 import { usesWallSideTarget, visualTargetRequirements, WALL_FEATURES, wallTargetInstruction, wallTargetSpec } from "../shared/wall-target";
@@ -243,6 +243,9 @@ export class Studio {
       throw Error("Choose an included highlight from this branch to focus on.");
     const annotations = input.focusAnnotationId ? included.filter((a) => a.id === input.focusAnnotationId) : included;
     const parentJob = parent ? this.store.find("jobs", parent.job_id) : undefined;
+    const correctionCheckMode = input.correctionCheckPolicy ?? "dual";
+    if (correctionCheckMode !== "dual" && correctionCheckMode !== "conditional")
+      throw Error("Choose a supported correction-check policy.");
     const strategy = session ? "edit" : refinementStrategy(parentJob, annotations, input.note);
     const previousReview = parentJob?.correction_review;
     const relevantReview = previousReview ? {
@@ -372,6 +375,7 @@ export class Studio {
       strategy,
       legacyGenerationInstructions,
       promptStructure,
+      { version: 1, mode: correctionCheckMode },
     );
   }
   generate(input: GenerateInput) {
@@ -498,6 +502,7 @@ export class Studio {
       const next = this.prepare({
         sceneId: job.scene_id, parentId: job.result_revision_id, targets: job.targets,
         note: job.note, annotationIds: [], focusAnnotationId: job.focus_annotation_id,
+        correctionCheckPolicy: job.correction_check_policy?.mode || "dual",
       }, { root_job_id: automatic.root_job_id, attempt: automatic.attempt + 1, limit: automatic.limit });
       return next;
     } catch (error) {
@@ -685,7 +690,9 @@ export class Studio {
     const reviewFile = path.join(this.store.root, "jobs", job.id, "correction-review.json");
     if (!force && job.correction_review) {
       const passes = new Set(job.correction_review.assessments?.map((assessment) => assessment.pass) || []);
-      if (!job.correction_review.assessments || (passes.has("overview") && passes.has("detail"))) return;
+      const detailSkipped = job.correction_review.skipped_passes?.some((item) => item.pass === "detail" &&
+        item.reason === "conditional_all_required_corrections_unmet");
+      if (!job.correction_review.assessments || (passes.has("overview") && passes.has("detail")) || detailSkipped) return;
     }
     const review: CorrectionReview = !force && fs.existsSync(reviewFile)
       ? JSON.parse(fs.readFileSync(reviewFile, "utf8"))
@@ -717,6 +724,8 @@ export class Studio {
         atomicJson(reviewFile, review);
       }
       for (const pass of ["overview", "detail"] as const) {
+        if (pass === "detail" && review.skipped_passes?.some((item) => item.pass === "detail" &&
+          item.reason === "conditional_all_required_corrections_unmet")) break;
         const savedAssessment = review.assessments.find((assessment) => assessment.pass === pass);
         if (savedAssessment) {
           if (!savedAssessment.response_text && savedAssessment.provider_response_file && fs.existsSync(savedAssessment.provider_response_file)) {
@@ -742,6 +751,7 @@ export class Studio {
             atomicJson(reviewFile, review);
             this.store.commit(() => { job.correction_review = review; });
           }
+          if (pass === "overview") this.recordConditionalDetailSkip(job, review, annotations, reviewFile);
           continue;
         }
         if (this.busy) this.busy.label = pass === "overview" ? "Checking the whole image" : "Checking correction details";
@@ -779,6 +789,7 @@ export class Studio {
         review.error = review.assessments.filter((a) => a.error).map((a) => a.error).join("\n") || undefined;
         // Each completed billed assessment survives an import failure or process restart.
         atomicJson(reviewFile, review);
+        if (pass === "overview") this.recordConditionalDetailSkip(job, review, annotations, reviewFile);
       }
     }
     this.store.commit(() => {
@@ -786,6 +797,19 @@ export class Studio {
       const runs = job.correction_review_runs ||= [];
       if (!runs.some((run) => run.id === review.id)) runs.push(review);
     });
+  }
+  private recordConditionalDetailSkip(job: Job, review: CorrectionReview, annotations: Job["annotation_snapshots"], reviewFile: string) {
+    if (job.correction_check_policy?.version !== 1 || job.correction_check_policy.mode !== "conditional" ||
+      review.skipped_passes?.some((item) => item.pass === "detail") || review.assessments?.some((item) => item.pass === "detail")) return false;
+    const overview = review.assessments?.find((item) => item.pass === "overview");
+    const hasFeatureTargets = job.references.some((reference) => reference.role === "Wall construction target") ||
+      visualTargetRequirements(job.references).some((target) => target.required_features.length > 0);
+    if (!overview || !shouldSkipCorrectionDetail(overview, (annotations || []).map((annotation) => annotation.id), hasFeatureTargets)) return false;
+    review.skipped_passes = [{ pass: "detail", reason: "conditional_all_required_corrections_unmet", created_at: now() }];
+    Object.assign(review, reconcileCorrections(review.assessments || [], annotations || [], { conditionalOverviewOnly: true }));
+    atomicJson(reviewFile, review);
+    this.store.commit(() => { job.correction_review = review; });
+    return true;
   }
   checkCorrections(jobId: string) {
     this.ensureIdle();

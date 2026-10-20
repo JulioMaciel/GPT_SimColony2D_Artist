@@ -1,7 +1,7 @@
 # Prompt, learning and cost improvements — ordered coding plan
 
 Date: 20 October 2026
-Status: Phases 1–7 implemented; visual rollout pending where recorded; phases 8–9 planned
+Status: Phases 1–8 implemented; visual rollout pending where recorded; phase 9 planned
 Audience: Coding agents implementing this plan one phase at a time
 
 ## Objective
@@ -292,7 +292,7 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | 5 | Implemented / rollout pending | Semantic control translation and paired shading-direction benchmark preparation; live visual reliability evaluation remains pending. See the dated completion record. |
 | 6 | Implemented / rollout pending | Highlight interpretation uses targeted guide context and a bounded high-detail crop while retaining full-scene scope; lower-detail overview coverage remains unverified. See the dated completion record. |
 | 7 | Implemented / rollout pending | Complete scoped protected-rule citations and source-aware consolidated learned preferences; no semantic rewrite or live-guide migration. See the dated completion record. |
-| 8 | Planned | Conditional checks; default rollout requires evaluation |
+| 8 | Implemented / rollout pending | Read-only replay: 5 of 28 complete pairs qualify; 52,226 detail tokens recorded; 4 overview-unmet/detail-satisfied cases remain potential false failures; 5 wall-target reviews excluded. Paid pilot and default rollout remain pending. |
 | 9 | Planned | Storage profiling and migration |
 
 ### Phase 1 — completed 20 October 2026
@@ -359,6 +359,16 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - No billable provider requests or production-library changes were made. No semantic guide rewrite or live guide migration was applied. Visual review of the candidate against the approved guide remains pending; exact duplicate handling and code tests do not establish that an artistic rewrite improves image quality.
 
 - Revalidation on 20 October 2026: the focused rules and learning suite passed (24 tests), `npm.cmd test` passed (132 tests), and `npm.cmd run test:ui`, `test:creatures`, `test:terrain`, `test:paths` and `test:walls` passed using mocked providers and temporary test libraries. The portable package was rebuilt successfully at `desktop/release/Stronghold-Art-Studio-Next.exe`. This revalidation made no implementation changes and did not call a live provider or migrate the production library; visual review remains pending.
+
+### Phase 8 — implemented 20 October 2026; rollout pending
+
+- New jobs freeze a versioned correction-check policy (`dual` or `conditional`). Omission selects `dual`; the normal UI continues to use it. Isolated evaluations can explicitly select `conditional`, and automatic follow-up jobs inherit that frozen choice. Legacy jobs without the field retain the original two-pass behavior, including on retry and restart.
+- Conditional mode skips detail only when the overview parsed a complete checklist and every frozen correction is `unmet`, with no wall construction or required-feature target. Mixed, satisfied, uncertain, superseded, missing, malformed or failed overview results still run detail. A skip is saved as a distinct `skipped_passes` record with its reason. Its review can request changes, but one overview cannot certify satisfaction or trigger a stalled stop; stall detection still requires the original two successful observations. The result UI says when detail was skipped and that no second check confirmed the result.
+- Added `npm run corrections:replay -- --source <library.json> --out <folder-outside-library>`. The report reads the manifest directly, includes archived attempts, deduplicates their current aliases, verifies the source hash, and keeps missing usage and downstream redraw cost unavailable instead of treating them as zero.
+- Active-library replay: `C:\Users\User\AppData\Local\Temp\stronghold-phase8-correction-replay-2026-10-20\correction-replay-2026-10-20T21-54-23-897Z.md` (JSON beside it). It counted 29 unique review attempts and 28 complete pairs. Five pairs would skip detail (5 calls; 46,413 input plus 5,813 output tokens, 52,226 total). There were 8 correction-level disagreements and 4 overview-unmet/detail-satisfied cases, reported as potential false failures rather than ground truth. Ten paired reviews had wall targets; five otherwise all-unmet wall reviews covering five targets remained excluded. Downstream redraw cost is unavailable because saved usage does not give a complete, causally linked cost. Source SHA-256 stayed `3756d673918da59ada637754d6eb13c2ddf4e3f0a9cfb6017156cf62c5fe70fd` and read-only verification passed.
+- Validation: `npm.cmd test` passed (139 tests); `npm.cmd run test:ui`, `test:creatures`, `test:terrain`, `test:paths` and `test:walls` passed using mocked providers and temporary libraries. Focused coverage includes all eligibility branches, partial failure, feature-target exclusion, explicit skip display data, recheck/restart, frozen-policy retries and automatic children, legacy jobs, and unchanged stall requirements. The replay fixture verifies alias handling, incomplete token coverage and the four potential false failures.
+- Final packaging after this completion-record update: `npm.cmd run package` from `desktop/` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`.
+- No billable calls, artistic preference changes or production-library migrations were made. A paid pilot remains pending authorization; default rollout stays dual-check until a pilot evaluates whole-sequence tokens and costs, human-reviewed false passes and failures, correction completion and latency. The counterfactual report and mocked tests do not establish artwork quality or human outcomes.
 
 ## Copyable assignment for a future coding agent
 

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseCorrectionReview, reconcileCorrections } from "../src/main/corrections";
-import { correctionsStalled, currentUnresolvedCorrections, unresolvedCorrections } from "../src/shared/corrections";
+import { correctionsStalled, currentUnresolvedCorrections, shouldSkipCorrectionDetail, unresolvedCorrections } from "../src/shared/corrections";
 import type { Annotation, CorrectionAssessment, CorrectionReview, Job } from "../src/shared/types";
 import type { AnnotationSnapshot } from "../src/shared/types";
 import { usesWallSideTarget, WALL_FEATURES } from "../src/shared/wall-target";
@@ -144,6 +144,47 @@ test("lack of progress requires two unchanged unmet observations after a redraw;
   for (const pass of passes) pass.corrections[0].features![0].status = "satisfied";
   refresh();
   assert.equal(correctionsStalled(job, [annotation]), false);
+});
+
+test("conditional detail skipping requires a complete all-unmet overview without feature targets", () => {
+  const overview: CorrectionAssessment = {
+    pass: "overview", status: "needs_changes", prompt: "overview",
+    corrections: annotations.map((annotation) => ({ annotation_id: annotation.id, status: "unmet",
+      evidence: `The ${annotation.id} request is still visibly unmet.`, repair_instruction: `Fix ${annotation.id}.` })),
+  };
+  const ids = annotations.map((annotation) => annotation.id);
+  assert.equal(shouldSkipCorrectionDetail(overview, ids, false), true);
+  assert.equal(shouldSkipCorrectionDetail(overview, ids, true), false);
+  assert.equal(shouldSkipCorrectionDetail({ ...overview, pass: "detail" }, ids, false), false);
+  assert.equal(shouldSkipCorrectionDetail({ ...overview, status: "failed" }, ids, false), false);
+  assert.equal(shouldSkipCorrectionDetail({ ...overview, error: "The provider timed out." }, ids, false), false);
+  for (const status of ["satisfied", "uncertain", "superseded"] as const) {
+    const mixed = structuredClone(overview);
+    mixed.corrections[1].status = status;
+    assert.equal(shouldSkipCorrectionDetail(mixed, ids, false), false);
+  }
+  assert.equal(shouldSkipCorrectionDetail({ ...overview, corrections: overview.corrections.slice(1) }, ids, false), false);
+  assert.equal(shouldSkipCorrectionDetail({ ...overview, corrections: [...overview.corrections, overview.corrections[0]] }, ids, false), false);
+});
+
+test("one conditional all-unmet overview can request changes but cannot certify satisfaction or stall", () => {
+  const overview: CorrectionAssessment = { pass: "overview", status: "needs_changes", prompt: "overview", corrections: [{
+    annotation_id: annotations[0].id, status: "unmet", evidence: "The chest remains diagonal.", repair_instruction: "Align the chest to the grid.",
+  }] };
+  const merged = reconcileCorrections([overview], [annotations[0]], { conditionalOverviewOnly: true });
+  assert.equal(merged.status, "needs_changes");
+  assert.equal(merged.corrections[0].status, "unmet");
+  assert.deepEqual(merged.disagreements, []);
+  const satisfiedOnly = reconcileCorrections([{ ...overview, status: "passed", corrections: [{
+    ...overview.corrections[0], status: "satisfied", repair_instruction: "",
+  }] }], [annotations[0]], { conditionalOverviewOnly: true });
+  assert.equal(satisfiedOnly.status, "uncertain");
+  assert.equal(satisfiedOnly.corrections[0].status, "uncertain");
+  const job = { generation_strategy: "redraw", annotation_snapshots: [annotations[0]], correction_review: {
+    id: "conditional", created_at: "now", status: merged.status, corrections: merged.corrections,
+    assessments: [overview], skipped_passes: [{ pass: "detail" as const, reason: "conditional_all_required_corrections_unmet" as const, created_at: "now" }],
+  } } as Job;
+  assert.equal(correctionsStalled(job, [{ ...annotations[0], region_label: "Chest" } as Annotation]), false);
 });
 
 test("visible-change metadata is validated and remains separate from correction completion", () => {

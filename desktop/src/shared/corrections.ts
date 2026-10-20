@@ -1,8 +1,27 @@
-import type { Annotation, AnnotationSnapshot, CorrectionReview, Job } from "./types";
+import type { Annotation, AnnotationSnapshot, CorrectionAssessment, CorrectionReview, Job } from "./types";
 import { includesAnnotation } from "./annotations";
 import { usesWallSideTarget } from "./wall-target";
 
 export const MAX_AUTOMATIC_CORRECTIONS = 3;
+
+/** A detail pass may be omitted only after a complete parsed overview found every
+ * requested correction unmet and the request has no required visual feature target. */
+export function shouldSkipCorrectionDetail(
+  assessment: Pick<CorrectionAssessment, "pass" | "status" | "corrections" | "error">,
+  requiredAnnotationIds: string[],
+  hasVisualFeatureTargets: boolean,
+) {
+  if (hasVisualFeatureTargets || assessment.pass !== "overview" || assessment.error ||
+    assessment.status !== "needs_changes" || !requiredAnnotationIds.length ||
+    !Array.isArray(assessment.corrections) || assessment.corrections.length !== requiredAnnotationIds.length) return false;
+  const expected = new Set(requiredAnnotationIds);
+  const seen = new Set<string>();
+  for (const correction of assessment.corrections) {
+    if (!expected.has(correction.annotation_id) || seen.has(correction.annotation_id) || correction.status !== "unmet") return false;
+    seen.add(correction.annotation_id);
+  }
+  return seen.size === expected.size;
+}
 
 export function sameCorrection(a: AnnotationSnapshot, b: AnnotationSnapshot) {
   const signature = (item: AnnotationSnapshot) => JSON.stringify([
