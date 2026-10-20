@@ -81,6 +81,19 @@ export interface Job extends RecordBase {
   targets: Weights;
   note: string;
   prompt: string;
+  prompt_structure?: {
+    version: 3;
+    developer_policy: string;
+    user_content: string;
+    stable_input_hash: string;
+    cache?: { mode: "explicit"; ttl: "30m" };
+    checks?: {
+      developer_policy: string;
+      overview_content: string;
+      detail_content: string;
+      cache: { mode: "explicit"; ttl: "30m" };
+    };
+  };
   references: Reference[];
   guide_ids: string[];
   reference_ids: string[];

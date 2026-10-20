@@ -27,7 +27,7 @@ import {
   adjustWeight,
   describeWeightChange,
 } from "../src/shared/art";
-import { compose, resolveMentions } from "../src/main/prompts";
+import { compose, GENERATION_INSTRUCTIONS, resolveMentions } from "../src/main/prompts";
 import { branchAnnotations, includesAnnotation } from "../src/shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../src/shared/guides";
 import { WALL_FEATURES } from "../src/shared/wall-target";
@@ -259,6 +259,7 @@ test("saved highlights reach the image request without Apply to draft, including
       "Avoid cliffs; use a wall of rocks", "needs_clarification", "Obsolete interpretation");
     fixture.store.commit(() => unresolved.turns.push({ role: "user", text: "Use separate rocks around the entire boundary." }));
     let sent = "";
+    const imageInputs: unknown[][] = [];
     const studio = new Studio(fixture.store, {
       async request(input, options) {
         if (!options.image) return result({ text: JSON.stringify({ corrections: [ready, unresolved].map((annotation) => ({
@@ -267,6 +268,7 @@ test("saved highlights reach the image request without Apply to draft, including
         assert.equal(options.edit, true);
         assert.equal((input[0] as { role: string }).role, "developer");
         sent = JSON.stringify(input);
+        imageInputs.push(input);
         return result({ image: png });
       },
     }, () => {}, () => {});
@@ -275,6 +277,11 @@ test("saved highlights reach the image request without Apply to draft, including
     await studio.pending;
     const job = fixture.store.find("jobs", jobId);
     assert.equal(job.state, "imported");
+    assert.equal(job.prompt_structure?.version, 3);
+    assert.equal((imageInputs[0][0] as any).content[0].text, job.prompt_structure!.developer_policy);
+    assert.equal((imageInputs[0][1] as any).content[0].text, job.prompt_structure!.user_content);
+    assert.equal(((job.prompt_structure!.user_content.match(/Remove the second floor/g)) || []).length, 1);
+    assert.equal(((job.prompt_structure!.user_content.match(/Revisit my region instructions/g)) || []).length, 1);
     assert.equal(job.correction_review?.status, "passed");
     assert.deepEqual(job.annotation_ids, [ready.id, unresolved.id]);
     assert.equal(job.references.filter((ref) => ref.role === "Target region guide").length, 2);
@@ -292,6 +299,49 @@ test("saved highlights reach the image request without Apply to draft, including
   } finally { fixture.close(); }
 });
 
+test("version 3 prompts freeze authority, keep dynamic evidence once, and invalidate stable identity on guide changes", () => {
+  const f = setup();
+  try {
+    const s = scene(f.store), parent = imported(f.store, s.id);
+    const annotation = highlight(f.store, s.id, parent.id, "Turn the chest north and remove its raised lid.", "ready",
+      "Turn the chest north and remove its raised lid.");
+    const studio = new Studio(f.store, { async request() { throw Error("No provider request expected"); } }, () => {}, () => {});
+    const first = studio.prepare({ sceneId: s.id, parentId: parent.id,
+      targets: { ...DEFAULT_WEIGHTS, svg_style: 33, shading: 15 },
+      note: "Keep the square camera and brighten the existing stone lines.", annotationIds: [] });
+    const structure = first.prompt_structure!;
+    assert.equal(structure.version, 3);
+    assert.ok(structure.stable_input_hash);
+    assert.match(structure.developer_policy, /PROMPT AUTHORITY — VERSION 3/);
+    assert.match(structure.developer_policy, /No isometric view/);
+    const order = ["Protected camera", "latest explicit user note", "User-selected controls", "Saved explicit preferences outrank", "score-inferred preferences outrank"]
+      .map((label) => structure.developer_policy.indexOf(label));
+    order.push(structure.developer_policy.lastIndexOf("baseline style"));
+    assert.ok(order.every((index) => index >= 0));
+    assert.ok(order.every((index, position) => position === 0 || order[position - 1] < index));
+    assert.match(structure.user_content, /SVG drawing style controls vector-like drawing language, not file format/);
+    assert.match(structure.user_content, /Shading depth controls matte form-shadow contrast.*Target weight 15/);
+    assert.match(structure.user_content, /Never override camera/);
+    assert.equal((structure.user_content.match(/Turn the chest north and remove its raised lid\./g) || []).length, 1);
+    assert.equal((structure.user_content.match(/Keep the square camera and brighten the existing stone lines\./g) || []).length, 1);
+    assert.equal((structure.checks!.overview_content.match(/Turn the chest north and remove its raised lid\./g) || []).length, 1);
+    assert.equal((structure.checks!.detail_content.match(/Keep the square camera and brighten the existing stone lines\./g) || []).length, 1);
+
+    f.store.commit(() => { s.brief = "A walled stone abbey with a rain barrel."; });
+    const sameStableInputs = studio.prepare({ sceneId: s.id, parentId: parent.id,
+      targets: { ...DEFAULT_WEIGHTS, svg_style: 50, shading: 24 }, note: "A different scene request.", annotationIds: [] });
+    assert.equal(sameStableInputs.prompt_structure!.developer_policy, structure.developer_policy);
+    assert.equal(sameStableInputs.prompt_structure!.stable_input_hash, structure.stable_input_hash);
+    assert.notEqual(sameStableInputs.prompt_structure!.user_content, structure.user_content);
+
+    f.store.saveGuide("A new explicit guide revision for this comparison.", "global");
+    const changedGuide = studio.prepare({ sceneId: s.id, parentId: parent.id,
+      targets: { ...DEFAULT_WEIGHTS, svg_style: 50, shading: 24 }, note: "A different scene request.", annotationIds: [] });
+    assert.equal(changedGuide.prompt_structure!.developer_policy, structure.developer_policy);
+    assert.notEqual(changedGuide.prompt_structure!.stable_input_hash, structure.stable_input_hash);
+  } finally { f.close(); }
+});
+
 test("Catacombs corrections are visually checked individually and missing geometry edits guide the next refinement", async () => {
   const fixture = setup();
   try {
@@ -300,10 +350,12 @@ test("Catacombs corrections are visually checked individually and missing geomet
     const moss = highlight(store, s.id, parent.id, "wierd moss effect", "ready", "Remove smeared moss from constructed floor tiles.");
     const wall = highlight(store, s.id, parent.id, "great drawing of the wall right side. try doing the same to the left side as well");
     let images = 0, checks = 0, checked = "";
+    const imageInputs: unknown[][] = [], checkInputs: unknown[][] = [], checkOptions: any[] = [];
     const studio = new Studio(store, {
       async request(input, options) {
         if (options.image) {
           images++;
+          imageInputs.push(input);
           const sent = JSON.stringify(input);
           assert.ok(sent.indexOf("REQUIRED HIGHLIGHTED CORRECTIONS") < sent.indexOf("GLOBAL GUIDE"));
           assert.match(sent, /Explicitly allow redrawing the targeted geometry/);
@@ -312,6 +364,7 @@ test("Catacombs corrections are visually checked individually and missing geomet
           return result({ image: png });
         }
         checks++;
+        checkInputs.push(input); checkOptions.push(options);
         if (images === 1) checked = JSON.stringify(input);
         assert.equal(options.json, true);
         if (images > 1) return result({ text: JSON.stringify({ corrections: [chests, moss, wall].map((annotation) => ({
@@ -328,10 +381,22 @@ test("Catacombs corrections are visually checked individually and missing geomet
     await studio.pending;
     const job = store.find("jobs", jobId);
     assert.equal(job.state, "imported");
+    assert.equal(job.prompt_structure?.version, 3);
     assert.equal(job.correction_review?.status, "needs_changes");
     assert.equal(job.correction_review_runs?.length, 1);
     assert.equal(images, 2);
     assert.equal(checks, 4);
+    const frozenChecks = job.prompt_structure!.checks!;
+    const overview = checkInputs[0] as any[], detail = checkInputs[1] as any[];
+    assert.equal((overview[0] as any).content[0].text, frozenChecks.developer_policy);
+    assert.equal((overview[1] as any).role, "user");
+    const sharedEnd = (overview[1] as any).content.findIndex((part: any) => part.prompt_cache_breakpoint?.mode === "explicit");
+    assert.ok(sharedEnd >= 3);
+    assert.ok(sharedEnd < (overview[1] as any).content.findIndex((part: any) => part.text === frozenChecks.overview_content));
+    assert.deepEqual((overview[1] as any).content.slice(0, sharedEnd + 1), (detail[1] as any).content.slice(0, sharedEnd + 1));
+    assert.equal(checkOptions[0].promptCache.mode, "explicit");
+    assert.equal((imageInputs[0][0] as any).content[0].text, job.prompt_structure!.developer_policy);
+    assert.equal((imageInputs[0][1] as any).content[0].text, job.prompt_structure!.user_content);
     const automatic = store.find("jobs", job.automatic_correction!.next_job_id!);
     assert.equal(automatic.parent_id, job.result_revision_id);
     assert.equal(automatic.correction_review?.status, "passed");
@@ -378,9 +443,12 @@ test("disputed camera corrections carry evidence and repairs into the next edit,
     const next = studio.prepare({ ...input, parentId: job.result_revision_id });
     assert.match(next.prompt, /Redraw all camera-dependent forms/);
     assert.match(next.prompt, /Other props retain large side faces/);
-    assert.match(next.prompt, /suggestions from a checker, not established failures/);
-    assert.match(next.prompt.slice(next.prompt.indexOf("FINAL EDIT CHECK")), /75 degree overhead camera throughout the scene/);
-    assert.ok(next.prompt.endsWith("LATEST USER EDIT NOTE\nKeep the yard and furnace"));
+    assert.match(next.prompt, /uncertain suggestions are unconfirmed/);
+    const finalCheck = next.prompt.slice(next.prompt.indexOf("FINAL EDIT CHECK"));
+    assert.match(finalCheck, new RegExp(`correction IDs: ${camera.id}`));
+    assert.doesNotMatch(finalCheck, /75 degree overhead camera throughout the scene/);
+    assert.equal((next.prompt_structure!.user_content.match(/Use a 75 degree overhead camera throughout the scene/g) || []).length, 1);
+    assert.equal((next.prompt_structure!.user_content.match(/Keep the yard and furnace/g) || []).length, 1);
     // A frozen assessment must not override a later edited request.
     f.store.commit(() => { camera.comment = "Keep the camera; only lower the walls"; });
     assert.doesNotMatch(studio.prepare({ ...input, parentId: job.result_revision_id }).prompt, /Redraw all camera-dependent forms/);
@@ -493,10 +561,11 @@ test("Feudal Village wall misses switch to a fresh redraw, keep current detail c
       addHighlight("once again, the vertical oriented walls should be drawn like in rimworld, where its sides which illustrates their top to bottom sides visible"),
     ];
     const doors = addHighlight("doors should be visible");
-    const sentEdits: boolean[] = [];
+    const sentEdits: boolean[] = [], sentInputs: unknown[][] = [];
     const studio = new Studio(f.store, { async request(input, options) {
       if (options.image) {
         sentEdits.push(!!options.edit);
+        sentInputs.push(input);
         const text = JSON.stringify(input);
         assert.match(text, /vertical oriented walls to show their lateral sides/);
         if (sentEdits.length === 2) {
@@ -521,6 +590,11 @@ test("Feudal Village wall misses switch to a fresh redraw, keep current detail c
     await studio.pending;
     const root = f.store.find("jobs", jobId), redraw = f.store.find("jobs", root.automatic_correction!.next_job_id!);
     assert.deepEqual(sentEdits, [true, false]);
+    assert.equal(root.prompt_structure?.version, 3);
+    assert.equal((sentInputs[0][0] as any).content[0].text, root.prompt_structure!.developer_policy);
+    assert.equal((sentInputs[1][0] as any).content[0].text, redraw.prompt_structure!.developer_policy);
+    assert.equal((sentInputs[1][1] as any).content[0].text, redraw.prompt_structure!.user_content);
+    assert.match(redraw.prompt_structure!.user_content, /REQUIRED REDRAW/);
     assert.equal(redraw.generation_strategy, "redraw");
     assert.equal(redraw.parent_id, root.result_revision_id);
     assert.equal(redraw.automatic_correction?.stop_reason, "stalled");
@@ -590,10 +664,11 @@ test("a stalled wall redraw uses a frozen targeted mask and reuses localization 
         annotation_id: wall.id, status: "unmet", evidence: "The walls are unchanged.", repair_instruction: "Rebuild the side planes.",
       }] },
     }));
-    let plans = 0, images = 0;
+    let plans = 0, images = 0; const imageInputs: unknown[][] = [];
     const studio = new Studio(f.store, { async request(input, options) {
       if (options.image) {
         images++;
+        imageInputs.push(input);
         assert.equal(options.edit, true);
         assert.equal(hash(options.mask!), hash(full));
         const firstImage = (input[1] as any).content.find((item: any) => item.type === "input_image");
@@ -613,6 +688,9 @@ test("a stalled wall redraw uses a frozen targeted mask and reuses localization 
     await studio.pending;
     const job = f.store.find("jobs", id);
     assert.equal(job.generation_strategy, "masked_edit");
+    assert.equal(job.prompt_structure?.version, 3);
+    assert.equal((imageInputs[0][0] as any).content[0].text, job.prompt_structure!.developer_policy);
+    assert.equal((imageInputs[0][1] as any).content[0].text, job.prompt_structure!.user_content);
     assert.equal(job.state, "generation_failed");
     assert.equal(job.repaint_plan?.status, "completed");
     assert.equal(job.repaint_plan?.canvas_sha256, hash(cleared));
@@ -621,6 +699,7 @@ test("a stalled wall redraw uses a frozen targeted mask and reuses localization 
     await studio.pending;
     assert.equal(plans, 1);
     assert.equal(images, 2);
+    assert.deepEqual(imageInputs[0], imageInputs[1]);
     assert.equal(job.state, "imported");
     assert.equal(job.correction_review?.status, "passed");
     assert.equal(job.automatic_correction?.next_job_id, undefined);
@@ -849,11 +928,11 @@ test("inherited outline hierarchy preserves the exact pre-control new and refine
     delete parent.targets.outline_hierarchy;
     assert.equal(normalizeWeights(legacy).outline_hierarchy, 0);
     assert.equal(normalizeWeights({ outline_hierarchy: NaN }).outline_hierarchy, 0);
-    // Captured from these same inputs before adding the optional control.
+    // Intentional snapshot change: stable policy and baseline style now live in the frozen developer request.
     assert.equal(hash(compose(s, undefined, legacy, "", [], [])),
-      "4ffcf4e1601b137b695aee10822ac192208e69765c0f49461f42749381305f61");
+      "26246dbfc5ce2e70d13a22f52e4f56084ced3863f18e249c8a58771425dda1f1");
     assert.equal(hash(compose(s, parent, normalizeWeights(legacy), "", [], [])),
-      "a507c9d0f060181779a9e1155a2438daa931861c3ed8951be4dcc297d29ca235");
+      "28f88ede30392d2152538a6589204449eef4a493c88a7b1ca84b984d0d4ef8c9");
     parent.targets.outline_hierarchy = 12;
     assert.doesNotMatch(compose(s, parent, DEFAULT_WEIGHTS, "", [], []), /OUTLINE HIERARCHY|Signed hierarchy offset/);
   } finally { f.close(); }
@@ -1426,8 +1505,10 @@ test("provider response evidence survives failure, import error, restart and exp
   try {
     const s = scene(store);
     const job = store.prepare(s.id, "", DEFAULT_WEIGHTS, "", "frozen request", []);
+    const capturedInputs: unknown[][] = [], capturedOptions: any[] = [];
     const provider: Provider = {
-      async request(_input, options) {
+      async request(input, options) {
+        capturedInputs.push(input); capturedOptions.push(options);
         calls++;
         if (calls === 1) {
           const incomplete = sanitizeProviderResponse({
@@ -1453,6 +1534,10 @@ test("provider response evidence survives failure, import error, restart and exp
     studio.runJob(job.id);
     await studio.pending;
     assert.equal(job.state, "generation_failed");
+    assert.equal(job.prompt_structure, undefined);
+    assert.equal((capturedInputs[0][0] as any).content[0].text, GENERATION_INSTRUCTIONS);
+    assert.equal((capturedInputs[0][1] as any).content[0].text, "frozen request\nGenerate exactly one PNG now.");
+    assert.equal(capturedOptions[0].promptCache, undefined);
     assert.equal(job.response_id, "response-incomplete-studio");
     assert.equal(job.usage?.input_tokens, 11);
     assert.equal(job.image_usage?.output_tokens, 5);

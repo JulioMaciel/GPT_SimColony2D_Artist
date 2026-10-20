@@ -74,6 +74,10 @@ test("terrain generation, refinement, immutable export and restart retain the se
     const job = f.store.find("jobs", jobId), revision = f.store.revision(job.result_revision_id);
     assert.equal(job.state, "imported"); assert.equal(revision.width, 1024); assert.equal(revision.height, 1024);
     assert.equal(job.annotation_snapshots?.length, 0); assert.equal(f.store.data.annotations.length, 0);
+    assert.equal(job.prompt_structure?.version, 3);
+    assert.equal((calls[0].input[0] as any).role, "developer");
+    assert.equal((calls[0].input[0] as any).content[0].text, job.prompt_structure!.developer_policy);
+    assert.equal((calls[0].input[1] as any).content[0].text, job.prompt_structure!.user_content);
     assert.equal(job.generation_instructions, TERRAIN_INSTRUCTIONS);
     assert.match(job.prompt, /Dark grass only/); assert.match(job.prompt, /BOTH axes/);
     assert.doesNotMatch(job.prompt, /SCENE BRIEF|Prop density:|Structural detail:/);

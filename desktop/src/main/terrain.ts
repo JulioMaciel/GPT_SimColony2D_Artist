@@ -1,6 +1,6 @@
 import type { AnnotationSnapshot, Guide, Point, Revision, Scene, Weights } from "../shared/types";
 import { CONTROLS, describeWeightChange, normalizeWeights } from "../shared/art";
-import { generationGuide } from "./prompts";
+import { correctionPayload, generationGuide } from "./prompts";
 import { TERRAIN_CONTROL_KEYS } from "../shared/terrain";
 import { isInheritedControl } from "../shared/direction-parameters";
 
@@ -25,12 +25,11 @@ export function terrainRect(points: Point[], width: number, height: number, subj
 
 export function composeTerrain(scene: Scene, parent: Revision | undefined, weights: Weights, note: string, guides: Guide[], annotations: AnnotationSnapshot[]) {
   const targets = normalizeWeights(weights), before = parent && normalizeWeights(parent.targets);
-  return [TERRAIN_INSTRUCTIONS,
-    `SELECTED TERRAIN\n${scene.terrain!.description || "Use the ground material enclosed by the highlighted region."}\nSource version: ${scene.terrain!.source_revision_id}\nNormalized polygon: ${JSON.stringify(scene.terrain!.points)}\n${scene.brief}`,
+  return [`SELECTED TERRAIN\n${scene.terrain!.description || "Use the ground material enclosed by the highlighted region."}\nSource version: ${scene.terrain!.source_revision_id}\nNormalized polygon: ${JSON.stringify(scene.terrain!.points)}\n${scene.brief}`,
     ...guides.map((guide) => `DRAWING STYLE ONLY — ${guide.scope}\nUse compatible ground-material rendering preferences only; do not add scene content or impose world-cell boundaries.\n${generationGuide(guide.text)}`),
     `SURFACE CONTROLS\nThese are relative rendering weights, not percentages. Optional zero values inherit the current material. Apply these explicit adjustments over conflicting guide adjectives for the named property only, retaining the selected terrain and seamless output.\n${CONTROLS.filter(([key]) => TERRAIN_CONTROL_KEYS.includes(key) && (!isInheritedControl(key) || targets[key] !== 0)).map(([key, label, , meaning]) => `${label}: ${targets[key]}; ${meaning}${before ? `; change ${describeWeightChange(before[key], targets[key])}` : ""}`).join("\n")}`,
     parent ? "PARENT TEXTURE\nRefine the supplied terrain tile, preserving its material identity and seamless repetition." : "Create a fresh ground texture. Use the clean crop for surface detail and the polygon locator only to identify the selected material. Exclude neighboring materials outside the polygon.",
-    annotations.length ? `REQUESTED TEXTURE CORRECTIONS\n${annotations.map((a) => JSON.stringify({ comment: a.comment, instruction: a.instruction, turns: a.turns })).join("\n")}` : "",
+    annotations.length ? `REQUESTED TEXTURE CORRECTIONS\n${annotations.map((a) => JSON.stringify({ annotation_id: a.id, ...correctionPayload(a) })).join("\n")}` : "",
     `LATEST USER NOTE\n${note.trim() || "No additional note."}`,
     "FINAL OUTPUT: one full-bleed opaque 1024x1024 PNG tile, seamless horizontally and vertically."
   ].filter(Boolean).join("\n\n");

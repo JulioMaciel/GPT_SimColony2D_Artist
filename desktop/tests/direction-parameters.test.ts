@@ -38,15 +38,16 @@ test("all optional scene controls and two creature controls restore at inherit f
     assert.equal(creature[key], undefined);
 });
 
-test("inherit keeps new and refinement prompts byte-identical to the captured scene and creature baseline", () => {
+test("inherit keeps new and refinement prompts stable for the version 3 composers", () => {
   const s = { title: "Old abbey", brief: "A stone abbey", aspect: "1536x1024" } as Scene;
   const design = resolveCreature({ kind: "pawn", species: "human", gender: "female", profession: "farmer" });
   const c = { creature: design, brief: creatureBrief(design), aspect: "768x512" } as Scene;
-  assert.equal(hash(compose(s, undefined, DEFAULT_WEIGHTS, "", [], [])), "4ffcf4e1601b137b695aee10822ac192208e69765c0f49461f42749381305f61");
-  assert.equal(hash(compose(s, { targets: DEFAULT_WEIGHTS } as Revision, DEFAULT_WEIGHTS, "", [], [])), "a507c9d0f060181779a9e1155a2438daa931861c3ed8951be4dcc297d29ca235");
+  // These snapshots intentionally changed when stable policy moved to the developer block.
+  assert.equal(hash(compose(s, undefined, DEFAULT_WEIGHTS, "", [], [])), "26246dbfc5ce2e70d13a22f52e4f56084ced3863f18e249c8a58771425dda1f1");
+  assert.equal(hash(compose(s, { targets: DEFAULT_WEIGHTS } as Revision, DEFAULT_WEIGHTS, "", [], [])), "28f88ede30392d2152538a6589204449eef4a493c88a7b1ca84b984d0d4ef8c9");
   // The shared clothing control now includes existing monster outfits.
-  assert.equal(hash(composeCreature(c, undefined, CREATURE_WEIGHTS, "", [], [], [])), "f7719bbcab7809877e06c98c53ff82982c880229d0d3196656748df8ba7b01cc");
-  assert.equal(hash(composeCreature(c, { targets: CREATURE_WEIGHTS } as Revision, CREATURE_WEIGHTS, "", [], [], [])), "ea3a18c0e01d9eec811a652f1ec281395d7cc421e06b94c5b599c9c00c2156cb");
+  assert.equal(hash(composeCreature(c, undefined, CREATURE_WEIGHTS, "", [], [], [])), "27e5fe746c34aeba92318c121f28e965f3dced2ea60aedf28f0a4fba49058d13");
+  assert.equal(hash(composeCreature(c, { targets: CREATURE_WEIGHTS } as Revision, CREATURE_WEIGHTS, "", [], [], [])), "8313141dd8f0fcff1ade54017a34dfbbb4e8cd5d3a9625b4e357d408296eb725");
 });
 
 test("each signed parameter has independent direction, scope, inherited reset and parent change instructions", () => {
@@ -89,7 +90,8 @@ test("every optional control persists in drafts and freezes authority without mo
       assert.equal(f.store.data.refinement_drafts.at(-1)!.targets[key], targets[key]);
       assert.equal(frozen.targets[key], targets[key]);
       assert.ok(job.prompt.includes(`${label}: signed offset ${targets[key]}`));
-      assert.ok(frozen.generation_instructions.includes(`${label}: signed offset ${targets[key]}`));
+      assert.ok(frozen.prompt_structure.user_content.includes(`${label}: signed offset ${targets[key]}`));
+      assert.doesNotMatch(frozen.prompt_structure.developer_policy, /EXPLICIT ART-DIRECTION PARAMETER SCOPE/);
     }
     assert.deepEqual(f.store.data.guides, before);
     assert.equal(frozen.generation_instructions, job.generation_instructions);
@@ -99,9 +101,9 @@ test("every optional control persists in drafts and freezes authority without mo
 test("provider receives frozen parameter authority on retry and creature requests exclude scene-only controls", async () => {
   const f = setup();
   try {
-    let calls = 0; const developerTexts: string[] = [];
+    let calls = 0; const requestInputs: unknown[][] = [];
     const provider: Provider = { async request(input) {
-      developerTexts.push(JSON.stringify(input[0]));
+      requestInputs.push(input);
       if (++calls === 1) throw Error("Temporary mocked failure");
       return { image: png, responseId: "test", text: "", usage: {}, imageUsage: {}, revisedPrompt: "" };
     } };
@@ -114,12 +116,14 @@ test("provider receives frozen parameter authority on retry and creature request
     assert.match(job.prompt, /Interior-line emphasis: signed offset -2/);
     assert.match(job.prompt, /Accent-color amount: signed offset 5/);
     assert.doesNotMatch(job.prompt, /Contact-shadow strength:|Ground tonal variation:|Water surface detail:/);
-    const frozenInstructions = job.generation_instructions;
+    const frozenInstructions = job.prompt_structure;
     f.store.saveGuide("A later creature guide must not change this request.", "creature");
     studio.runJob(jobId); await studio.pending;
     assert.equal(job.state, "imported");
-    assert.equal(developerTexts[0], developerTexts[1]);
-    assert.ok(developerTexts[1].includes("EXPLICIT ART-DIRECTION PARAMETER SCOPE"));
-    assert.equal(job.generation_instructions, frozenInstructions);
+    assert.deepEqual(requestInputs[0], requestInputs[1]);
+    assert.ok(JSON.stringify(requestInputs[1][0]).includes("PROMPT AUTHORITY — VERSION 3"));
+    assert.ok(JSON.stringify(requestInputs[1][1]).includes("EXPLICIT ART-DIRECTION PARAMETER SCOPE"));
+    assert.ok(!JSON.stringify(requestInputs[1][0]).includes("EXPLICIT ART-DIRECTION PARAMETER SCOPE"));
+    assert.deepEqual(job.prompt_structure, frozenInstructions);
   } finally { f.close(); }
 });

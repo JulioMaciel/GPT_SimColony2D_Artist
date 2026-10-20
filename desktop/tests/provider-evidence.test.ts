@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   OpenAIProvider,
+  inputText,
   parseResponse,
   type ProviderEvidence,
 } from "../src/main/provider";
@@ -101,4 +102,22 @@ test("incomplete and failed provider responses report evidence before parse erro
   assert.equal(seen[1].httpStatus, 500);
   assert.equal(seen[1].usage.input_tokens, 13);
   assert.doesNotMatch(JSON.stringify(seen), /sk-test-secret/);
+});
+
+test("the Responses API receives only the supported explicit cache settings and breakpoint", async () => {
+  const originalFetch = globalThis.fetch;
+  let request: any;
+  globalThis.fetch = async (_url, init) => {
+    request = JSON.parse(String(init?.body));
+    return new Response(JSON.stringify({ id: "cache-option-test", status: "completed", output: [] }), { status: 200 });
+  };
+  try {
+    const provider = new OpenAIProvider(() => "sk-test-secret");
+    await provider.request([{ role: "developer", content: [inputText("Stable policy", true)] }], {
+      signal: new AbortController().signal,
+      promptCache: { mode: "explicit", ttl: "30m" },
+    });
+  } finally { globalThis.fetch = originalFetch; }
+  assert.deepEqual(request.prompt_cache_options, { mode: "explicit", ttl: "30m" });
+  assert.deepEqual(request.input[0].content[0].prompt_cache_breakpoint, { mode: "explicit" });
 });

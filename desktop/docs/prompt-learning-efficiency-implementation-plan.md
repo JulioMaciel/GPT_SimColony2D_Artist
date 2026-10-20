@@ -1,7 +1,7 @@
 # Prompt, learning and cost improvements — ordered coding plan
 
 Date: 20 October 2026
-Status: Phase 1 implemented; phases 2–9 planned
+Status: Phases 1–3 implemented; phases 4–9 planned
 Audience: Coding agents implementing this plan one phase at a time
 
 ## Objective
@@ -287,7 +287,7 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | --- | --- | --- |
 | 1 | Implemented | Shared canonical ledger and read-only report; 386 attempts, 377 recorded response scopes, 9 unknown; 104 tests and UI checks pass. See the dated completion record and report. |
 | 2 | Implemented | Sanitized per-attempt provider evidence, image-tool usage, retry accounting and scoped usage display; 110 tests and UI checks pass. See the dated completion record. |
-| 3 | Planned | Stable prompt structure and authority |
+| 3 | Implemented | Stable prompt structure and authority; live cache-read/write evaluation remains pending. |
 | 4 | Planned | Explicit score learning |
 | 5 | Planned | Semantic control translation |
 | 6 | Planned | Highlight analysis efficiency |
@@ -311,6 +311,15 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - The Usage screen labels main-model response usage and image-tool usage as separate scopes. It displays dollar estimates only when all requests in that period have a complete estimate; current image costs remain unavailable without an established price source.
 - Validation: `npm.cmd test` passed (110 tests); `npm.cmd run test:ui` passed; `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`. Regression coverage includes sanitized success and failure envelopes, missing and unfamiliar image-tool usage, usage retention through later validation failure, explicit retries, restart recovery and ledger deduplication.
 - No billable API requests or production-library changes were made. No live sanitized response was available for inspection, so support remains limited to the already parsed `image_generation_call.usage` field pending real evidence.
+
+### Phase 3 — completed 20 October 2026
+
+- New requests freeze a versioned structure with a shared developer policy, dynamic user content, a stable-input SHA-256, and optional cache settings. The authority policy fixes precedence for protected geometry, explicit notes and corrections, scoped controls, saved explicit preferences, score-inferred preferences and baseline style. Scene, creature, terrain, path and wall composers keep their workflow rules and reference roles while putting changing scene content, controls and notes in user content. Correction payloads and the latest note appear once; final reminders point back to correction IDs.
+- Correction checks send the same clean images and shared target references before a cache breakpoint, then append the pass-specific overview or detail instructions and crops. The provider serializes explicit cache options with a 30-minute TTL for eligible prefixes. This follows the configured `gpt-6-luna` model family's documented cache support; see the [Prompt Caching guide](https://developers.openai.com/api/docs/guides/prompt-caching) and [Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create). No cache hit rate or savings are promised.
+- Jobs without the v3 structure keep their old request path and frozen instructions. Retrying an old correction check reconstructs its legacy payload, including its prior reviewed-instruction behavior. Existing module compatibility fields remain where older readers use them.
+- A representative default-controls text fixture measured 10,026 characters before (8,165 user-content and 1,861 developer-instruction characters) versus 9,854 after (4,733 user-content and 5,121 developer-policy characters). The text-only total fell by 172 characters (1.7%). The rough estimates `ceil(characters / 4)` are 2,507 and 2,464 tokens, respectively; they are not tokenizer counts and exclude images and request-wrapper overhead. In that fixture the correction payload and latest note each appeared twice before and once after. The cache's actual read/write usage and token savings remain unmeasured.
+- Validation: `npm.cmd test` passed (112 tests); `npm.cmd run test:ui`, `test:creatures`, `test:terrain`, `test:paths` and `test:walls` passed; `npm.cmd run build` and `npm.cmd run package` succeeded. Packaging produced `desktop/release/Stronghold-Art-Studio-Next.exe`.
+- No billable API requests, live image evaluations or production-library changes were made. A live cache-read/write and elapsed-time evaluation remains pending; the implementation does not claim that prompt length changes improve artwork quality.
 
 ## Copyable assignment for a future coding agent
 

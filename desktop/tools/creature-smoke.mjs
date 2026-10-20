@@ -144,7 +144,8 @@ try {
   const parameterJob = (await snapshot()).library.jobs.at(-1);
   for (const { key, label } of SHARED_DIRECTION_PARAMETERS) {
     assert.equal(parameterJob.targets[key], 1);
-    assert.ok(parameterJob.generation_instructions.includes(`${label}: signed offset 1`));
+    assert.ok(parameterJob.prompt_structure.user_content.includes(`${label}: signed offset 1`));
+    assert.ok(!parameterJob.prompt_structure.developer_policy.includes(`${label}: signed offset 1`));
   }
   await page.getByRole("button", { name: "Keep version", exact: true }).click();
   await page.getByRole("button", { name: "Score 8", exact: true }).click();

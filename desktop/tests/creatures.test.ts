@@ -47,8 +47,8 @@ test("all 70 creature choices resolve as adults and reject incompatible family/p
 
 test("monsters share creature guides and controls, freeze concept samples and retain their identity through variants and restart", async () => {
   const f = setup();
-  const options: any[] = [];
-  const provider: Provider = { async request(_input, settings) { options.push(settings); return response("", png); } };
+  const requests: { input: unknown[]; options: any }[] = [];
+  const provider: Provider = { async request(input, settings) { requests.push({ input, options: settings }); return response("", png); } };
   try {
     const monster = f.store.createCreature({ kind: "monster", species: "lich", gender: "female", notes: "One bronze skull clasp, no crown." });
     const studio = new Studio(f.store, provider, () => {}, () => {});
@@ -56,12 +56,16 @@ test("monsters share creature guides and controls, freeze concept samples and re
     await studio.pending;
     const job = f.store.find("jobs", jobId), original = f.store.revision(job.result_revision_id);
     assert.equal(job.state, "imported");
+    assert.equal(job.prompt_structure?.version, 3);
+    assert.equal((requests[0].input[0] as any).role, "developer");
+    assert.equal((requests[0].input[0] as any).content[0].text, job.prompt_structure!.developer_policy);
+    assert.equal((requests[0].input[1] as any).content[0].text, job.prompt_structure!.user_content);
     assert.equal(monster.module, "creatures"); assert.ok(monster.tags.includes("monster"));
     assert.equal(monster.creature?.profession, "");
     assert.deepEqual(job.guide_ids, [f.store.guide("creature")!.id]);
     assert.equal(job.targets.layering, 44); assert.equal(job.targets.density, undefined);
     assert.equal(original.creature?.kind, "monster");
-    assert.equal(options[0].transparent, true);
+    assert.equal(requests[0].options.transparent, true);
     assert.match(job.prompt, /MONSTER ART DIRECTION/);
     assert.match(job.prompt, /not a target style or required ornament density/);
     assert.match(job.prompt, /One bronze skull clasp, no crown/);

@@ -877,6 +877,7 @@ export class LibraryStore {
     automaticCorrection?: Job["automatic_correction"],
     generationStrategy: Job["generation_strategy"] = "edit",
     generationInstructions?: string,
+    promptStructure?: Job["prompt_structure"],
   ) {
     const scene = this.scene(sceneId),
       parent = parentId ? this.revision(parentId) : undefined;
@@ -947,6 +948,7 @@ export class LibraryStore {
       targets: this.normalizeTargets(sceneId, targets),
       note,
       prompt,
+      ...(promptStructure ? { prompt_structure: structuredClone(promptStructure) } : {}),
       references,
       reference_ids: references.map((x) => x.id).filter(Boolean),
       guide_ids: guides.map((x) => x.id),

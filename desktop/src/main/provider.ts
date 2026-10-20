@@ -29,6 +29,7 @@ export interface Provider {
       edit?: boolean;
       aspect?: string;
       json?: boolean;
+      promptCache?: { mode: "explicit"; ttl: "30m" };
       mask?: Buffer;
       signal: AbortSignal;
       onResponseEvidence?: (evidence: ProviderEvidence) => void;
@@ -164,6 +165,7 @@ export class OpenAIProvider implements Provider {
       edit?: boolean;
       aspect?: string;
       json?: boolean;
+      promptCache?: { mode: "explicit"; ttl: "30m" };
       mask?: Buffer;
       signal: AbortSignal;
       onResponseEvidence?: (evidence: ProviderEvidence) => void;
@@ -203,6 +205,7 @@ export class OpenAIProvider implements Provider {
           }
         : {}),
       ...(options.json ? { text: { format: { type: "json_object" } } } : {}),
+      ...(options.promptCache ? { prompt_cache_options: options.promptCache } : {}),
     };
     const response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
@@ -268,7 +271,11 @@ export class OpenAIProvider implements Provider {
     return result;
   }
 }
-export const inputText = (text: string) => ({ type: "input_text", text });
+export const inputText = (text: string, cacheBreakpoint = false) => ({
+  type: "input_text",
+  text,
+  ...(cacheBreakpoint ? { prompt_cache_breakpoint: { mode: "explicit" as const } } : {}),
+});
 export const inputImage = (bytes: Buffer) => ({
   type: "input_image",
   image_url: `data:image/png;base64,${bytes.toString("base64")}`,

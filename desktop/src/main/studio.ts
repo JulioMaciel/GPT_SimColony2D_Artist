@@ -29,15 +29,22 @@ import { regionRect } from "./regions";
 import { usesWallSideTarget, visualTargetRequirements, WALL_FEATURES, wallTargetInstruction, wallTargetSpec } from "../shared/wall-target";
 import { parseRepaintPlan } from "./repaint";
 import { catalogRules, preferences, preferenceReviewPrompt, parsePreferenceReview } from "./rules";
-import { directionParameterInstructions } from "./direction-parameters";
 import { composeTerrain, TERRAIN_INSTRUCTIONS, TERRAIN_SIZE } from "./terrain";
 import { composePaths, PATH_INSTRUCTIONS } from "./paths";
 import { composeWalls, WALL_INSTRUCTIONS } from "./walls";
 import {
   annotationPrompt,
+  CORRECTION_CHECK_POLICY,
+  GENERATION_AUTHORITY_POLICY,
   GENERATION_INSTRUCTIONS,
+  LOCKED,
+  SAFETY,
+  PROMPT_CACHE_POLICY,
+  freezePromptStructure,
+  renderFrozenPrompt,
   compose,
   correctionReviewPrompt,
+  legacyCorrectionReviewPrompt,
   learningPrompt,
   referencePrompt,
   resolveMentions,
@@ -291,28 +298,53 @@ export class Studio {
           (x) => x.image_path === ref.image_path && x.role === ref.role,
         ) === index,
     );
-    let prompt = scene.walls ? composeWalls(scene, parent, input.targets, input.note, this.store.guides(scene.id), annotations) : scene.paths ? composePaths(scene, parent, input.targets, input.note, this.store.guides(scene.id), annotations) : scene.terrain ? composeTerrain(scene, parent, input.targets, input.note, this.store.guides(scene.id), annotations) : isCreature(scene) ? composeCreature(scene, parent, input.targets, input.note, this.store.guides(scene.id), unique, annotations, relevantReview, strategy) : compose(
+    const guides = this.store.guides(scene.id);
+    let userPrompt = scene.walls ? composeWalls(scene, parent, input.targets, input.note, guides, annotations) : scene.paths ? composePaths(scene, parent, input.targets, input.note, guides, annotations) : scene.terrain ? composeTerrain(scene, parent, input.targets, input.note, guides, annotations) : isCreature(scene) ? composeCreature(scene, parent, input.targets, input.note, guides, unique, annotations, relevantReview, strategy) : compose(
       scene,
       parent,
       input.targets,
       input.note,
-      this.store.guides(scene.id),
+      guides,
       unique,
       session,
       annotations,
       relevantReview,
       strategy,
     );
-    if (input.focusAnnotationId) prompt += "\n\nFOCUSED REFINEMENT\nMake the single selected highlighted correction the primary task. Use its current clean close-up to resolve the geometry. Preserve unrelated features and already achieved corrections. Other included highlights are deferred to a later refinement, not removed. The clean full Parent supplies the scene composition. Do not expand the close-up into a new composition.";
-    const parameterInstructions = session ? "" : directionParameterInstructions(
-      isCreature(scene) ? "creatures" : "scenes", input.targets, parent?.targets,
-    );
+    if (input.focusAnnotationId) userPrompt += `\n\nFOCUSED REFINEMENT\nMake correction ${input.focusAnnotationId} the primary task. Use its current clean close-up to resolve the geometry. Preserve unrelated features and already achieved corrections. Other included correction IDs are deferred to a later refinement, not removed. The clean full Parent supplies the scene composition. Do not expand the close-up into a new composition.`;
+    const workflowPolicy = scene.walls ? WALL_INSTRUCTIONS : scene.paths ? PATH_INSTRUCTIONS : scene.terrain ? TERRAIN_INSTRUCTIONS : isCreature(scene) ? CREATURE_GENERATION_INSTRUCTIONS : `${GENERATION_INSTRUCTIONS}\n\n${LOCKED}\n\n${SAFETY}`;
+    const legacyGenerationInstructions = scene.walls ? WALL_INSTRUCTIONS : scene.paths ? PATH_INSTRUCTIONS : scene.terrain ? TERRAIN_INSTRUCTIONS : undefined;
+    const developerPolicy = `${GENERATION_AUTHORITY_POLICY}\n\n${workflowPolicy}`;
+    const checkContent = annotations.length && !session
+      ? (isCreature(scene) ? creatureCorrectionPrompt(annotations, input.note) : correctionReviewPrompt(annotations, input.note, visualTargetRequirements(unique)))
+      : undefined;
+    const promptStructure = freezePromptStructure({
+      developerPolicy,
+      userContent: `${userPrompt}\n\nGenerate exactly one PNG now.`,
+      stableInputs: {
+        version: 3,
+        developerPolicy,
+        guides: guides.map((guide) => ({ id: guide.id, scope: guide.scope, text_hash: hash(Buffer.from(guide.text)) })),
+        references: unique.filter((ref) => ref.generation_use !== false).map((ref) => ({
+          id: ref.id || "", role: ref.role, sha256: hash(this.store.image(ref.image_path, 18 * 1024 * 1024)),
+        })),
+        checks: checkContent ? CORRECTION_CHECK_POLICY : undefined,
+      },
+      ...(Math.ceil(developerPolicy.length / 4) >= 1024 ? { cache: PROMPT_CACHE_POLICY } : {}),
+      ...(checkContent ? { checks: {
+        developer_policy: CORRECTION_CHECK_POLICY,
+        overview_content: `INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\n${checkContent}`,
+        detail_content: `INDEPENDENT DETAIL CHECK: Inspect clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\n${checkContent}`,
+        cache: PROMPT_CACHE_POLICY,
+      } } : {}),
+    });
+    const displayPrompt = renderFrozenPrompt(promptStructure);
     return this.store.prepare(
       scene.id,
       input.parentId,
       input.targets,
       input.note,
-      prompt,
+      displayPrompt,
       unique,
       annotations.map((annotation) => annotation.id),
       input.sessionId,
@@ -320,7 +352,8 @@ export class Studio {
       included.filter((a) => !annotations.includes(a)).map((a) => a.id),
       automaticCorrection,
       strategy,
-      scene.walls ? WALL_INSTRUCTIONS : scene.paths ? PATH_INSTRUCTIONS : scene.terrain ? TERRAIN_INSTRUCTIONS : parameterInstructions ? `${isCreature(scene) ? CREATURE_GENERATION_INSTRUCTIONS : GENERATION_INSTRUCTIONS}\n\n${parameterInstructions}` : undefined,
+      legacyGenerationInstructions,
+      promptStructure,
     );
   }
   generate(input: GenerateInput) {
@@ -452,8 +485,10 @@ export class Studio {
       return;
     }
     const mask = job.generation_strategy === "masked_edit" ? await this.prepareRepaint(job, signal) : undefined;
+    const frozenPrompt = job.prompt_structure;
+    if (frozenPrompt && frozenPrompt.version !== 3) throw Error("This saved prompt structure is not supported by this app version.");
     const content = [
-      inputText(job.prompt + "\nGenerate exactly one PNG now."),
+      inputText(frozenPrompt?.user_content || job.prompt + "\nGenerate exactly one PNG now."),
       ...this.images(job.references.filter((ref) => ref.generation_use !== false).map((ref) =>
         mask && ref.role === "Parent image" ? { ...ref, image_path: job.repaint_plan!.canvas_path!,
           title: "Current scene working canvas with defective wall pixels cleared; reconstruct the transparent wall regions using the positive construction target" } : ref)),
@@ -469,10 +504,10 @@ export class Studio {
     this.store.commit(() => { (job.provider_response_runs ||= []).push(attempt); });
     const result = await this.requestWithEvidence(
       [
-        { role: "developer", content: [inputText(job.generation_instructions || (isCreature(job.scene_snapshot) ? CREATURE_GENERATION_INSTRUCTIONS : GENERATION_INSTRUCTIONS))] },
+        { role: "developer", content: [inputText(frozenPrompt?.developer_policy || job.generation_instructions || (isCreature(job.scene_snapshot) ? CREATURE_GENERATION_INSTRUCTIONS : GENERATION_INSTRUCTIONS), !!frozenPrompt?.cache)] },
         { role: "user", content },
       ],
-      { image: true, transparent: isCreature(job.scene_snapshot) || !!job.scene_snapshot.paths || !!job.scene_snapshot.walls, edit: (!!job.parent_id || !!job.scene_snapshot.creature?.source_revision_id) && job.generation_strategy !== "redraw", mask, aspect: job.scene_snapshot.aspect, signal },
+      { image: true, transparent: isCreature(job.scene_snapshot) || !!job.scene_snapshot.paths || !!job.scene_snapshot.walls, edit: (!!job.parent_id || !!job.scene_snapshot.creature?.source_revision_id) && job.generation_strategy !== "redraw", mask, aspect: job.scene_snapshot.aspect, ...(frozenPrompt?.cache ? { promptCache: frozenPrompt.cache } : {}), signal },
       "image-generation", jobId, attempt.id, (evidence, file) => {
         const failed = evidence.status === "failed" || evidence.status === "incomplete" ||
           (evidence.httpStatus !== undefined && evidence.httpStatus >= 400);
@@ -626,6 +661,7 @@ export class Studio {
       const parentBytes = this.store.image(parent.image_path);
       const overviewImages = [inputText("Clean Parent image"), inputImage(parentBytes), inputText("Generated result — clean image"), inputImage(bytes),
         ...this.images(job.references.filter((ref) => ["Wall construction target", "Target region guide"].includes(ref.role)))];
+      const frozenChecks = job.prompt_structure?.version === 3 ? job.prompt_structure.checks : undefined;
       const resultSize = this.store.revision(job.parent_id);
       const resultHeader = bytes.length >= 24 ? { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) } : undefined;
       if (!review.crops?.length && resultHeader?.width === resultSize.width && resultHeader.height === resultSize.height) {
@@ -644,20 +680,28 @@ export class Studio {
         if (review.assessments.some((a) => a.pass === pass)) continue;
         if (this.busy) this.busy.label = pass === "overview" ? "Checking the whole image" : "Checking correction details";
         this.changed();
-        const prompt = (pass === "overview"
+        const legacyPrompt = (pass === "overview"
           ? "\nINDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success."
-          : "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.") + "\n" + (isCreature(job.scene_snapshot) ? creatureCorrectionPrompt(annotations, job.note) : correctionReviewPrompt(annotations, job.note, visualTargetRequirements(job.references)));
+          : "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.") + "\n" + (isCreature(job.scene_snapshot) ? creatureCorrectionPrompt(annotations, job.note, true) : legacyCorrectionReviewPrompt(annotations, job.note, visualTargetRequirements(job.references)));
+        const prompt = frozenChecks ? pass === "overview" ? frozenChecks.overview_content : frozenChecks.detail_content : legacyPrompt;
         const assessment: NonNullable<CorrectionReview["assessments"]>[number] = { id: id(), pass, prompt, status: "failed", corrections: [] };
         review.assessments.push(assessment);
         try {
           if (signal.aborted) throw Error("The correction check was cancelled. The generated image was saved.");
-          const result = await this.requestWithEvidence([{ role: "user", content: [
-            inputText(prompt), ...overviewImages,
-            ...(pass === "detail" ? (review.crops || []).flatMap((crop) => this.images([
+          const closeups = pass === "detail" ? (review.crops || []).flatMap((crop) => this.images([
               { image_path: crop.parent_path, role: "Parent close-up", title: `${crop.annotation_id}; ${JSON.stringify(crop.rect)}${crop.inherited_locator ? "; approximate inherited locator: verify the feature's current position in the whole image" : ""}` },
               { image_path: crop.result_path, role: "Result close-up", title: `${crop.annotation_id}; identical rectangle, native pixels${crop.inherited_locator ? "; inherited location may miss moved geometry; inspect the full result too" : ""}${crop.parent_sha256 === crop.result_sha256 ? "; pixel-identical to Parent close-up: do not claim a visible change here; satisfied is possible only if the requested outcome was already present" : ""}` },
-            ])) : []),
-          ] }], { json: true, signal }, "correction-assessment", job.id, assessment.id!, (evidence, evidenceFile) => {
+            ])) : [];
+          const requestInput = frozenChecks ? [
+            { role: "developer", content: [inputText(frozenChecks.developer_policy)] },
+            { role: "user", content: [
+              ...overviewImages,
+              inputText("SHARED CLEAN IMAGES AND TARGET REFERENCES END. Pass-specific assessment and crops follow.", !!frozenChecks.cache),
+              inputText(prompt),
+              ...closeups,
+            ] },
+          ] : [{ role: "user", content: [inputText(prompt), ...overviewImages, ...closeups] }];
+          const result = await this.requestWithEvidence(requestInput, { json: true, ...(frozenChecks?.cache ? { promptCache: frozenChecks.cache } : {}), signal }, "correction-assessment", job.id, assessment.id!, (evidence, evidenceFile) => {
             this.applyEvidence(assessment, evidence, evidenceFile);
             atomicJson(reviewFile, review);
             this.store.commit(() => { job.correction_review = review; });

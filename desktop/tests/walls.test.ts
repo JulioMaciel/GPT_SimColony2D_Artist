@@ -101,6 +101,10 @@ test("wall generation, refinement, export and restart preserve wall rules, exact
     await studio.pending;
     const job = f.store.find("jobs", jobId), revision = f.store.revision(job.result_revision_id);
     assert.equal(job.state, "imported"); assert.equal(revision.width, 256); assert.equal(revision.height, 256);
+    assert.equal(job.prompt_structure?.version, 3);
+    assert.equal((calls[0].input[0] as any).role, "developer");
+    assert.equal((calls[0].input[0] as any).content[0].text, job.prompt_structure!.developer_policy);
+    assert.equal((calls[0].input[1] as any).content[0].text, job.prompt_structure!.user_content);
     assert.equal(walls.walls!.layout, WALL_LAYOUT); assert.equal(walls.walls!.source_sha256, f.original.sha256);
     assert.equal(f.store.data.annotations.length, 0); assert.equal(job.generation_instructions, WALL_INSTRUCTIONS);
     assert.match(job.prompt, /Weathered masonry only/); assert.match(job.prompt, /BOTH north-south and east-west/);

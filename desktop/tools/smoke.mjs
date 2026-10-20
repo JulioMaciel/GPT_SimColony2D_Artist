@@ -108,7 +108,8 @@ async function installMock() {
         }
         if (text.includes("CHECK HIGHLIGHTED CORRECTIONS")) {
           if (globalThis.failCorrectionCheck) throw Error("Mock correction check unavailable");
-          const prompt = body.input[0].content[0].text;
+          const prompt = body.input.flatMap((message) => message.content || [])
+            .find((item) => item.type === "input_text" && item.text?.includes("CHECK HIGHLIGHTED CORRECTIONS")).text;
           const requests = prompt.split("FROZEN USER CORRECTIONS\n")[1].split("\n").map((line) => JSON.parse(line));
           const targets = prompt.includes("\nREQUIRED VISUAL FEATURES\n") ? JSON.parse(prompt.split("\nREQUIRED VISUAL FEATURES\n")[1].split("\n")[0]) : [];
           value = { corrections: requests.map((request) => ({
@@ -392,11 +393,11 @@ try {
   assert.match(drawingJob.prompt, /Gradient colors: 21/);
   assert.match(drawingJob.prompt, /Signed hierarchy offset: 2/);
   assert.equal(drawingJob.targets.lighting_direction, 4);
-  assert.match(drawingJob.generation_instructions, /light direction: from South-east/);
+  assert.match(drawingJob.prompt_structure.user_content, /light direction: from South-east/);
   for (const { key, label } of SCENE_DIRECTION_PARAMETERS) {
     assert.equal(drawingJob.targets[key], 1);
-    assert.ok(drawingJob.prompt.includes(`${label}: signed offset 1`));
-    assert.ok(drawingJob.generation_instructions.includes(`${label}: signed offset 1`));
+    assert.ok(drawingJob.prompt_structure.user_content.includes(`${label}: signed offset 1`));
+    assert.ok(!drawingJob.prompt_structure.developer_policy.includes(`${label}: signed offset 1`));
   }
   assert.equal(await page.getByRole("button", { name: "Redraw with latest art rules", exact: true }).isDisabled(), true);
   await page.locator(".revision-card").first().click();
@@ -462,7 +463,7 @@ try {
     assert.deepEqual(current.targets, highlightJob.targets);
     assert.equal(current.focus_annotation_id, focusId);
     assert.ok(current.prompt.includes("Strengthen the contours on the highlighted and matching objects."));
-    assert.ok(current.prompt.includes("suggestions from a checker, not established failures"));
+    assert.ok(current.prompt.includes("uncertain suggestions are unconfirmed"));
   }
   assert.equal(firstSequence.at(-1).automatic_correction.stop_reason, "limit");
   assert.equal(await page.locator(".revision-card").count(), 6);
