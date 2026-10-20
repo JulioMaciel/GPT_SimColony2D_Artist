@@ -1,0 +1,62 @@
+{
+  "id": "93badb2962864a93a232329da9bdadd9",
+  "created_at": "2026-10-18T21:55:22Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "4a3d60d98f954329ab443c5de6c5ab58",
+      "status": "satisfied",
+      "evidence": "The generated image has no visible world-grid overlay. Grass and dirt read as continuous terrain, while stone-block seams remain confined to constructed masonry.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "31b65f1f5f234924a477d047c833ea70",
+      "status": "satisfied",
+      "evidence": "Both visible watercourses follow stepped, mostly horizontal and vertical routes: the upper-left channel turns into a rectangular pool below the waterfall, and the lower-right channel forms clear right-angle bends.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "36db4a66d79c41b98e54e33488f0d0ad",
+      "status": "satisfied",
+      "evidence": "The north–south perimeter wall runs and the chapel’s vertical wall sections show distinct block edges and shaded side faces. The horizontal wall runs remain visually unchanged.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "ae0169643229417a9a05f8890f9d0369",
+      "status": "satisfied",
+      "evidence": "The natural rocks, including the lower-right boulders and formations along the borders, have relatively broad facets and restrained interior variation rather than dense small marks.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "3cfc06415310478588f834621cb5c347",
+      "status": "satisfied",
+      "evidence": "Rock surfaces are simplified but remain crisp: facet boundaries and dark outlines are legible, with no obvious blur or softened edges.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "3c54cab153d34709bcc18bc051a67e8f",
+      "status": "satisfied",
+      "evidence": "Grass and dirt inside and outside the cemetery walls show no clear square tile boundaries or cell-like patches. The path remains readable, and visible seams are limited to stone construction.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "f8ecfd18915b41f39a15df29c239e05f",
+      "status": "unmet",
+      "evidence": "The entrance lanterns remain bright amber, with visible glow around their flames and warm illumination on nearby surfaces. The sanctuary candle flames also retain a bright golden appearance.",
+      "repair_instruction": "Remove the visible halos and cast illumination from the entrance lanterns and sanctuary candles across the image. Keep the fixtures and visible flames, but make nearby ground, walls, and objects appear evenly lit."
+    }
+  ],
+  "usage": {
+    "input_tokens": 18590,
+    "input_tokens_details": {
+      "cache_write_tokens": 18587,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1039,
+    "output_tokens_details": {
+      "reasoning_tokens": 417
+    },
+    "total_tokens": 19629
+  },
+  "response_id": "resp_0bbda7cd8685b1c6016ad5409e2bb087d2b0bffb5899488117"
+}

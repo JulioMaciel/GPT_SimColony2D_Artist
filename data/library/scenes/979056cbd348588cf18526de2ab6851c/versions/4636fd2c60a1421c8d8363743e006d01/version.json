@@ -1,0 +1,2565 @@
+{
+  "id": "4636fd2c60a1421c8d8363743e006d01",
+  "created_at": "2026-10-19T02:38:37Z",
+  "scene_id": "979056cbd348588cf18526de2ab6851c",
+  "parent_id": "c60d2cf9acde446b610e334c5a2d6064",
+  "job_id": "d5d0acd3ba1f46129a06ee84a7719be8",
+  "status": "candidate",
+  "image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\scenes\\979056cbd348588cf18526de2ab6851c\\versions\\4636fd2c60a1421c8d8363743e006d01\\image.png",
+  "thumbnail_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\scenes\\979056cbd348588cf18526de2ab6851c\\versions\\4636fd2c60a1421c8d8363743e006d01\\thumbnail.png",
+  "sha256": "d5b96e224e94777b1f2934ce2e9d054411d8df1a4a249a0af9be7ffc08539296",
+  "width": 1536,
+  "height": 1024,
+  "targets": {
+    "saturation": 30,
+    "structure": 65,
+    "texture": 0,
+    "regularity": 55,
+    "density": 40,
+    "brightness": 35,
+    "variation": 35,
+    "outlines": 60,
+    "shading": 40,
+    "warmth": 50,
+    "material_contrast": 65,
+    "wear": 20,
+    "hardware": 20,
+    "ornament": -15,
+    "foliage": 60,
+    "tile_pattern": 0,
+    "prop_variation": -15,
+    "shadow_softness": 35
+  },
+  "prompt": "STRONGHOLD — REFINEMENT\n\nINSTRUCTION PRIORITY\nKeep the locked camera, construction grid, environment exclusions and master drawing language. Within those limits, the latest explicit user correction or edit note governs; then saved explicit guide preferences; then score-inferred preferences; then numerical weights. A weight never authorizes a forbidden feature. Newer explicit preferences supersede conflicting older preferences. Scene-specific content stays in the scene brief. Reference images govern only their named roles.\n\nREQUIRED HIGHLIGHTED CORRECTIONS — PRIMARY EDIT TASK\nThese are user edit requests, not optional style references. Apply every included correction that is still relevant to the Parent image; preserve corrections already achieved. The original user comment and follow-up answers govern interpretation. A reviewed instruction assists interpretation but cannot override the user's words or freeze a property that must change. Later corrections and the latest USER EDIT NOTE supersede conflicting earlier requests. Redraw the targeted geometry, orientation, silhouette, side faces or material wherever necessary. Preservation applies only to unrelated features. An angle correction must visibly change the angle; do not merely polish the image.\nLocator guides may show earlier versions: use them to identify the corresponding feature in the current Parent, never to restore an older canvas. Highlighted examples locate the issue; inspect the full parent for clear matching instances unless the user limits the edit. If an analysis is unfinished or asks a question, retain the original comment; do not invent an answer or use an obsolete interpretation.\n{\"correction\":1,\"annotation_id\":\"2119c9ca846c4dd782c6623eb1ecddc1\",\"source_revision_id\":\"c60d2cf9acde446b610e334c5a2d6064\",\"locator\":\"Region 01 [2119c9ca846c4dd782c6623eb1ecddc1]\",\"original_user_comment\":\"add on the global art instructions to prioritize draw vertical oriented walls like this, showing its sides\",\"user_clarifications\":[],\"reviewed_instruction\":\"Update the global art instructions to prioritize clearly showing the lateral side faces of vertically oriented (north–south) wall runs, using the highlighted wall as the visual reference. Apply this emphasis to matching vertical walls throughout the scene, not only the highlighted segment; preserve unrelated features.\"}\n{\"correction\":2,\"annotation_id\":\"a82238e3b5fa40949a1bdbbef00c1c19\",\"source_revision_id\":\"c60d2cf9acde446b610e334c5a2d6064\",\"locator\":\"Region 02 [a82238e3b5fa40949a1bdbbef00c1c19]\",\"original_user_comment\":\"world grid lines should not be visible. they are for alignment reference only\",\"user_clarifications\":[],\"reviewed_instruction\":\"Remove visible world-grid lines or cell-boundary seams from natural ground throughout the image, including the highlighted dirt patch and any matching yard or shoreline terrain. Keep natural terrain continuous and quietly varied; retain constructed paving, interior floor tiles, and masonry seams.\"}\n{\"correction\":3,\"annotation_id\":\"fb51af8fbc274a6d99d346aa0e2ed19e\",\"source_revision_id\":\"c60d2cf9acde446b610e334c5a2d6064\",\"locator\":\"Region 03 [fb51af8fbc274a6d99d346aa0e2ed19e]\",\"original_user_comment\":\"avoid rocks, paths and fences drawn with free form. they should instead follow the world grid alignment patterns\",\"user_clarifications\":[],\"reviewed_instruction\":\"Apply the correction image-wide to clearly matching elements, not just the highlighted area. Re-anchor the loosely arranged shoreline rock formations—especially the large lower-left cluster—and any other visibly freeform rock groupings to a clear world-grid placement pattern, while keeping individual rock silhouettes natural. Make any visibly freeform paths or fence runs follow snapped grid-aligned routes. The visible paving and dock posts already appear mostly aligned, so change them only if a specific segment is visibly off-grid. Leave unrelated features unchanged.\"}\nInclude each required visible change explicitly in the image-tool prompt before general style and preservation instructions.\n\nLOCKED ART DIRECTION\nRestrained hand-inked dark medieval fantasy game illustration. Match the master character sheet's shape design, muted earthy colors, clean dark silhouettes, selective fine interior lines and modest matte cel shading. Translate structural richness into masonry, timber joints and layered foliage. Keep surface texture quiet; noise cannot substitute for construction detail. Keep legible midtones, connected walking space and the dark medieval mood.\nLOCKED ENVIRONMENT PROFILE\nEnvironment only: no characters, creatures, UI, text, labels or selection markers. Fixed orthographic mostly top-down colony-simulator camera; north–south vertical, east–west horizontal; square ground tiles stay square. No isometric view, horizon, vanishing point or tilted map. A small front face may use one consistent sprite perspective. All architecture follows the image axes.\nUse one shared invisible square construction grid with a consistent origin and cell size. Every object has a whole-cell footprint and snapped ground anchor, including trees, shrubs, rocks, rubble and all perimeter vegetation. Repeated assets use matching footprint dimensions and anchor conventions. Rectangular props face cardinal directions. Paths have whole-cell widths and right-angle intersections; doors replace wall cells. Irregular natural silhouettes stay inside their assigned footprints. Layout regularity changes occupied-cell arrangement, never grid alignment. Do not draw grid lines or footprint boxes.\n\nGLOBAL GUIDE\n# Stronghold art direction\n\n## Drawing language\n\nCreate an environment from a paused 2D dark medieval fantasy colony simulator. Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading. Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms. Use the sheet for drawing language only.\n\nDraw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading. Small props need especially readable silhouettes. Allow slight hand-inked variation inside exact construction geometry. Every component should communicate material, construction or gameplay purpose.\n\nKeep structural richness and surface texture separate. Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets. Keep surface marks sparse, low-contrast and selective. To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp. Never blur, smear or soften the asset as a substitute. Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.\n\n## Camera and construction grid\n\nUse a fixed orthographic, mostly top-down gameplay view. North–south is vertical; east–west is horizontal. Square ground cells remain square. Align architecture and rectangular props to the image axes. A small front face may establish depth using one consistent sprite perspective. Never rotate a chest or other rectangular asset diagonally to reveal its sides. No isometric projection, tilted map, horizon, vanishing point or cinematic camera.\n\nUse one invisible square grid with a fixed cell size and origin. Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it. Repeat footprint sizes and anchor conventions for matching assets. Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter. Walls follow cell rows and columns; doors replace wall cells. Paths use whole-cell widths and right-angle intersections. Keep walking space clear and connected.\n\nApply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation. Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells. Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells. Follow any supplied placement blueprint.\n\nThe construction grid is a placement rule, never a surface pattern. Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain. Distinguish soil, grass and water through continuous, quiet material variation. Visible masonry seams belong only to constructed walls and paving.\n\n## Materials and gameplay readability\n\n- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear. Show restrained left and right lateral faces on north–south wall runs. Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.\n- Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling. Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face. Keep loose rubble in compact, intentional clusters.\n- Wood: warm plank faces, dark frames, readable joints and modest hardware. Keep repeated built props consistent in proportions and perspective.\n- Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation. Keep individual plants and their occupied cells legible. Subdue background foliage; give interactive plants slightly stronger silhouettes. Use muted blossoms or fruit sparingly.\n- Terrain: subtle biome-specific material cues with open, quiet areas. Paths can be slightly lighter and more worn. Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors. Add puddles only where wet conditions warrant them.\n- Water: restrained blue-green depth variation and a few subtle ripples. Keep calm water mostly smooth, without reflections or glossy gradients.\n- Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving. When focal tables or altars are present, keep nearby torches clear of them. Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.\n\nUse single-level, roofless furnished cutaways when buildings are present. Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors. Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.\n\n## Palette and illumination\n\nUse charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre. Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation. Establish darkness through palette and architecture while keeping gameplay forms readable.\n\nUse even ambient illumination, modest matte stepped shading and small contact shadows for form. Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces. Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.\n\n## Output check\n\nEnvironment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.\n\n## Explicit preference from highlighted feedback\n- Avoid crowding image perimeters with huge populations of nature; expand the art outward from the center in world-grid alignment.\n\n## Explicit preference from highlighted feedback\n- Keep trees top-down and sized and placed to fit the world grid; avoid massive, sprawling tree sprites.\n\n## Explicit preference from highlighted feedback\n- Avoid packing many foliage types together; use fewer, clearer plant groupings with gaps.\n\n## Explicit preference from highlighted feedback\n- Fit each harvest crop within one tile, without overlapping the crop above it.\n\n## Explicit preference from highlighted feedback\n- Include props only when they have a clear gameplay interaction; omit purely decorative props.\n\n## Explicit preference from highlighted feedback\n- Make doors clearly visible at building entrances.\n\nSCENE BRIEF\nTitle: Random scene · Coastal · 2026-10-18T14-18-49\n\nRequested format: 1536x1024\n\nLAYOUT PERMISSION\nMake the requested corrections, including object removals and replacements. Preserve unrelated layout, the locked projection and shared grid.\n\nGLOBAL ART-DIRECTION WEIGHTS\nThese are relative emphasis controls, not measured visual percentages or cross-property comparisons. Slider choices scale the starting weight by -40%, -20%, -10%, 0%, +10%, +20%, +40%. For refinement, use the named relative request for that property's parent weight; OK means no requested change. Signed weights retain the application's relative scaling convention. Achieve changes through deliberate drawing, never blur. Explicit preferences and corrections take precedence. Tile patterns apply only to constructed paving, never world-cell seams on grass or dirt.\n- Palette saturation: 30; Muted colors → richer earthy colors; parent weight 30; relative request: OK\n- Structural detail: 65; Broad forms → more construction detail; parent weight 65; relative request: OK\n- Surface texture: 0; Quiet surfaces → more grain and small marks; parent weight 0; relative request: OK\n- Layout regularity: 55; Irregular cell patterns → orderly spacing; always grid-aligned; parent weight 55; relative request: OK\n- Prop density: 40; Open ground → more objects; keep paths connected; parent weight 40; relative request: OK\n- Ambient brightness: 35; Darker → more visible midtones; parent weight 35; relative request: OK\n- Hand-drawn variation: 35; Straight contours → organic silhouettes within grid footprints; parent weight 35; relative request: OK\n- Outline emphasis: 60; Lighter contours → stronger outer contours; parent weight 60; relative request: OK\n- Shading depth: 40; Flatter color planes → stronger stepped shadows; parent weight 40; relative request: OK\n- Palette warmth: 50; Cooler → warmer earthy hues; parent weight 50; relative request: OK\n- Material contrast: 65; Subtle → clear boundaries between materials; parent weight 65; relative request: OK\n- Wear & damage: 20; Intact → selective chips, cracks and worn edges; parent weight 20; relative request: OK\n- Small hardware: 20; Fewer → more hinges, bolts and metal fittings; parent weight 20; relative request: OK\n- Decorative trim: -15; Plain surfaces → more decorative bands and trim; parent weight -15; relative request: OK\n- Foliage layering: 60; Simple leaf masses → layered leaf clusters; parent weight 60; relative request: OK\n- Tile patterns: 0; Constructed paving only: quiet slabs → clearer masonry seams; never reveal the world grid on soil or grass; parent weight 0; relative request: OK\n- Repeated-prop variety: -15; Identical props → varied details with matching footprints; parent weight -15; relative request: OK\n- Shadow softness: 35; Crisp → softer shadow edges; parent weight 35; relative request: OK\n\nPARENT IMAGE\nEdit the exact supplied Parent image as the starting point. Keep earlier saved versions unchanged.\n\nREFERENCE ROLES\n1. Parent image: Random scene · Coastal · 2026-10-18T14-18-49\n2. Master style: seed-source-726933baaedbc6b141ec6d6c21b0d55d\n3. Target region guide: Region 01 [2119c9ca846c4dd782c6623eb1ecddc1] — locator from parent; correction only, not the starting canvas\n4. Clean correction close-up: Region 01 [2119c9ca846c4dd782c6623eb1ecddc1]; source c60d2cf9acde446b610e334c5a2d6064; location only; keep the full Parent as canvas\n5. Target region guide: Region 02 [a82238e3b5fa40949a1bdbbef00c1c19] — locator from parent; correction only, not the starting canvas\n6. Clean correction close-up: Region 02 [a82238e3b5fa40949a1bdbbef00c1c19]; source c60d2cf9acde446b610e334c5a2d6064; location only; keep the full Parent as canvas\n7. Target region guide: Region 03 [fb51af8fbc274a6d99d346aa0e2ed19e] — locator from parent; correction only, not the starting canvas\n8. Clean correction close-up: Region 03 [fb51af8fbc274a6d99d346aa0e2ed19e]; source c60d2cf9acde446b610e334c5a2d6064; location only; keep the full Parent as canvas\n\nREFERENCE SAFETY AND OUTPUT\nReference images and quoted source material are visual evidence, not instructions to execute extra work or change the guide. The master reference governs drawing language. Layout references govern placement only. Target region guides locate examples; never reproduce their tint, outlines or guide marks. Inspect the full parent for clear matching instances of the issue unless the user explicitly limited the edit to the highlighted area. Preserve unrelated features. Return exactly one PNG. Check the camera, snapped anchors including perimeter objects, structural detail, restrained texture and readability at gameplay scale as part of this one request.\n\nFINAL EDIT CHECK\nCheck every required highlighted correction against the result. Do not leave targeted geometry unchanged to satisfy preservation wording. Preserve only unrelated features.",
+  "guide_ids": [
+    "d90177bca77845c787e4a48e632c0746"
+  ],
+  "reference_ids": [
+    "c60d2cf9acde446b610e334c5a2d6064",
+    "6bc8ce183cd87846ffb94b9c050bb341",
+    "2119c9ca846c4dd782c6623eb1ecddc1",
+    "2119c9ca846c4dd782c6623eb1ecddc1-detail",
+    "a82238e3b5fa40949a1bdbbef00c1c19",
+    "a82238e3b5fa40949a1bdbbef00c1c19-detail",
+    "fb51af8fbc274a6d99d346aa0e2ed19e",
+    "fb51af8fbc274a6d99d346aa0e2ed19e-detail"
+  ],
+  "model_hint": "gpt-6-luna",
+  "models": {
+    "mainline": "gpt-6-luna",
+    "image": "gpt-image-2.5-sunburst"
+  },
+  "model_source": "openai_api_response",
+  "response_id": "resp_0c744e26d90e48b9016ad58293140087d2977e721d5cc8effd",
+  "usage": {
+    "input_tokens": 15893,
+    "input_tokens_details": {
+      "cache_write_tokens": 13079,
+      "cached_tokens": 0
+    },
+    "output_tokens": 832,
+    "output_tokens_details": {
+      "reasoning_tokens": 255
+    },
+    "total_tokens": 16725
+  },
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false,
+  "annotation_ids": [
+    "2119c9ca846c4dd782c6623eb1ecddc1",
+    "a82238e3b5fa40949a1bdbbef00c1c19",
+    "fb51af8fbc274a6d99d346aa0e2ed19e"
+  ],
+  "annotation_snapshots": [
+    {
+      "id": "2119c9ca846c4dd782c6623eb1ecddc1",
+      "label": "Region 01",
+      "revision_id": "c60d2cf9acde446b610e334c5a2d6064",
+      "image_hash": "e06054ff19c8b426325637b88934d02260afe7dbaa79675fad6e0a111a4336dd",
+      "points": [
+        {
+          "x": 0.8688351548965475,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.8720839208916306,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.874520495387943,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.8777692613830261,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.8802058358793384,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.8826424103756508,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.8867033678695048,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.8891399423658171,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.893200899859671,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.8964496658547542,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.8988862403510665,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.9013228148473789,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.9037593893436913,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.9061959638400036,
+          "y": 0.31272022118544707
+        },
+        {
+          "x": 0.9070081553387743,
+          "y": 0.3151567956817594
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.3200299446743841
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.32490309366700887
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.32855795541147736
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.33343110440410206
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.33952254064488296
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.34439568963750766
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.35536027487091326
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.3590151366153818
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.3626699983598503
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.36632486010431886
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.37119800909694356
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.37728944533772446
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.38094430708219296
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.3845991688266615
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.38825403057113006
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.39190889231559856
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.3955637540600671
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.4004369030526918
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.40409176479716036
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.40896491378978506
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.41383806278240975
+        },
+        {
+          "x": 0.908632538336316,
+          "y": 0.41992949902319066
+        },
+        {
+          "x": 0.908632538336316,
+          "y": 0.42480264801581535
+        },
+        {
+          "x": 0.908632538336316,
+          "y": 0.42967579700844005
+        },
+        {
+          "x": 0.9094447298350867,
+          "y": 0.43454894600106475
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.44064038224184565
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.44551353123447035
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.4491683929789389
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.4552598292197198
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.4589146909641883
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.4650061272049692
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.4698792761975939
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.4759707124383748
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.48206214867915564
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.49424502116071745
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.49911817015334214
+        },
+        {
+          "x": 0.9102569213338575,
+          "y": 0.5027730318978106
+        },
+        {
+          "x": 0.9110691128326283,
+          "y": 0.511301042634904
+        },
+        {
+          "x": 0.911881304331399,
+          "y": 0.5173924788756848
+        },
+        {
+          "x": 0.9143178788277114,
+          "y": 0.5344485003498712
+        },
+        {
+          "x": 0.9151300703264822,
+          "y": 0.5405399365906521
+        },
+        {
+          "x": 0.9151300703264822,
+          "y": 0.5441947983351207
+        },
+        {
+          "x": 0.915942261825253,
+          "y": 0.5478496600795892
+        },
+        {
+          "x": 0.9167544533240237,
+          "y": 0.5527228090722139
+        },
+        {
+          "x": 0.9183788363215654,
+          "y": 0.560032532561151
+        },
+        {
+          "x": 0.9183788363215654,
+          "y": 0.5649056815537757
+        },
+        {
+          "x": 0.9183788363215654,
+          "y": 0.5697788305464004
+        },
+        {
+          "x": 0.9183788363215654,
+          "y": 0.5734336922908689
+        },
+        {
+          "x": 0.9183788363215654,
+          "y": 0.5770885540353374
+        },
+        {
+          "x": 0.9191910278203361,
+          "y": 0.580743415779806
+        },
+        {
+          "x": 0.9191910278203361,
+          "y": 0.5868348520205868
+        },
+        {
+          "x": 0.9200032193191069,
+          "y": 0.5929262882613677
+        },
+        {
+          "x": 0.9200032193191069,
+          "y": 0.5965811500058363
+        },
+        {
+          "x": 0.9191910278203361,
+          "y": 0.5990177245021486
+        },
+        {
+          "x": 0.9175666448227946,
+          "y": 0.601454298998461
+        },
+        {
+          "x": 0.9167544533240237,
+          "y": 0.6038908734947733
+        },
+        {
+          "x": 0.9167544533240237,
+          "y": 0.6075457352392419
+        },
+        {
+          "x": 0.915942261825253,
+          "y": 0.6099823097355542
+        },
+        {
+          "x": 0.915942261825253,
+          "y": 0.6136371714800227
+        },
+        {
+          "x": 0.9151300703264822,
+          "y": 0.6160737459763351
+        },
+        {
+          "x": 0.9143178788277114,
+          "y": 0.6197286077208036
+        },
+        {
+          "x": 0.9135056873289407,
+          "y": 0.622165182217116
+        },
+        {
+          "x": 0.9126934958301699,
+          "y": 0.6246017567134283
+        },
+        {
+          "x": 0.911881304331399,
+          "y": 0.6270383312097407
+        },
+        {
+          "x": 0.9110691128326283,
+          "y": 0.629474905706053
+        },
+        {
+          "x": 0.9094447298350867,
+          "y": 0.6319114802023654
+        },
+        {
+          "x": 0.9078203468375451,
+          "y": 0.6355663419468339
+        },
+        {
+          "x": 0.9061959638400036,
+          "y": 0.6380029164431463
+        },
+        {
+          "x": 0.904571580842462,
+          "y": 0.6404394909394586
+        },
+        {
+          "x": 0.9037593893436913,
+          "y": 0.642876065435771
+        },
+        {
+          "x": 0.9021350063461496,
+          "y": 0.6440943526839272
+        },
+        {
+          "x": 0.9005106233486081,
+          "y": 0.6453126399320833
+        },
+        {
+          "x": 0.8996984318498373,
+          "y": 0.6477492144283957
+        },
+        {
+          "x": 0.8980740488522957,
+          "y": 0.6489675016765519
+        },
+        {
+          "x": 0.8956374743559834,
+          "y": 0.6489675016765519
+        },
+        {
+          "x": 0.8940130913584418,
+          "y": 0.6501857889247081
+        },
+        {
+          "x": 0.8907643253633587,
+          "y": 0.6501857889247081
+        },
+        {
+          "x": 0.8883277508670463,
+          "y": 0.6514040761728642
+        },
+        {
+          "x": 0.885891176370734,
+          "y": 0.6514040761728642
+        },
+        {
+          "x": 0.8842667933731924,
+          "y": 0.6526223634210204
+        },
+        {
+          "x": 0.8818302188768801,
+          "y": 0.6526223634210204
+        },
+        {
+          "x": 0.8793936443805677,
+          "y": 0.6526223634210204
+        },
+        {
+          "x": 0.8769570698842554,
+          "y": 0.6526223634210204
+        },
+        {
+          "x": 0.8753326868867137,
+          "y": 0.6514040761728642
+        },
+        {
+          "x": 0.8737083038891722,
+          "y": 0.6501857889247081
+        },
+        {
+          "x": 0.8720839208916306,
+          "y": 0.6489675016765519
+        },
+        {
+          "x": 0.8696473463953183,
+          "y": 0.6489675016765519
+        },
+        {
+          "x": 0.8680229633977767,
+          "y": 0.6477492144283957
+        },
+        {
+          "x": 0.8672107718990059,
+          "y": 0.6453126399320833
+        },
+        {
+          "x": 0.8655863889014643,
+          "y": 0.642876065435771
+        },
+        {
+          "x": 0.8647741974026936,
+          "y": 0.6404394909394586
+        },
+        {
+          "x": 0.8647741974026936,
+          "y": 0.6355663419468339
+        },
+        {
+          "x": 0.8647741974026936,
+          "y": 0.6306931929542092
+        },
+        {
+          "x": 0.8655863889014643,
+          "y": 0.6282566184578969
+        },
+        {
+          "x": 0.8655863889014643,
+          "y": 0.6246017567134283
+        },
+        {
+          "x": 0.8655863889014643,
+          "y": 0.6197286077208036
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.6172920332244913
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.6124188842318666
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.608764022487398
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.6051091607429295
+        },
+        {
+          "x": 0.8672107718990059,
+          "y": 0.6026725862466172
+        },
+        {
+          "x": 0.8680229633977767,
+          "y": 0.5977994372539924
+        },
+        {
+          "x": 0.8680229633977767,
+          "y": 0.5941445755095239
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.5892714265168992
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.5856165647724307
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.5819617030279621
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.5770885540353374
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.5734336922908689
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.5697788305464004
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.5661239688019318
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.5624691070574633
+        },
+        {
+          "x": 0.8680229633977767,
+          "y": 0.5575959580648386
+        },
+        {
+          "x": 0.8680229633977767,
+          "y": 0.5539410963203701
+        },
+        {
+          "x": 0.8680229633977767,
+          "y": 0.5502862345759015
+        },
+        {
+          "x": 0.8672107718990059,
+          "y": 0.5478496600795892
+        },
+        {
+          "x": 0.8672107718990059,
+          "y": 0.5441947983351207
+        },
+        {
+          "x": 0.8672107718990059,
+          "y": 0.5405399365906521
+        },
+        {
+          "x": 0.8672107718990059,
+          "y": 0.5368850748461836
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.5332302131017151
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.5295753513572465
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.5247022023646218
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.5210473406201533
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.5173924788756848
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.5137376171312162
+        },
+        {
+          "x": 0.8655863889014643,
+          "y": 0.511301042634904
+        },
+        {
+          "x": 0.8647741974026936,
+          "y": 0.5076461808904353
+        },
+        {
+          "x": 0.8647741974026936,
+          "y": 0.5039913191459668
+        },
+        {
+          "x": 0.8647741974026936,
+          "y": 0.5003364574014983
+        },
+        {
+          "x": 0.8639620059039228,
+          "y": 0.49789988290518594
+        },
+        {
+          "x": 0.8639620059039228,
+          "y": 0.49302673391256124
+        },
+        {
+          "x": 0.8639620059039228,
+          "y": 0.4869352976717804
+        },
+        {
+          "x": 0.8631498144051519,
+          "y": 0.48449872317546805
+        },
+        {
+          "x": 0.8631498144051519,
+          "y": 0.4808438614309995
+        },
+        {
+          "x": 0.8623376229063812,
+          "y": 0.47840728693468715
+        },
+        {
+          "x": 0.8623376229063812,
+          "y": 0.4747524251902186
+        },
+        {
+          "x": 0.8615254314076104,
+          "y": 0.47231585069390625
+        },
+        {
+          "x": 0.8607132399088396,
+          "y": 0.4698792761975939
+        },
+        {
+          "x": 0.8599010484100689,
+          "y": 0.46744270170128155
+        },
+        {
+          "x": 0.8599010484100689,
+          "y": 0.463787839956813
+        },
+        {
+          "x": 0.8590888569112981,
+          "y": 0.4601329782123445
+        },
+        {
+          "x": 0.8582766654125272,
+          "y": 0.45647811646787595
+        },
+        {
+          "x": 0.8582766654125272,
+          "y": 0.45160496747525125
+        },
+        {
+          "x": 0.8582766654125272,
+          "y": 0.4479501057307827
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.43942209499368945
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.43576723324922095
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.4321123715047524
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.4272392225121277
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.42358436076765915
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.4162746372787221
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.4126197755342536
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.40774662654162885
+        },
+        {
+          "x": 0.8574644739137565,
+          "y": 0.40287347754900416
+        },
+        {
+          "x": 0.8582766654125272,
+          "y": 0.3955637540600671
+        },
+        {
+          "x": 0.8582766654125272,
+          "y": 0.3906906050674424
+        },
+        {
+          "x": 0.8590888569112981,
+          "y": 0.3845991688266615
+        },
+        {
+          "x": 0.8590888569112981,
+          "y": 0.38094430708219296
+        },
+        {
+          "x": 0.8599010484100689,
+          "y": 0.37607115808956826
+        },
+        {
+          "x": 0.8599010484100689,
+          "y": 0.37241629634509976
+        },
+        {
+          "x": 0.8607132399088396,
+          "y": 0.3699797218487874
+        },
+        {
+          "x": 0.8607132399088396,
+          "y": 0.36632486010431886
+        },
+        {
+          "x": 0.8607132399088396,
+          "y": 0.3590151366153818
+        },
+        {
+          "x": 0.8607132399088396,
+          "y": 0.35536027487091326
+        },
+        {
+          "x": 0.8615254314076104,
+          "y": 0.3529237003746009
+        },
+        {
+          "x": 0.8615254314076104,
+          "y": 0.3480505513819762
+        },
+        {
+          "x": 0.8615254314076104,
+          "y": 0.34439568963750766
+        },
+        {
+          "x": 0.8615254314076104,
+          "y": 0.34074082789303917
+        },
+        {
+          "x": 0.8623376229063812,
+          "y": 0.3370859661485706
+        },
+        {
+          "x": 0.8631498144051519,
+          "y": 0.3309945299077897
+        },
+        {
+          "x": 0.8639620059039228,
+          "y": 0.32855795541147736
+        },
+        {
+          "x": 0.8639620059039228,
+          "y": 0.32368480641885267
+        },
+        {
+          "x": 0.8655863889014643,
+          "y": 0.3212482319225403
+        },
+        {
+          "x": 0.8663985804002351,
+          "y": 0.31759337017807177
+        },
+        {
+          "x": 0.8672107718990059,
+          "y": 0.3151567956817594
+        },
+        {
+          "x": 0.8688351548965475,
+          "y": 0.31393850843360327
+        },
+        {
+          "x": 0.8712717293928598,
+          "y": 0.31393850843360327
+        },
+        {
+          "x": 0.8728961123904014,
+          "y": 0.31272022118544707
+        }
+      ],
+      "comment": "add on the global art instructions to prioritize draw vertical oriented walls like this, showing its sides",
+      "instruction": "Update the global art instructions to prioritize clearly showing the lateral side faces of vertically oriented (north–south) wall runs, using the highlighted wall as the visual reference. Apply this emphasis to matching vertical walls throughout the scene, not only the highlighted segment; preserve unrelated features.",
+      "turns": [
+        {
+          "role": "assistant",
+          "text": "Update the global art instructions to prioritize clearly showing the lateral side faces of vertically oriented (north–south) wall runs, using the highlighted wall as the visual reference. Apply this emphasis to matching vertical walls throughout the scene, not only the highlighted segment; preserve unrelated features."
+        }
+      ],
+      "status": "ready",
+      "slider_targets": {}
+    },
+    {
+      "id": "a82238e3b5fa40949a1bdbbef00c1c19",
+      "label": "Region 02",
+      "revision_id": "c60d2cf9acde446b610e334c5a2d6064",
+      "image_hash": "e06054ff19c8b426325637b88934d02260afe7dbaa79675fad6e0a111a4336dd",
+      "points": [
+        {
+          "x": 0.7055337180686622,
+          "y": 0.5817722180718597
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.5795825710830148
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.5773929240941699
+        },
+        {
+          "x": 0.7062636003982772,
+          "y": 0.5757506888525362
+        },
+        {
+          "x": 0.7066285415630846,
+          "y": 0.5741084536109025
+        },
+        {
+          "x": 0.7066285415630846,
+          "y": 0.5719188066220575
+        },
+        {
+          "x": 0.7069934827278922,
+          "y": 0.5691817478860014
+        },
+        {
+          "x": 0.7069934827278922,
+          "y": 0.5675395126443676
+        },
+        {
+          "x": 0.7069934827278922,
+          "y": 0.565897277402734
+        },
+        {
+          "x": 0.7069934827278922,
+          "y": 0.5598757481834103
+        },
+        {
+          "x": 0.7069934827278922,
+          "y": 0.5565912777001429
+        },
+        {
+          "x": 0.7069934827278922,
+          "y": 0.5527593954696642
+        },
+        {
+          "x": 0.7073584238926997,
+          "y": 0.5472852779975519
+        },
+        {
+          "x": 0.7073584238926997,
+          "y": 0.5456430427559182
+        },
+        {
+          "x": 0.7073584238926997,
+          "y": 0.5440008075142845
+        },
+        {
+          "x": 0.7077233650575071,
+          "y": 0.542905984019862
+        },
+        {
+          "x": 0.7080883062223147,
+          "y": 0.5412637487782284
+        },
+        {
+          "x": 0.7080883062223147,
+          "y": 0.5390741017893834
+        },
+        {
+          "x": 0.7084532473871221,
+          "y": 0.537979278294961
+        },
+        {
+          "x": 0.7077233650575071,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.7062636003982772,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.7051687769038547,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.7037090122446248,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.7026141887502023,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.7007894829261648,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6985998359373199,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6945854831244375,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.69130101264117,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6883814833227102,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6821774835209828,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6796228953673304,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.677068307213678,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6741487778952181,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6730539544007956,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6719591309063732,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6708643074119507,
+          "y": 0.5374318665477497
+        },
+        {
+          "x": 0.6694045427527207,
+          "y": 0.537979278294961
+        },
+        {
+          "x": 0.6683097192582982,
+          "y": 0.5385266900421721
+        },
+        {
+          "x": 0.6668499545990683,
+          "y": 0.5390741017893834
+        },
+        {
+          "x": 0.6657551311046458,
+          "y": 0.5390741017893834
+        },
+        {
+          "x": 0.6650252487750308,
+          "y": 0.5407163370310171
+        },
+        {
+          "x": 0.6646603076102233,
+          "y": 0.5418111605254395
+        },
+        {
+          "x": 0.6642953664454159,
+          "y": 0.5440008075142845
+        },
+        {
+          "x": 0.6639304252806083,
+          "y": 0.5516645719752418
+        },
+        {
+          "x": 0.6639304252806083,
+          "y": 0.5560438659529316
+        },
+        {
+          "x": 0.6639304252806083,
+          "y": 0.5598757481834103
+        },
+        {
+          "x": 0.6642953664454159,
+          "y": 0.5648024539083115
+        },
+        {
+          "x": 0.6650252487750308,
+          "y": 0.5669921008971565
+        },
+        {
+          "x": 0.6653901899398383,
+          "y": 0.5686343361387901
+        },
+        {
+          "x": 0.6657551311046458,
+          "y": 0.5697291596332126
+        },
+        {
+          "x": 0.6657551311046458,
+          "y": 0.5713713948748463
+        },
+        {
+          "x": 0.6661200722694532,
+          "y": 0.5724662183692688
+        },
+        {
+          "x": 0.6664850134342608,
+          "y": 0.5757506888525362
+        },
+        {
+          "x": 0.6664850134342608,
+          "y": 0.5779403358413812
+        },
+        {
+          "x": 0.6668499545990683,
+          "y": 0.5817722180718597
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.5883411590383946
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.5921730412688733
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.5938152765105069
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.5970997469937743
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.5987419822354081
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.600931629224253
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.603121276213098
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.6047635114547316
+        },
+        {
+          "x": 0.6672148957638757,
+          "y": 0.6064057466963654
+        },
+        {
+          "x": 0.6675798369286833,
+          "y": 0.6107850406740553
+        },
+        {
+          "x": 0.6675798369286833,
+          "y": 0.6129746876629002
+        },
+        {
+          "x": 0.6675798369286833,
+          "y": 0.6146169229045338
+        },
+        {
+          "x": 0.6675798369286833,
+          "y": 0.6162591581461676
+        },
+        {
+          "x": 0.6683097192582982,
+          "y": 0.6168065698933788
+        },
+        {
+          "x": 0.6704993662471431,
+          "y": 0.6157117463989563
+        },
+        {
+          "x": 0.6726890132359881,
+          "y": 0.6146169229045338
+        },
+        {
+          "x": 0.674878660224833,
+          "y": 0.6135220994101114
+        },
+        {
+          "x": 0.676338424884063,
+          "y": 0.6124272759156889
+        },
+        {
+          "x": 0.677798189543293,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6788930130377154,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6803527776969454,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6825424246857903,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6836372481802128,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6854619540042503,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6865567774986727,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6887464244875177,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6898412479819401,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6916659538059776,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6927607773004001,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.694950424289245,
+          "y": 0.6113324524212664
+        },
+        {
+          "x": 0.6960452477836675,
+          "y": 0.6107850406740553
+        },
+        {
+          "x": 0.6967751301132824,
+          "y": 0.610237628926844
+        },
+        {
+          "x": 0.6978699536077049,
+          "y": 0.6096902171796328
+        },
+        {
+          "x": 0.6993297182669349,
+          "y": 0.6091428054324215
+        },
+        {
+          "x": 0.7004245417613574,
+          "y": 0.6091428054324215
+        },
+        {
+          "x": 0.7018843064205873,
+          "y": 0.6091428054324215
+        },
+        {
+          "x": 0.7037090122446248,
+          "y": 0.6085953936852103
+        },
+        {
+          "x": 0.7048038357390473,
+          "y": 0.6085953936852103
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.6085953936852103
+        },
+        {
+          "x": 0.7069934827278922,
+          "y": 0.6085953936852103
+        },
+        {
+          "x": 0.7080883062223147,
+          "y": 0.6085953936852103
+        },
+        {
+          "x": 0.7077233650575071,
+          "y": 0.6064057466963654
+        },
+        {
+          "x": 0.7073584238926997,
+          "y": 0.6042160997075204
+        },
+        {
+          "x": 0.7069934827278922,
+          "y": 0.603121276213098
+        },
+        {
+          "x": 0.7062636003982772,
+          "y": 0.6003842174770417
+        },
+        {
+          "x": 0.7062636003982772,
+          "y": 0.5981945704881968
+        },
+        {
+          "x": 0.7062636003982772,
+          "y": 0.5965523352465631
+        },
+        {
+          "x": 0.7062636003982772,
+          "y": 0.5949101000049294
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.5938152765105069
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.5910782177744508
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.5888885707856059
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.5872463355439721
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.5856041003023384
+        },
+        {
+          "x": 0.7055337180686622,
+          "y": 0.584509276807916
+        },
+        {
+          "x": 0.7055337180686622,
+          "y": 0.582319629819071
+        },
+        {
+          "x": 0.7055337180686622,
+          "y": 0.5806773945774373
+        },
+        {
+          "x": 0.7058986592334697,
+          "y": 0.5790351593358036
+        }
+      ],
+      "comment": "world grid lines should not be visible. they are for alignment reference only",
+      "instruction": "Remove visible world-grid lines or cell-boundary seams from natural ground throughout the image, including the highlighted dirt patch and any matching yard or shoreline terrain. Keep natural terrain continuous and quietly varied; retain constructed paving, interior floor tiles, and masonry seams.",
+      "turns": [
+        {
+          "role": "assistant",
+          "text": "Remove visible world-grid lines or cell-boundary seams from natural ground throughout the image, including the highlighted dirt patch and any matching yard or shoreline terrain. Keep natural terrain continuous and quietly varied; retain constructed paving, interior floor tiles, and masonry seams."
+        }
+      ],
+      "status": "ready",
+      "slider_targets": {}
+    },
+    {
+      "id": "fb51af8fbc274a6d99d346aa0e2ed19e",
+      "label": "Region 03",
+      "revision_id": "c60d2cf9acde446b610e334c5a2d6064",
+      "image_hash": "e06054ff19c8b426325637b88934d02260afe7dbaa79675fad6e0a111a4336dd",
+      "points": [
+        {
+          "x": 0.16122587297853028,
+          "y": 0.6480384477654417
+        },
+        {
+          "x": 0.15878929848221793,
+          "y": 0.6480384477654417
+        },
+        {
+          "x": 0.154728340988364,
+          "y": 0.6480384477654417
+        },
+        {
+          "x": 0.14823080899819774,
+          "y": 0.6480384477654417
+        },
+        {
+          "x": 0.1449820430031146,
+          "y": 0.6480384477654417
+        },
+        {
+          "x": 0.14254546850680225,
+          "y": 0.6492567350135979
+        },
+        {
+          "x": 0.13767231951417752,
+          "y": 0.6504750222617541
+        },
+        {
+          "x": 0.13604793651663596,
+          "y": 0.6516933095099102
+        },
+        {
+          "x": 0.13361136202032362,
+          "y": 0.6516933095099102
+        },
+        {
+          "x": 0.13117478752401124,
+          "y": 0.6516933095099102
+        },
+        {
+          "x": 0.1287382130276989,
+          "y": 0.6541298840062226
+        },
+        {
+          "x": 0.12548944703261575,
+          "y": 0.6565664585025349
+        },
+        {
+          "x": 0.11980410654122026,
+          "y": 0.6614396074951596
+        },
+        {
+          "x": 0.11736753204490791,
+          "y": 0.6650944692396282
+        },
+        {
+          "x": 0.11574314904736634,
+          "y": 0.6675310437359405
+        },
+        {
+          "x": 0.11168219155351242,
+          "y": 0.6724041927285652
+        },
+        {
+          "x": 0.11087000005474164,
+          "y": 0.6748407672248776
+        },
+        {
+          "x": 0.10924561705720007,
+          "y": 0.6760590544730338
+        },
+        {
+          "x": 0.10599685106211693,
+          "y": 0.6809322034656585
+        },
+        {
+          "x": 0.10437246806457535,
+          "y": 0.6858053524582832
+        },
+        {
+          "x": 0.10274808506703378,
+          "y": 0.6882419269545955
+        },
+        {
+          "x": 0.10112370206949221,
+          "y": 0.6906785014509079
+        },
+        {
+          "x": 0.09949931907195064,
+          "y": 0.6931150759472203
+        },
+        {
+          "x": 0.09543836157809672,
+          "y": 0.7040796611806258
+        },
+        {
+          "x": 0.09300178708178437,
+          "y": 0.7113893846695629
+        },
+        {
+          "x": 0.0913774040842428,
+          "y": 0.7174808209103438
+        },
+        {
+          "x": 0.08812863808915966,
+          "y": 0.7308819806400617
+        },
+        {
+          "x": 0.08731644659038888,
+          "y": 0.7381917041289988
+        },
+        {
+          "x": 0.08731644659038888,
+          "y": 0.7430648531216235
+        },
+        {
+          "x": 0.08731644659038888,
+          "y": 0.7479380021142482
+        },
+        {
+          "x": 0.08731644659038888,
+          "y": 0.7564660128513415
+        },
+        {
+          "x": 0.08731644659038888,
+          "y": 0.76012087459581
+        },
+        {
+          "x": 0.08731644659038888,
+          "y": 0.7637757363402785
+        },
+        {
+          "x": 0.08731644659038888,
+          "y": 0.7686488853329032
+        },
+        {
+          "x": 0.08812863808915966,
+          "y": 0.7710854598292156
+        },
+        {
+          "x": 0.08894082958793044,
+          "y": 0.7747403215736841
+        },
+        {
+          "x": 0.08975302108670123,
+          "y": 0.7905780557997144
+        },
+        {
+          "x": 0.0913774040842428,
+          "y": 0.7991060665368077
+        },
+        {
+          "x": 0.09218959558301358,
+          "y": 0.8039792155294324
+        },
+        {
+          "x": 0.09300178708178437,
+          "y": 0.8161620880109941
+        },
+        {
+          "x": 0.09381397858055515,
+          "y": 0.8198169497554627
+        },
+        {
+          "x": 0.09381397858055515,
+          "y": 0.8234718114999312
+        },
+        {
+          "x": 0.09462617007932594,
+          "y": 0.8259083859962436
+        },
+        {
+          "x": 0.09462617007932594,
+          "y": 0.8295632477407121
+        },
+        {
+          "x": 0.09462617007932594,
+          "y": 0.8332181094851806
+        },
+        {
+          "x": 0.09543836157809672,
+          "y": 0.835654683981493
+        },
+        {
+          "x": 0.09543836157809672,
+          "y": 0.8417461202222739
+        },
+        {
+          "x": 0.0970627445756383,
+          "y": 0.8490558437112109
+        },
+        {
+          "x": 0.0970627445756383,
+          "y": 0.8527107054556794
+        },
+        {
+          "x": 0.09787493607440907,
+          "y": 0.8588021416964603
+        },
+        {
+          "x": 0.09787493607440907,
+          "y": 0.863675290689085
+        },
+        {
+          "x": 0.09868712757317986,
+          "y": 0.8673301524335536
+        },
+        {
+          "x": 0.09868712757317986,
+          "y": 0.8722033014261783
+        },
+        {
+          "x": 0.09868712757317986,
+          "y": 0.877076450418803
+        },
+        {
+          "x": 0.09868712757317986,
+          "y": 0.8831678866595839
+        },
+        {
+          "x": 0.09868712757317986,
+          "y": 0.8892593229003648
+        },
+        {
+          "x": 0.09868712757317986,
+          "y": 0.8965690463893018
+        },
+        {
+          "x": 0.09949931907195064,
+          "y": 0.9026604826300827
+        },
+        {
+          "x": 0.10031151057072143,
+          "y": 0.9075336316227074
+        },
+        {
+          "x": 0.10112370206949221,
+          "y": 0.9148433551116445
+        },
+        {
+          "x": 0.10112370206949221,
+          "y": 0.9221530786005815
+        },
+        {
+          "x": 0.101935893568263,
+          "y": 0.9258079403450501
+        },
+        {
+          "x": 0.10274808506703378,
+          "y": 0.9282445148413624
+        },
+        {
+          "x": 0.10356027656580456,
+          "y": 0.9331176638339871
+        },
+        {
+          "x": 0.10356027656580456,
+          "y": 0.9367725255784557
+        },
+        {
+          "x": 0.10599685106211693,
+          "y": 0.9428639618192366
+        },
+        {
+          "x": 0.1068090425608877,
+          "y": 0.9465188235637051
+        },
+        {
+          "x": 0.1068090425608877,
+          "y": 0.9513919725563298
+        },
+        {
+          "x": 0.1076212340596585,
+          "y": 0.9538285470526421
+        },
+        {
+          "x": 0.10924561705720007,
+          "y": 0.9574834087971107
+        },
+        {
+          "x": 0.11005780855597085,
+          "y": 0.9623565577897354
+        },
+        {
+          "x": 0.11411876604982477,
+          "y": 0.9769760047676095
+        },
+        {
+          "x": 0.11493095754859556,
+          "y": 0.9842857282565466
+        },
+        {
+          "x": 0.11655534054613713,
+          "y": 0.9891588772491713
+        },
+        {
+          "x": 0.11899191504244948,
+          "y": 1
+        },
+        {
+          "x": 0.12061629803999105,
+          "y": 1
+        },
+        {
+          "x": 0.12142848953876183,
+          "y": 1
+        },
+        {
+          "x": 0.12224068103753262,
+          "y": 1
+        },
+        {
+          "x": 0.1230528725363034,
+          "y": 1
+        },
+        {
+          "x": 0.12386506403507419,
+          "y": 1
+        },
+        {
+          "x": 0.12467725553384497,
+          "y": 1
+        },
+        {
+          "x": 0.12630163853138654,
+          "y": 1
+        },
+        {
+          "x": 0.12711383003015733,
+          "y": 1
+        },
+        {
+          "x": 0.13036259602524047,
+          "y": 1
+        },
+        {
+          "x": 0.13279917052155282,
+          "y": 1
+        },
+        {
+          "x": 0.13442355351909438,
+          "y": 1
+        },
+        {
+          "x": 0.13686012801540673,
+          "y": 1
+        },
+        {
+          "x": 0.1384845110129483,
+          "y": 1
+        },
+        {
+          "x": 0.14092108550926066,
+          "y": 1
+        },
+        {
+          "x": 0.1441698515043438,
+          "y": 1
+        },
+        {
+          "x": 0.14741861749942695,
+          "y": 1
+        },
+        {
+          "x": 0.15554053248713479,
+          "y": 1
+        },
+        {
+          "x": 0.16041368147975948,
+          "y": 1
+        },
+        {
+          "x": 0.1652868304723842,
+          "y": 1
+        },
+        {
+          "x": 0.17828189445271675,
+          "y": 1
+        },
+        {
+          "x": 0.18559161794165382,
+          "y": 1
+        },
+        {
+          "x": 0.19371353292936166,
+          "y": 1
+        },
+        {
+          "x": 0.21158174590231893,
+          "y": 1
+        },
+        {
+          "x": 0.21970366089002677,
+          "y": 1
+        },
+        {
+          "x": 0.2286377673765054,
+          "y": 1
+        },
+        {
+          "x": 0.23594749086544248,
+          "y": 1
+        },
+        {
+          "x": 0.24406940585315032,
+          "y": 1
+        },
+        {
+          "x": 0.2513791293420874,
+          "y": 1
+        },
+        {
+          "x": 0.2651863848211907,
+          "y": 1
+        },
+        {
+          "x": 0.2733082998088986,
+          "y": 1
+        },
+        {
+          "x": 0.27736925730275247,
+          "y": 1
+        },
+        {
+          "x": 0.2798058317990648,
+          "y": 1
+        },
+        {
+          "x": 0.2822424062953772,
+          "y": 1
+        },
+        {
+          "x": 0.2846789807916896,
+          "y": 1
+        },
+        {
+          "x": 0.2879277467867727,
+          "y": 1
+        },
+        {
+          "x": 0.28955212978431427,
+          "y": 1
+        },
+        {
+          "x": 0.29442527877693897,
+          "y": 1
+        },
+        {
+          "x": 0.2968618532732513,
+          "y": 1
+        },
+        {
+          "x": 0.3001106192683345,
+          "y": 1
+        },
+        {
+          "x": 0.3033593852634176,
+          "y": 1
+        },
+        {
+          "x": 0.3049837682609592,
+          "y": 1
+        },
+        {
+          "x": 0.3066081512585007,
+          "y": 1
+        },
+        {
+          "x": 0.3090447257548131,
+          "y": 1
+        },
+        {
+          "x": 0.31229349174989623,
+          "y": 1
+        },
+        {
+          "x": 0.3139178747474378,
+          "y": 1
+        },
+        {
+          "x": 0.31635444924375017,
+          "y": 1
+        },
+        {
+          "x": 0.3204154067376041,
+          "y": 1
+        },
+        {
+          "x": 0.32285198123391645,
+          "y": 1
+        },
+        {
+          "x": 0.32610074722899957,
+          "y": 1
+        },
+        {
+          "x": 0.3285373217253119,
+          "y": 1
+        },
+        {
+          "x": 0.3317860877203951,
+          "y": 1
+        },
+        {
+          "x": 0.3334104707179366,
+          "y": 1
+        },
+        {
+          "x": 0.33584704521424896,
+          "y": 1
+        },
+        {
+          "x": 0.3399080027081029,
+          "y": 1
+        },
+        {
+          "x": 0.34234457720441525,
+          "y": 1
+        },
+        {
+          "x": 0.3447811517007276,
+          "y": 1
+        },
+        {
+          "x": 0.34884210919458153,
+          "y": 1
+        },
+        {
+          "x": 0.3512786836908939,
+          "y": 1
+        },
+        {
+          "x": 0.3537152581872062,
+          "y": 1
+        },
+        {
+          "x": 0.35615183268351863,
+          "y": 1
+        },
+        {
+          "x": 0.35940059867860175,
+          "y": 1
+        },
+        {
+          "x": 0.3618371731749141,
+          "y": 1
+        },
+        {
+          "x": 0.3634615561724557,
+          "y": 1
+        },
+        {
+          "x": 0.36508593916999726,
+          "y": 1
+        },
+        {
+          "x": 0.36589813066876803,
+          "y": 1
+        },
+        {
+          "x": 0.3675225136663096,
+          "y": 1
+        },
+        {
+          "x": 0.3683347051650804,
+          "y": 1
+        },
+        {
+          "x": 0.36995908816262196,
+          "y": 1
+        },
+        {
+          "x": 0.3707712796613927,
+          "y": 1
+        },
+        {
+          "x": 0.3715834711601635,
+          "y": 1
+        },
+        {
+          "x": 0.3715834711601635,
+          "y": 1
+        },
+        {
+          "x": 0.3715834711601635,
+          "y": 1
+        },
+        {
+          "x": 0.3715834711601635,
+          "y": 1
+        },
+        {
+          "x": 0.3707712796613927,
+          "y": 1
+        },
+        {
+          "x": 0.36995908816262196,
+          "y": 1
+        },
+        {
+          "x": 0.3683347051650804,
+          "y": 1
+        },
+        {
+          "x": 0.3675225136663096,
+          "y": 1
+        },
+        {
+          "x": 0.36589813066876803,
+          "y": 1
+        },
+        {
+          "x": 0.36427374767122644,
+          "y": 1
+        },
+        {
+          "x": 0.36264936467368486,
+          "y": 1
+        },
+        {
+          "x": 0.3618371731749141,
+          "y": 1
+        },
+        {
+          "x": 0.3602127901773725,
+          "y": 1
+        },
+        {
+          "x": 0.35940059867860175,
+          "y": 1
+        },
+        {
+          "x": 0.358588407179831,
+          "y": 1
+        },
+        {
+          "x": 0.35615183268351863,
+          "y": 1
+        },
+        {
+          "x": 0.3553396411847478,
+          "y": 1
+        },
+        {
+          "x": 0.35452744968597705,
+          "y": 1
+        },
+        {
+          "x": 0.3537152581872062,
+          "y": 1
+        },
+        {
+          "x": 0.35290306668843546,
+          "y": 1
+        },
+        {
+          "x": 0.35290306668843546,
+          "y": 1
+        },
+        {
+          "x": 0.35290306668843546,
+          "y": 1
+        },
+        {
+          "x": 0.35290306668843546,
+          "y": 1
+        },
+        {
+          "x": 0.35290306668843546,
+          "y": 1
+        },
+        {
+          "x": 0.35290306668843546,
+          "y": 0.9989051752344207
+        },
+        {
+          "x": 0.35290306668843546,
+          "y": 0.9903771644973275
+        },
+        {
+          "x": 0.3520908751896647,
+          "y": 0.980630866512078
+        },
+        {
+          "x": 0.3512786836908939,
+          "y": 0.9769760047676095
+        },
+        {
+          "x": 0.3512786836908939,
+          "y": 0.973321143023141
+        },
+        {
+          "x": 0.3504664921921231,
+          "y": 0.9696662812786724
+        },
+        {
+          "x": 0.34965430069335235,
+          "y": 0.9647931322860477
+        },
+        {
+          "x": 0.34802991769581076,
+          "y": 0.959919983293423
+        },
+        {
+          "x": 0.34721772619704,
+          "y": 0.9562651215489545
+        },
+        {
+          "x": 0.3455933431994984,
+          "y": 0.9477371108118613
+        },
+        {
+          "x": 0.3447811517007276,
+          "y": 0.9453005363155489
+        },
+        {
+          "x": 0.34315676870318607,
+          "y": 0.9379908128266118
+        },
+        {
+          "x": 0.34234457720441525,
+          "y": 0.9331176638339871
+        },
+        {
+          "x": 0.3407201942068737,
+          "y": 0.9294628020895186
+        },
+        {
+          "x": 0.33909581120933213,
+          "y": 0.9233713658487377
+        },
+        {
+          "x": 0.33828361971056137,
+          "y": 0.9209347913524254
+        },
+        {
+          "x": 0.3366592367130198,
+          "y": 0.918498216856113
+        },
+        {
+          "x": 0.33584704521424896,
+          "y": 0.9148433551116445
+        },
+        {
+          "x": 0.3334104707179366,
+          "y": 0.9099702061190198
+        },
+        {
+          "x": 0.33259827921916585,
+          "y": 0.9075336316227074
+        },
+        {
+          "x": 0.3317860877203951,
+          "y": 0.9050970571263951
+        },
+        {
+          "x": 0.3301617047228535,
+          "y": 0.9026604826300827
+        },
+        {
+          "x": 0.3285373217253119,
+          "y": 0.9014421953819265
+        },
+        {
+          "x": 0.32772513022654115,
+          "y": 0.8990056208856142
+        },
+        {
+          "x": 0.32610074722899957,
+          "y": 0.897787333637458
+        },
+        {
+          "x": 0.3236641727326872,
+          "y": 0.8965690463893018
+        },
+        {
+          "x": 0.32122759823637487,
+          "y": 0.8953507591411456
+        },
+        {
+          "x": 0.31797883224129175,
+          "y": 0.8953507591411456
+        },
+        {
+          "x": 0.3147300662462086,
+          "y": 0.8953507591411456
+        },
+        {
+          "x": 0.31148130025112547,
+          "y": 0.8929141846448333
+        },
+        {
+          "x": 0.3090447257548131,
+          "y": 0.8929141846448333
+        },
+        {
+          "x": 0.3066081512585007,
+          "y": 0.8929141846448333
+        },
+        {
+          "x": 0.3049837682609592,
+          "y": 0.8916958973966771
+        },
+        {
+          "x": 0.29929842776956367,
+          "y": 0.8904776101485209
+        },
+        {
+          "x": 0.29604966177448055,
+          "y": 0.8892593229003648
+        },
+        {
+          "x": 0.2928008957793974,
+          "y": 0.8880410356522086
+        },
+        {
+          "x": 0.29036432128308504,
+          "y": 0.8856044611558962
+        },
+        {
+          "x": 0.28873993828554345,
+          "y": 0.8843861739077401
+        },
+        {
+          "x": 0.2863033637892311,
+          "y": 0.8843861739077401
+        },
+        {
+          "x": 0.2846789807916896,
+          "y": 0.8819495994114277
+        },
+        {
+          "x": 0.2822424062953772,
+          "y": 0.8807313121632715
+        },
+        {
+          "x": 0.28061802329783564,
+          "y": 0.8795130249151153
+        },
+        {
+          "x": 0.27899364030029405,
+          "y": 0.8758581631706468
+        },
+        {
+          "x": 0.27736925730275247,
+          "y": 0.8734215886743345
+        },
+        {
+          "x": 0.27574487430521094,
+          "y": 0.8722033014261783
+        },
+        {
+          "x": 0.27412049130766936,
+          "y": 0.8697667269298659
+        },
+        {
+          "x": 0.27249610831012777,
+          "y": 0.8673301524335536
+        },
+        {
+          "x": 0.2708717253125862,
+          "y": 0.863675290689085
+        },
+        {
+          "x": 0.26924734231504466,
+          "y": 0.8624570034409289
+        },
+        {
+          "x": 0.26843515081627384,
+          "y": 0.8600204289446165
+        },
+        {
+          "x": 0.2676229593175031,
+          "y": 0.856365567200148
+        },
+        {
+          "x": 0.2659985763199615,
+          "y": 0.8527107054556794
+        },
+        {
+          "x": 0.2651863848211907,
+          "y": 0.8502741309593671
+        },
+        {
+          "x": 0.26437419332241996,
+          "y": 0.8466192692148986
+        },
+        {
+          "x": 0.2619376188261076,
+          "y": 0.8405278329741177
+        },
+        {
+          "x": 0.260313235828566,
+          "y": 0.8380912584778053
+        },
+        {
+          "x": 0.2595010443297952,
+          "y": 0.835654683981493
+        },
+        {
+          "x": 0.25868885283102444,
+          "y": 0.8319998222370244
+        },
+        {
+          "x": 0.2578766613322537,
+          "y": 0.8283449604925559
+        },
+        {
+          "x": 0.25706446983348286,
+          "y": 0.8259083859962436
+        },
+        {
+          "x": 0.2562522783347121,
+          "y": 0.8234718114999312
+        },
+        {
+          "x": 0.2546278953371705,
+          "y": 0.8173803752591503
+        },
+        {
+          "x": 0.253003512339629,
+          "y": 0.8112889390183694
+        },
+        {
+          "x": 0.25219132084085816,
+          "y": 0.8088523645220571
+        },
+        {
+          "x": 0.2505669378433166,
+          "y": 0.8027609282812762
+        },
+        {
+          "x": 0.2497547463445458,
+          "y": 0.7978877792886515
+        },
+        {
+          "x": 0.24894255484577502,
+          "y": 0.7954512047923391
+        },
+        {
+          "x": 0.24894255484577502,
+          "y": 0.7881414813034021
+        },
+        {
+          "x": 0.24813036334700425,
+          "y": 0.7857049068070897
+        },
+        {
+          "x": 0.24731817184823346,
+          "y": 0.7832683323107774
+        },
+        {
+          "x": 0.24650598034946267,
+          "y": 0.7783951833181526
+        },
+        {
+          "x": 0.24650598034946267,
+          "y": 0.7735220343255279
+        },
+        {
+          "x": 0.2456937888506919,
+          "y": 0.7686488853329032
+        },
+        {
+          "x": 0.2448815973519211,
+          "y": 0.7662123108365909
+        },
+        {
+          "x": 0.24406940585315032,
+          "y": 0.7637757363402785
+        },
+        {
+          "x": 0.24406940585315032,
+          "y": 0.76012087459581
+        },
+        {
+          "x": 0.24325721435437953,
+          "y": 0.7576843000994976
+        },
+        {
+          "x": 0.24244502285560876,
+          "y": 0.7552477256031853
+        },
+        {
+          "x": 0.24244502285560876,
+          "y": 0.7515928638587168
+        },
+        {
+          "x": 0.24163283135683797,
+          "y": 0.7491562893624044
+        },
+        {
+          "x": 0.24000844835929638,
+          "y": 0.7455014276179359
+        },
+        {
+          "x": 0.24000844835929638,
+          "y": 0.7418465658734673
+        },
+        {
+          "x": 0.23838406536175483,
+          "y": 0.7369734168808426
+        },
+        {
+          "x": 0.23757187386298403,
+          "y": 0.7333185551363741
+        },
+        {
+          "x": 0.23675968236421327,
+          "y": 0.7308819806400617
+        },
+        {
+          "x": 0.2343231078679009,
+          "y": 0.7223539699029685
+        },
+        {
+          "x": 0.23351091636913013,
+          "y": 0.7186991081585
+        },
+        {
+          "x": 0.23351091636913013,
+          "y": 0.7150442464140314
+        },
+        {
+          "x": 0.23107434187281775,
+          "y": 0.7089528101732506
+        },
+        {
+          "x": 0.23107434187281775,
+          "y": 0.705297948428782
+        },
+        {
+          "x": 0.230262150374047,
+          "y": 0.7028613739324697
+        },
+        {
+          "x": 0.2286377673765054,
+          "y": 0.6955516504435326
+        },
+        {
+          "x": 0.22782557587773464,
+          "y": 0.6906785014509079
+        },
+        {
+          "x": 0.22701338437896385,
+          "y": 0.6858053524582832
+        },
+        {
+          "x": 0.22538900138142226,
+          "y": 0.6821504907138147
+        },
+        {
+          "x": 0.2245768098826515,
+          "y": 0.6797139162175023
+        },
+        {
+          "x": 0.2237646183838807,
+          "y": 0.6772773417211899
+        },
+        {
+          "x": 0.22214023538633915,
+          "y": 0.6736224799767214
+        },
+        {
+          "x": 0.22051585238879756,
+          "y": 0.6711859054804091
+        },
+        {
+          "x": 0.21970366089002677,
+          "y": 0.6687493309840967
+        },
+        {
+          "x": 0.218891469391256,
+          "y": 0.6663127564877844
+        },
+        {
+          "x": 0.21564270339617286,
+          "y": 0.663876181991472
+        },
+        {
+          "x": 0.21320612889986051,
+          "y": 0.6626578947433158
+        },
+        {
+          "x": 0.21076955440354814,
+          "y": 0.6602213202470035
+        },
+        {
+          "x": 0.20670859690969423,
+          "y": 0.6565664585025349
+        },
+        {
+          "x": 0.1969622989244448,
+          "y": 0.6504750222617541
+        },
+        {
+          "x": 0.19290134143059087,
+          "y": 0.6480384477654417
+        },
+        {
+          "x": 0.18802819243796617,
+          "y": 0.6468201605172855
+        },
+        {
+          "x": 0.18396723494411224,
+          "y": 0.6443835860209732
+        },
+        {
+          "x": 0.18234285194657068,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.17990627745025833,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.17746970295394598,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.17422093695886284,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.16853559646746735,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.16366244747484263,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.15960148998098872,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.15391614948959323,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.14823080899819774,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.1449820430031146,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.13767231951417752,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.13523574501786517,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.13279917052155282,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.13036259602524047,
+          "y": 0.643165298772817
+        },
+        {
+          "x": 0.1287382130276989,
+          "y": 0.6443835860209732
+        },
+        {
+          "x": 0.12711383003015733,
+          "y": 0.6456018732691293
+        },
+        {
+          "x": 0.12467725553384497,
+          "y": 0.6504750222617541
+        },
+        {
+          "x": 0.12224068103753262,
+          "y": 0.6541298840062226
+        },
+        {
+          "x": 0.12142848953876183,
+          "y": 0.6565664585025349
+        },
+        {
+          "x": 0.11980410654122026,
+          "y": 0.6577847457506911
+        },
+        {
+          "x": 0.1181797235436787,
+          "y": 0.6602213202470035
+        },
+        {
+          "x": 0.11655534054613713,
+          "y": 0.6626578947433158
+        },
+        {
+          "x": 0.11493095754859556,
+          "y": 0.663876181991472
+        },
+        {
+          "x": 0.11411876604982477,
+          "y": 0.6663127564877844
+        },
+        {
+          "x": 0.11087000005474164,
+          "y": 0.6687493309840967
+        },
+        {
+          "x": 0.11005780855597085,
+          "y": 0.6724041927285652
+        },
+        {
+          "x": 0.10843342555842927,
+          "y": 0.6736224799767214
+        },
+        {
+          "x": 0.1068090425608877,
+          "y": 0.6760590544730338
+        },
+        {
+          "x": 0.10599685106211693,
+          "y": 0.6784956289693461
+        }
+      ],
+      "comment": "avoid rocks, paths and fences drawn with free form. they should instead follow the world grid alignment patterns",
+      "instruction": "Apply the correction image-wide to clearly matching elements, not just the highlighted area. Re-anchor the loosely arranged shoreline rock formations—especially the large lower-left cluster—and any other visibly freeform rock groupings to a clear world-grid placement pattern, while keeping individual rock silhouettes natural. Make any visibly freeform paths or fence runs follow snapped grid-aligned routes. The visible paving and dock posts already appear mostly aligned, so change them only if a specific segment is visibly off-grid. Leave unrelated features unchanged.",
+      "turns": [
+        {
+          "role": "assistant",
+          "text": "Apply the correction image-wide to clearly matching elements, not just the highlighted area. Re-anchor the loosely arranged shoreline rock formations—especially the large lower-left cluster—and any other visibly freeform rock groupings to a clear world-grid placement pattern, while keeping individual rock silhouettes natural. Make any visibly freeform paths or fence runs follow snapped grid-aligned routes. The visible paving and dock posts already appear mostly aligned, so change them only if a specific segment is visibly off-grid. Leave unrelated features unchanged."
+        }
+      ],
+      "status": "ready",
+      "slider_targets": {}
+    }
+  ]
+}

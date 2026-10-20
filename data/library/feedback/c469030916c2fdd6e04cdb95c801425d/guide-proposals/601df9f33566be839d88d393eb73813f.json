@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-10-17T20:09:18.775Z",
+  "feedback_id": "c469030916c2fdd6e04cdb95c801425d",
+  "id": "601df9f33566be839d88d393eb73813f",
+  "model": "gpt-6-luna",
+  "proposal": {
+    "confidence": "High that no specific guide change is supported.",
+    "conflicts": [],
+    "explicit_evidence": "The candidate was accepted, but the explicit feedback only refers to feedback on another candidate and gives no specific reason. Requested targets are identical to the parent's targets.",
+    "inferred_reasoning": "The clearest visual difference is that the wooden structure on the left appears less filled-in in the candidate. Acceptance alone does not show that this difference was the reason for the decision, so it should not become a guide preference.",
+    "no_change": true,
+    "proposed_text": "",
+    "scene_id": "312f417ede8e6e09c53ccd11ef0b57d9",
+    "scope": "scene",
+    "source_revision_ids": [
+      "62dd43593ded8a7f882d3701d2a861ca",
+      "e40fdc89b3da0ed02b148f2cb8720783"
+    ],
+    "summary": "No guide change is supported by this comparison.",
+    "supersedes": []
+  },
+  "response_id": "resp_0de416407ff57ea9016ad3d62d6ab087d291d63546f149c60e",
+  "status": "pending_review",
+  "usage": {
+    "input_tokens": 5848,
+    "input_tokens_details": {
+      "cache_write_tokens": 5845,
+      "cached_tokens": 0
+    },
+    "output_tokens": 612,
+    "output_tokens_details": {
+      "reasoning_tokens": 370
+    },
+    "total_tokens": 6460
+  }
+}

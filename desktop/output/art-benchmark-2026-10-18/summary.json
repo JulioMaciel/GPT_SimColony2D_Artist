@@ -1,0 +1,168 @@
+{
+  "completed_images": 12,
+  "maximum_paid_images": 12,
+  "independent_text_checks": 19,
+  "model_pair_preferences": {
+    "original": 5,
+    "consolidated": 1
+  },
+  "human_ratings_received": 12,
+  "preference_evaluation_complete": true,
+  "human_evaluation": {
+    "conditions": [
+      {
+        "condition": "original",
+        "count": 6,
+        "mean": 5.833333333333333,
+        "minimum": 4,
+        "maximum": 7
+      },
+      {
+        "condition": "consolidated",
+        "count": 6,
+        "mean": 4.833333333333333,
+        "minimum": 4,
+        "maximum": 6
+      }
+    ],
+    "pair_preferences": {
+      "consolidated": 1,
+      "original": 4,
+      "tie": 1
+    },
+    "pairs": [
+      {
+        "case_id": "wall",
+        "title": "Catacombs wall correction",
+        "repetition": 1,
+        "scores": {
+          "original": 4,
+          "consolidated": 5
+        },
+        "preferred": "consolidated"
+      },
+      {
+        "case_id": "wall",
+        "title": "Catacombs wall correction",
+        "repetition": 2,
+        "scores": {
+          "consolidated": 5,
+          "original": 6
+        },
+        "preferred": "original"
+      },
+      {
+        "case_id": "marsh",
+        "title": "Marsh crossing",
+        "repetition": 1,
+        "scores": {
+          "consolidated": 4,
+          "original": 6
+        },
+        "preferred": "original"
+      },
+      {
+        "case_id": "marsh",
+        "title": "Marsh crossing",
+        "repetition": 2,
+        "scores": {
+          "original": 6,
+          "consolidated": 6
+        },
+        "preferred": "tie"
+      },
+      {
+        "case_id": "tundra",
+        "title": "Tundra storehouse",
+        "repetition": 1,
+        "scores": {
+          "original": 7,
+          "consolidated": 4
+        },
+        "preferred": "original"
+      },
+      {
+        "case_id": "tundra",
+        "title": "Tundra storehouse",
+        "repetition": 2,
+        "scores": {
+          "consolidated": 5,
+          "original": 6
+        },
+        "preferred": "original"
+      }
+    ],
+    "notes": [
+      {
+        "id": "9f297de2cd288a",
+        "case_id": "marsh",
+        "repetition": 1,
+        "condition": "consolidated",
+        "score": 4,
+        "note": "is not aligned to the world grid"
+      }
+    ]
+  },
+  "growth_checks": {
+    "first_save_new_versions": 1,
+    "repeat_save_new_versions": 0,
+    "duplicate_source_new_versions": 0,
+    "historical_score_learning": "completed_no_change"
+  },
+  "source_manifest_unchanged_since_preparation": true,
+  "usage": {
+    "input_tokens": 205138,
+    "output_tokens": 29177
+  },
+  "image_usage": [
+    {
+      "id": "e48d5d7b6e3987",
+      "usage": {}
+    },
+    {
+      "id": "4d764211e15c8c",
+      "usage": {}
+    },
+    {
+      "id": "5999c96471847f",
+      "usage": {}
+    },
+    {
+      "id": "9b607a08240042",
+      "usage": {}
+    },
+    {
+      "id": "9f297de2cd288a",
+      "usage": {}
+    },
+    {
+      "id": "653c9efca51a01",
+      "usage": {}
+    },
+    {
+      "id": "4a11761f0cd3f8",
+      "usage": {}
+    },
+    {
+      "id": "4ffa449d40c520",
+      "usage": {}
+    },
+    {
+      "id": "d98d16acbfbc29",
+      "usage": {}
+    },
+    {
+      "id": "1e782141dc0c05",
+      "usage": {}
+    },
+    {
+      "id": "3e82601914d5bd",
+      "usage": {}
+    },
+    {
+      "id": "cbf1dd399f7d58",
+      "usage": {}
+    }
+  ],
+  "cost_usd": null
+}

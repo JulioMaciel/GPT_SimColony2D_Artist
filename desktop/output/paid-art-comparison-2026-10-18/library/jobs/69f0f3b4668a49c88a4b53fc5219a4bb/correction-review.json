@@ -1,0 +1,38 @@
+{
+  "id": "073d95184abf46419ad7545b1d0db09d",
+  "created_at": "2026-10-18T21:55:08Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+      "status": "satisfied",
+      "evidence": "Both chests in the left enclosure show a visible top and front face. Their rectangular edges are broadly aligned to the image axes and they read in a consistent shallow three-quarter perspective.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+      "status": "satisfied",
+      "evidence": "The conspicuous olive-green smear beside the lower-left tomb is no longer visible on the constructed floor tiles. Remaining green moss appears on natural terrain or rock.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "876b0343655a4854958030ab1857d61c",
+      "status": "unmet",
+      "evidence": "The highlighted left vertical wall segment still reads as a flat stack of stone faces; a clearly readable lateral face and edge treatment matching the right-side wall treatment is not visible.",
+      "repair_instruction": "Add a distinct lateral face and defined edge to the highlighted left-hand vertical stone wall segment, matching the perspective, stone construction, shading, and contour weight of the existing right-side wall treatment. Keep it within the wall footprint."
+    }
+  ],
+  "usage": {
+    "input_tokens": 10199,
+    "input_tokens_details": {
+      "cache_write_tokens": 10196,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1245,
+    "output_tokens_details": {
+      "reasoning_tokens": 933
+    },
+    "total_tokens": 11444
+  },
+  "response_id": "resp_0e590774a2f8e1e9016ad5408b015487d283619387a1d72535"
+}

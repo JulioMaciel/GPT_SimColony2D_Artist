@@ -1,0 +1,20 @@
+{
+  "response_id": "resp_0b47c8744e40da7c016ad560c6018487d2923a1ba3a0b430c1",
+  "usage": {
+    "input_tokens": 7104,
+    "input_tokens_details": {
+      "cache_write_tokens": 4407,
+      "cached_tokens": 0
+    },
+    "output_tokens": 731,
+    "output_tokens_details": {
+      "reasoning_tokens": 80
+    },
+    "total_tokens": 7835
+  },
+  "image_usage": {},
+  "revised_prompt": "Create exactly one 1536x1024 PNG environment scene titled “Marsh crossing.” Use the supplied image ONLY as a master style reference: restrained hand-inked dark medieval fantasy game illustration, crisp deliberately constructed shapes, clean dark brown/near-black outer contours, muted earthy color relationships, selective fine interior lines, modest matte cel shading, quiet surfaces with structural details, no characters from the reference and no character-sheet layout.\n\nSCENE: A small ruined stone tollhouse beside a wooden walkway crossing a dark medieval marsh. Include reeds, a contained shallow-water channel, and a few tidy supply crates. Show a clear connected walkable route from the tollhouse door onto/along the walkway and through the crossing. Natural shoreline silhouettes, square-grid orthogonal runs and tile-stepped banks. Tollhouse is roofless, single-level, furnished only sparsely if visible; visibly ruined masonry with distinct blocks, clear capstones, darker vertical faces and selective chips. Walkway is warm weathered timber with structural planks, joints and supports. A few reeds and marsh plants in distinct, individually legible foliage silhouettes. Crates with warm plank faces, bold dark framing, clear top/front faces in a shallow consistent sprite perspective, modest hardware. No arbitrary debris clutter.\n\nCAMERA / GRID: fixed orthographic mostly top-down colony-simulator gameplay view; north–south vertical, east–west horizontal; square ground tiles remain square. No isometric projection, no tilted map, no horizon, no vanishing point. Architecture and all constructed elements aligned to image axes. Use one invisible square construction grid with consistent cell size and origin. Every object including reeds, rocks, shrubs, crates, rubble, and perimeter vegetation has a whole-cell footprint and snapped ground anchor; repeated props share footprint conventions; rectangular props face cardinal directions. Paths/walkways have whole-cell widths and right-angle intersections; doors replace wall cells. Keep wall caps and faces within wall footprints. Do not draw grid lines, footprint boxes, or regularly spaced square seams on grass/mud. Natural silhouettes stay within assigned footprints.\n\nART / LIGHT: dark medieval mood but legible midtones, subdued even ambient light, matte short simple contact shadows, no glow, halos, bloom, cinematic vignette, or cast illumination. Charcoal stone, weathered warm brown timber, subdued olive/forest greens, dark muddy earth, restrained blue-green water. Quiet natural terrain variation and restrained moss, not tile patches. Keep water contained within tile-sized areas with subtly irregular shoreline, mostly smooth with only a few faint ripples and gentle blue-green depth variation. Build richness through masonry joints, timber construction, and layered foliage; avoid dense microtexture, speckling, noise, photographic rendering, or blurry/loose edges. Preserve clear walking space and readability at gameplay scale.\n\nENVIRONMENT ONLY: absolutely no people, characters, creatures, animals, interface/UI, text, labels, selection markers, visible grid, or extra scene subjects. Scene arrangement may be composed freely while preserving the locked orthographic projection and shared grid. Wide game-scene composition.",
+  "generated_at": "2026-10-19T00:13:08Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

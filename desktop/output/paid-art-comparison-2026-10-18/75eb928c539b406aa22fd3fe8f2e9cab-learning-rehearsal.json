@@ -1,0 +1,355 @@
+{
+  "scene_id": "75eb928c539b406aa22fd3fe8f2e9cab",
+  "created_at": "2026-10-18T21:59:27Z",
+  "base_guide_id": "564f5b5749a148e4b9d873386112af0f",
+  "prompt": "Visually compare EVERY supplied image in order, including alternate branches. Distill supported reusable drawing-style improvements into a replacement learned-preferences section. This is a text-only review; do not generate images.\nLOCKED ART DIRECTION\nRestrained hand-inked dark medieval fantasy game illustration. Match the master character sheet's shape design, muted earthy colors, clean dark silhouettes, selective fine interior lines and modest matte cel shading. Translate structural richness into masonry, timber joints and layered foliage. Keep surface texture quiet; noise cannot substitute for construction detail. Keep legible midtones, connected walking space and the dark medieval mood.\nLOCKED ENVIRONMENT PROFILE\nEnvironment only: no characters, creatures, UI, text, labels or selection markers. Fixed orthographic mostly top-down colony-simulator camera; north–south vertical, east–west horizontal; square ground tiles stay square. No isometric view, horizon, vanishing point or tilted map. A small front face may use one consistent sprite perspective. All architecture follows the image axes.\nUse one shared invisible square construction grid with a consistent origin and cell size. Every object has a whole-cell footprint and snapped ground anchor, including trees, shrubs, rocks, rubble and all perimeter vegetation. Repeated assets use matching footprint dimensions and anchor conventions. Rectangular props face cardinal directions. Paths have whole-cell widths and right-angle intersections; doors replace wall cells. Irregular natural silhouettes stay inside their assigned footprints. Layout regularity changes occupied-cell arrangement, never grid alignment. Do not draw grid lines or footprint boxes.\nCURRENT GLOBAL GUIDE\n# Stronghold art direction\n\n## Drawing language\n\nCreate an environment from a paused 2D dark medieval fantasy colony simulator. Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading. Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms. Use the sheet for drawing language only.\n\nDraw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading. Small props need especially readable silhouettes. Allow slight hand-inked variation inside exact construction geometry. Every component should communicate material, construction or gameplay purpose.\n\nKeep structural richness and surface texture separate. Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets. Keep surface marks sparse, low-contrast and selective. To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp. Never blur, smear or soften the asset as a substitute. Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.\n\n## Camera and construction grid\n\nUse a fixed orthographic, mostly top-down gameplay view. North–south is vertical; east–west is horizontal. Square ground cells remain square. Align architecture and rectangular props to the image axes. A small front face may establish depth using one consistent sprite perspective. Never rotate a chest or other rectangular asset diagonally to reveal its sides. No isometric projection, tilted map, horizon, vanishing point or cinematic camera.\n\nUse one invisible square grid with a fixed cell size and origin. Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it. Repeat footprint sizes and anchor conventions for matching assets. Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter. Walls follow cell rows and columns; doors replace wall cells. Paths use whole-cell widths and right-angle intersections. Keep walking space clear and connected.\n\nApply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation. Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells. Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells. Follow any supplied placement blueprint.\n\nThe construction grid is a placement rule, never a surface pattern. Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain. Distinguish soil, grass and water through continuous, quiet material variation. Visible masonry seams belong only to constructed walls and paving.\n\n## Materials and gameplay readability\n\n- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear. Show restrained left and right lateral faces on north–south wall runs. Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.\n- Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling. Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face. Keep loose rubble in compact, intentional clusters.\n- Wood: warm plank faces, dark frames, readable joints and modest hardware. Keep repeated built props consistent in proportions and perspective.\n- Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation. Keep individual plants and their occupied cells legible. Subdue background foliage; give interactive plants slightly stronger silhouettes. Use muted blossoms or fruit sparingly.\n- Terrain: subtle biome-specific material cues with open, quiet areas. Paths can be slightly lighter and more worn. Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors. Add puddles only where wet conditions warrant them.\n- Water: restrained blue-green depth variation and a few subtle ripples. Keep calm water mostly smooth, without reflections or glossy gradients.\n- Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving. When focal tables or altars are present, keep nearby torches clear of them. Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.\n\nUse single-level, roofless furnished cutaways when buildings are present. Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors. Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.\n\n## Palette and illumination\n\nUse charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre. Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation. Establish darkness through palette and architecture while keeping gameplay forms readable.\n\nUse even ambient illumination, modest matte stepped shading and small contact shadows for form. Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces. Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.\n\n## Output check\n\nEnvironment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.\n\nHISTORY\n[{\"iteration\":1,\"revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"parent_id\":\"\",\"decision\":\"candidate\",\"score\":null,\"user_note\":\"\",\"decision_history\":[],\"edit_request\":\"\",\"requested_corrections\":[],\"image_feedback\":[{\"correction\":1,\"annotation_id\":\"3f0ebbcf174244c3aa50ac82ea46518b\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 01 [3f0ebbcf174244c3aa50ac82ea46518b]\",\"original_user_comment\":\"these chests angle are quite wrong to the camera\",\"user_clarifications\":[],\"reviewed_instruction\":\"Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props.\"},{\"correction\":2,\"annotation_id\":\"fd598fdd885e4eca8d01d02a4ab69dc6\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 02 [fd598fdd885e4eca8d01d02a4ab69dc6]\",\"original_user_comment\":\"wierd moss effect\",\"user_clarifications\":[],\"reviewed_instruction\":\"Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details.\"},{\"correction\":3,\"annotation_id\":\"876b0343655a4854958030ab1857d61c\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 03 [876b0343655a4854958030ab1857d61c]\",\"original_user_comment\":\"great drawing of the wall right side. try doing the same to the left side as well\",\"user_clarifications\":[],\"reviewed_instruction\":\"On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details.\"}],\"correction_review\":null,\"targets\":{\"saturation\":30,\"structure\":72,\"texture\":12,\"regularity\":73,\"density\":40,\"brightness\":32,\"variation\":35,\"outlines\":54,\"shading\":44,\"warmth\":50,\"material_contrast\":45,\"wear\":20,\"hardware\":36,\"ornament\":25,\"foliage\":50,\"tile_pattern\":40,\"prop_variation\":35,\"shadow_softness\":23},\"target_changes\":{},\"is_final_choice\":false},{\"iteration\":2,\"revision_id\":\"0f09555a6fcc4b05bc274555ced3a8e6\",\"parent_id\":\"b58cf14374b94094b123a7b443f10493\",\"decision\":\"candidate\",\"score\":null,\"user_note\":\"\",\"decision_history\":[],\"edit_request\":\"\",\"requested_corrections\":[{\"correction\":1,\"annotation_id\":\"3f0ebbcf174244c3aa50ac82ea46518b\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 1 [3f0ebbcf174244c3aa50ac82ea46518b]\",\"original_user_comment\":\"these chests angle are quite wrong to the camera\",\"user_clarifications\":[],\"reviewed_instruction\":\"Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props.\"},{\"correction\":2,\"annotation_id\":\"fd598fdd885e4eca8d01d02a4ab69dc6\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 2 [fd598fdd885e4eca8d01d02a4ab69dc6]\",\"original_user_comment\":\"wierd moss effect\",\"user_clarifications\":[],\"reviewed_instruction\":\"Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details.\"},{\"correction\":3,\"annotation_id\":\"876b0343655a4854958030ab1857d61c\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 3 [876b0343655a4854958030ab1857d61c]\",\"original_user_comment\":\"great drawing of the wall right side. try doing the same to the left side as well\",\"user_clarifications\":[],\"reviewed_instruction\":\"On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details.\"}],\"image_feedback\":[],\"correction_review\":null,\"targets\":{\"saturation\":30,\"structure\":72,\"texture\":12,\"regularity\":73,\"density\":40,\"brightness\":32,\"variation\":35,\"outlines\":54,\"shading\":44,\"warmth\":50,\"material_contrast\":45,\"wear\":20,\"hardware\":36,\"ornament\":25,\"foliage\":50,\"tile_pattern\":40,\"prop_variation\":35,\"shadow_softness\":23},\"target_changes\":{},\"is_final_choice\":false},{\"iteration\":3,\"revision_id\":\"76b1277a3eee49a3b40762938940f2c6\",\"parent_id\":\"b58cf14374b94094b123a7b443f10493\",\"decision\":\"candidate\",\"score\":null,\"user_note\":\"\",\"decision_history\":[],\"edit_request\":\"\",\"requested_corrections\":[{\"correction\":1,\"annotation_id\":\"3f0ebbcf174244c3aa50ac82ea46518b\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 01 [3f0ebbcf174244c3aa50ac82ea46518b]\",\"original_user_comment\":\"these chests angle are quite wrong to the camera\",\"user_clarifications\":[],\"reviewed_instruction\":\"Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props.\"},{\"correction\":2,\"annotation_id\":\"fd598fdd885e4eca8d01d02a4ab69dc6\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 02 [fd598fdd885e4eca8d01d02a4ab69dc6]\",\"original_user_comment\":\"wierd moss effect\",\"user_clarifications\":[],\"reviewed_instruction\":\"Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details.\"},{\"correction\":3,\"annotation_id\":\"876b0343655a4854958030ab1857d61c\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 03 [876b0343655a4854958030ab1857d61c]\",\"original_user_comment\":\"great drawing of the wall right side. try doing the same to the left side as well\",\"user_clarifications\":[],\"reviewed_instruction\":\"On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details.\"}],\"image_feedback\":[],\"correction_review\":{\"id\":\"073d95184abf46419ad7545b1d0db09d\",\"created_at\":\"2026-10-18T21:55:08Z\",\"status\":\"needs_changes\",\"corrections\":[{\"annotation_id\":\"3f0ebbcf174244c3aa50ac82ea46518b\",\"status\":\"satisfied\",\"evidence\":\"Both chests in the left enclosure show a visible top and front face. Their rectangular edges are broadly aligned to the image axes and they read in a consistent shallow three-quarter perspective.\",\"repair_instruction\":\"\"},{\"annotation_id\":\"fd598fdd885e4eca8d01d02a4ab69dc6\",\"status\":\"satisfied\",\"evidence\":\"The conspicuous olive-green smear beside the lower-left tomb is no longer visible on the constructed floor tiles. Remaining green moss appears on natural terrain or rock.\",\"repair_instruction\":\"\"},{\"annotation_id\":\"876b0343655a4854958030ab1857d61c\",\"status\":\"unmet\",\"evidence\":\"The highlighted left vertical wall segment still reads as a flat stack of stone faces; a clearly readable lateral face and edge treatment matching the right-side wall treatment is not visible.\",\"repair_instruction\":\"Add a distinct lateral face and defined edge to the highlighted left-hand vertical stone wall segment, matching the perspective, stone construction, shading, and contour weight of the existing right-side wall treatment. Keep it within the wall footprint.\"}],\"usage\":{\"input_tokens\":10199,\"input_tokens_details\":{\"cache_write_tokens\":10196,\"cached_tokens\":0},\"output_tokens\":1245,\"output_tokens_details\":{\"reasoning_tokens\":933},\"total_tokens\":11444},\"response_id\":\"resp_0e590774a2f8e1e9016ad5408b015487d283619387a1d72535\"},\"targets\":{\"saturation\":30,\"structure\":72,\"texture\":12,\"regularity\":73,\"density\":40,\"brightness\":32,\"variation\":35,\"outlines\":54,\"shading\":44,\"warmth\":50,\"material_contrast\":45,\"wear\":20,\"hardware\":36,\"ornament\":25,\"foliage\":50,\"tile_pattern\":40,\"prop_variation\":35,\"shadow_softness\":23},\"target_changes\":{},\"is_final_choice\":false},{\"iteration\":4,\"revision_id\":\"c1d7c56be9b74e8bb1dc8234210d660a\",\"parent_id\":\"b58cf14374b94094b123a7b443f10493\",\"decision\":\"candidate\",\"score\":null,\"user_note\":\"\",\"decision_history\":[],\"edit_request\":\"\",\"requested_corrections\":[{\"correction\":1,\"annotation_id\":\"3f0ebbcf174244c3aa50ac82ea46518b\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 01 [3f0ebbcf174244c3aa50ac82ea46518b]\",\"original_user_comment\":\"these chests angle are quite wrong to the camera\",\"user_clarifications\":[],\"reviewed_instruction\":\"Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props.\"},{\"correction\":2,\"annotation_id\":\"fd598fdd885e4eca8d01d02a4ab69dc6\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 02 [fd598fdd885e4eca8d01d02a4ab69dc6]\",\"original_user_comment\":\"wierd moss effect\",\"user_clarifications\":[],\"reviewed_instruction\":\"Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details.\"},{\"correction\":3,\"annotation_id\":\"876b0343655a4854958030ab1857d61c\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 03 [876b0343655a4854958030ab1857d61c]\",\"original_user_comment\":\"great drawing of the wall right side. try doing the same to the left side as well\",\"user_clarifications\":[],\"reviewed_instruction\":\"On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details.\"}],\"image_feedback\":[],\"correction_review\":{\"id\":\"a118e410a92a4f19b24766c114f2fc4f\",\"created_at\":\"2026-10-18T21:56:28Z\",\"status\":\"needs_changes\",\"corrections\":[{\"annotation_id\":\"3f0ebbcf174244c3aa50ac82ea46518b\",\"status\":\"satisfied\",\"evidence\":\"Both chests in the left enclosure show clear top and front faces, with their rectangular edges aligned to the image axes in a shallow three-quarter view.\",\"repair_instruction\":\"\"},{\"annotation_id\":\"fd598fdd885e4eca8d01d02a4ab69dc6\",\"status\":\"unmet\",\"evidence\":\"Olive-green moss smears are still visible on constructed floor tiles beside the lower-left tomb, and similar green patches remain near the lower-right tomb enclosure.\",\"repair_instruction\":\"Remove the conspicuous moss smear beside the lower-left tomb and clean up matching moss smears on constructed dungeon floor tiles elsewhere, while preserving moss on natural rock or terrain.\"},{\"annotation_id\":\"876b0343655a4854958030ab1857d61c\",\"status\":\"unmet\",\"evidence\":\"The highlighted left-hand vertical wall segment still reads mostly as a flat front surface; no clearly readable lateral face and matching edge treatment is visible.\",\"repair_instruction\":\"Add a clearly defined lateral face and edge treatment to the highlighted left-hand wall segment, matching the existing right-side wall treatment in perspective, stone construction, shading, and contour weight.\"}],\"usage\":{\"input_tokens\":10199,\"input_tokens_details\":{\"cache_write_tokens\":10196,\"cached_tokens\":0},\"output_tokens\":1228,\"output_tokens_details\":{\"reasoning_tokens\":903},\"total_tokens\":11427},\"response_id\":\"resp_058a4908bc9fdc52016ad540dbbd2887d28095de2b0273d7ad\"},\"targets\":{\"saturation\":30,\"structure\":72,\"texture\":12,\"regularity\":73,\"density\":40,\"brightness\":32,\"variation\":35,\"outlines\":54,\"shading\":44,\"warmth\":50,\"material_contrast\":45,\"wear\":20,\"hardware\":36,\"ornament\":25,\"foliage\":50,\"tile_pattern\":40,\"prop_variation\":35,\"shadow_softness\":23},\"target_changes\":{},\"is_final_choice\":false}]\nFinal score: 0/10. The final explicitly kept choice and its score have the strongest weight.\nCompare each child with its actual parent_id, not the adjacent image in the list. Unrated candidates and unchosen branches are not negative preferences. Keep means chosen, not approval of every trait. Scores 1–3 indicate dissatisfaction, 4–6 partial satisfaction, 7–9 useful but imperfect direction, 10 strong satisfaction. The final choice is the strongest comparison anchor, never a reason to ignore its low score or explicit complaints. A score alone cannot identify which of several simultaneous changes caused improvement.\nUse original comments, user clarifications, requests, decision_history, image_feedback, and correction_review observations to separate intended edits from visible results. image_feedback contains comments made on that result, including complaints not yet addressed by another generation. Do not mistake these for completed edits. An unmet or uncertain correction is not a successful example to reinforce. Requests and slider targets describe intent, not proof of execution. Explicit user statements outrank score-based inference. Preserve compatible confirmed reference and highlight preferences; do not duplicate, weaken or contradict them. Cite concrete visual observations and supplied revision IDs for every newly added or changed preference. Retain compatible previous score-inferred preferences even when not re-proven in this scene.\nExtract line quality, shape language, material rendering, palette relationships, shading, texture and detail hierarchy only. Exclude scene content, biome, layout, subjects and one-off requests. Never turn removal of one object into a universal ban. Keep qualifiers and crisp edges when reducing texture. Do not change other guide sections or weaken locked rules. Consolidate repetition; return at most 12 bullets and 2400 characters in the complete replacement inferred section. If evidence is ambiguous or no reusable improvement is supported, return no_change=true.\nReturn JSON: no_change (boolean), summary (short string), learned_preferences (complete concise Markdown bullets with no heading), evidence (array of {preference: exact bullet text, revision_ids: supplied image IDs supporting it, observation: specific visible comparison and supporting user feedback}). evidence must support every new or changed bullet; unchanged prior inferred bullets need no new evidence. For no_change, use empty learned_preferences and evidence.\nEXPERIMENT CONTEXT: Newly generated candidates are unrated. The user authorized evaluation, not an invented Keep decision or numeric score. Do not treat this experiment's A/B labels or an automated check as user preference. Existing explicit feedback and actual historical ratings are the only user preference evidence. If the guide already covers them, return no_change=true.",
+  "history": [
+    {
+      "iteration": 1,
+      "revision_id": "b58cf14374b94094b123a7b443f10493",
+      "parent_id": "",
+      "decision": "candidate",
+      "score": null,
+      "user_note": "",
+      "decision_history": [],
+      "edit_request": "",
+      "requested_corrections": [],
+      "image_feedback": [
+        {
+          "correction": 1,
+          "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 01 [3f0ebbcf174244c3aa50ac82ea46518b]",
+          "original_user_comment": "these chests angle are quite wrong to the camera",
+          "user_clarifications": [],
+          "reviewed_instruction": "Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props."
+        },
+        {
+          "correction": 2,
+          "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 02 [fd598fdd885e4eca8d01d02a4ab69dc6]",
+          "original_user_comment": "wierd moss effect",
+          "user_clarifications": [],
+          "reviewed_instruction": "Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details."
+        },
+        {
+          "correction": 3,
+          "annotation_id": "876b0343655a4854958030ab1857d61c",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 03 [876b0343655a4854958030ab1857d61c]",
+          "original_user_comment": "great drawing of the wall right side. try doing the same to the left side as well",
+          "user_clarifications": [],
+          "reviewed_instruction": "On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details."
+        }
+      ],
+      "correction_review": null,
+      "targets": {
+        "saturation": 30,
+        "structure": 72,
+        "texture": 12,
+        "regularity": 73,
+        "density": 40,
+        "brightness": 32,
+        "variation": 35,
+        "outlines": 54,
+        "shading": 44,
+        "warmth": 50,
+        "material_contrast": 45,
+        "wear": 20,
+        "hardware": 36,
+        "ornament": 25,
+        "foliage": 50,
+        "tile_pattern": 40,
+        "prop_variation": 35,
+        "shadow_softness": 23
+      },
+      "target_changes": {},
+      "is_final_choice": false
+    },
+    {
+      "iteration": 2,
+      "revision_id": "0f09555a6fcc4b05bc274555ced3a8e6",
+      "parent_id": "b58cf14374b94094b123a7b443f10493",
+      "decision": "candidate",
+      "score": null,
+      "user_note": "",
+      "decision_history": [],
+      "edit_request": "",
+      "requested_corrections": [
+        {
+          "correction": 1,
+          "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 1 [3f0ebbcf174244c3aa50ac82ea46518b]",
+          "original_user_comment": "these chests angle are quite wrong to the camera",
+          "user_clarifications": [],
+          "reviewed_instruction": "Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props."
+        },
+        {
+          "correction": 2,
+          "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 2 [fd598fdd885e4eca8d01d02a4ab69dc6]",
+          "original_user_comment": "wierd moss effect",
+          "user_clarifications": [],
+          "reviewed_instruction": "Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details."
+        },
+        {
+          "correction": 3,
+          "annotation_id": "876b0343655a4854958030ab1857d61c",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 3 [876b0343655a4854958030ab1857d61c]",
+          "original_user_comment": "great drawing of the wall right side. try doing the same to the left side as well",
+          "user_clarifications": [],
+          "reviewed_instruction": "On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details."
+        }
+      ],
+      "image_feedback": [],
+      "correction_review": null,
+      "targets": {
+        "saturation": 30,
+        "structure": 72,
+        "texture": 12,
+        "regularity": 73,
+        "density": 40,
+        "brightness": 32,
+        "variation": 35,
+        "outlines": 54,
+        "shading": 44,
+        "warmth": 50,
+        "material_contrast": 45,
+        "wear": 20,
+        "hardware": 36,
+        "ornament": 25,
+        "foliage": 50,
+        "tile_pattern": 40,
+        "prop_variation": 35,
+        "shadow_softness": 23
+      },
+      "target_changes": {},
+      "is_final_choice": false
+    },
+    {
+      "iteration": 3,
+      "revision_id": "76b1277a3eee49a3b40762938940f2c6",
+      "parent_id": "b58cf14374b94094b123a7b443f10493",
+      "decision": "candidate",
+      "score": null,
+      "user_note": "",
+      "decision_history": [],
+      "edit_request": "",
+      "requested_corrections": [
+        {
+          "correction": 1,
+          "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 01 [3f0ebbcf174244c3aa50ac82ea46518b]",
+          "original_user_comment": "these chests angle are quite wrong to the camera",
+          "user_clarifications": [],
+          "reviewed_instruction": "Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props."
+        },
+        {
+          "correction": 2,
+          "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 02 [fd598fdd885e4eca8d01d02a4ab69dc6]",
+          "original_user_comment": "wierd moss effect",
+          "user_clarifications": [],
+          "reviewed_instruction": "Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details."
+        },
+        {
+          "correction": 3,
+          "annotation_id": "876b0343655a4854958030ab1857d61c",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 03 [876b0343655a4854958030ab1857d61c]",
+          "original_user_comment": "great drawing of the wall right side. try doing the same to the left side as well",
+          "user_clarifications": [],
+          "reviewed_instruction": "On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details."
+        }
+      ],
+      "image_feedback": [],
+      "correction_review": {
+        "id": "073d95184abf46419ad7545b1d0db09d",
+        "created_at": "2026-10-18T21:55:08Z",
+        "status": "needs_changes",
+        "corrections": [
+          {
+            "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+            "status": "satisfied",
+            "evidence": "Both chests in the left enclosure show a visible top and front face. Their rectangular edges are broadly aligned to the image axes and they read in a consistent shallow three-quarter perspective.",
+            "repair_instruction": ""
+          },
+          {
+            "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+            "status": "satisfied",
+            "evidence": "The conspicuous olive-green smear beside the lower-left tomb is no longer visible on the constructed floor tiles. Remaining green moss appears on natural terrain or rock.",
+            "repair_instruction": ""
+          },
+          {
+            "annotation_id": "876b0343655a4854958030ab1857d61c",
+            "status": "unmet",
+            "evidence": "The highlighted left vertical wall segment still reads as a flat stack of stone faces; a clearly readable lateral face and edge treatment matching the right-side wall treatment is not visible.",
+            "repair_instruction": "Add a distinct lateral face and defined edge to the highlighted left-hand vertical stone wall segment, matching the perspective, stone construction, shading, and contour weight of the existing right-side wall treatment. Keep it within the wall footprint."
+          }
+        ],
+        "usage": {
+          "input_tokens": 10199,
+          "input_tokens_details": {
+            "cache_write_tokens": 10196,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1245,
+          "output_tokens_details": {
+            "reasoning_tokens": 933
+          },
+          "total_tokens": 11444
+        },
+        "response_id": "resp_0e590774a2f8e1e9016ad5408b015487d283619387a1d72535"
+      },
+      "targets": {
+        "saturation": 30,
+        "structure": 72,
+        "texture": 12,
+        "regularity": 73,
+        "density": 40,
+        "brightness": 32,
+        "variation": 35,
+        "outlines": 54,
+        "shading": 44,
+        "warmth": 50,
+        "material_contrast": 45,
+        "wear": 20,
+        "hardware": 36,
+        "ornament": 25,
+        "foliage": 50,
+        "tile_pattern": 40,
+        "prop_variation": 35,
+        "shadow_softness": 23
+      },
+      "target_changes": {},
+      "is_final_choice": false
+    },
+    {
+      "iteration": 4,
+      "revision_id": "c1d7c56be9b74e8bb1dc8234210d660a",
+      "parent_id": "b58cf14374b94094b123a7b443f10493",
+      "decision": "candidate",
+      "score": null,
+      "user_note": "",
+      "decision_history": [],
+      "edit_request": "",
+      "requested_corrections": [
+        {
+          "correction": 1,
+          "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 01 [3f0ebbcf174244c3aa50ac82ea46518b]",
+          "original_user_comment": "these chests angle are quite wrong to the camera",
+          "user_clarifications": [],
+          "reviewed_instruction": "Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props."
+        },
+        {
+          "correction": 2,
+          "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 02 [fd598fdd885e4eca8d01d02a4ab69dc6]",
+          "original_user_comment": "wierd moss effect",
+          "user_clarifications": [],
+          "reviewed_instruction": "Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details."
+        },
+        {
+          "correction": 3,
+          "annotation_id": "876b0343655a4854958030ab1857d61c",
+          "source_revision_id": "b58cf14374b94094b123a7b443f10493",
+          "locator": "Region 03 [876b0343655a4854958030ab1857d61c]",
+          "original_user_comment": "great drawing of the wall right side. try doing the same to the left side as well",
+          "user_clarifications": [],
+          "reviewed_instruction": "On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details."
+        }
+      ],
+      "image_feedback": [],
+      "correction_review": {
+        "id": "a118e410a92a4f19b24766c114f2fc4f",
+        "created_at": "2026-10-18T21:56:28Z",
+        "status": "needs_changes",
+        "corrections": [
+          {
+            "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+            "status": "satisfied",
+            "evidence": "Both chests in the left enclosure show clear top and front faces, with their rectangular edges aligned to the image axes in a shallow three-quarter view.",
+            "repair_instruction": ""
+          },
+          {
+            "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+            "status": "unmet",
+            "evidence": "Olive-green moss smears are still visible on constructed floor tiles beside the lower-left tomb, and similar green patches remain near the lower-right tomb enclosure.",
+            "repair_instruction": "Remove the conspicuous moss smear beside the lower-left tomb and clean up matching moss smears on constructed dungeon floor tiles elsewhere, while preserving moss on natural rock or terrain."
+          },
+          {
+            "annotation_id": "876b0343655a4854958030ab1857d61c",
+            "status": "unmet",
+            "evidence": "The highlighted left-hand vertical wall segment still reads mostly as a flat front surface; no clearly readable lateral face and matching edge treatment is visible.",
+            "repair_instruction": "Add a clearly defined lateral face and edge treatment to the highlighted left-hand wall segment, matching the existing right-side wall treatment in perspective, stone construction, shading, and contour weight."
+          }
+        ],
+        "usage": {
+          "input_tokens": 10199,
+          "input_tokens_details": {
+            "cache_write_tokens": 10196,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1228,
+          "output_tokens_details": {
+            "reasoning_tokens": 903
+          },
+          "total_tokens": 11427
+        },
+        "response_id": "resp_058a4908bc9fdc52016ad540dbbd2887d28095de2b0273d7ad"
+      },
+      "targets": {
+        "saturation": 30,
+        "structure": 72,
+        "texture": 12,
+        "regularity": 73,
+        "density": 40,
+        "brightness": 32,
+        "variation": 35,
+        "outlines": 54,
+        "shading": 44,
+        "warmth": 50,
+        "material_contrast": 45,
+        "wear": 20,
+        "hardware": 36,
+        "ornament": 25,
+        "foliage": 50,
+        "tile_pattern": 40,
+        "prop_variation": 35,
+        "shadow_softness": 23
+      },
+      "target_changes": {},
+      "is_final_choice": false
+    }
+  ],
+  "response_text": "{\"no_change\":true,\"summary\":\"The supported feedback is already covered by the current guide: keep rectangular props aligned to the orthographic camera, avoid smeared moss on constructed floors, and give wall runs readable lateral faces. The later images show some requested fixes remained unmet, so they do not support additional preferences.\",\"learned_preferences\":[],\"evidence\":[]}",
+  "validation": {
+    "no_change": true,
+    "summary": "The supported feedback is already covered by the current guide: keep rectangular props aligned to the orthographic camera, avoid smeared moss on constructed floors, and give wall runs readable lateral faces. The later images show some requested fixes remained unmet, so they do not support additional preferences.",
+    "learned_preferences": "",
+    "evidence": []
+  },
+  "usage": {
+    "input_tokens": 13537,
+    "input_tokens_details": {
+      "cache_write_tokens": 13534,
+      "cached_tokens": 0
+    },
+    "output_tokens": 299,
+    "output_tokens_details": {
+      "reasoning_tokens": 218
+    },
+    "total_tokens": 13836
+  },
+  "response_id": "resp_0e4d8853d2872910016ad541840ec487d290348c83512d2d1f",
+  "applied": false
+}

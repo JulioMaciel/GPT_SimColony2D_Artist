@@ -1,0 +1,1 @@
+Creature-only min/max hover examples. Generated with the built-in image_gen tool from the bundled master character sheet. Each 2:1 PNG has a minimum example in its left square and a maximum example in its right square. Front views keep the comparison readable; actual creature output retains north/east/south sheets. Full final prompt set: prompts.json.

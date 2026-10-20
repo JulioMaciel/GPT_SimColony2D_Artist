@@ -1,0 +1,146 @@
+{
+  "created_at": "2026-10-19T16:00:07Z",
+  "source_manifest_sha256": "2cc4abaa4f28d99aec857179accac4b27251b36a4b5dea45ac507b10e4fb8375",
+  "source_manifest_unchanged": true,
+  "parent_id": "f95143a40fcf4120853c14210ff46a37",
+  "job_id": "2e466b76a66347639901941a26232ae9",
+  "revision_id": "5657f08df83d405480b1555b950fd454",
+  "image": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\desktop\\output\\feudal-wall-target-2026-10-19\\feudal-wall-target.png",
+  "paid_images": 1,
+  "strategy": "redraw",
+  "review": {
+    "id": "878ab157b4df487794ec6c234e8423ac",
+    "created_at": "2026-10-19T15:59:31Z",
+    "status": "failed",
+    "corrections": [
+      {
+        "annotation_id": "1e446f13d34d4d3cbcb601d517598bd0",
+        "status": "uncertain",
+        "evidence": "overview: The correction check omitted a highlighted request.\ndetail: The correction check omitted a highlighted request.",
+        "visible_change": "uncertain",
+        "repair_instruction": ""
+      },
+      {
+        "annotation_id": "f05434427f0d448bba8cb1a5f1cd1480",
+        "status": "uncertain",
+        "evidence": "overview: The correction check omitted a highlighted request.\ndetail: The correction check omitted a highlighted request.",
+        "visible_change": "uncertain",
+        "repair_instruction": ""
+      },
+      {
+        "annotation_id": "c4515859cd13492d884daa71702c6e49",
+        "status": "uncertain",
+        "evidence": "overview: The correction check omitted a highlighted request.\ndetail: The correction check omitted a highlighted request.",
+        "visible_change": "uncertain",
+        "repair_instruction": ""
+      }
+    ],
+    "assessments": [
+      {
+        "pass": "overview",
+        "prompt": "\nINDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), and visible_change (changed, unchanged, or uncertain). visible_change compares the requested feature's geometry/material in the clean parent and result: changed requires a visible relevant alteration, unchanged means the feature remains substantially the same, and uncertain means the comparison cannot establish it. Unrelated texture or color variation is not evidence of the requested structural change. Completion status and visible change are separate: a changed feature can still be unmet, and an already correct feature can be satisfied and unchanged.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nThe wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Check the LEFT face and RIGHT face independently across the requested scope. A single visible face cannot satisfy both. The narrow top cap must remain a separate third plane. If either face is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\n[{\"annotation_id\":\"1e446f13d34d4d3cbcb601d517598bd0\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]},{\"annotation_id\":\"c4515859cd13492d884daa71702c6e49\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]}]\nUSER EDIT NOTE\nVisible faces on BOTH sides: show a distinct LEFT masonry face AND a distinct RIGHT masonry face flanking a narrow central top cap on every north–south wall, like the supplied construction target. Keep the doors visible. Both sides must be structural wall surfaces, not bevels, outlines or ground shadows.\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"1e446f13d34d4d3cbcb601d517598bd0\",\"source_revision_id\":\"9c22a2df3a6349ad808dec0058f5883d\",\"locator\":\"Region 01 [1e446f13d34d4d3cbcb601d517598bd0]\",\"original_user_comment\":\"make the vertical oriented walls to show their lateral sides\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, add clearly readable, restrained lateral side faces to all north–south-oriented stone wall runs, matching the highlighted wall as the example. Keep the side faces crisp and consistent with the existing stone blocks and shading; leave unrelated features unchanged.\",\"locator_bounds\":{\"x\":0.29317722640273725,\"y\":0.5579140377072264,\"width\":0.0217771297138315,\"height\":0.2000773792458267,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":2,\"annotation_id\":\"f05434427f0d448bba8cb1a5f1cd1480\",\"source_revision_id\":\"9c22a2df3a6349ad808dec0058f5883d\",\"locator\":\"Region 02 [f05434427f0d448bba8cb1a5f1cd1480]\",\"original_user_comment\":\"doors should be visible\",\"user_clarifications\":[],\"reviewed_instruction\":\"Make the entrance door at the highlighted upper-right building clearly visible, and apply the same correction to every building entrance in the image where the door is missing or hard to distinguish. Preserve unrelated scene details.\",\"locator_bounds\":{\"x\":0.508699609079199,\"y\":0.2841279393135449,\"width\":0.04954297009896658,\"height\":0.05961489259161368,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":3,\"annotation_id\":\"c4515859cd13492d884daa71702c6e49\",\"source_revision_id\":\"0d2ca1d17eb640c2b787c7870949198c\",\"locator\":\"Region 01 [c4515859cd13492d884daa71702c6e49]\",\"original_user_comment\":\"once again, the vertical oriented walls should be drawn like in rimworld, where its sides which illustrates their top to bottom sides visible\",\"user_clarifications\":[],\"reviewed_instruction\":\"Image-wide matching edit: update every north–south (vertical-oriented) stone wall run, including the highlighted wall and matching vertical runs elsewhere in the scene, so visible lateral side faces clearly show the walls’ top-to-bottom extent in a RimWorld-like manner. Leave unrelated scene elements unchanged.\",\"locator_bounds\":{\"x\":0.11349089016793619,\"y\":0.554171301195865,\"width\":0.022854584843541706,\"height\":0.2642212979472871,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}",
+        "status": "failed",
+        "corrections": [],
+        "usage": {
+          "input_tokens": 11561,
+          "input_tokens_details": {
+            "cache_write_tokens": 11558,
+            "cached_tokens": 0
+          },
+          "output_tokens": 913,
+          "output_tokens_details": {
+            "reasoning_tokens": 270
+          },
+          "total_tokens": 12474
+        },
+        "response_id": "resp_013db7ad5ae27e94016ad63eb6f16087d2a55d04a96078a86c",
+        "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"1e446f13d34d4d3cbcb601d517598bd0\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The north–south wall runs still show rows of full-width block tops, including the long vertical wall beside the lower-left room. The result is substantially unchanged from the parent; no distinct masonry side planes flanking a narrow cap are visible.\",\n      \"repair_instruction\": \"Rebuild every affected north–south wall run with distinct left and right masonry side faces, each showing surface area and courses, flanking a separate narrow central top cap. Preserve the grid, orientation, and visible doors.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No structural left masonry face with visible surface area and courses is present on the north–south wall runs; block tops remain full-width.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct structural right masonry face with visible surface area and courses is present; dark edges and block shading do not form a side plane.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"There is no narrow central cap separated from two side faces; the wall tops remain broad, full-width rows of blocks.\"\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"c4515859cd13492d884daa71702c6e49\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across the image, matching north–south stone walls—including the highlighted lower-left wall and vertical room edges—retain full-width block tops. Comparing parent and result shows no relevant structural wall change.\",\n      \"repair_instruction\": \"Apply the three-plane construction to every north–south stone wall run across the image: a visible left masonry side face, a visible right masonry side face, and a separate narrow central top cap. Keep the grid orientation and doors visible.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The left structural masonry side face is absent across the matching north–south runs; only full-width block tops and their edges are visible.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The right structural masonry side face is also absent; no coursed lateral surface appears opposite a left face.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The north–south walls have broad full-width block tops rather than a narrow central cap distinct from two lateral faces.\"\n        }\n      ]\n    }\n  ]\n}",
+        "error": "The correction check omitted a highlighted request."
+      },
+      {
+        "pass": "detail",
+        "prompt": "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), and visible_change (changed, unchanged, or uncertain). visible_change compares the requested feature's geometry/material in the clean parent and result: changed requires a visible relevant alteration, unchanged means the feature remains substantially the same, and uncertain means the comparison cannot establish it. Unrelated texture or color variation is not evidence of the requested structural change. Completion status and visible change are separate: a changed feature can still be unmet, and an already correct feature can be satisfied and unchanged.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nThe wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Check the LEFT face and RIGHT face independently across the requested scope. A single visible face cannot satisfy both. The narrow top cap must remain a separate third plane. If either face is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\n[{\"annotation_id\":\"1e446f13d34d4d3cbcb601d517598bd0\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]},{\"annotation_id\":\"c4515859cd13492d884daa71702c6e49\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]}]\nUSER EDIT NOTE\nVisible faces on BOTH sides: show a distinct LEFT masonry face AND a distinct RIGHT masonry face flanking a narrow central top cap on every north–south wall, like the supplied construction target. Keep the doors visible. Both sides must be structural wall surfaces, not bevels, outlines or ground shadows.\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"1e446f13d34d4d3cbcb601d517598bd0\",\"source_revision_id\":\"9c22a2df3a6349ad808dec0058f5883d\",\"locator\":\"Region 01 [1e446f13d34d4d3cbcb601d517598bd0]\",\"original_user_comment\":\"make the vertical oriented walls to show their lateral sides\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, add clearly readable, restrained lateral side faces to all north–south-oriented stone wall runs, matching the highlighted wall as the example. Keep the side faces crisp and consistent with the existing stone blocks and shading; leave unrelated features unchanged.\",\"locator_bounds\":{\"x\":0.29317722640273725,\"y\":0.5579140377072264,\"width\":0.0217771297138315,\"height\":0.2000773792458267,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":2,\"annotation_id\":\"f05434427f0d448bba8cb1a5f1cd1480\",\"source_revision_id\":\"9c22a2df3a6349ad808dec0058f5883d\",\"locator\":\"Region 02 [f05434427f0d448bba8cb1a5f1cd1480]\",\"original_user_comment\":\"doors should be visible\",\"user_clarifications\":[],\"reviewed_instruction\":\"Make the entrance door at the highlighted upper-right building clearly visible, and apply the same correction to every building entrance in the image where the door is missing or hard to distinguish. Preserve unrelated scene details.\",\"locator_bounds\":{\"x\":0.508699609079199,\"y\":0.2841279393135449,\"width\":0.04954297009896658,\"height\":0.05961489259161368,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":3,\"annotation_id\":\"c4515859cd13492d884daa71702c6e49\",\"source_revision_id\":\"0d2ca1d17eb640c2b787c7870949198c\",\"locator\":\"Region 01 [c4515859cd13492d884daa71702c6e49]\",\"original_user_comment\":\"once again, the vertical oriented walls should be drawn like in rimworld, where its sides which illustrates their top to bottom sides visible\",\"user_clarifications\":[],\"reviewed_instruction\":\"Image-wide matching edit: update every north–south (vertical-oriented) stone wall run, including the highlighted wall and matching vertical runs elsewhere in the scene, so visible lateral side faces clearly show the walls’ top-to-bottom extent in a RimWorld-like manner. Leave unrelated scene elements unchanged.\",\"locator_bounds\":{\"x\":0.11349089016793619,\"y\":0.554171301195865,\"width\":0.022854584843541706,\"height\":0.2642212979472871,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}",
+        "status": "failed",
+        "corrections": [],
+        "usage": {
+          "input_tokens": 12357,
+          "input_tokens_details": {
+            "cache_write_tokens": 12354,
+            "cached_tokens": 0
+          },
+          "output_tokens": 848,
+          "output_tokens_details": {
+            "reasoning_tokens": 199
+          },
+          "total_tokens": 13205
+        },
+        "response_id": "resp_0dd2bfdda548a1b4016ad63ec9760887d2a76fca082c255b3c",
+        "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"1e446f13d34d4d3cbcb601d517598bd0\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The result is substantially unchanged from the parent: the highlighted north–south wall beside the lower-left building remains a single column of top-facing stone blocks. The other north–south wall runs also lack two masonry side planes flanking a separate narrow cap. Dark outlines and block edges do not form structural side faces.\",\n      \"repair_instruction\": \"Rebuild every affected north–south wall run with visible masonry courses on distinct left and right lateral faces, flanking a separate narrow central top cap, while preserving the grid anchors and cardinal orientation.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct left masonry side face with visible surface area and courses is present; the highlighted wall remains a column of top-facing blocks.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct right masonry side face with visible surface area and courses is present; outlines and block edges are not a structural face.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"There is no narrow central cap separated from two side faces; the wall retains full-width block tops.\"\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"c4515859cd13492d884daa71702c6e49\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across the image, the north–south wall beside the lower-left building and other vertical-oriented wall runs appear structurally unchanged from the parent. Their visible stonework is still primarily columns of top-facing blocks, without both lateral masonry planes and a distinct narrow central cap.\",\n      \"repair_instruction\": \"Apply the three-plane construction to every north–south stone wall run across the image: add visible, coursed left and right masonry side faces around a narrower central top cap, keeping the existing grid and orientation.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The lower-left building’s north–south wall and matching runs elsewhere show no distinct left lateral masonry surface with courses.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The matching wall runs also lack a distinct right lateral masonry surface; shadows or block outlines do not supply one.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The result retains full-width top-facing block rows rather than a narrow cap distinct from both side faces.\"\n        }\n      ]\n    }\n  ]\n}",
+        "error": "The correction check omitted a highlighted request."
+      }
+    ],
+    "crops": [
+      {
+        "annotation_id": "1e446f13d34d4d3cbcb601d517598bd0",
+        "rect": {
+          "x": 405,
+          "y": 526,
+          "width": 124,
+          "height": 296
+        },
+        "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\desktop\\output\\feudal-wall-target-2026-10-19\\library\\jobs\\2e466b76a66347639901941a26232ae9\\checks\\878ab157b4df487794ec6c234e8423ac\\1e446f13d34d4d3cbcb601d517598bd0-parent.png",
+        "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\desktop\\output\\feudal-wall-target-2026-10-19\\library\\jobs\\2e466b76a66347639901941a26232ae9\\checks\\878ab157b4df487794ec6c234e8423ac\\1e446f13d34d4d3cbcb601d517598bd0-result.png",
+        "parent_sha256": "89a77ddb491dca901dd9551f79d1f1b745c96585a56c8edfd07053938793255f",
+        "result_sha256": "efdb23312078985f4469834199ad2b51f667fa0452152776b31f9afa3d315e2b",
+        "inherited_locator": true
+      },
+      {
+        "annotation_id": "f05434427f0d448bba8cb1a5f1cd1480",
+        "rect": {
+          "x": 757,
+          "y": 266,
+          "width": 125,
+          "height": 110
+        },
+        "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\desktop\\output\\feudal-wall-target-2026-10-19\\library\\jobs\\2e466b76a66347639901941a26232ae9\\checks\\878ab157b4df487794ec6c234e8423ac\\f05434427f0d448bba8cb1a5f1cd1480-parent.png",
+        "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\desktop\\output\\feudal-wall-target-2026-10-19\\library\\jobs\\2e466b76a66347639901941a26232ae9\\checks\\878ab157b4df487794ec6c234e8423ac\\f05434427f0d448bba8cb1a5f1cd1480-result.png",
+        "parent_sha256": "2f9225d1e2a7321eea0ad4da780b4e54e3652d5d62aea6d3cf612960b52f21b0",
+        "result_sha256": "d00ae1d519bd995940d65eee3de062524a6bc9949f3d63f70e10388757188e8f",
+        "inherited_locator": true
+      },
+      {
+        "annotation_id": "c4515859cd13492d884daa71702c6e49",
+        "rect": {
+          "x": 114,
+          "y": 507,
+          "width": 155,
+          "height": 391
+        },
+        "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\desktop\\output\\feudal-wall-target-2026-10-19\\library\\jobs\\2e466b76a66347639901941a26232ae9\\checks\\878ab157b4df487794ec6c234e8423ac\\c4515859cd13492d884daa71702c6e49-parent.png",
+        "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\desktop\\output\\feudal-wall-target-2026-10-19\\library\\jobs\\2e466b76a66347639901941a26232ae9\\checks\\878ab157b4df487794ec6c234e8423ac\\c4515859cd13492d884daa71702c6e49-result.png",
+        "parent_sha256": "2f835698b442738b8df93cd9b8da5e3fa558d3c4f7f15cb15ab6f5d8dd109739",
+        "result_sha256": "976e384bc6a3a76c5de5d47f5a898bf9ee4116a74c7085f98f7b365f095cee91",
+        "inherited_locator": true
+      }
+    ],
+    "disagreements": [
+      "1e446f13d34d4d3cbcb601d517598bd0",
+      "f05434427f0d448bba8cb1a5f1cd1480",
+      "c4515859cd13492d884daa71702c6e49"
+    ],
+    "error": "The correction check omitted a highlighted request.\nThe correction check omitted a highlighted request."
+  },
+  "usage": {
+    "input_tokens": 14090,
+    "input_tokens_details": {
+      "cache_write_tokens": 11073,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1078,
+    "output_tokens_details": {
+      "reasoning_tokens": 382
+    },
+    "total_tokens": 15168
+  },
+  "image_usage": {}
+}

@@ -1,0 +1,210 @@
+{
+  "id": "32feb897bbbe4e9795a39b749866c07e",
+  "created_at": "2026-10-19T19:00:21Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "a845d70dd7d041d3966f928500409923",
+      "status": "satisfied",
+      "evidence": "overview: The vessels are individually legible in the lower-right chamber: the small pots have distinct rims and bodies and are not blurred together. Other pots and urns across the scene are also recognizable. The highlighted pair remains separate and visually readable.\ndetail: The lower-right chamber vessels have distinct rims and recognizable body silhouettes; the close crop shows the same clear contours in parent and result. Other pots and urns across the scene are also readable rather than blurry or indistinct. The nearby vessels are grouped closely, but their silhouettes remain distinguishable and no clearly redundant or obscured vessel is evident.",
+      "visible_change": "unchanged",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "e72a1a07985e488894c4307fc43d2ff5",
+      "status": "unmet",
+      "evidence": "overview: Across the north–south masonry runs, the wall tops still read as broad, full-width rows of top-facing blocks. The result does not show the requested division into two masonry side planes flanking a narrower, separate central cap.\ndetail: The matching close crop and whole result show no clear three-plane wall construction. The north–south runs still present broad, full-width block tops; they do not have separate masonry side faces flanking a narrower central cap. The highlighted run and other constructed walls retain this treatment.",
+      "visible_change": "unchanged",
+      "features": [
+        {
+          "name": "left_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: No distinct left lateral masonry face with visible surface area and courses is apparent on the north–south wall runs; broad block tops remain.\ndetail: No distinct left lateral masonry plane with visible surface area and courses appears beside the cap; the walls remain rendered mainly as top-facing blocks."
+        },
+        {
+          "name": "right_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: No distinct right lateral masonry face with visible surface area and courses is apparent on the north–south wall runs; broad block tops remain.\ndetail: No distinct right lateral masonry plane with visible surface area and courses appears beside the cap; dark edges and block outlines do not form the requested side face."
+        },
+        {
+          "name": "narrow_top_cap",
+          "status": "unmet",
+          "evidence": "overview: The wall tops remain broad, full-width block surfaces rather than a narrow central cap separated from two side faces.\ndetail: The wall tops remain broad, full-width block tops rather than a narrow central cap separated from two lateral faces."
+        }
+      ],
+      "repair_instruction": "Rebuild all matching north–south masonry walls with visible masonry courses on both lateral faces and a distinct narrower top cap between them, preserving the grid and orientation.\nAcross the matching north–south masonry walls, rebuild the wall tops as a narrow central cap with distinct left and right masonry side faces showing multiple courses down to ground level. Preserve the existing grid anchors, orientation, materials, and drawing style."
+    },
+    {
+      "annotation_id": "f1c41a5a00b2489c92e8a2e01230d513",
+      "status": "unmet",
+      "evidence": "overview: The result retains the same broadly hand-drawn rendering: rocks, masonry, and terrain still have irregular dark outlines and visible surface marks and texture. A cleaner, consistently controlled SVG-like treatment is not clearly established across the image.\ndetail: The result retains the scene’s hand-drawn treatment across the image: rocks have irregular inked contours and faceted surface marks, and the sand and stone surfaces remain visibly mottled and textured. The matching cliff crop shows no clear shift to flatter shapes or more controlled, consistent linework.",
+      "visible_change": "unchanged",
+      "repair_instruction": "Apply a cleaner SVG-like rendering across the whole scene, with crisp controlled contours, consistent linework, flatter color shapes, and less hand-drawn hatching and surface texture, while preserving the composition and objects.\nApply a clear SVG-like style pass across the entire image: use cleaner, more controlled contours and consistent linework, flatter color shapes, and reduce hand-drawn hatching and surface marks while preserving all scene content, composition, and object placement."
+    }
+  ],
+  "assessments": [
+    {
+      "pass": "overview",
+      "prompt": "\nINDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), and visible_change (changed, unchanged, or uncertain). visible_change compares the requested feature's geometry/material in the clean parent and result: changed requires a visible relevant alteration, unchanged means the feature remains substantially the same, and uncertain means the comparison cannot establish it. Unrelated texture or color variation is not evidence of the requested structural change. Completion status and visible change are separate: a changed feature can still be unmet, and an already correct feature can be satisfied and unchanged.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently across the requested scope. A single visible face cannot satisfy both. The narrow top cap must remain a separate third plane. If either face is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"a845d70dd7d041d3966f928500409923\",\"required_features\":[]},{\"annotation_id\":\"e72a1a07985e488894c4307fc43d2ff5\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]},{\"annotation_id\":\"f1c41a5a00b2489c92e8a2e01230d513\",\"required_features\":[]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"a845d70dd7d041d3966f928500409923\",\"source_revision_id\":\"e2a49742e07d497bb15239fb61c1dfdb\",\"locator\":\"Region 01 [a845d70dd7d041d3966f928500409923]\",\"original_user_comment\":\"the object props should be easily visually read and undestandable. they should not be blury and just be there to fill a space.\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, refine the small pot and urn props, especially the highlighted pair in the lower-right chamber. Give each vessel a crisp, distinct, immediately recognizable silhouette and enough clear visual definition to read as a purposeful object rather than indistinct filler. Separate overlapping or crowded examples where needed; remove redundant vessels that contribute no clear purpose. Leave unrelated architecture, furnishings, banners, and terrain unchanged.\",\"locator_bounds\":{\"x\":0.8693539062068616,\"y\":0.826358363399181,\"width\":0.035733016145642504,\"height\":0.05543198658490689,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":2,\"annotation_id\":\"e72a1a07985e488894c4307fc43d2ff5\",\"source_revision_id\":\"e2a49742e07d497bb15239fb61c1dfdb\",\"locator\":\"Region 02 [e72a1a07985e488894c4307fc43d2ff5]\",\"original_user_comment\":\"turn the top of the wall a thinner, and then draw the side of the vertical walls from the top to the ground\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, make the tops/capstones of the constructed walls thinner and clearer. On the vertical (north–south) wall runs, draw a distinct side face descending from the top to ground level, matching the highlighted wall treatment. Apply this consistently to all matching masonry walls, not just the highlighted segment; leave unrelated scene elements unchanged.\",\"locator_bounds\":{\"x\":0.27265929292300034,\"y\":0.22246075069735086,\"width\":0.029096269651779694,\"height\":0.10743238025272514,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":3,\"annotation_id\":\"f1c41a5a00b2489c92e8a2e01230d513\",\"source_revision_id\":\"e2a49742e07d497bb15239fb61c1dfdb\",\"locator\":\"Region 03 [f1c41a5a00b2489c92e8a2e01230d513]\",\"original_user_comment\":\"this is too much hand-drawn style. instead, should be more SVG style\",\"user_clarifications\":[],\"reviewed_instruction\":\"Apply the style correction across the entire image, not only the highlighted cliff: make the rendering cleaner and more SVG-like, with crisp, controlled contours, consistent linework, flatter color shapes, and less visibly hand-drawn hatching and surface marks. Preserve the existing scene content, composition, and placement; do not add or remove objects.\",\"locator_bounds\":{\"x\":0.1435233103353027,\"y\":0.8600819715258434,\"width\":0.3449563610683422,\"height\":0.13991802847415657,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "a845d70dd7d041d3966f928500409923",
+          "status": "satisfied",
+          "evidence": "The vessels are individually legible in the lower-right chamber: the small pots have distinct rims and bodies and are not blurred together. Other pots and urns across the scene are also recognizable. The highlighted pair remains separate and visually readable.",
+          "repair_instruction": "",
+          "visible_change": "unchanged"
+        },
+        {
+          "annotation_id": "e72a1a07985e488894c4307fc43d2ff5",
+          "status": "unmet",
+          "evidence": "Across the north–south masonry runs, the wall tops still read as broad, full-width rows of top-facing blocks. The result does not show the requested division into two masonry side planes flanking a narrower, separate central cap.",
+          "repair_instruction": "Rebuild all matching north–south masonry walls with visible masonry courses on both lateral faces and a distinct narrower top cap between them, preserving the grid and orientation.",
+          "visible_change": "unchanged",
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "No distinct left lateral masonry face with visible surface area and courses is apparent on the north–south wall runs; broad block tops remain."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "No distinct right lateral masonry face with visible surface area and courses is apparent on the north–south wall runs; broad block tops remain."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The wall tops remain broad, full-width block surfaces rather than a narrow central cap separated from two side faces."
+            }
+          ]
+        },
+        {
+          "annotation_id": "f1c41a5a00b2489c92e8a2e01230d513",
+          "status": "unmet",
+          "evidence": "The result retains the same broadly hand-drawn rendering: rocks, masonry, and terrain still have irregular dark outlines and visible surface marks and texture. A cleaner, consistently controlled SVG-like treatment is not clearly established across the image.",
+          "repair_instruction": "Apply a cleaner SVG-like rendering across the whole scene, with crisp controlled contours, consistent linework, flatter color shapes, and less hand-drawn hatching and surface texture, while preserving the composition and objects.",
+          "visible_change": "unchanged"
+        }
+      ],
+      "usage": {
+        "input_tokens": 11669,
+        "input_tokens_details": {
+          "cache_write_tokens": 11666,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1344,
+        "output_tokens_details": {
+          "reasoning_tokens": 758
+        },
+        "total_tokens": 13013
+      },
+      "response_id": "resp_09213a20f6ad18da016ad66918d13487d2b475d77f6aa9da7e",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"a845d70dd7d041d3966f928500409923\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The vessels are individually legible in the lower-right chamber: the small pots have distinct rims and bodies and are not blurred together. Other pots and urns across the scene are also recognizable. The highlighted pair remains separate and visually readable.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"unchanged\",\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"e72a1a07985e488894c4307fc43d2ff5\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across the north–south masonry runs, the wall tops still read as broad, full-width rows of top-facing blocks. The result does not show the requested division into two masonry side planes flanking a narrower, separate central cap.\",\n      \"repair_instruction\": \"Rebuild all matching north–south masonry walls with visible masonry courses on both lateral faces and a distinct narrower top cap between them, preserving the grid and orientation.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct left lateral masonry face with visible surface area and courses is apparent on the north–south wall runs; broad block tops remain.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct right lateral masonry face with visible surface area and courses is apparent on the north–south wall runs; broad block tops remain.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The wall tops remain broad, full-width block surfaces rather than a narrow central cap separated from two side faces.\"\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"f1c41a5a00b2489c92e8a2e01230d513\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The result retains the same broadly hand-drawn rendering: rocks, masonry, and terrain still have irregular dark outlines and visible surface marks and texture. A cleaner, consistently controlled SVG-like treatment is not clearly established across the image.\",\n      \"repair_instruction\": \"Apply a cleaner SVG-like rendering across the whole scene, with crisp controlled contours, consistent linework, flatter color shapes, and less hand-drawn hatching and surface texture, while preserving the composition and objects.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": []\n    }\n  ]\n}"
+    },
+    {
+      "pass": "detail",
+      "prompt": "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), and visible_change (changed, unchanged, or uncertain). visible_change compares the requested feature's geometry/material in the clean parent and result: changed requires a visible relevant alteration, unchanged means the feature remains substantially the same, and uncertain means the comparison cannot establish it. Unrelated texture or color variation is not evidence of the requested structural change. Completion status and visible change are separate: a changed feature can still be unmet, and an already correct feature can be satisfied and unchanged.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently across the requested scope. A single visible face cannot satisfy both. The narrow top cap must remain a separate third plane. If either face is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"a845d70dd7d041d3966f928500409923\",\"required_features\":[]},{\"annotation_id\":\"e72a1a07985e488894c4307fc43d2ff5\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]},{\"annotation_id\":\"f1c41a5a00b2489c92e8a2e01230d513\",\"required_features\":[]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"a845d70dd7d041d3966f928500409923\",\"source_revision_id\":\"e2a49742e07d497bb15239fb61c1dfdb\",\"locator\":\"Region 01 [a845d70dd7d041d3966f928500409923]\",\"original_user_comment\":\"the object props should be easily visually read and undestandable. they should not be blury and just be there to fill a space.\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, refine the small pot and urn props, especially the highlighted pair in the lower-right chamber. Give each vessel a crisp, distinct, immediately recognizable silhouette and enough clear visual definition to read as a purposeful object rather than indistinct filler. Separate overlapping or crowded examples where needed; remove redundant vessels that contribute no clear purpose. Leave unrelated architecture, furnishings, banners, and terrain unchanged.\",\"locator_bounds\":{\"x\":0.8693539062068616,\"y\":0.826358363399181,\"width\":0.035733016145642504,\"height\":0.05543198658490689,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":2,\"annotation_id\":\"e72a1a07985e488894c4307fc43d2ff5\",\"source_revision_id\":\"e2a49742e07d497bb15239fb61c1dfdb\",\"locator\":\"Region 02 [e72a1a07985e488894c4307fc43d2ff5]\",\"original_user_comment\":\"turn the top of the wall a thinner, and then draw the side of the vertical walls from the top to the ground\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, make the tops/capstones of the constructed walls thinner and clearer. On the vertical (north–south) wall runs, draw a distinct side face descending from the top to ground level, matching the highlighted wall treatment. Apply this consistently to all matching masonry walls, not just the highlighted segment; leave unrelated scene elements unchanged.\",\"locator_bounds\":{\"x\":0.27265929292300034,\"y\":0.22246075069735086,\"width\":0.029096269651779694,\"height\":0.10743238025272514,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":3,\"annotation_id\":\"f1c41a5a00b2489c92e8a2e01230d513\",\"source_revision_id\":\"e2a49742e07d497bb15239fb61c1dfdb\",\"locator\":\"Region 03 [f1c41a5a00b2489c92e8a2e01230d513]\",\"original_user_comment\":\"this is too much hand-drawn style. instead, should be more SVG style\",\"user_clarifications\":[],\"reviewed_instruction\":\"Apply the style correction across the entire image, not only the highlighted cliff: make the rendering cleaner and more SVG-like, with crisp, controlled contours, consistent linework, flatter color shapes, and less visibly hand-drawn hatching and surface marks. Preserve the existing scene content, composition, and placement; do not add or remove objects.\",\"locator_bounds\":{\"x\":0.1435233103353027,\"y\":0.8600819715258434,\"width\":0.3449563610683422,\"height\":0.13991802847415657,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "a845d70dd7d041d3966f928500409923",
+          "status": "satisfied",
+          "evidence": "The lower-right chamber vessels have distinct rims and recognizable body silhouettes; the close crop shows the same clear contours in parent and result. Other pots and urns across the scene are also readable rather than blurry or indistinct. The nearby vessels are grouped closely, but their silhouettes remain distinguishable and no clearly redundant or obscured vessel is evident.",
+          "repair_instruction": "",
+          "visible_change": "unchanged"
+        },
+        {
+          "annotation_id": "e72a1a07985e488894c4307fc43d2ff5",
+          "status": "unmet",
+          "evidence": "The matching close crop and whole result show no clear three-plane wall construction. The north–south runs still present broad, full-width block tops; they do not have separate masonry side faces flanking a narrower central cap. The highlighted run and other constructed walls retain this treatment.",
+          "repair_instruction": "Across the matching north–south masonry walls, rebuild the wall tops as a narrow central cap with distinct left and right masonry side faces showing multiple courses down to ground level. Preserve the existing grid anchors, orientation, materials, and drawing style.",
+          "visible_change": "unchanged",
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "No distinct left lateral masonry plane with visible surface area and courses appears beside the cap; the walls remain rendered mainly as top-facing blocks."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "No distinct right lateral masonry plane with visible surface area and courses appears beside the cap; dark edges and block outlines do not form the requested side face."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The wall tops remain broad, full-width block tops rather than a narrow central cap separated from two lateral faces."
+            }
+          ]
+        },
+        {
+          "annotation_id": "f1c41a5a00b2489c92e8a2e01230d513",
+          "status": "unmet",
+          "evidence": "The result retains the scene’s hand-drawn treatment across the image: rocks have irregular inked contours and faceted surface marks, and the sand and stone surfaces remain visibly mottled and textured. The matching cliff crop shows no clear shift to flatter shapes or more controlled, consistent linework.",
+          "repair_instruction": "Apply a clear SVG-like style pass across the entire image: use cleaner, more controlled contours and consistent linework, flatter color shapes, and reduce hand-drawn hatching and surface marks while preserving all scene content, composition, and object placement.",
+          "visible_change": "unchanged"
+        }
+      ],
+      "usage": {
+        "input_tokens": 12770,
+        "input_tokens_details": {
+          "cache_write_tokens": 12767,
+          "cached_tokens": 0
+        },
+        "output_tokens": 2253,
+        "output_tokens_details": {
+          "reasoning_tokens": 1598
+        },
+        "total_tokens": 15023
+      },
+      "response_id": "resp_0c7dfc1ef7b8cc18016ad66931b59087d28b2f18c58c73bd96",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"a845d70dd7d041d3966f928500409923\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The lower-right chamber vessels have distinct rims and recognizable body silhouettes; the close crop shows the same clear contours in parent and result. Other pots and urns across the scene are also readable rather than blurry or indistinct. The nearby vessels are grouped closely, but their silhouettes remain distinguishable and no clearly redundant or obscured vessel is evident.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"unchanged\",\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"e72a1a07985e488894c4307fc43d2ff5\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The matching close crop and whole result show no clear three-plane wall construction. The north–south runs still present broad, full-width block tops; they do not have separate masonry side faces flanking a narrower central cap. The highlighted run and other constructed walls retain this treatment.\",\n      \"repair_instruction\": \"Across the matching north–south masonry walls, rebuild the wall tops as a narrow central cap with distinct left and right masonry side faces showing multiple courses down to ground level. Preserve the existing grid anchors, orientation, materials, and drawing style.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct left lateral masonry plane with visible surface area and courses appears beside the cap; the walls remain rendered mainly as top-facing blocks.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct right lateral masonry plane with visible surface area and courses appears beside the cap; dark edges and block outlines do not form the requested side face.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The wall tops remain broad, full-width block tops rather than a narrow central cap separated from two lateral faces.\"\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"f1c41a5a00b2489c92e8a2e01230d513\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The result retains the scene’s hand-drawn treatment across the image: rocks have irregular inked contours and faceted surface marks, and the sand and stone surfaces remain visibly mottled and textured. The matching cliff crop shows no clear shift to flatter shapes or more controlled, consistent linework.\",\n      \"repair_instruction\": \"Apply a clear SVG-like style pass across the entire image: use cleaner, more controlled contours and consistent linework, flatter color shapes, and reduce hand-drawn hatching and surface marks while preserving all scene content, composition, and object placement.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": []\n    }\n  ]\n}"
+    }
+  ],
+  "crops": [
+    {
+      "annotation_id": "a845d70dd7d041d3966f928500409923",
+      "rect": {
+        "x": 1311,
+        "y": 822,
+        "width": 104,
+        "height": 105
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\c58bdd4727ae497fb3250aff1c8058e6\\checks\\32feb897bbbe4e9795a39b749866c07e\\a845d70dd7d041d3966f928500409923-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\c58bdd4727ae497fb3250aff1c8058e6\\checks\\32feb897bbbe4e9795a39b749866c07e\\a845d70dd7d041d3966f928500409923-result.png",
+      "parent_sha256": "f7ffca265c403e76d03d63fb3d2d2b483beaa37bc78ebb2aed56bce068a08214",
+      "result_sha256": "7b7ffb6a99e300454f782830e6f5aab268d6a7cb007882dbf746daa3e4b7b57c",
+      "inherited_locator": true
+    },
+    {
+      "annotation_id": "e72a1a07985e488894c4307fc43d2ff5",
+      "rect": {
+        "x": 394,
+        "y": 203,
+        "width": 94,
+        "height": 160
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\c58bdd4727ae497fb3250aff1c8058e6\\checks\\32feb897bbbe4e9795a39b749866c07e\\e72a1a07985e488894c4307fc43d2ff5-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\c58bdd4727ae497fb3250aff1c8058e6\\checks\\32feb897bbbe4e9795a39b749866c07e\\e72a1a07985e488894c4307fc43d2ff5-result.png",
+      "parent_sha256": "9474924780076f8c090c4a3efec20ffd8f8cdd36ab53c98f5aeda4ca39057bd8",
+      "result_sha256": "acc01c92aa9206d42286f07d12db266265a19a78196616c1d6080d4bb449ef3a",
+      "inherited_locator": true
+    },
+    {
+      "annotation_id": "f1c41a5a00b2489c92e8a2e01230d513",
+      "rect": {
+        "x": 103,
+        "y": 764,
+        "width": 764,
+        "height": 260
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\c58bdd4727ae497fb3250aff1c8058e6\\checks\\32feb897bbbe4e9795a39b749866c07e\\f1c41a5a00b2489c92e8a2e01230d513-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\c58bdd4727ae497fb3250aff1c8058e6\\checks\\32feb897bbbe4e9795a39b749866c07e\\f1c41a5a00b2489c92e8a2e01230d513-result.png",
+      "parent_sha256": "470b5a260a4e389f9484b8fa2753d2ea73e337dedd84aafaa732e944088ebb65",
+      "result_sha256": "ab7f201ebf09e405ad458c7f3c86837e6e55c0b44e6431e586a22016219f6e4f",
+      "inherited_locator": true
+    }
+  ],
+  "disagreements": []
+}

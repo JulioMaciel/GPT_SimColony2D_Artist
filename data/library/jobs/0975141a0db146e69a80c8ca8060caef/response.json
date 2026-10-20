@@ -1,0 +1,20 @@
+{
+  "response_id": "resp_0da0d4f819c50503016ad65c58fa9487d295ae31b07bc149e4",
+  "usage": {
+    "input_tokens": 12038,
+    "input_tokens_details": {
+      "cache_write_tokens": 9230,
+      "cached_tokens": 0
+    },
+    "output_tokens": 826,
+    "output_tokens_details": {
+      "reasoning_tokens": 241
+    },
+    "total_tokens": 12864
+  },
+  "image_usage": {},
+  "revised_prompt": "Create exactly one 1536×1024 PNG, using the supplied Parent image as the scene/content reference, but REDRAW the scene to correct its camera and visual language. Primary required correction: the current view is far too oblique and perspective-heavy. Visibly change the entire scene to a fixed orthographic, much more top-down colony-simulator gameplay view: look straight down onto the map, north–south vertical and east–west horizontal, square ground cells stay square, no horizon, no vanishing point, no tilted/isometric map, no dramatic foreshortening. It should read immediately as a flat overhead 2D game map. Rebuild the rear ruined gateway and masonry wall, bridge, stream banks, mineral columns, fungi, camp, props and ground silhouettes as necessary to fit this corrected overhead camera; do not preserve their current wrong oblique shapes. Specifically flatten the rear wall/gateway into low-profile overhead masonry: broad visible capstones/top surfaces dominate, only narrow consistent side faces are visible, not tall vertical fronts. Keep architecture aligned to image axes and grid. The bridge is a cardinally aligned, rectangular stone bridge crossing a shallow dark stream, seen from above with square tile-like paving and low narrow side faces. Preserve the subject and overall recognizable arrangement: subterranean Deep Mushroom Crossing, ruined gateway at the far/north side, bridge across the stream near center, connected dirt walking path, small abandoned supply camp toward the south-west, giant shelf fungi, muted violet mushroom beds, mineral columns, rocks, restrained foliage. Keep walking space open and connected. Keep plants/rocks/columns within consistent invisible square footprints; no visible grid lines or square seams on natural soil. Use fewer clear grouped plants with gaps, top-down compact tree/plant silhouettes, no sprawling perimeter mass. Render as a crisp, readable paused 2D dark medieval fantasy colony-simulator environment, hand-inked like the supplied master style: muted charcoal stone, earthy browns, olive greens, subdued violet fungi, clean dark silhouettes, selective fine construction lines, quiet surface texture, modest matte stepped cel shading, legible midtones. Natural rocks have distinct individual top-down silhouettes and a few broad facets, not continuous towering cliff faces. Shelf fungi are broad layered caps viewed from above, matte and non-glowing. Mineral columns are small constructed upright stone features represented as compact top-down footprints, not towering vertical pillars. Keep the camp props individually legible with aligned cardinal orientations. Even ambient light; no glow, halos, bloom, cast light, text, UI, labels, characters, creatures or selection markers. Preserve unrelated scene content only after making the required scene-wide camera and geometry changes. The result must unmistakably read from above, with a conventional top-down orthographic gameplay map, not a cinematic illustration.",
+  "generated_at": "2026-10-19T18:06:37Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Guide growth and focused correction benchmark",
+  "repetitions": 2,
+  "maximum_paid_images": 12,
+  "conditions": [
+    { "id": "original", "guide_file": "docs/art-review-2026-10-18/guide-before.md" },
+    { "id": "consolidated", "guide_file": "resources/ART_DIRECTION.md" }
+  ],
+  "cases": [
+    { "id": "wall", "title": "Catacombs wall correction", "scene_id": "75eb928c539b406aa22fd3fe8f2e9cab", "parent_id": "b58cf14374b94094b123a7b443f10493", "focus_annotation_id": "876b0343655a4854958030ab1857d61c" },
+    { "id": "marsh", "title": "Marsh crossing", "brief": "A dark medieval marsh crossing: a small ruined stone tollhouse beside a wooden walkway, reeds, a contained shallow-water channel and a few supply crates. Connect walkable areas clearly and retain natural shoreline silhouettes. No people or creatures.", "aspect": "1536x1024" },
+    { "id": "tundra", "title": "Tundra storehouse", "brief": "A dark medieval tundra settlement fragment: two compact stone-and-timber storehouses, a constructed paved courtyard, patches of snow and natural rocky ground, a short boundary wall and a few barrels. Keep building footprints and walking routes readable. No people or creatures.", "aspect": "1536x1024" }
+  ]
+}

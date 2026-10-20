@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "completed_at": "2026-10-19T16:47:09Z",
+  "variant": "seeded",
+  "responseId": "resp_0d02dda19743eefb016ad649c2381c87d2966984f84b4602ab",
+  "text": "",
+  "usage": {
+    "input_tokens": 4698,
+    "input_tokens_details": {
+      "cache_write_tokens": 2294,
+      "cached_tokens": 0
+    },
+    "output_tokens": 486,
+    "output_tokens_details": {
+      "reasoning_tokens": 213
+    },
+    "total_tokens": 5184
+  },
+  "imageUsage": {},
+  "revisedPrompt": "Edit the provided image, preserving its exact 1024×1536 pixel dimensions and all non-wall pixels. Work ONLY on the narrow vertical stone wall centered in the image (approximately x=389–612), which continues off the top and bottom edges. Keep the wall footprint, vertical centerline, and current deliberate three-band sprite geometry: a narrow central top cap about 28% of total wall width, plus broad left and right masonry faces about 36% each. Both broad faces must remain substantial visible surfaces, not bevels or shadows, and each must meet the cap along a continuous vertical edge. Preserve the existing course rhythm and slightly angled horizontal joints already present; treat this as the intended geometry and finish it in the same hand-inked medieval game art style. Render separate readable stone courses on both faces, with muted gray stone variation, subtle matte shading, restrained irregular stone texture, dark hand-inked joints and edges. Keep the cap narrow and lighter, with the left and right wall faces distinct in value. Wall axis remains vertical; ground view and camera do not change. Do not alter, cover, or regenerate any bed, floor, grass, crates, or other surroundings. No labels, guides, or new objects.",
+  "output_sha256": "d1adeacdd53d018cacf4e1e3fb0d8774416830a9a2de3ae6d8831aeaf834076f",
+  "source_manifest_unchanged": true
+}

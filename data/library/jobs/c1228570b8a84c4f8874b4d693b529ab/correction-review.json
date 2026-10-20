@@ -1,0 +1,107 @@
+{
+  "id": "314a2fbd86a8453198288de37034100c",
+  "created_at": "2026-10-19T15:34:05Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "1e446f13d34d4d3cbcb601d517598bd0",
+      "status": "unmet",
+      "evidence": "overview: The north–south wall runs still read as narrow stacks of stone blocks, without a clearly distinct lateral face showing the wall’s top-to-bottom depth. This is visible on the vertical walls of the lower-left bedroom and the central workshop.\ndetail: Across the result, north–south wall runs still read mainly as narrow stacks of individual stone blocks, without clearly readable lateral side faces showing the walls’ depth. This remains visible on the vertical walls of the lower-left dwelling and the central workshop, as well as the freestanding vertical wall near the lower-right.",
+      "repair_instruction": "Add a restrained, clearly readable lateral side face to every north–south-oriented stone wall run, consistent with the stone blocks and existing shading.\nAdd crisp, restrained lateral side faces to every north–south-oriented stone wall run across the image, making the walls’ top-to-bottom depth clear while matching the existing block material and shading."
+    },
+    {
+      "annotation_id": "f05434427f0d448bba8cb1a5f1cd1480",
+      "status": "satisfied",
+      "evidence": "overview: The upper-right building’s entrance has a clearly distinguishable brown door panel in the bottom opening. The other visible building entrances, including those of the upper-left house, lower-left bedroom, and workshop, also show recognizable door panels.\ndetail: The upper-right building’s entrance at the center of its bottom wall is distinguishable as a brown wooden door. Doors are also visible at the other building entrances, including the upper-left and lower-left dwellings and the central workshop.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "c4515859cd13492d884daa71702c6e49",
+      "status": "unmet",
+      "evidence": "overview: Across the image, the vertical-oriented stone wall runs remain simple stacked block rows rather than having clear lateral side faces that show their top-to-bottom extent. The vertical walls of both upper houses and the lower-left bedroom are visible examples.\ndetail: The requested image-wide treatment is not clearly present: vertical wall runs remain block columns without distinct lateral planes that make their top-to-bottom extent clear. Examples include the long side walls of both lower buildings and the vertical stretches around the upper buildings. The corresponding walls look substantially unchanged from the parent.",
+      "repair_instruction": "Update every north–south-oriented stone wall run with a clearly visible lateral face showing the wall’s top-to-bottom extent in a consistent RimWorld-like style.\nApply the RimWorld-like lateral side-face treatment consistently to every north–south stone wall run in the scene, including the highlighted type and matching runs elsewhere, without changing unrelated elements."
+    }
+  ],
+  "assessments": [
+    {
+      "pass": "overview",
+      "prompt": "\nINDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), and repair_instruction (a concrete requested edit when unmet; otherwise empty string).\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"1e446f13d34d4d3cbcb601d517598bd0\",\"source_revision_id\":\"9c22a2df3a6349ad808dec0058f5883d\",\"locator\":\"Region 01 [1e446f13d34d4d3cbcb601d517598bd0]\",\"original_user_comment\":\"make the vertical oriented walls to show their lateral sides\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, add clearly readable, restrained lateral side faces to all north–south-oriented stone wall runs, matching the highlighted wall as the example. Keep the side faces crisp and consistent with the existing stone blocks and shading; leave unrelated features unchanged.\"}\n{\"correction\":2,\"annotation_id\":\"f05434427f0d448bba8cb1a5f1cd1480\",\"source_revision_id\":\"9c22a2df3a6349ad808dec0058f5883d\",\"locator\":\"Region 02 [f05434427f0d448bba8cb1a5f1cd1480]\",\"original_user_comment\":\"doors should be visible\",\"user_clarifications\":[],\"reviewed_instruction\":\"Make the entrance door at the highlighted upper-right building clearly visible, and apply the same correction to every building entrance in the image where the door is missing or hard to distinguish. Preserve unrelated scene details.\"}\n{\"correction\":3,\"annotation_id\":\"c4515859cd13492d884daa71702c6e49\",\"source_revision_id\":\"0d2ca1d17eb640c2b787c7870949198c\",\"locator\":\"Region 01 [c4515859cd13492d884daa71702c6e49]\",\"original_user_comment\":\"once again, the vertical oriented walls should be drawn like in rimworld, where its sides which illustrates their top to bottom sides visible\",\"user_clarifications\":[],\"reviewed_instruction\":\"Image-wide matching edit: update every north–south (vertical-oriented) stone wall run, including the highlighted wall and matching vertical runs elsewhere in the scene, so visible lateral side faces clearly show the walls’ top-to-bottom extent in a RimWorld-like manner. Leave unrelated scene elements unchanged.\"}",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "1e446f13d34d4d3cbcb601d517598bd0",
+          "status": "unmet",
+          "evidence": "The north–south wall runs still read as narrow stacks of stone blocks, without a clearly distinct lateral face showing the wall’s top-to-bottom depth. This is visible on the vertical walls of the lower-left bedroom and the central workshop.",
+          "repair_instruction": "Add a restrained, clearly readable lateral side face to every north–south-oriented stone wall run, consistent with the stone blocks and existing shading."
+        },
+        {
+          "annotation_id": "f05434427f0d448bba8cb1a5f1cd1480",
+          "status": "satisfied",
+          "evidence": "The upper-right building’s entrance has a clearly distinguishable brown door panel in the bottom opening. The other visible building entrances, including those of the upper-left house, lower-left bedroom, and workshop, also show recognizable door panels.",
+          "repair_instruction": ""
+        },
+        {
+          "annotation_id": "c4515859cd13492d884daa71702c6e49",
+          "status": "unmet",
+          "evidence": "Across the image, the vertical-oriented stone wall runs remain simple stacked block rows rather than having clear lateral side faces that show their top-to-bottom extent. The vertical walls of both upper houses and the lower-left bedroom are visible examples.",
+          "repair_instruction": "Update every north–south-oriented stone wall run with a clearly visible lateral face showing the wall’s top-to-bottom extent in a consistent RimWorld-like style."
+        }
+      ],
+      "usage": {
+        "input_tokens": 10347,
+        "input_tokens_details": {
+          "cache_write_tokens": 10344,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1348,
+        "output_tokens_details": {
+          "reasoning_tokens": 982
+        },
+        "total_tokens": 11695
+      },
+      "response_id": "resp_0ec4e8102d662a5a016ad638c0177087d2a930b60015e55903",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"1e446f13d34d4d3cbcb601d517598bd0\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The north–south wall runs still read as narrow stacks of stone blocks, without a clearly distinct lateral face showing the wall’s top-to-bottom depth. This is visible on the vertical walls of the lower-left bedroom and the central workshop.\",\n      \"repair_instruction\": \"Add a restrained, clearly readable lateral side face to every north–south-oriented stone wall run, consistent with the stone blocks and existing shading.\"\n    },\n    {\n      \"annotation_id\": \"f05434427f0d448bba8cb1a5f1cd1480\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The upper-right building’s entrance has a clearly distinguishable brown door panel in the bottom opening. The other visible building entrances, including those of the upper-left house, lower-left bedroom, and workshop, also show recognizable door panels.\",\n      \"repair_instruction\": \"\"\n    },\n    {\n      \"annotation_id\": \"c4515859cd13492d884daa71702c6e49\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across the image, the vertical-oriented stone wall runs remain simple stacked block rows rather than having clear lateral side faces that show their top-to-bottom extent. The vertical walls of both upper houses and the lower-left bedroom are visible examples.\",\n      \"repair_instruction\": \"Update every north–south-oriented stone wall run with a clearly visible lateral face showing the wall’s top-to-bottom extent in a consistent RimWorld-like style.\"\n    }\n  ]\n}"
+    },
+    {
+      "pass": "detail",
+      "prompt": "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the parent and result. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. No matching crop is supplied for inherited locators or changed dimensions; locate the feature in the full current images and use uncertain if it cannot be established. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), and repair_instruction (a concrete requested edit when unmet; otherwise empty string).\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"1e446f13d34d4d3cbcb601d517598bd0\",\"source_revision_id\":\"9c22a2df3a6349ad808dec0058f5883d\",\"locator\":\"Region 01 [1e446f13d34d4d3cbcb601d517598bd0]\",\"original_user_comment\":\"make the vertical oriented walls to show their lateral sides\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, add clearly readable, restrained lateral side faces to all north–south-oriented stone wall runs, matching the highlighted wall as the example. Keep the side faces crisp and consistent with the existing stone blocks and shading; leave unrelated features unchanged.\"}\n{\"correction\":2,\"annotation_id\":\"f05434427f0d448bba8cb1a5f1cd1480\",\"source_revision_id\":\"9c22a2df3a6349ad808dec0058f5883d\",\"locator\":\"Region 02 [f05434427f0d448bba8cb1a5f1cd1480]\",\"original_user_comment\":\"doors should be visible\",\"user_clarifications\":[],\"reviewed_instruction\":\"Make the entrance door at the highlighted upper-right building clearly visible, and apply the same correction to every building entrance in the image where the door is missing or hard to distinguish. Preserve unrelated scene details.\"}\n{\"correction\":3,\"annotation_id\":\"c4515859cd13492d884daa71702c6e49\",\"source_revision_id\":\"0d2ca1d17eb640c2b787c7870949198c\",\"locator\":\"Region 01 [c4515859cd13492d884daa71702c6e49]\",\"original_user_comment\":\"once again, the vertical oriented walls should be drawn like in rimworld, where its sides which illustrates their top to bottom sides visible\",\"user_clarifications\":[],\"reviewed_instruction\":\"Image-wide matching edit: update every north–south (vertical-oriented) stone wall run, including the highlighted wall and matching vertical runs elsewhere in the scene, so visible lateral side faces clearly show the walls’ top-to-bottom extent in a RimWorld-like manner. Leave unrelated scene elements unchanged.\"}",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "1e446f13d34d4d3cbcb601d517598bd0",
+          "status": "unmet",
+          "evidence": "Across the result, north–south wall runs still read mainly as narrow stacks of individual stone blocks, without clearly readable lateral side faces showing the walls’ depth. This remains visible on the vertical walls of the lower-left dwelling and the central workshop, as well as the freestanding vertical wall near the lower-right.",
+          "repair_instruction": "Add crisp, restrained lateral side faces to every north–south-oriented stone wall run across the image, making the walls’ top-to-bottom depth clear while matching the existing block material and shading."
+        },
+        {
+          "annotation_id": "f05434427f0d448bba8cb1a5f1cd1480",
+          "status": "satisfied",
+          "evidence": "The upper-right building’s entrance at the center of its bottom wall is distinguishable as a brown wooden door. Doors are also visible at the other building entrances, including the upper-left and lower-left dwellings and the central workshop.",
+          "repair_instruction": ""
+        },
+        {
+          "annotation_id": "c4515859cd13492d884daa71702c6e49",
+          "status": "unmet",
+          "evidence": "The requested image-wide treatment is not clearly present: vertical wall runs remain block columns without distinct lateral planes that make their top-to-bottom extent clear. Examples include the long side walls of both lower buildings and the vertical stretches around the upper buildings. The corresponding walls look substantially unchanged from the parent.",
+          "repair_instruction": "Apply the RimWorld-like lateral side-face treatment consistently to every north–south stone wall run in the scene, including the highlighted type and matching runs elsewhere, without changing unrelated elements."
+        }
+      ],
+      "usage": {
+        "input_tokens": 10438,
+        "input_tokens_details": {
+          "cache_write_tokens": 10435,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1521,
+        "output_tokens_details": {
+          "reasoning_tokens": 1113
+        },
+        "total_tokens": 11959
+      },
+      "response_id": "resp_0e8c7d00d7502540016ad638d4f76087d2b7fde8c64ffe6dae",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"1e446f13d34d4d3cbcb601d517598bd0\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across the result, north–south wall runs still read mainly as narrow stacks of individual stone blocks, without clearly readable lateral side faces showing the walls’ depth. This remains visible on the vertical walls of the lower-left dwelling and the central workshop, as well as the freestanding vertical wall near the lower-right.\",\n      \"repair_instruction\": \"Add crisp, restrained lateral side faces to every north–south-oriented stone wall run across the image, making the walls’ top-to-bottom depth clear while matching the existing block material and shading.\"\n    },\n    {\n      \"annotation_id\": \"f05434427f0d448bba8cb1a5f1cd1480\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The upper-right building’s entrance at the center of its bottom wall is distinguishable as a brown wooden door. Doors are also visible at the other building entrances, including the upper-left and lower-left dwellings and the central workshop.\",\n      \"repair_instruction\": \"\"\n    },\n    {\n      \"annotation_id\": \"c4515859cd13492d884daa71702c6e49\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The requested image-wide treatment is not clearly present: vertical wall runs remain block columns without distinct lateral planes that make their top-to-bottom extent clear. Examples include the long side walls of both lower buildings and the vertical stretches around the upper buildings. The corresponding walls look substantially unchanged from the parent.\",\n      \"repair_instruction\": \"Apply the RimWorld-like lateral side-face treatment consistently to every north–south stone wall run in the scene, including the highlighted type and matching runs elsewhere, without changing unrelated elements.\"\n    }\n  ]\n}"
+    }
+  ],
+  "crops": [],
+  "disagreements": []
+}

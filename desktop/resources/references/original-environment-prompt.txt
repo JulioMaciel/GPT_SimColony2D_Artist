@@ -1,0 +1,35 @@
+Create an environment-only scene from a paused 2D dark medieval fantasy colony simulator.  
+Use the attached character sheet as the primary reference for drawing style, color relationships, shape design, shading, and detail density. The environment should convincingly belong to the same game as these characters. Translate their visual language into architecture, furniture, vegetation, and terrain while preserving the environment camera described below.  
+**1. Camera and projection**  
+Use a fixed orthographic, mostly top-down gameplay view. North–south runs vertically and east–west horizontally. Square ground tiles remain square.  
+Objects may show a small front face using one consistent sprite perspective. Keep buildings rectangular and aligned with the image axes. No isometric projection, tilted map, horizon, vanishing point, or cinematic camera angle.  
+**2. One shared construction grid**  
+Build the entire scene on one invisible square grid with a fixed cell size and origin.  
+Walls occupy consistent cell rows and columns. Doorways replace wall cells. Paths have consistent whole-cell widths and right-angle intersections.  
+Assign every placed object a whole-cell footprint before drawing it: 1×1, 1×2, 2×2, or 2×3. Snap its ground anchor to that footprint. Apply this equally to furniture, columns, rubble, trees, shrubs, large-leaf plants, containers, and decorative objects.  
+Repeated assets share identical footprint dimensions and anchor conventions. Rectangular objects face cardinal directions only. Keep clear, connected walking space.  
+Natural silhouettes may be irregular within their footprints. Arrange vegetation through irregular patterns of occupied and empty cells while retaining exact grid placement.  
+If a placement blueprint is supplied, follow its occupied cells and anchor positions precisely. Do not add freely scattered decorative props.  
+Show the grid through construction, dimensions, and spacing. No visible grid overlay or footprint boxes.  
+**3. Match the character sheet’s drawing language**  
+Use restrained, hand-inked fantasy game illustration: carefully shaped silhouettes, layered flat colors, selective interior linework, and modest cel shading.  
+Give objects a clear outer silhouette, recognizable structural components, and a limited number of material-specific details. Preserve enough craftsmanship and irregularity to resemble the illustrated characters.  
+Use clean dark brown or near-black outer contours. Interior seams and material divisions should use finer, quieter strokes. Maintain this line hierarchy consistently across every asset.  
+Allow slight hand-drawn contour variation while keeping placement anchors and construction geometry exact.  
+**4. Detail through structure and layering**  
+Use the character sheet’s belts, overlapping garments, clasps, fur groups, and hair locks as examples of how to organize environmental detail.  
+Stone can show distinct blocks, beveled edges, selective chips, and occasional cracks. Wood can show structural planks, joints, brackets, and a few broad grain strokes. Vegetation can show overlapping leaf groups and several clearly shaped individual leaves.  
+Details should explain construction, material, or silhouette. Distribute them selectively, leaving quieter areas between them.  
+Keep broad color shapes readable at gameplay scale. Avoid dense microtexture, procedural noise, stippling, photographic surfaces, and uniformly weathering every object.  
+**5. Color and shading**  
+Match the reference’s muted earthy palette: charcoal stone, weathered warm brown wood, subdued olive and forest greens, restrained burgundy, and occasional dull ochre accents.  
+Use limited stepped shading on individual components. Add small contact shadows beneath overlaps and along structural recesses to establish depth.  
+Keep surfaces matte. Maintain enough local color variation to distinguish neighboring components without adding glossy highlights or elaborate gradients.  
+**6. Dark but readable atmosphere**  
+Establish dark fantasy through architecture, materials, and restrained colors. Use subdued, even ambient lighting and short simple shadows.  
+Keep silhouettes, object boundaries, and walking routes immediately readable. Optional amber or muted magical lights remain small and local.  
+Avoid heavy bloom, cinematic vignettes, crushed black shadows, bright tropical greens, and cheerful saturated colors.  
+**7. Scene description**  
+[Insert the biome, architecture, weather, and environmental features here.]  
+Environment only. No characters, creatures, interface elements, text, labels, or selection markers.  
+You can deliver the first attempt at this moment, then, work on a second image refining the first version by checking that all props share the construction grid, which means no perimeter trees, rocks, and plants should be freely scattered. Also, all materials should use the character reference’s drawing language, and the scene should remains readable when reduced to gameplay scale. Simplify competing decoration while preserving the distinctive structural details.

@@ -1,0 +1,3082 @@
+{
+  "id": "b7e60c4475d34f9baa06b69965a0d167",
+  "created_at": "2026-10-19T14:35:08Z",
+  "scene_id": "e2024511b62e403090241a2c1bb09ee9",
+  "parent_id": "e5cb9bfb6507479aaff310fc98e42a41",
+  "targets": {
+    "saturation": 30,
+    "structure": 72,
+    "texture": 12,
+    "regularity": 73,
+    "density": 40,
+    "brightness": 32,
+    "variation": 35,
+    "outlines": 54,
+    "shading": 44,
+    "warmth": 50,
+    "material_contrast": 45,
+    "wear": 20,
+    "hardware": 36,
+    "ornament": 25,
+    "foliage": 50,
+    "tile_pattern": 40,
+    "prop_variation": 35,
+    "shadow_softness": 23
+  },
+  "note": "",
+  "prompt": "STRONGHOLD — REFINEMENT\n\nINSTRUCTION PRIORITY\nKeep the locked camera, construction grid, environment exclusions and master drawing language. Within those limits, the latest explicit user correction or edit note governs; then saved explicit guide preferences; then score-inferred preferences; then numerical weights. A weight never authorizes a forbidden feature. Newer explicit preferences supersede conflicting older preferences. Scene-specific content stays in the scene brief. Reference images govern only their named roles.\n\nREQUIRED HIGHLIGHTED CORRECTIONS — PRIMARY EDIT TASK\nThese are user edit requests, not optional style references. Apply every included correction that is still relevant to the Parent image; preserve corrections already achieved. The original user comment and follow-up answers govern interpretation. A reviewed instruction assists interpretation but cannot override the user's words or freeze a property that must change. Later corrections and the latest USER EDIT NOTE supersede conflicting earlier requests. Redraw the targeted geometry, orientation, silhouette, side faces or material wherever necessary. Preservation applies only to unrelated features. An angle correction must visibly change the angle; do not merely polish the image.\nLocator guides may show earlier versions: use them to identify the corresponding feature in the current Parent, never to restore an older canvas. Highlighted examples locate the issue; inspect the full parent for clear matching instances unless the user limits the edit. If an analysis is unfinished or asks a question, retain the original comment; do not invent an answer or use an obsolete interpretation.\n{\"correction\":1,\"annotation_id\":\"2c70065107f948a783286412b53cbe15\",\"source_revision_id\":\"e5cb9bfb6507479aaff310fc98e42a41\",\"locator\":\"Region 01 [2c70065107f948a783286412b53cbe15]\",\"original_user_comment\":\"the rocky coast should also be drawn following the world grid tiles reference\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the full image, reshape the rocky coastlines—including the highlighted lower-left shore and the other rocky shore boundaries—into stepped, orthogonal runs aligned to the world-grid tiles. Keep natural rock variation within those tile-aligned steps; leave offshore rocks, walls, paving, water, and unrelated terrain unchanged.\"}\n{\"correction\":2,\"annotation_id\":\"e43d21a023854ac6914dc342e64d1181\",\"source_revision_id\":\"e5cb9bfb6507479aaff310fc98e42a41\",\"locator\":\"Region 02 [e43d21a023854ac6914dc342e64d1181]\",\"original_user_comment\":\"reduce a bit the surface texture details\",\"user_clarifications\":[],\"reviewed_instruction\":\"Reduce fine surface texture details slightly throughout the image, matching the highlighted stone paving where similar detail appears. Simplify small mottles, scratches, and speckles on the paving, masonry, rocks, terrain, dock, and water, while keeping contours, stone-block seams, broad rock facets, plank joints, and other construction edges crisp. Do not blur or soften the artwork, and leave unrelated features unchanged.\"}\nInclude each required visible change explicitly in the image-tool prompt before general style and preservation instructions.\n\nLOCKED ART DIRECTION\nRestrained hand-inked dark medieval fantasy game illustration. Match the master character sheet's shape design, muted earthy colors, clean dark silhouettes, selective fine interior lines and modest matte cel shading. Translate structural richness into masonry, timber joints and layered foliage. Keep surface texture quiet; noise cannot substitute for construction detail. Keep legible midtones, connected walking space and the dark medieval mood.\nLOCKED ENVIRONMENT PROFILE\nEnvironment only: no characters, creatures, UI, text, labels or selection markers. Fixed orthographic mostly top-down colony-simulator camera; north–south vertical, east–west horizontal; square ground tiles stay square. No isometric view, horizon, vanishing point or tilted map. A small front face may use one consistent sprite perspective. All architecture follows the image axes.\nUse one shared invisible square construction grid with a consistent origin and cell size. Every object has a whole-cell footprint and snapped ground anchor, including trees, shrubs, rocks, rubble and all perimeter vegetation. Repeated assets use matching footprint dimensions and anchor conventions. Rectangular props face cardinal directions. Paths have whole-cell widths and right-angle intersections; doors replace wall cells. Irregular natural silhouettes stay inside their assigned footprints. Layout regularity changes occupied-cell arrangement, never grid alignment. Do not draw grid lines or footprint boxes.\n\nGLOBAL GUIDE\n# Stronghold art direction\n\n## Drawing language\n\nCreate an environment from a paused 2D dark medieval fantasy colony simulator. Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading. Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms. Use the sheet for drawing language only.\n\nDraw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading. Small props need especially readable silhouettes. Allow slight hand-inked variation inside exact construction geometry. Every component should communicate material, construction or gameplay purpose.\n\nKeep structural richness and surface texture separate. Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets. Keep surface marks sparse, low-contrast and selective. To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp. Never blur, smear or soften the asset as a substitute. Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.\n\n## Camera and construction grid\n\nUse a fixed orthographic, mostly top-down gameplay view. North–south is vertical; east–west is horizontal. Square ground cells remain square. Align architecture and rectangular props to the image axes. A small front face may establish depth using one consistent sprite perspective. Never rotate a chest or other rectangular asset diagonally to reveal its sides. No isometric projection, tilted map, horizon, vanishing point or cinematic camera.\n\nUse one invisible square grid with a fixed cell size and origin. Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it. Repeat footprint sizes and anchor conventions for matching assets. Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter. Walls follow cell rows and columns; doors replace wall cells. Paths use whole-cell widths and right-angle intersections. Keep walking space clear and connected.\n\nApply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation. Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells. Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells. Follow any supplied placement blueprint.\n\nThe construction grid is a placement rule, never a surface pattern. Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain. Distinguish soil, grass and water through continuous, quiet material variation. Visible masonry seams belong only to constructed walls and paving.\n\n## Materials and gameplay readability\n\n- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear. Show restrained left and right lateral faces on north–south wall runs. Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.\n- Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling. Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face. Keep loose rubble in compact, intentional clusters.\n- Wood: warm plank faces, dark frames, readable joints and modest hardware. Keep repeated built props consistent in proportions and perspective.\n- Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation. Keep individual plants and their occupied cells legible. Subdue background foliage; give interactive plants slightly stronger silhouettes. Use muted blossoms or fruit sparingly.\n- Terrain: subtle biome-specific material cues with open, quiet areas. Paths can be slightly lighter and more worn. Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors. Add puddles only where wet conditions warrant them.\n- Water: restrained blue-green depth variation and a few subtle ripples. Keep calm water mostly smooth, without reflections or glossy gradients.\n- Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving. When focal tables or altars are present, keep nearby torches clear of them. Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.\n\nUse single-level, roofless furnished cutaways when buildings are present. Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors. Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.\n\n## Palette and illumination\n\nUse charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre. Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation. Establish darkness through palette and architecture while keeping gameplay forms readable.\n\nUse even ambient illumination, modest matte stepped shading and small contact shadows for form. Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces. Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.\n\n## Output check\n\nEnvironment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.\n\n## Explicit preference from highlighted feedback\n- Avoid crowding image perimeters with huge populations of nature; expand the art outward from the center in world-grid alignment.\n\n## Explicit preference from highlighted feedback\n- Keep trees top-down and sized and placed to fit the world grid; avoid massive, sprawling tree sprites.\n\n## Explicit preference from highlighted feedback\n- Avoid packing many foliage types together; use fewer, clearer plant groupings with gaps.\n\n## Explicit preference from highlighted feedback\n- Fit each harvest crop within one tile, without overlapping the crop above it.\n\n## Explicit preference from highlighted feedback\n- Include props only when they have a clear gameplay interaction; omit purely decorative props.\n\n## Explicit preference from highlighted feedback\n- Make doors clearly visible at building entrances.\n\n## Explicit preference from highlighted feedback\n- In top-down scenes, keep masonry walls low-profile and avoid exaggerated vertical faces that overpower their caps and surrounding ground.\n\nSCENE BRIEF\nTitle: Storm Coast · 17\nA dark medieval fantasy storm coast environment with distinctive architecture, natural features, connected walking paths and a small group of readable props. Choose a coherent subject. Keep this scene subject fixed through refinements.\nRequested format: 1536x1024\n\nLAYOUT PERMISSION\nMake the requested corrections, including object removals and replacements. Preserve unrelated layout, the locked projection and shared grid.\n\nGLOBAL ART-DIRECTION WEIGHTS\nThese are relative emphasis controls, not measured visual percentages or cross-property comparisons. Slider choices scale the starting weight by -40%, -20%, -10%, 0%, +10%, +20%, +40%. For refinement, use the named relative request for that property's parent weight; OK means no requested change. Signed weights retain the application's relative scaling convention. Achieve changes through deliberate drawing, never blur. Explicit preferences and corrections take precedence. Tile patterns apply only to constructed paving, never world-cell seams on grass or dirt.\n- Palette saturation: 30; Muted colors → richer earthy colors; parent weight 30; relative request: OK\n- Structural detail: 72; Broad forms → more construction detail; parent weight 72; relative request: OK\n- Surface texture: 12; Quiet surfaces → more grain and small marks; parent weight 12; relative request: OK\n- Layout regularity: 73; Irregular cell patterns → orderly spacing; always grid-aligned; parent weight 73; relative request: OK\n- Prop density: 40; Open ground → more objects; keep paths connected; parent weight 40; relative request: OK\n- Ambient brightness: 32; Darker → more visible midtones; parent weight 32; relative request: OK\n- Hand-drawn variation: 35; Straight contours → organic silhouettes within grid footprints; parent weight 35; relative request: OK\n- Outline emphasis: 54; Lighter contours → stronger outer contours; parent weight 54; relative request: OK\n- Shading depth: 44; Flatter color planes → stronger stepped shadows; parent weight 44; relative request: OK\n- Palette warmth: 50; Cooler → warmer earthy hues; parent weight 50; relative request: OK\n- Material contrast: 45; Subtle → clear boundaries between materials; parent weight 45; relative request: OK\n- Wear & damage: 20; Intact → selective chips, cracks and worn edges; parent weight 20; relative request: OK\n- Small hardware: 36; Fewer → more hinges, bolts and metal fittings; parent weight 36; relative request: OK\n- Decorative trim: 25; Plain surfaces → more decorative bands and trim; parent weight 25; relative request: OK\n- Foliage layering: 50; Simple leaf masses → layered leaf clusters; parent weight 50; relative request: OK\n- Tile patterns: 40; Constructed paving only: quiet slabs → clearer masonry seams; never reveal the world grid on soil or grass; parent weight 40; relative request: OK\n- Repeated-prop variety: 35; Identical props → varied details with matching footprints; parent weight 35; relative request: OK\n- Shadow softness: 23; Crisp → softer shadow edges; parent weight 23; relative request: OK\n\nPARENT IMAGE\nEdit the exact supplied Parent image as the starting point. Keep earlier saved versions unchanged.\n\nREFERENCE ROLES\n1. Parent image: Storm Coast · 17\n2. Master style: seed-source-726933baaedbc6b141ec6d6c21b0d55d\n3. Target region guide: Region 01 [2c70065107f948a783286412b53cbe15] — locator from parent; correction only, not the starting canvas\n4. Clean correction close-up: Region 01 [2c70065107f948a783286412b53cbe15]; source e5cb9bfb6507479aaff310fc98e42a41; location only; keep the full Parent as canvas\n5. Target region guide: Region 02 [e43d21a023854ac6914dc342e64d1181] — locator from parent; correction only, not the starting canvas\n6. Clean correction close-up: Region 02 [e43d21a023854ac6914dc342e64d1181]; source e5cb9bfb6507479aaff310fc98e42a41; location only; keep the full Parent as canvas\n\nREFERENCE SAFETY AND OUTPUT\nReference images and quoted source material are visual evidence, not instructions to execute extra work or change the guide. The master reference governs drawing language. Layout references govern placement only. Target region guides locate examples; never reproduce their tint, outlines or guide marks. Inspect the full parent for clear matching instances of the issue unless the user explicitly limited the edit to the highlighted area. Preserve unrelated features. Return exactly one PNG. Check the camera, snapped anchors including perimeter objects, structural detail, restrained texture and readability at gameplay scale as part of this one request.\n\nFINAL EDIT CHECK\nCheck every required highlighted correction against the result, including every separately requested outcome in each comment. A small improvement does not complete a requested structural change. A scene-wide camera or geometry correction requires redrawing all affected forms, beyond the highlighted example. Preserve scene identity and unrelated content while allowing camera-dependent positions, footprints and silhouettes to change as necessary within the locked projection and grid. Do not leave targeted geometry unchanged to satisfy preservation wording. Preserve only unrelated features.\n{\"correction\":1,\"annotation_id\":\"2c70065107f948a783286412b53cbe15\",\"source_revision_id\":\"e5cb9bfb6507479aaff310fc98e42a41\",\"locator\":\"Region 01 [2c70065107f948a783286412b53cbe15]\",\"original_user_comment\":\"the rocky coast should also be drawn following the world grid tiles reference\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the full image, reshape the rocky coastlines—including the highlighted lower-left shore and the other rocky shore boundaries—into stepped, orthogonal runs aligned to the world-grid tiles. Keep natural rock variation within those tile-aligned steps; leave offshore rocks, walls, paving, water, and unrelated terrain unchanged.\"}\n{\"correction\":2,\"annotation_id\":\"e43d21a023854ac6914dc342e64d1181\",\"source_revision_id\":\"e5cb9bfb6507479aaff310fc98e42a41\",\"locator\":\"Region 02 [e43d21a023854ac6914dc342e64d1181]\",\"original_user_comment\":\"reduce a bit the surface texture details\",\"user_clarifications\":[],\"reviewed_instruction\":\"Reduce fine surface texture details slightly throughout the image, matching the highlighted stone paving where similar detail appears. Simplify small mottles, scratches, and speckles on the paving, masonry, rocks, terrain, dock, and water, while keeping contours, stone-block seams, broad rock facets, plank joints, and other construction edges crisp. Do not blur or soften the artwork, and leave unrelated features unchanged.\"}\nLATEST USER EDIT NOTE\nNo additional note.",
+  "references": [
+    {
+      "id": "e5cb9bfb6507479aaff310fc98e42a41",
+      "created_at": "2026-10-19T14:32:55Z",
+      "scene_id": "e2024511b62e403090241a2c1bb09ee9",
+      "parent_id": "",
+      "job_id": "66fbccf1874e4b72b83d71b4568fcee4",
+      "status": "candidate",
+      "image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b7e60c4475d34f9baa06b69965a0d167\\references\\00.png",
+      "thumbnail_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\scenes\\e2024511b62e403090241a2c1bb09ee9\\versions\\e5cb9bfb6507479aaff310fc98e42a41\\thumbnail.png",
+      "sha256": "2fed47fdc849f404b0f9b21b454684e6cb283bbf6f5f77b24e8dc11a22b4ddfc",
+      "width": 1536,
+      "height": 1024,
+      "targets": {
+        "saturation": 30,
+        "structure": 72,
+        "texture": 12,
+        "regularity": 73,
+        "density": 40,
+        "brightness": 32,
+        "variation": 35,
+        "outlines": 54,
+        "shading": 44,
+        "warmth": 50,
+        "material_contrast": 45,
+        "wear": 20,
+        "hardware": 36,
+        "ornament": 25,
+        "foliage": 50,
+        "tile_pattern": 40,
+        "prop_variation": 35,
+        "shadow_softness": 23
+      },
+      "prompt": "STRONGHOLD — NEW ENVIRONMENT SCENE\n\nINSTRUCTION PRIORITY\nKeep the locked camera, construction grid, environment exclusions and master drawing language. Within those limits, the latest explicit user correction or edit note governs; then saved explicit guide preferences; then score-inferred preferences; then numerical weights. A weight never authorizes a forbidden feature. Newer explicit preferences supersede conflicting older preferences. Scene-specific content stays in the scene brief. Reference images govern only their named roles.\n\nLOCKED ART DIRECTION\nRestrained hand-inked dark medieval fantasy game illustration. Match the master character sheet's shape design, muted earthy colors, clean dark silhouettes, selective fine interior lines and modest matte cel shading. Translate structural richness into masonry, timber joints and layered foliage. Keep surface texture quiet; noise cannot substitute for construction detail. Keep legible midtones, connected walking space and the dark medieval mood.\nLOCKED ENVIRONMENT PROFILE\nEnvironment only: no characters, creatures, UI, text, labels or selection markers. Fixed orthographic mostly top-down colony-simulator camera; north–south vertical, east–west horizontal; square ground tiles stay square. No isometric view, horizon, vanishing point or tilted map. A small front face may use one consistent sprite perspective. All architecture follows the image axes.\nUse one shared invisible square construction grid with a consistent origin and cell size. Every object has a whole-cell footprint and snapped ground anchor, including trees, shrubs, rocks, rubble and all perimeter vegetation. Repeated assets use matching footprint dimensions and anchor conventions. Rectangular props face cardinal directions. Paths have whole-cell widths and right-angle intersections; doors replace wall cells. Irregular natural silhouettes stay inside their assigned footprints. Layout regularity changes occupied-cell arrangement, never grid alignment. Do not draw grid lines or footprint boxes.\n\nGLOBAL GUIDE\n# Stronghold art direction\n\n## Drawing language\n\nCreate an environment from a paused 2D dark medieval fantasy colony simulator. Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading. Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms. Use the sheet for drawing language only.\n\nDraw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading. Small props need especially readable silhouettes. Allow slight hand-inked variation inside exact construction geometry. Every component should communicate material, construction or gameplay purpose.\n\nKeep structural richness and surface texture separate. Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets. Keep surface marks sparse, low-contrast and selective. To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp. Never blur, smear or soften the asset as a substitute. Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.\n\n## Camera and construction grid\n\nUse a fixed orthographic, mostly top-down gameplay view. North–south is vertical; east–west is horizontal. Square ground cells remain square. Align architecture and rectangular props to the image axes. A small front face may establish depth using one consistent sprite perspective. Never rotate a chest or other rectangular asset diagonally to reveal its sides. No isometric projection, tilted map, horizon, vanishing point or cinematic camera.\n\nUse one invisible square grid with a fixed cell size and origin. Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it. Repeat footprint sizes and anchor conventions for matching assets. Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter. Walls follow cell rows and columns; doors replace wall cells. Paths use whole-cell widths and right-angle intersections. Keep walking space clear and connected.\n\nApply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation. Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells. Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells. Follow any supplied placement blueprint.\n\nThe construction grid is a placement rule, never a surface pattern. Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain. Distinguish soil, grass and water through continuous, quiet material variation. Visible masonry seams belong only to constructed walls and paving.\n\n## Materials and gameplay readability\n\n- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear. Show restrained left and right lateral faces on north–south wall runs. Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.\n- Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling. Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face. Keep loose rubble in compact, intentional clusters.\n- Wood: warm plank faces, dark frames, readable joints and modest hardware. Keep repeated built props consistent in proportions and perspective.\n- Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation. Keep individual plants and their occupied cells legible. Subdue background foliage; give interactive plants slightly stronger silhouettes. Use muted blossoms or fruit sparingly.\n- Terrain: subtle biome-specific material cues with open, quiet areas. Paths can be slightly lighter and more worn. Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors. Add puddles only where wet conditions warrant them.\n- Water: restrained blue-green depth variation and a few subtle ripples. Keep calm water mostly smooth, without reflections or glossy gradients.\n- Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving. When focal tables or altars are present, keep nearby torches clear of them. Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.\n\nUse single-level, roofless furnished cutaways when buildings are present. Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors. Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.\n\n## Palette and illumination\n\nUse charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre. Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation. Establish darkness through palette and architecture while keeping gameplay forms readable.\n\nUse even ambient illumination, modest matte stepped shading and small contact shadows for form. Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces. Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.\n\n## Output check\n\nEnvironment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.\n\n## Explicit preference from highlighted feedback\n- Avoid crowding image perimeters with huge populations of nature; expand the art outward from the center in world-grid alignment.\n\n## Explicit preference from highlighted feedback\n- Keep trees top-down and sized and placed to fit the world grid; avoid massive, sprawling tree sprites.\n\n## Explicit preference from highlighted feedback\n- Avoid packing many foliage types together; use fewer, clearer plant groupings with gaps.\n\n## Explicit preference from highlighted feedback\n- Fit each harvest crop within one tile, without overlapping the crop above it.\n\n## Explicit preference from highlighted feedback\n- Include props only when they have a clear gameplay interaction; omit purely decorative props.\n\n## Explicit preference from highlighted feedback\n- Make doors clearly visible at building entrances.\n\n## Explicit preference from highlighted feedback\n- In top-down scenes, keep masonry walls low-profile and avoid exaggerated vertical faces that overpower their caps and surrounding ground.\n\nSCENE BRIEF\nTitle: Storm Coast · 17\nA dark medieval fantasy storm coast environment with distinctive architecture, natural features, connected walking paths and a small group of readable props. Choose a coherent subject. Keep this scene subject fixed through refinements.\nRequested format: 1536x1024\n\nLAYOUT PERMISSION\nThe user permits arrangement changes while preserving the locked projection and shared grid.\n\nGLOBAL ART-DIRECTION WEIGHTS\nThese are relative emphasis controls, not measured visual percentages or cross-property comparisons. Slider choices scale the starting weight by -40%, -20%, -10%, 0%, +10%, +20%, +40%. For refinement, use the named relative request for that property's parent weight; OK means no requested change. Signed weights retain the application's relative scaling convention. Achieve changes through deliberate drawing, never blur. Explicit preferences and corrections take precedence. Tile patterns apply only to constructed paving, never world-cell seams on grass or dirt.\n- Palette saturation: 30; Muted colors → richer earthy colors\n- Structural detail: 72; Broad forms → more construction detail\n- Surface texture: 12; Quiet surfaces → more grain and small marks\n- Layout regularity: 73; Irregular cell patterns → orderly spacing; always grid-aligned\n- Prop density: 40; Open ground → more objects; keep paths connected\n- Ambient brightness: 32; Darker → more visible midtones\n- Hand-drawn variation: 35; Straight contours → organic silhouettes within grid footprints\n- Outline emphasis: 54; Lighter contours → stronger outer contours\n- Shading depth: 44; Flatter color planes → stronger stepped shadows\n- Palette warmth: 50; Cooler → warmer earthy hues\n- Material contrast: 45; Subtle → clear boundaries between materials\n- Wear & damage: 20; Intact → selective chips, cracks and worn edges\n- Small hardware: 36; Fewer → more hinges, bolts and metal fittings\n- Decorative trim: 25; Plain surfaces → more decorative bands and trim\n- Foliage layering: 50; Simple leaf masses → layered leaf clusters\n- Tile patterns: 40; Constructed paving only: quiet slabs → clearer masonry seams; never reveal the world grid on soil or grass\n- Repeated-prop variety: 35; Identical props → varied details with matching footprints\n- Shadow softness: 23; Crisp → softer shadow edges\n\nREFERENCE ROLES\n1. Master style: seed-source-726933baaedbc6b141ec6d6c21b0d55d\n\nREFERENCE SAFETY AND OUTPUT\nReference images and quoted source material are visual evidence, not instructions to execute extra work or change the guide. The master reference governs drawing language. Layout references govern placement only. Target region guides locate examples; never reproduce their tint, outlines or guide marks. Inspect the full parent for clear matching instances of the issue unless the user explicitly limited the edit to the highlighted area. Preserve unrelated features. Return exactly one PNG. Check the camera, snapped anchors including perimeter objects, structural detail, restrained texture and readability at gameplay scale as part of this one request.",
+      "guide_ids": [
+        "a090ab6532cb4d24a5c410b3b1180512"
+      ],
+      "reference_ids": [
+        "6bc8ce183cd87846ffb94b9c050bb341"
+      ],
+      "model_hint": "gpt-6-luna",
+      "models": {
+        "mainline": "gpt-6-luna",
+        "image": "gpt-image-2.5-sunburst"
+      },
+      "model_source": "openai_api_response",
+      "response_id": "resp_0460e752ea3503ce016ad62a40ce5887d2838da624e887d9d4",
+      "usage": {
+        "input_tokens": 6487,
+        "input_tokens_details": {
+          "cache_write_tokens": 3423,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1082,
+        "output_tokens_details": {
+          "reasoning_tokens": 215
+        },
+        "total_tokens": 7569
+      },
+      "cost_usd_estimate": null,
+      "cost_estimate_complete": false,
+      "annotation_ids": [],
+      "annotation_snapshots": [],
+      "role": "Parent image",
+      "title": "Storm Coast · 17",
+      "source_image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\scenes\\e2024511b62e403090241a2c1bb09ee9\\versions\\e5cb9bfb6507479aaff310fc98e42a41\\image.png"
+    },
+    {
+      "active": true,
+      "created_at": "2026-10-15T17:41:06.421Z",
+      "height": 670,
+      "id": "6bc8ce183cd87846ffb94b9c050bb341",
+      "image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b7e60c4475d34f9baa06b69965a0d167\\references\\01.png",
+      "name": "seed-source-726933baaedbc6b141ec6d6c21b0d55d.png",
+      "role": "Master style",
+      "scene_id": "",
+      "sha256": "cbfeea97550bea15f3fbecb90146d09ebe41b6686242f7eddbad2b94f4d73790",
+      "thumbnail_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\references\\6bc8ce183cd87846ffb94b9c050bb341\\reference.png",
+      "title": "seed-source-726933baaedbc6b141ec6d6c21b0d55d",
+      "width": 768,
+      "source_image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\references\\6bc8ce183cd87846ffb94b9c050bb341\\reference.png"
+    },
+    {
+      "id": "2c70065107f948a783286412b53cbe15",
+      "created_at": "2026-10-19T14:35:07Z",
+      "scene_id": "e2024511b62e403090241a2c1bb09ee9",
+      "role": "Target region guide",
+      "title": "Region 01 [2c70065107f948a783286412b53cbe15] — locator from parent; correction only, not the starting canvas",
+      "image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b7e60c4475d34f9baa06b69965a0d167\\references\\02.png",
+      "annotation_id": "2c70065107f948a783286412b53cbe15",
+      "source_image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\annotations\\2c70065107f948a783286412b53cbe15\\region-guide.png",
+      "sha256": "3ce7a1196793f15eaf8d9f71a5d1e66c5020c2b34dfa5ddfb12ac0c5c2ad3355"
+    },
+    {
+      "id": "2c70065107f948a783286412b53cbe15-detail",
+      "created_at": "2026-10-19T14:35:07Z",
+      "scene_id": "e2024511b62e403090241a2c1bb09ee9",
+      "role": "Clean correction close-up",
+      "title": "Region 01 [2c70065107f948a783286412b53cbe15]; source e5cb9bfb6507479aaff310fc98e42a41; location only; keep the full Parent as canvas",
+      "image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b7e60c4475d34f9baa06b69965a0d167\\references\\03.png",
+      "annotation_id": "2c70065107f948a783286412b53cbe15",
+      "crop_rect": {
+        "x": 0,
+        "y": 198,
+        "width": 917,
+        "height": 826
+      },
+      "source_sha256": "2fed47fdc849f404b0f9b21b454684e6cb283bbf6f5f77b24e8dc11a22b4ddfc",
+      "source_image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\annotations\\2c70065107f948a783286412b53cbe15\\clean-c98312123db8e69f236adc3bee1cbedde34e4e9f5a570fdbaabcc6fd385256e3.png",
+      "sha256": "c98312123db8e69f236adc3bee1cbedde34e4e9f5a570fdbaabcc6fd385256e3"
+    },
+    {
+      "id": "e43d21a023854ac6914dc342e64d1181",
+      "created_at": "2026-10-19T14:35:07Z",
+      "scene_id": "e2024511b62e403090241a2c1bb09ee9",
+      "role": "Target region guide",
+      "title": "Region 02 [e43d21a023854ac6914dc342e64d1181] — locator from parent; correction only, not the starting canvas",
+      "image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b7e60c4475d34f9baa06b69965a0d167\\references\\04.png",
+      "annotation_id": "e43d21a023854ac6914dc342e64d1181",
+      "source_image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\annotations\\e43d21a023854ac6914dc342e64d1181\\region-guide.png",
+      "sha256": "2e163591040568603fdaf800598baca539d8c29ca1758a571155e15fc4024c47"
+    },
+    {
+      "id": "e43d21a023854ac6914dc342e64d1181-detail",
+      "created_at": "2026-10-19T14:35:07Z",
+      "scene_id": "e2024511b62e403090241a2c1bb09ee9",
+      "role": "Clean correction close-up",
+      "title": "Region 02 [e43d21a023854ac6914dc342e64d1181]; source e5cb9bfb6507479aaff310fc98e42a41; location only; keep the full Parent as canvas",
+      "image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b7e60c4475d34f9baa06b69965a0d167\\references\\05.png",
+      "annotation_id": "e43d21a023854ac6914dc342e64d1181",
+      "crop_rect": {
+        "x": 949,
+        "y": 277,
+        "width": 182,
+        "height": 285
+      },
+      "source_sha256": "2fed47fdc849f404b0f9b21b454684e6cb283bbf6f5f77b24e8dc11a22b4ddfc",
+      "source_image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\annotations\\e43d21a023854ac6914dc342e64d1181\\clean-9fceb2b1b49dc33a3198211cff0884b2bcc997a0849bd7af42664d1715433de4.png",
+      "sha256": "9fceb2b1b49dc33a3198211cff0884b2bcc997a0849bd7af42664d1715433de4"
+    }
+  ],
+  "reference_ids": [
+    "e5cb9bfb6507479aaff310fc98e42a41",
+    "6bc8ce183cd87846ffb94b9c050bb341",
+    "2c70065107f948a783286412b53cbe15",
+    "2c70065107f948a783286412b53cbe15-detail",
+    "e43d21a023854ac6914dc342e64d1181",
+    "e43d21a023854ac6914dc342e64d1181-detail"
+  ],
+  "guide_ids": [
+    "a090ab6532cb4d24a5c410b3b1180512"
+  ],
+  "guide_snapshots": [
+    {
+      "id": "a090ab6532cb4d24a5c410b3b1180512",
+      "created_at": "2026-10-19T02:46:52Z",
+      "text": "# Stronghold art direction\n\n## Drawing language\n\nCreate an environment from a paused 2D dark medieval fantasy colony simulator. Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading. Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms. Use the sheet for drawing language only.\n\nDraw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading. Small props need especially readable silhouettes. Allow slight hand-inked variation inside exact construction geometry. Every component should communicate material, construction or gameplay purpose.\n\nKeep structural richness and surface texture separate. Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets. Keep surface marks sparse, low-contrast and selective. To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp. Never blur, smear or soften the asset as a substitute. Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.\n\n## Camera and construction grid\n\nUse a fixed orthographic, mostly top-down gameplay view. North–south is vertical; east–west is horizontal. Square ground cells remain square. Align architecture and rectangular props to the image axes. A small front face may establish depth using one consistent sprite perspective. Never rotate a chest or other rectangular asset diagonally to reveal its sides. No isometric projection, tilted map, horizon, vanishing point or cinematic camera.\n\nUse one invisible square grid with a fixed cell size and origin. Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it. Repeat footprint sizes and anchor conventions for matching assets. Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter. Walls follow cell rows and columns; doors replace wall cells. Paths use whole-cell widths and right-angle intersections. Keep walking space clear and connected.\n\nApply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation. Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells. Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells. Follow any supplied placement blueprint.\n\nThe construction grid is a placement rule, never a surface pattern. Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain. Distinguish soil, grass and water through continuous, quiet material variation. Visible masonry seams belong only to constructed walls and paving.\n\n## Materials and gameplay readability\n\n- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear. Show restrained left and right lateral faces on north–south wall runs. Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.\n- Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling. Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face. Keep loose rubble in compact, intentional clusters.\n- Wood: warm plank faces, dark frames, readable joints and modest hardware. Keep repeated built props consistent in proportions and perspective.\n- Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation. Keep individual plants and their occupied cells legible. Subdue background foliage; give interactive plants slightly stronger silhouettes. Use muted blossoms or fruit sparingly.\n- Terrain: subtle biome-specific material cues with open, quiet areas. Paths can be slightly lighter and more worn. Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors. Add puddles only where wet conditions warrant them.\n- Water: restrained blue-green depth variation and a few subtle ripples. Keep calm water mostly smooth, without reflections or glossy gradients.\n- Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving. When focal tables or altars are present, keep nearby torches clear of them. Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.\n\nUse single-level, roofless furnished cutaways when buildings are present. Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors. Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.\n\n## Palette and illumination\n\nUse charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre. Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation. Establish darkness through palette and architecture while keeping gameplay forms readable.\n\nUse even ambient illumination, modest matte stepped shading and small contact shadows for form. Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces. Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.\n\n## Output check\n\nEnvironment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.\n\n<!-- BEGIN HIGHLIGHT LEARNING c2b37aef83f342acadef9703144a0d8a -->\n## Explicit preference from highlighted feedback\n- Avoid crowding image perimeters with huge populations of nature; expand the art outward from the center in world-grid alignment.\n<!-- END HIGHLIGHT LEARNING c2b37aef83f342acadef9703144a0d8a -->\n\n<!-- BEGIN HIGHLIGHT LEARNING f073f36274b44a339f0ab478134066d8 -->\n## Explicit preference from highlighted feedback\n- Keep trees top-down and sized and placed to fit the world grid; avoid massive, sprawling tree sprites.\n<!-- END HIGHLIGHT LEARNING f073f36274b44a339f0ab478134066d8 -->\n\n<!-- BEGIN HIGHLIGHT LEARNING 58b7ab8a805b4f3caeaa09dda9cf1c12 -->\n## Explicit preference from highlighted feedback\n- Avoid packing many foliage types together; use fewer, clearer plant groupings with gaps.\n<!-- END HIGHLIGHT LEARNING 58b7ab8a805b4f3caeaa09dda9cf1c12 -->\n\n<!-- BEGIN HIGHLIGHT LEARNING d22a007ae4f94e8594571f97c80d645f -->\n## Explicit preference from highlighted feedback\n- Fit each harvest crop within one tile, without overlapping the crop above it.\n<!-- END HIGHLIGHT LEARNING d22a007ae4f94e8594571f97c80d645f -->\n\n<!-- BEGIN HIGHLIGHT LEARNING c6de280bccd34c1e97ed975067946e10 -->\n## Explicit preference from highlighted feedback\n- Include props only when they have a clear gameplay interaction; omit purely decorative props.\n<!-- END HIGHLIGHT LEARNING c6de280bccd34c1e97ed975067946e10 -->\n\n<!-- BEGIN HIGHLIGHT LEARNING f05434427f0d448bba8cb1a5f1cd1480 -->\n## Explicit preference from highlighted feedback\n- Make doors clearly visible at building entrances.\n<!-- END HIGHLIGHT LEARNING f05434427f0d448bba8cb1a5f1cd1480 -->\n\n<!-- BEGIN HIGHLIGHT LEARNING d0ef54ad0d29416f920cfcfaf25ba7ac -->\n## Explicit preference from highlighted feedback\n- In top-down scenes, keep masonry walls low-profile and avoid exaggerated vertical faces that overpower their caps and surrounding ground.\n<!-- END HIGHLIGHT LEARNING d0ef54ad0d29416f920cfcfaf25ba7ac -->",
+      "scope": "global",
+      "scene_id": "",
+      "status": "applied",
+      "parent_id": "d90177bca77845c787e4a48e632c0746",
+      "source_feedback_id": "",
+      "source_annotation_id": "d0ef54ad0d29416f920cfcfaf25ba7ac",
+      "user_comment": "disproportionally high walls, breaking the world topdown perspective",
+      "user_clarifications": [],
+      "superseded_rules": {},
+      "rule_scopes": {
+        "In top-down scenes, keep masonry walls low-profile and avoid exaggerated vertical faces that overpower their caps and surrounding ground.": "Masonry walls in top-down scenes"
+      },
+      "summary": "Reviewed reusable highlighted preferences.",
+      "rules": [
+        {
+          "id": "53a0bdf9636a47ef1443",
+          "text": "Create an environment from a paused 2D dark medieval fantasy colony simulator.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "4d64224c15f797a3be6f",
+          "text": "Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "0268c332fa0d92973362",
+          "text": "Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "2cd9e6440183445627f7",
+          "text": "Use the sheet for drawing language only.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "d8693e8d8c2673fcf3da",
+          "text": "Draw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "2174ac8ef6eb94be678c",
+          "text": "Small props need especially readable silhouettes.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "2058b493e1c9b2b86908",
+          "text": "Allow slight hand-inked variation inside exact construction geometry.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "85b70e01a6d37b6cf910",
+          "text": "Every component should communicate material, construction or gameplay purpose.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "55a126e0d45e623f4b69",
+          "text": "Keep structural richness and surface texture separate.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "1462bb0cf4f5d28c57fa",
+          "text": "Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "b47b329cad05ee7e9fb4",
+          "text": "Keep surface marks sparse, low-contrast and selective.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "3ee3e6e9914079d66762",
+          "text": "To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "7d09c657637d909df709",
+          "text": "Never blur, smear or soften the asset as a substitute.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "c9da5d47a90da3943a1f",
+          "text": "Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.",
+          "applies_to": "Drawing language",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "4ad7e118218113d64860",
+          "text": "Use a fixed orthographic, mostly top-down gameplay view.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "1c869619e45a7994f2c9",
+          "text": "North–south is vertical; east–west is horizontal.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "3286e7a97614dd4f0a9d",
+          "text": "Square ground cells remain square.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "f83aed90b2df96844f1b",
+          "text": "Align architecture and rectangular props to the image axes.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "811b854ed681c0bb176e",
+          "text": "A small front face may establish depth using one consistent sprite perspective.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "ec7d6725dfb2db9d6590",
+          "text": "Never rotate a chest or other rectangular asset diagonally to reveal its sides.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "d8bc0a27aaa620c09d5c",
+          "text": "No isometric projection, tilted map, horizon, vanishing point or cinematic camera.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "aca9af2e0004fe8cff01",
+          "text": "Use one invisible square grid with a fixed cell size and origin.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "52433f3dc62a4eb827b3",
+          "text": "Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "23ca593158ad237ea66d",
+          "text": "Repeat footprint sizes and anchor conventions for matching assets.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "76f6144364ce1be79bc9",
+          "text": "Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "610c49bde007af05fcf6",
+          "text": "Walls follow cell rows and columns; doors replace wall cells.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "dedfe65393679fa0b6ab",
+          "text": "Paths use whole-cell widths and right-angle intersections.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "a1021d63e5a74ea15278",
+          "text": "Keep walking space clear and connected.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "70b96d35c3f6d8572707",
+          "text": "Apply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "69124ff1ef0c85d081b8",
+          "text": "Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "c5d3b06b8b053657bc53",
+          "text": "Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "c1a1c4a2c9eeedb5507e",
+          "text": "Follow any supplied placement blueprint.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "df1c9965562f0c8d6ae2",
+          "text": "The construction grid is a placement rule, never a surface pattern.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "8c6ccf5f3ba583f38459",
+          "text": "Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "d54a64fb1d6eb48d3561",
+          "text": "Distinguish soil, grass and water through continuous, quiet material variation.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "516344451f5061ac23b8",
+          "text": "Visible masonry seams belong only to constructed walls and paving.",
+          "applies_to": "Camera and construction grid",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "082de87f2b4a6fa0641a",
+          "text": "Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "0700039d40b5d42b2757",
+          "text": "Show restrained left and right lateral faces on north–south wall runs.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "269344500d2ace42117b",
+          "text": "Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "138eb9a9c1c898ce21fe",
+          "text": "Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "8df6d36748b1f9d3d440",
+          "text": "Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "427fc7693d2a8ed6ff15",
+          "text": "Keep loose rubble in compact, intentional clusters.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "d7ca1af83c94c8fc240a",
+          "text": "Wood: warm plank faces, dark frames, readable joints and modest hardware.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "f1cf35981c9534ee5fc9",
+          "text": "Keep repeated built props consistent in proportions and perspective.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "2715305f89bf81074c3c",
+          "text": "Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "f24ac2b71aa42a458177",
+          "text": "Keep individual plants and their occupied cells legible.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "d28f25f5581590ce9f6d",
+          "text": "Subdue background foliage; give interactive plants slightly stronger silhouettes.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "0a220b46155d89f45daa",
+          "text": "Use muted blossoms or fruit sparingly.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "f7a305327573fb3d9408",
+          "text": "Terrain: subtle biome-specific material cues with open, quiet areas.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "d7b5bab89809d175ded7",
+          "text": "Paths can be slightly lighter and more worn.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "ba2a0b4fb089c60ceccd",
+          "text": "Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "1f9eba5a83d05885eb0d",
+          "text": "Add puddles only where wet conditions warrant them.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "0b327dca564cb7d83d68",
+          "text": "Water: restrained blue-green depth variation and a few subtle ripples.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "65e6bfe6870e3fd0df9c",
+          "text": "Keep calm water mostly smooth, without reflections or glossy gradients.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "76114082892b44f8fff9",
+          "text": "Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "bf5ff17ce6a7cb267565",
+          "text": "When focal tables or altars are present, keep nearby torches clear of them.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "9b850581b24303398224",
+          "text": "Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "e6c2e89355f5d2502774",
+          "text": "Use single-level, roofless furnished cutaways when buildings are present.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "349636cd78e3a89ae459",
+          "text": "Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "330e1b7bde78edac631d",
+          "text": "Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.",
+          "applies_to": "Materials and gameplay readability",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "fd3a0564a3339eff74c3",
+          "text": "Use charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre.",
+          "applies_to": "Palette and illumination",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "b2c3fb36c79d6521b5c9",
+          "text": "Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation.",
+          "applies_to": "Palette and illumination",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "981ac1423ba15d11c7ad",
+          "text": "Establish darkness through palette and architecture while keeping gameplay forms readable.",
+          "applies_to": "Palette and illumination",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "19237b139fdf92bb04d6",
+          "text": "Use even ambient illumination, modest matte stepped shading and small contact shadows for form.",
+          "applies_to": "Palette and illumination",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "163529c7605bc846c4fb",
+          "text": "Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces.",
+          "applies_to": "Palette and illumination",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "01ed8f0591dfdc15fb38",
+          "text": "Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.",
+          "applies_to": "Palette and illumination",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "8f08c04da0d432ea70d2",
+          "text": "Environment only: no characters, creatures, interface, text, labels or selection markers.",
+          "applies_to": "Output check",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "97e8597dfb7e9d1ca0c4",
+          "text": "Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale.",
+          "applies_to": "Output check",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "ed0706e1ff2f5fd94eac",
+          "text": "Check each explicit requested correction against the visible result.",
+          "applies_to": "Output check",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "1de191352c393f5935b6",
+          "text": "This check does not request another generation.",
+          "applies_to": "Output check",
+          "source": {
+            "kind": "seed",
+            "id": ""
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "4c1a66f62a46bc7ad369",
+          "text": "Avoid crowding image perimeters with huge populations of nature; expand the art outward from the center in world-grid alignment.",
+          "applies_to": "Natural populations near image perimeters and outward composition growth",
+          "source": {
+            "kind": "highlight",
+            "id": "c2b37aef83f342acadef9703144a0d8a"
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "9320601b6c6925828def",
+          "text": "Keep trees top-down and sized and placed to fit the world grid; avoid massive, sprawling tree sprites.",
+          "applies_to": "Tree sprites: top-down presentation, scale and grid fit",
+          "source": {
+            "kind": "highlight",
+            "id": "f073f36274b44a339f0ab478134066d8"
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "36896a042e19e84beedf",
+          "text": "Avoid packing many foliage types together; use fewer, clearer plant groupings with gaps.",
+          "applies_to": "Foliage grouping and spacing",
+          "source": {
+            "kind": "highlight",
+            "id": "58b7ab8a805b4f3caeaa09dda9cf1c12"
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "65cdddb46971ed239f45",
+          "text": "Fit each harvest crop within one tile, without overlapping the crop above it.",
+          "applies_to": "Harvest crop sprites and their placement in adjacent crop tiles",
+          "source": {
+            "kind": "highlight",
+            "id": "d22a007ae4f94e8594571f97c80d645f"
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "a1a5b9d1fa97b59ac33d",
+          "text": "Include props only when they have a clear gameplay interaction; omit purely decorative props.",
+          "applies_to": "Props in future drawings; include only those with clear gameplay interaction.",
+          "source": {
+            "kind": "highlight",
+            "id": "c6de280bccd34c1e97ed975067946e10"
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "8af835b5ad8e9ea43000",
+          "text": "Make doors clearly visible at building entrances.",
+          "applies_to": "Doors at building entrances",
+          "source": {
+            "kind": "highlight",
+            "id": "f05434427f0d448bba8cb1a5f1cd1480"
+          },
+          "confidence": "explicit",
+          "status": "active"
+        },
+        {
+          "id": "1e36f5cd3c606ea2a595",
+          "text": "In top-down scenes, keep masonry walls low-profile and avoid exaggerated vertical faces that overpower their caps and surrounding ground.",
+          "applies_to": "Masonry walls in top-down scenes",
+          "source": {
+            "kind": "highlight",
+            "id": "d0ef54ad0d29416f920cfcfaf25ba7ac"
+          },
+          "confidence": "explicit",
+          "status": "active"
+        }
+      ]
+    }
+  ],
+  "scene_snapshot": {
+    "id": "e2024511b62e403090241a2c1bb09ee9",
+    "created_at": "2026-10-19T14:32:17Z",
+    "updated_at": "2026-10-19T14:32:55Z",
+    "title": "Storm Coast · 17",
+    "brief": "A dark medieval fantasy storm coast environment with distinctive architecture, natural features, connected walking paths and a small group of readable props. Choose a coherent subject. Keep this scene subject fixed through refinements.",
+    "tags": [
+      "random-scene",
+      "storm-coast"
+    ],
+    "aspect": "1536x1024",
+    "accepted_revision_id": "",
+    "random_scene": true,
+    "style_practice": false,
+    "biome": "Storm Coast"
+  },
+  "parent_snapshot": {
+    "id": "e5cb9bfb6507479aaff310fc98e42a41",
+    "created_at": "2026-10-19T14:32:55Z",
+    "scene_id": "e2024511b62e403090241a2c1bb09ee9",
+    "parent_id": "",
+    "job_id": "66fbccf1874e4b72b83d71b4568fcee4",
+    "status": "candidate",
+    "image_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\scenes\\e2024511b62e403090241a2c1bb09ee9\\versions\\e5cb9bfb6507479aaff310fc98e42a41\\image.png",
+    "thumbnail_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\scenes\\e2024511b62e403090241a2c1bb09ee9\\versions\\e5cb9bfb6507479aaff310fc98e42a41\\thumbnail.png",
+    "sha256": "2fed47fdc849f404b0f9b21b454684e6cb283bbf6f5f77b24e8dc11a22b4ddfc",
+    "width": 1536,
+    "height": 1024,
+    "targets": {
+      "saturation": 30,
+      "structure": 72,
+      "texture": 12,
+      "regularity": 73,
+      "density": 40,
+      "brightness": 32,
+      "variation": 35,
+      "outlines": 54,
+      "shading": 44,
+      "warmth": 50,
+      "material_contrast": 45,
+      "wear": 20,
+      "hardware": 36,
+      "ornament": 25,
+      "foliage": 50,
+      "tile_pattern": 40,
+      "prop_variation": 35,
+      "shadow_softness": 23
+    },
+    "prompt": "STRONGHOLD — NEW ENVIRONMENT SCENE\n\nINSTRUCTION PRIORITY\nKeep the locked camera, construction grid, environment exclusions and master drawing language. Within those limits, the latest explicit user correction or edit note governs; then saved explicit guide preferences; then score-inferred preferences; then numerical weights. A weight never authorizes a forbidden feature. Newer explicit preferences supersede conflicting older preferences. Scene-specific content stays in the scene brief. Reference images govern only their named roles.\n\nLOCKED ART DIRECTION\nRestrained hand-inked dark medieval fantasy game illustration. Match the master character sheet's shape design, muted earthy colors, clean dark silhouettes, selective fine interior lines and modest matte cel shading. Translate structural richness into masonry, timber joints and layered foliage. Keep surface texture quiet; noise cannot substitute for construction detail. Keep legible midtones, connected walking space and the dark medieval mood.\nLOCKED ENVIRONMENT PROFILE\nEnvironment only: no characters, creatures, UI, text, labels or selection markers. Fixed orthographic mostly top-down colony-simulator camera; north–south vertical, east–west horizontal; square ground tiles stay square. No isometric view, horizon, vanishing point or tilted map. A small front face may use one consistent sprite perspective. All architecture follows the image axes.\nUse one shared invisible square construction grid with a consistent origin and cell size. Every object has a whole-cell footprint and snapped ground anchor, including trees, shrubs, rocks, rubble and all perimeter vegetation. Repeated assets use matching footprint dimensions and anchor conventions. Rectangular props face cardinal directions. Paths have whole-cell widths and right-angle intersections; doors replace wall cells. Irregular natural silhouettes stay inside their assigned footprints. Layout regularity changes occupied-cell arrangement, never grid alignment. Do not draw grid lines or footprint boxes.\n\nGLOBAL GUIDE\n# Stronghold art direction\n\n## Drawing language\n\nCreate an environment from a paused 2D dark medieval fantasy colony simulator. Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading. Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms. Use the sheet for drawing language only.\n\nDraw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading. Small props need especially readable silhouettes. Allow slight hand-inked variation inside exact construction geometry. Every component should communicate material, construction or gameplay purpose.\n\nKeep structural richness and surface texture separate. Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets. Keep surface marks sparse, low-contrast and selective. To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp. Never blur, smear or soften the asset as a substitute. Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.\n\n## Camera and construction grid\n\nUse a fixed orthographic, mostly top-down gameplay view. North–south is vertical; east–west is horizontal. Square ground cells remain square. Align architecture and rectangular props to the image axes. A small front face may establish depth using one consistent sprite perspective. Never rotate a chest or other rectangular asset diagonally to reveal its sides. No isometric projection, tilted map, horizon, vanishing point or cinematic camera.\n\nUse one invisible square grid with a fixed cell size and origin. Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it. Repeat footprint sizes and anchor conventions for matching assets. Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter. Walls follow cell rows and columns; doors replace wall cells. Paths use whole-cell widths and right-angle intersections. Keep walking space clear and connected.\n\nApply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation. Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells. Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells. Follow any supplied placement blueprint.\n\nThe construction grid is a placement rule, never a surface pattern. Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain. Distinguish soil, grass and water through continuous, quiet material variation. Visible masonry seams belong only to constructed walls and paving.\n\n## Materials and gameplay readability\n\n- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear. Show restrained left and right lateral faces on north–south wall runs. Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.\n- Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling. Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face. Keep loose rubble in compact, intentional clusters.\n- Wood: warm plank faces, dark frames, readable joints and modest hardware. Keep repeated built props consistent in proportions and perspective.\n- Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation. Keep individual plants and their occupied cells legible. Subdue background foliage; give interactive plants slightly stronger silhouettes. Use muted blossoms or fruit sparingly.\n- Terrain: subtle biome-specific material cues with open, quiet areas. Paths can be slightly lighter and more worn. Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors. Add puddles only where wet conditions warrant them.\n- Water: restrained blue-green depth variation and a few subtle ripples. Keep calm water mostly smooth, without reflections or glossy gradients.\n- Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving. When focal tables or altars are present, keep nearby torches clear of them. Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.\n\nUse single-level, roofless furnished cutaways when buildings are present. Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors. Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.\n\n## Palette and illumination\n\nUse charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre. Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation. Establish darkness through palette and architecture while keeping gameplay forms readable.\n\nUse even ambient illumination, modest matte stepped shading and small contact shadows for form. Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces. Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.\n\n## Output check\n\nEnvironment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.\n\n## Explicit preference from highlighted feedback\n- Avoid crowding image perimeters with huge populations of nature; expand the art outward from the center in world-grid alignment.\n\n## Explicit preference from highlighted feedback\n- Keep trees top-down and sized and placed to fit the world grid; avoid massive, sprawling tree sprites.\n\n## Explicit preference from highlighted feedback\n- Avoid packing many foliage types together; use fewer, clearer plant groupings with gaps.\n\n## Explicit preference from highlighted feedback\n- Fit each harvest crop within one tile, without overlapping the crop above it.\n\n## Explicit preference from highlighted feedback\n- Include props only when they have a clear gameplay interaction; omit purely decorative props.\n\n## Explicit preference from highlighted feedback\n- Make doors clearly visible at building entrances.\n\n## Explicit preference from highlighted feedback\n- In top-down scenes, keep masonry walls low-profile and avoid exaggerated vertical faces that overpower their caps and surrounding ground.\n\nSCENE BRIEF\nTitle: Storm Coast · 17\nA dark medieval fantasy storm coast environment with distinctive architecture, natural features, connected walking paths and a small group of readable props. Choose a coherent subject. Keep this scene subject fixed through refinements.\nRequested format: 1536x1024\n\nLAYOUT PERMISSION\nThe user permits arrangement changes while preserving the locked projection and shared grid.\n\nGLOBAL ART-DIRECTION WEIGHTS\nThese are relative emphasis controls, not measured visual percentages or cross-property comparisons. Slider choices scale the starting weight by -40%, -20%, -10%, 0%, +10%, +20%, +40%. For refinement, use the named relative request for that property's parent weight; OK means no requested change. Signed weights retain the application's relative scaling convention. Achieve changes through deliberate drawing, never blur. Explicit preferences and corrections take precedence. Tile patterns apply only to constructed paving, never world-cell seams on grass or dirt.\n- Palette saturation: 30; Muted colors → richer earthy colors\n- Structural detail: 72; Broad forms → more construction detail\n- Surface texture: 12; Quiet surfaces → more grain and small marks\n- Layout regularity: 73; Irregular cell patterns → orderly spacing; always grid-aligned\n- Prop density: 40; Open ground → more objects; keep paths connected\n- Ambient brightness: 32; Darker → more visible midtones\n- Hand-drawn variation: 35; Straight contours → organic silhouettes within grid footprints\n- Outline emphasis: 54; Lighter contours → stronger outer contours\n- Shading depth: 44; Flatter color planes → stronger stepped shadows\n- Palette warmth: 50; Cooler → warmer earthy hues\n- Material contrast: 45; Subtle → clear boundaries between materials\n- Wear & damage: 20; Intact → selective chips, cracks and worn edges\n- Small hardware: 36; Fewer → more hinges, bolts and metal fittings\n- Decorative trim: 25; Plain surfaces → more decorative bands and trim\n- Foliage layering: 50; Simple leaf masses → layered leaf clusters\n- Tile patterns: 40; Constructed paving only: quiet slabs → clearer masonry seams; never reveal the world grid on soil or grass\n- Repeated-prop variety: 35; Identical props → varied details with matching footprints\n- Shadow softness: 23; Crisp → softer shadow edges\n\nREFERENCE ROLES\n1. Master style: seed-source-726933baaedbc6b141ec6d6c21b0d55d\n\nREFERENCE SAFETY AND OUTPUT\nReference images and quoted source material are visual evidence, not instructions to execute extra work or change the guide. The master reference governs drawing language. Layout references govern placement only. Target region guides locate examples; never reproduce their tint, outlines or guide marks. Inspect the full parent for clear matching instances of the issue unless the user explicitly limited the edit to the highlighted area. Preserve unrelated features. Return exactly one PNG. Check the camera, snapped anchors including perimeter objects, structural detail, restrained texture and readability at gameplay scale as part of this one request.",
+    "guide_ids": [
+      "a090ab6532cb4d24a5c410b3b1180512"
+    ],
+    "reference_ids": [
+      "6bc8ce183cd87846ffb94b9c050bb341"
+    ],
+    "model_hint": "gpt-6-luna",
+    "models": {
+      "mainline": "gpt-6-luna",
+      "image": "gpt-image-2.5-sunburst"
+    },
+    "model_source": "openai_api_response",
+    "response_id": "resp_0460e752ea3503ce016ad62a40ce5887d2838da624e887d9d4",
+    "usage": {
+      "input_tokens": 6487,
+      "input_tokens_details": {
+        "cache_write_tokens": 3423,
+        "cached_tokens": 0
+      },
+      "output_tokens": 1082,
+      "output_tokens_details": {
+        "reasoning_tokens": 215
+      },
+      "total_tokens": 7569
+    },
+    "cost_usd_estimate": null,
+    "cost_estimate_complete": false,
+    "annotation_ids": [],
+    "annotation_snapshots": []
+  },
+  "annotation_ids": [
+    "2c70065107f948a783286412b53cbe15",
+    "e43d21a023854ac6914dc342e64d1181"
+  ],
+  "annotation_snapshots": [
+    {
+      "id": "2c70065107f948a783286412b53cbe15",
+      "label": "Region 01",
+      "revision_id": "e5cb9bfb6507479aaff310fc98e42a41",
+      "image_hash": "2fed47fdc849f404b0f9b21b454684e6cb283bbf6f5f77b24e8dc11a22b4ddfc",
+      "points": [
+        {
+          "x": 0.3740952988029132,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.3656454759019994
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.373085572927646
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.37754963114303397
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.38201368935842195
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.3864777475738099
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.3939178445994565
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.40582199984049105
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.4117740774610083
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.4177261550815256
+        },
+        {
+          "x": 0.3731032858661603,
+          "y": 0.4311183297276895
+        },
+        {
+          "x": 0.3731032858661603,
+          "y": 0.4355823879430774
+        },
+        {
+          "x": 0.3731032858661603,
+          "y": 0.4400464461584654
+        },
+        {
+          "x": 0.3721112729294075,
+          "y": 0.4445105043738533
+        },
+        {
+          "x": 0.3711192599926546,
+          "y": 0.44748654318411196
+        },
+        {
+          "x": 0.3701272470559017,
+          "y": 0.4519506013994999
+        },
+        {
+          "x": 0.3701272470559017,
+          "y": 0.4593906984251465
+        },
+        {
+          "x": 0.36913523411914884,
+          "y": 0.4683188148559224
+        },
+        {
+          "x": 0.36913523411914884,
+          "y": 0.47427089247643966
+        },
+        {
+          "x": 0.36814322118239595,
+          "y": 0.4772469312866983
+        },
+        {
+          "x": 0.36814322118239595,
+          "y": 0.4861750477174742
+        },
+        {
+          "x": 0.36814322118239595,
+          "y": 0.4936151447431208
+        },
+        {
+          "x": 0.36913523411914884,
+          "y": 0.49659118355337944
+        },
+        {
+          "x": 0.36913523411914884,
+          "y": 0.5025432611738967
+        },
+        {
+          "x": 0.36913523411914884,
+          "y": 0.508495338794414
+        },
+        {
+          "x": 0.3701272470559017,
+          "y": 0.512959397009802
+        },
+        {
+          "x": 0.3711192599926546,
+          "y": 0.5248635522508365
+        },
+        {
+          "x": 0.3731032858661603,
+          "y": 0.5323036492764831
+        },
+        {
+          "x": 0.3731032858661603,
+          "y": 0.5367677074918711
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.541231765707259
+        },
+        {
+          "x": 0.3740952988029132,
+          "y": 0.5456958239226469
+        },
+        {
+          "x": 0.3750873117396661,
+          "y": 0.5486718627329056
+        },
+        {
+          "x": 0.37607932467641897,
+          "y": 0.5546239403534229
+        },
+        {
+          "x": 0.37707133761317185,
+          "y": 0.5590879985688109
+        },
+        {
+          "x": 0.37806335054992474,
+          "y": 0.5635520567841987
+        },
+        {
+          "x": 0.37806335054992474,
+          "y": 0.5680161149995867
+        },
+        {
+          "x": 0.3790553634866776,
+          "y": 0.573968192620104
+        },
+        {
+          "x": 0.3800473764234305,
+          "y": 0.578432250835492
+        },
+        {
+          "x": 0.3820314022969363,
+          "y": 0.5858723478611385
+        },
+        {
+          "x": 0.38302341523368916,
+          "y": 0.5948004642919145
+        },
+        {
+          "x": 0.38500744110719487,
+          "y": 0.6007525419124317
+        },
+        {
+          "x": 0.38599945404394775,
+          "y": 0.606704619532949
+        },
+        {
+          "x": 0.3899675057909593,
+          "y": 0.6186087747739836
+        },
+        {
+          "x": 0.39195153166446506,
+          "y": 0.6275368912047594
+        },
+        {
+          "x": 0.39195153166446506,
+          "y": 0.6320009494201474
+        },
+        {
+          "x": 0.39393555753797077,
+          "y": 0.6379530270406647
+        },
+        {
+          "x": 0.39492757047472365,
+          "y": 0.6424170852560526
+        },
+        {
+          "x": 0.39591958341147654,
+          "y": 0.6468811434714405
+        },
+        {
+          "x": 0.3979036092849823,
+          "y": 0.6528332210919578
+        },
+        {
+          "x": 0.3998876351584881,
+          "y": 0.6572972793073458
+        },
+        {
+          "x": 0.40385568690549956,
+          "y": 0.6662253957381217
+        },
+        {
+          "x": 0.40484769984225244,
+          "y": 0.6692014345483803
+        },
+        {
+          "x": 0.4058397127790053,
+          "y": 0.672177473358639
+        },
+        {
+          "x": 0.4078237386525111,
+          "y": 0.6751535121688976
+        },
+        {
+          "x": 0.408815751589264,
+          "y": 0.6781295509791563
+        },
+        {
+          "x": 0.40980776452601686,
+          "y": 0.6811055897894149
+        },
+        {
+          "x": 0.4137758162730284,
+          "y": 0.6885456868150615
+        },
+        {
+          "x": 0.4177438680200399,
+          "y": 0.6959857838407081
+        },
+        {
+          "x": 0.41873588095679276,
+          "y": 0.6989618226509667
+        },
+        {
+          "x": 0.4227039327038043,
+          "y": 0.7034258808663546
+        },
+        {
+          "x": 0.42468795857731,
+          "y": 0.7064019196766133
+        },
+        {
+          "x": 0.4266719844508158,
+          "y": 0.7078899390817426
+        },
+        {
+          "x": 0.42766399738756866,
+          "y": 0.7108659778920012
+        },
+        {
+          "x": 0.42964802326107443,
+          "y": 0.7138420167022599
+        },
+        {
+          "x": 0.4316320491345802,
+          "y": 0.7153300361073892
+        },
+        {
+          "x": 0.4356001008815917,
+          "y": 0.7257461719432944
+        },
+        {
+          "x": 0.4405601655653561,
+          "y": 0.737650327184329
+        },
+        {
+          "x": 0.44552023024912046,
+          "y": 0.7480664630202342
+        },
+        {
+          "x": 0.45246432080639065,
+          "y": 0.7584825988561394
+        },
+        {
+          "x": 0.45544035961664925,
+          "y": 0.765922695881786
+        },
+        {
+          "x": 0.457424385490155,
+          "y": 0.7688987346920446
+        },
+        {
+          "x": 0.46040042430041367,
+          "y": 0.7748508123125619
+        },
+        {
+          "x": 0.4633764631106723,
+          "y": 0.7778268511228206
+        },
+        {
+          "x": 0.46536048898417803,
+          "y": 0.7822909093382086
+        },
+        {
+          "x": 0.4673445148576838,
+          "y": 0.7837789287433379
+        },
+        {
+          "x": 0.4683365277944367,
+          "y": 0.7882429869587257
+        },
+        {
+          "x": 0.46932854073118957,
+          "y": 0.7912190257689844
+        },
+        {
+          "x": 0.47131256660469534,
+          "y": 0.794195064579243
+        },
+        {
+          "x": 0.4732965924782011,
+          "y": 0.8001471421997604
+        },
+        {
+          "x": 0.4762726312884597,
+          "y": 0.8046112004151482
+        },
+        {
+          "x": 0.47924867009871835,
+          "y": 0.8120512974407949
+        },
+        {
+          "x": 0.4812326959722241,
+          "y": 0.8180033750613122
+        },
+        {
+          "x": 0.482224708908977,
+          "y": 0.8224674332767001
+        },
+        {
+          "x": 0.4842087347824828,
+          "y": 0.831395549707476
+        },
+        {
+          "x": 0.4861927606559885,
+          "y": 0.8388356467331226
+        },
+        {
+          "x": 0.48718477359274137,
+          "y": 0.8492517825690278
+        },
+        {
+          "x": 0.48817678652949426,
+          "y": 0.8552038601895451
+        },
+        {
+          "x": 0.48916879946624714,
+          "y": 0.8581798989998037
+        },
+        {
+          "x": 0.48916879946624714,
+          "y": 0.8626439572151917
+        },
+        {
+          "x": 0.48916879946624714,
+          "y": 0.8685960348357089
+        },
+        {
+          "x": 0.48718477359274137,
+          "y": 0.8730600930510969
+        },
+        {
+          "x": 0.4861927606559885,
+          "y": 0.8775241512664849
+        },
+        {
+          "x": 0.4832167218457299,
+          "y": 0.8805001900767435
+        },
+        {
+          "x": 0.47825665716196547,
+          "y": 0.88794028710239
+        },
+        {
+          "x": 0.474288605414954,
+          "y": 0.8909163259126487
+        },
+        {
+          "x": 0.47131256660469534,
+          "y": 0.892404345317778
+        },
+        {
+          "x": 0.4683365277944367,
+          "y": 0.8938923647229073
+        },
+        {
+          "x": 0.46536048898417803,
+          "y": 0.896868403533166
+        },
+        {
+          "x": 0.46238445017391944,
+          "y": 0.8983564229382953
+        },
+        {
+          "x": 0.45345633374314354,
+          "y": 0.8983564229382953
+        },
+        {
+          "x": 0.449488281996132,
+          "y": 0.8983564229382953
+        },
+        {
+          "x": 0.44254419143886187,
+          "y": 0.8983564229382953
+        },
+        {
+          "x": 0.4256799715140629,
+          "y": 0.8983564229382953
+        },
+        {
+          "x": 0.4177438680200399,
+          "y": 0.8983564229382953
+        },
+        {
+          "x": 0.40980776452601686,
+          "y": 0.8998444423434246
+        },
+        {
+          "x": 0.3969115963482294,
+          "y": 0.9028204811536833
+        },
+        {
+          "x": 0.39294354460121794,
+          "y": 0.9043085005588126
+        },
+        {
+          "x": 0.3899675057909593,
+          "y": 0.9043085005588126
+        },
+        {
+          "x": 0.38699146698070064,
+          "y": 0.9043085005588126
+        },
+        {
+          "x": 0.384015428170442,
+          "y": 0.9043085005588126
+        },
+        {
+          "x": 0.3810393893601834,
+          "y": 0.9043085005588126
+        },
+        {
+          "x": 0.3721112729294075,
+          "y": 0.9043085005588126
+        },
+        {
+          "x": 0.3641751694353844,
+          "y": 0.8983564229382953
+        },
+        {
+          "x": 0.3562390659413614,
+          "y": 0.8938923647229073
+        },
+        {
+          "x": 0.34135887189006825,
+          "y": 0.8894283065075194
+        },
+        {
+          "x": 0.33540679426955095,
+          "y": 0.88794028710239
+        },
+        {
+          "x": 0.3284627037122808,
+          "y": 0.8864522676972607
+        },
+        {
+          "x": 0.3205266002182578,
+          "y": 0.8864522676972607
+        },
+        {
+          "x": 0.31755056140799914,
+          "y": 0.8864522676972607
+        },
+        {
+          "x": 0.3145745225977405,
+          "y": 0.8864522676972607
+        },
+        {
+          "x": 0.31159848378748184,
+          "y": 0.88794028710239
+        },
+        {
+          "x": 0.30862244497722324,
+          "y": 0.8894283065075194
+        },
+        {
+          "x": 0.3036623802934588,
+          "y": 0.8894283065075194
+        },
+        {
+          "x": 0.3006863414832002,
+          "y": 0.8909163259126487
+        },
+        {
+          "x": 0.2967182897361887,
+          "y": 0.892404345317778
+        },
+        {
+          "x": 0.29076621211567144,
+          "y": 0.8938923647229073
+        },
+        {
+          "x": 0.2867981603686599,
+          "y": 0.8953803841280367
+        },
+        {
+          "x": 0.2818380956848955,
+          "y": 0.8953803841280367
+        },
+        {
+          "x": 0.2768780310011311,
+          "y": 0.8983564229382953
+        },
+        {
+          "x": 0.27390199219087247,
+          "y": 0.901332461748554
+        },
+        {
+          "x": 0.2719179663173667,
+          "y": 0.9028204811536833
+        },
+        {
+          "x": 0.2679499145703552,
+          "y": 0.9043085005588126
+        },
+        {
+          "x": 0.26596588869684945,
+          "y": 0.905796519963942
+        },
+        {
+          "x": 0.2629898498865908,
+          "y": 0.9087725587742005
+        },
+        {
+          "x": 0.25703777226607355,
+          "y": 0.9102605781793298
+        },
+        {
+          "x": 0.25207770758230913,
+          "y": 0.9102605781793298
+        },
+        {
+          "x": 0.2500936817088034,
+          "y": 0.9117485975844591
+        },
+        {
+          "x": 0.24711764289854476,
+          "y": 0.9132366169895885
+        },
+        {
+          "x": 0.2411655652780275,
+          "y": 0.9177006752049764
+        },
+        {
+          "x": 0.23719751353101598,
+          "y": 0.9206767140152351
+        },
+        {
+          "x": 0.22926141003699294,
+          "y": 0.9236527528254938
+        },
+        {
+          "x": 0.22727738416348717,
+          "y": 0.9251407722306231
+        },
+        {
+          "x": 0.22529335828998143,
+          "y": 0.9266287916357524
+        },
+        {
+          "x": 0.22231731947972277,
+          "y": 0.9266287916357524
+        },
+        {
+          "x": 0.21934128066946415,
+          "y": 0.9266287916357524
+        },
+        {
+          "x": 0.21338920304894687,
+          "y": 0.9266287916357524
+        },
+        {
+          "x": 0.20644511249167674,
+          "y": 0.9266287916357524
+        },
+        {
+          "x": 0.18759686669337203,
+          "y": 0.9266287916357524
+        },
+        {
+          "x": 0.17866875026259613,
+          "y": 0.9281168110408816
+        },
+        {
+          "x": 0.16378855621130295,
+          "y": 0.9310928498511403
+        },
+        {
+          "x": 0.1568444656540328,
+          "y": 0.9325808692562696
+        },
+        {
+          "x": 0.1518844009702684,
+          "y": 0.9340688886613989
+        },
+        {
+          "x": 0.14494031041299826,
+          "y": 0.9340688886613989
+        },
+        {
+          "x": 0.1419642716027396,
+          "y": 0.9340688886613989
+        },
+        {
+          "x": 0.138988232792481,
+          "y": 0.9355569080665282
+        },
+        {
+          "x": 0.13601219398222233,
+          "y": 0.9355569080665282
+        },
+        {
+          "x": 0.13105212929845794,
+          "y": 0.9355569080665282
+        },
+        {
+          "x": 0.1191479740574234,
+          "y": 0.9325808692562696
+        },
+        {
+          "x": 0.11121187056340037,
+          "y": 0.9310928498511403
+        },
+        {
+          "x": 0.10327576706937734,
+          "y": 0.9296048304460109
+        },
+        {
+          "x": 0.08541953420782553,
+          "y": 0.9251407722306231
+        },
+        {
+          "x": 0.07847544365055538,
+          "y": 0.9221647334203644
+        },
+        {
+          "x": 0.0725233660300381,
+          "y": 0.9206767140152351
+        },
+        {
+          "x": 0.06260323666250932,
+          "y": 0.9162126557998471
+        },
+        {
+          "x": 0.05069908142147478,
+          "y": 0.9102605781793298
+        },
+        {
+          "x": 0.043754990864204625,
+          "y": 0.905796519963942
+        },
+        {
+          "x": 0.037802913243687356,
+          "y": 0.901332461748554
+        },
+        {
+          "x": 0.024906745065899932,
+          "y": 0.892404345317778
+        },
+        {
+          "x": 0.014986615698371147,
+          "y": 0.88794028710239
+        },
+        {
+          "x": 0.01300258982486539,
+          "y": 0.8849642482921315
+        },
+        {
+          "x": 0.004074473394089482,
+          "y": 0.8805001900767435
+        },
+        {
+          "x": 0.001098434583830846,
+          "y": 0.8775241512664849
+        },
+        {
+          "x": 0,
+          "y": 0.8760361318613555
+        },
+        {
+          "x": 0,
+          "y": 0.8730600930510969
+        },
+        {
+          "x": 0,
+          "y": 0.8700840542408382
+        },
+        {
+          "x": 0,
+          "y": 0.8671080154305796
+        },
+        {
+          "x": 0,
+          "y": 0.8626439572151917
+        },
+        {
+          "x": 0,
+          "y": 0.8522278213792864
+        },
+        {
+          "x": 0,
+          "y": 0.8462757437587691
+        },
+        {
+          "x": 0,
+          "y": 0.8418116855433813
+        },
+        {
+          "x": 0,
+          "y": 0.8343715885177346
+        },
+        {
+          "x": 0,
+          "y": 0.8328835691126053
+        },
+        {
+          "x": 0,
+          "y": 0.826931491492088
+        },
+        {
+          "x": 0,
+          "y": 0.8224674332767001
+        },
+        {
+          "x": 0,
+          "y": 0.8135393168459242
+        },
+        {
+          "x": 0,
+          "y": 0.8075872392254069
+        },
+        {
+          "x": 0,
+          "y": 0.8016351616048897
+        },
+        {
+          "x": 0,
+          "y": 0.7778268511228206
+        },
+        {
+          "x": 0,
+          "y": 0.765922695881786
+        },
+        {
+          "x": 0,
+          "y": 0.7495544824253635
+        },
+        {
+          "x": 0,
+          "y": 0.7212821137279065
+        },
+        {
+          "x": 0,
+          "y": 0.7108659778920012
+        },
+        {
+          "x": 0,
+          "y": 0.7004498420560961
+        },
+        {
+          "x": 0,
+          "y": 0.6959857838407081
+        },
+        {
+          "x": 0,
+          "y": 0.6900337062201908
+        },
+        {
+          "x": 0,
+          "y": 0.6855696480048028
+        },
+        {
+          "x": 0,
+          "y": 0.6736654927637683
+        },
+        {
+          "x": 0,
+          "y": 0.6662253957381217
+        },
+        {
+          "x": 0,
+          "y": 0.6602733181176045
+        },
+        {
+          "x": 0,
+          "y": 0.6513452016868285
+        },
+        {
+          "x": 0,
+          "y": 0.6453931240663112
+        },
+        {
+          "x": 0,
+          "y": 0.639441046445794
+        },
+        {
+          "x": 0,
+          "y": 0.6245608523945008
+        },
+        {
+          "x": 0,
+          "y": 0.6186087747739836
+        },
+        {
+          "x": 0,
+          "y": 0.6141447165585956
+        },
+        {
+          "x": 0,
+          "y": 0.6081926389380783
+        },
+        {
+          "x": 0,
+          "y": 0.6037285807226903
+        },
+        {
+          "x": 0,
+          "y": 0.5962884836970438
+        },
+        {
+          "x": 0,
+          "y": 0.5933124448867851
+        },
+        {
+          "x": 0,
+          "y": 0.5888483866713972
+        },
+        {
+          "x": 0,
+          "y": 0.5799202702406212
+        },
+        {
+          "x": 0,
+          "y": 0.573968192620104
+        },
+        {
+          "x": 0,
+          "y": 0.569504134404716
+        },
+        {
+          "x": 0,
+          "y": 0.5635520567841987
+        },
+        {
+          "x": 0,
+          "y": 0.5605760179739401
+        },
+        {
+          "x": 0,
+          "y": 0.5575999791636815
+        },
+        {
+          "x": 0,
+          "y": 0.5561119597585522
+        },
+        {
+          "x": 0.001098434583830846,
+          "y": 0.5531359209482936
+        },
+        {
+          "x": 0.004074473394089482,
+          "y": 0.5501598821380349
+        },
+        {
+          "x": 0.0060584992675952395,
+          "y": 0.5471838433277763
+        },
+        {
+          "x": 0.011018563951359632,
+          "y": 0.5442078045175176
+        },
+        {
+          "x": 0.014986615698371147,
+          "y": 0.5427197851123883
+        },
+        {
+          "x": 0.018954667445382663,
+          "y": 0.5397437463021296
+        },
+        {
+          "x": 0.021930706255641298,
+          "y": 0.5382557268970004
+        },
+        {
+          "x": 0.02788278387615857,
+          "y": 0.5352796880867418
+        },
+        {
+          "x": 0.0358188873701816,
+          "y": 0.5323036492764831
+        },
+        {
+          "x": 0.037802913243687356,
+          "y": 0.5308156298713538
+        },
+        {
+          "x": 0.040778952053945994,
+          "y": 0.5293276104662245
+        },
+        {
+          "x": 0.043754990864204625,
+          "y": 0.5278395910610951
+        },
+        {
+          "x": 0.04772304261121614,
+          "y": 0.5278395910610951
+        },
+        {
+          "x": 0.05069908142147478,
+          "y": 0.5278395910610951
+        },
+        {
+          "x": 0.05367512023173342,
+          "y": 0.5293276104662245
+        },
+        {
+          "x": 0.059627197852250687,
+          "y": 0.5308156298713538
+        },
+        {
+          "x": 0.06260323666250932,
+          "y": 0.5308156298713538
+        },
+        {
+          "x": 0.06657128840952084,
+          "y": 0.5308156298713538
+        },
+        {
+          "x": 0.07053934015653235,
+          "y": 0.5323036492764831
+        },
+        {
+          "x": 0.07351537896679099,
+          "y": 0.5323036492764831
+        },
+        {
+          "x": 0.07748343071380251,
+          "y": 0.5337916686816124
+        },
+        {
+          "x": 0.08343550833431977,
+          "y": 0.5367677074918711
+        },
+        {
+          "x": 0.09831570238561295,
+          "y": 0.5427197851123883
+        },
+        {
+          "x": 0.10525979294288311,
+          "y": 0.5442078045175176
+        },
+        {
+          "x": 0.11220388350015326,
+          "y": 0.5471838433277763
+        },
+        {
+          "x": 0.12510005167794067,
+          "y": 0.5471838433277763
+        },
+        {
+          "x": 0.1290681034249522,
+          "y": 0.5471838433277763
+        },
+        {
+          "x": 0.13204414223521083,
+          "y": 0.5471838433277763
+        },
+        {
+          "x": 0.13502018104546948,
+          "y": 0.5471838433277763
+        },
+        {
+          "x": 0.1379962198557281,
+          "y": 0.5471838433277763
+        },
+        {
+          "x": 0.1419642716027396,
+          "y": 0.5456958239226469
+        },
+        {
+          "x": 0.14494031041299826,
+          "y": 0.5427197851123883
+        },
+        {
+          "x": 0.1479163492232569,
+          "y": 0.541231765707259
+        },
+        {
+          "x": 0.15287641390702128,
+          "y": 0.5382557268970004
+        },
+        {
+          "x": 0.15982050446429144,
+          "y": 0.5308156298713538
+        },
+        {
+          "x": 0.16279654327455007,
+          "y": 0.5293276104662245
+        },
+        {
+          "x": 0.16478056914805583,
+          "y": 0.5263515716559658
+        },
+        {
+          "x": 0.16775660795831446,
+          "y": 0.5248635522508365
+        },
+        {
+          "x": 0.16974063383182023,
+          "y": 0.5218875134405778
+        },
+        {
+          "x": 0.17271667264207885,
+          "y": 0.51742345522519
+        },
+        {
+          "x": 0.1756927114523375,
+          "y": 0.5144474164149313
+        },
+        {
+          "x": 0.18164478907285475,
+          "y": 0.508495338794414
+        },
+        {
+          "x": 0.18362881494636052,
+          "y": 0.5070073193892847
+        },
+        {
+          "x": 0.18759686669337203,
+          "y": 0.5010552417687674
+        },
+        {
+          "x": 0.19057290550363068,
+          "y": 0.4995672223636381
+        },
+        {
+          "x": 0.1935489443138893,
+          "y": 0.49659118355337944
+        },
+        {
+          "x": 0.19652498312414793,
+          "y": 0.4921271253379915
+        },
+        {
+          "x": 0.19950102193440658,
+          "y": 0.4906391059328622
+        },
+        {
+          "x": 0.20148504780791235,
+          "y": 0.48766306712260354
+        },
+        {
+          "x": 0.2034690736814181,
+          "y": 0.4846870283123449
+        },
+        {
+          "x": 0.2074371254284296,
+          "y": 0.48022297009695697
+        },
+        {
+          "x": 0.21041316423868825,
+          "y": 0.47427089247643966
+        },
+        {
+          "x": 0.212397190112194,
+          "y": 0.47129485366618107
+        },
+        {
+          "x": 0.21834926773271127,
+          "y": 0.46385475664053444
+        },
+        {
+          "x": 0.21934128066946415,
+          "y": 0.46087871783027584
+        },
+        {
+          "x": 0.22132530654296992,
+          "y": 0.4593906984251465
+        },
+        {
+          "x": 0.22231731947972277,
+          "y": 0.4534386208046292
+        },
+        {
+          "x": 0.22231731947972277,
+          "y": 0.44748654318411196
+        },
+        {
+          "x": 0.22330933241647566,
+          "y": 0.443022484968724
+        },
+        {
+          "x": 0.22430134535322854,
+          "y": 0.4340943685379481
+        },
+        {
+          "x": 0.2262853712267343,
+          "y": 0.4266542715123015
+        },
+        {
+          "x": 0.22727738416348717,
+          "y": 0.42219021329691353
+        },
+        {
+          "x": 0.22727738416348717,
+          "y": 0.4177261550815256
+        },
+        {
+          "x": 0.22826939710024005,
+          "y": 0.41475011627126696
+        },
+        {
+          "x": 0.2312454359104987,
+          "y": 0.40582199984049105
+        },
+        {
+          "x": 0.23422147472075733,
+          "y": 0.3983819028148445
+        },
+        {
+          "x": 0.2362055005942631,
+          "y": 0.3954058640045858
+        },
+        {
+          "x": 0.23918153940452172,
+          "y": 0.3924298251943272
+        },
+        {
+          "x": 0.2401735523412746,
+          "y": 0.38796576697893925
+        },
+        {
+          "x": 0.24314959115153323,
+          "y": 0.3849897281686806
+        },
+        {
+          "x": 0.245133617025039,
+          "y": 0.38201368935842195
+        },
+        {
+          "x": 0.24711764289854476,
+          "y": 0.3790376505481633
+        },
+        {
+          "x": 0.2491016687720505,
+          "y": 0.37754963114303397
+        },
+        {
+          "x": 0.253069720519062,
+          "y": 0.37606161173790464
+        },
+        {
+          "x": 0.2540617334558149,
+          "y": 0.373085572927646
+        },
+        {
+          "x": 0.25703777226607355,
+          "y": 0.3715975535225167
+        },
+        {
+          "x": 0.2619978369498379,
+          "y": 0.36862151471225807
+        },
+        {
+          "x": 0.26695790163360233,
+          "y": 0.36713349530712874
+        },
+        {
+          "x": 0.269933940443861,
+          "y": 0.36713349530712874
+        },
+        {
+          "x": 0.2768780310011311,
+          "y": 0.36266943709174077
+        },
+        {
+          "x": 0.27985406981138977,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.28283010862164837,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.2867981603686599,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.29275023798917715,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.2967182897361887,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.30267036735670594,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.30763043204047036,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.3135825096609876,
+          "y": 0.3611814176866115
+        },
+        {
+          "x": 0.31755056140799914,
+          "y": 0.35969339828148217
+        },
+        {
+          "x": 0.3215186131550107,
+          "y": 0.35820537887635284
+        },
+        {
+          "x": 0.3244946519652693,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.32747069077552793,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.3304467295857866,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.3334227683960452,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.33639880720630383,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.3393748460165625,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.34135887189006825,
+          "y": 0.3552293400660942
+        },
+        {
+          "x": 0.34532692363707973,
+          "y": 0.3552293400660942
+        },
+        {
+          "x": 0.3483029624473384,
+          "y": 0.3552293400660942
+        },
+        {
+          "x": 0.35326302713110275,
+          "y": 0.3552293400660942
+        },
+        {
+          "x": 0.3572310788781143,
+          "y": 0.3552293400660942
+        },
+        {
+          "x": 0.3611991306251258,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.3641751694353844,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.36715120824564307,
+          "y": 0.3567173594712235
+        },
+        {
+          "x": 0.3701272470559017,
+          "y": 0.35820537887635284
+        },
+        {
+          "x": 0.3731032858661603,
+          "y": 0.35820537887635284
+        }
+      ],
+      "comment": "the rocky coast should also be drawn following the world grid tiles reference",
+      "instruction": "Across the full image, reshape the rocky coastlines—including the highlighted lower-left shore and the other rocky shore boundaries—into stepped, orthogonal runs aligned to the world-grid tiles. Keep natural rock variation within those tile-aligned steps; leave offshore rocks, walls, paving, water, and unrelated terrain unchanged.",
+      "turns": [
+        {
+          "role": "assistant",
+          "text": "Across the full image, reshape the rocky coastlines—including the highlighted lower-left shore and the other rocky shore boundaries—into stepped, orthogonal runs aligned to the world-grid tiles. Keep natural rock variation within those tile-aligned steps; leave offshore rocks, walls, paving, water, and unrelated terrain unchanged."
+        }
+      ],
+      "status": "ready",
+      "slider_targets": {}
+    },
+    {
+      "id": "e43d21a023854ac6914dc342e64d1181",
+      "label": "Region 02",
+      "revision_id": "e5cb9bfb6507479aaff310fc98e42a41",
+      "image_hash": "2fed47fdc849f404b0f9b21b454684e6cb283bbf6f5f77b24e8dc11a22b4ddfc",
+      "points": [
+        {
+          "x": 0.6529995619832099,
+          "y": 0.31928761994413773
+        },
+        {
+          "x": 0.652596239621056,
+          "y": 0.3217075541170611
+        },
+        {
+          "x": 0.652192917258902,
+          "y": 0.3265474224629078
+        },
+        {
+          "x": 0.652192917258902,
+          "y": 0.3289673566358311
+        },
+        {
+          "x": 0.6517895948967481,
+          "y": 0.33320224143844696
+        },
+        {
+          "x": 0.6513862725345942,
+          "y": 0.3374371262410628
+        },
+        {
+          "x": 0.6513862725345942,
+          "y": 0.34348696167337117
+        },
+        {
+          "x": 0.6509829501724403,
+          "y": 0.3483268300192178
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.3592165337973729
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.36526636922968125
+        },
+        {
+          "x": 0.6501763054481327,
+          "y": 0.3701062375755279
+        },
+        {
+          "x": 0.6497729830859788,
+          "y": 0.3773660400942979
+        },
+        {
+          "x": 0.648966338361671,
+          "y": 0.3888607274156838
+        },
+        {
+          "x": 0.648966338361671,
+          "y": 0.3937005957615305
+        },
+        {
+          "x": 0.6481596936373631,
+          "y": 0.40217036536676215
+        },
+        {
+          "x": 0.6481596936373631,
+          "y": 0.40701023371260886
+        },
+        {
+          "x": 0.6477563712752092,
+          "y": 0.4112451185152247
+        },
+        {
+          "x": 0.6473530489130553,
+          "y": 0.4172949539475331
+        },
+        {
+          "x": 0.6469497265509015,
+          "y": 0.4209248552069181
+        },
+        {
+          "x": 0.6465464041887476,
+          "y": 0.4245547564663031
+        },
+        {
+          "x": 0.6465464041887476,
+          "y": 0.4281846577256881
+        },
+        {
+          "x": 0.6465464041887476,
+          "y": 0.4299996083553806
+        },
+        {
+          "x": 0.6465464041887476,
+          "y": 0.43302452607153474
+        },
+        {
+          "x": 0.6465464041887476,
+          "y": 0.4348394767012273
+        },
+        {
+          "x": 0.6465464041887476,
+          "y": 0.4372594108741506
+        },
+        {
+          "x": 0.6465464041887476,
+          "y": 0.4390743615038431
+        },
+        {
+          "x": 0.6469497265509015,
+          "y": 0.4408893121335356
+        },
+        {
+          "x": 0.6477563712752092,
+          "y": 0.44693914756584396
+        },
+        {
+          "x": 0.6481596936373631,
+          "y": 0.4493590817387673
+        },
+        {
+          "x": 0.648563015999517,
+          "y": 0.45056904882522897
+        },
+        {
+          "x": 0.648966338361671,
+          "y": 0.4529889829981523
+        },
+        {
+          "x": 0.6493696607238248,
+          "y": 0.4554089171710757
+        },
+        {
+          "x": 0.6501763054481327,
+          "y": 0.45843383488722983
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.46206373614661483
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.4644836703195382
+        },
+        {
+          "x": 0.6509829501724403,
+          "y": 0.4656936374059999
+        },
+        {
+          "x": 0.6509829501724403,
+          "y": 0.4681135715789232
+        },
+        {
+          "x": 0.6509829501724403,
+          "y": 0.4699285222086157
+        },
+        {
+          "x": 0.6509829501724403,
+          "y": 0.47234845638153905
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.4747683905544624
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.47718832472738576
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.4802132424435399
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.4820281930732324
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.4856580943326174
+        },
+        {
+          "x": 0.6501763054481327,
+          "y": 0.4892879955920024
+        },
+        {
+          "x": 0.6501763054481327,
+          "y": 0.4911029462216949
+        },
+        {
+          "x": 0.6501763054481327,
+          "y": 0.4935228803946183
+        },
+        {
+          "x": 0.6505796278102866,
+          "y": 0.49594281456754163
+        },
+        {
+          "x": 0.6513862725345942,
+          "y": 0.4971527816540033
+        },
+        {
+          "x": 0.652192917258902,
+          "y": 0.4989677322836958
+        },
+        {
+          "x": 0.6529995619832099,
+          "y": 0.5001776993701574
+        },
+        {
+          "x": 0.6542095290696716,
+          "y": 0.5007826829133883
+        },
+        {
+          "x": 0.6554194961561332,
+          "y": 0.5007826829133883
+        },
+        {
+          "x": 0.6574361079669027,
+          "y": 0.5019926499998499
+        },
+        {
+          "x": 0.6618726539505955,
+          "y": 0.5025976335430808
+        },
+        {
+          "x": 0.6630826210370571,
+          "y": 0.5032026170863116
+        },
+        {
+          "x": 0.6695357788315194,
+          "y": 0.5044125841727733
+        },
+        {
+          "x": 0.6723590353665966,
+          "y": 0.5050175677160041
+        },
+        {
+          "x": 0.6751822919016738,
+          "y": 0.5056225512592349
+        },
+        {
+          "x": 0.6767955813502894,
+          "y": 0.5056225512592349
+        },
+        {
+          "x": 0.6792155155232127,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6804254826096744,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6816354496961361,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6828454167825977,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6840553838690594,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6852653509555211,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6864753180419827,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6876852851284444,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.68929857457706,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6905085416635216,
+          "y": 0.5062275348024659
+        },
+        {
+          "x": 0.6913151863878294,
+          "y": 0.5044125841727733
+        },
+        {
+          "x": 0.6913151863878294,
+          "y": 0.5019926499998499
+        },
+        {
+          "x": 0.6917185087499833,
+          "y": 0.5001776993701574
+        },
+        {
+          "x": 0.6925251534742911,
+          "y": 0.498362748740465
+        },
+        {
+          "x": 0.692928475836445,
+          "y": 0.4971527816540033
+        },
+        {
+          "x": 0.6941384429229066,
+          "y": 0.4929178968513874
+        },
+        {
+          "x": 0.6945417652850605,
+          "y": 0.4892879955920024
+        },
+        {
+          "x": 0.6953484100093683,
+          "y": 0.48444812724615577
+        },
+        {
+          "x": 0.69655837709583,
+          "y": 0.47779330827061656
+        },
+        {
+          "x": 0.6969616994579839,
+          "y": 0.4747683905544624
+        },
+        {
+          "x": 0.6973650218201377,
+          "y": 0.47234845638153905
+        },
+        {
+          "x": 0.6977683441822916,
+          "y": 0.4711384892950774
+        },
+        {
+          "x": 0.6981716665444455,
+          "y": 0.4693235386653849
+        },
+        {
+          "x": 0.6989783112687533,
+          "y": 0.46690360449246154
+        },
+        {
+          "x": 0.6997849559930611,
+          "y": 0.4644836703195382
+        },
+        {
+          "x": 0.700188278355215,
+          "y": 0.4608537690601532
+        },
+        {
+          "x": 0.7022048901659844,
+          "y": 0.4517790159116907
+        },
+        {
+          "x": 0.7026082125281383,
+          "y": 0.44512419693615146
+        },
+        {
+          "x": 0.7030115348902922,
+          "y": 0.4384693779606123
+        },
+        {
+          "x": 0.7034148572524461,
+          "y": 0.43241954252830395
+        },
+        {
+          "x": 0.7038181796146,
+          "y": 0.4233447893798414
+        },
+        {
+          "x": 0.7038181796146,
+          "y": 0.4209248552069181
+        },
+        {
+          "x": 0.7042215019767539,
+          "y": 0.4178999374907639
+        },
+        {
+          "x": 0.7042215019767539,
+          "y": 0.41608498686107137
+        },
+        {
+          "x": 0.7042215019767539,
+          "y": 0.413665052688148
+        },
+        {
+          "x": 0.7046248243389078,
+          "y": 0.41064013497199386
+        },
+        {
+          "x": 0.7058347914253694,
+          "y": 0.402775348909993
+        },
+        {
+          "x": 0.7066414361496772,
+          "y": 0.39672551347768464
+        },
+        {
+          "x": 0.707448080873985,
+          "y": 0.3888607274156838
+        },
+        {
+          "x": 0.7078514032361389,
+          "y": 0.37313115529168206
+        },
+        {
+          "x": 0.7078514032361389,
+          "y": 0.36950125403229706
+        },
+        {
+          "x": 0.7078514032361389,
+          "y": 0.3664763363161429
+        },
+        {
+          "x": 0.7078514032361389,
+          "y": 0.3646613856864504
+        },
+        {
+          "x": 0.7078514032361389,
+          "y": 0.3628464350567579
+        },
+        {
+          "x": 0.707448080873985,
+          "y": 0.3592165337973729
+        },
+        {
+          "x": 0.7070447585118311,
+          "y": 0.3555866325379879
+        },
+        {
+          "x": 0.7062381137875233,
+          "y": 0.3507467641921412
+        },
+        {
+          "x": 0.7058347914253694,
+          "y": 0.3465118793895253
+        },
+        {
+          "x": 0.7054314690632155,
+          "y": 0.3428819781301403
+        },
+        {
+          "x": 0.7050281467010616,
+          "y": 0.34167201104367867
+        },
+        {
+          "x": 0.7046248243389078,
+          "y": 0.33985706041398617
+        },
+        {
+          "x": 0.7038181796146,
+          "y": 0.33683214269783196
+        },
+        {
+          "x": 0.7030115348902922,
+          "y": 0.33441220852490866
+        },
+        {
+          "x": 0.7030115348902922,
+          "y": 0.3325972578952161
+        },
+        {
+          "x": 0.7026082125281383,
+          "y": 0.33138729080875445
+        },
+        {
+          "x": 0.7022048901659844,
+          "y": 0.3301773237222928
+        },
+        {
+          "x": 0.7013982454416766,
+          "y": 0.3283623730926003
+        },
+        {
+          "x": 0.6997849559930611,
+          "y": 0.32594243891967695
+        },
+        {
+          "x": 0.6993816336309072,
+          "y": 0.3235225047467536
+        },
+        {
+          "x": 0.6985749889065994,
+          "y": 0.3229175212035228
+        },
+        {
+          "x": 0.6977683441822916,
+          "y": 0.3217075541170611
+        },
+        {
+          "x": 0.6969616994579839,
+          "y": 0.32110257057383024
+        },
+        {
+          "x": 0.6941384429229066,
+          "y": 0.31928761994413773
+        },
+        {
+          "x": 0.692928475836445,
+          "y": 0.31747266931444523
+        },
+        {
+          "x": 0.6909118640256755,
+          "y": 0.3162627022279836
+        },
+        {
+          "x": 0.6897018969392138,
+          "y": 0.3162627022279836
+        },
+        {
+          "x": 0.6884919298527522,
+          "y": 0.31565771868475273
+        },
+        {
+          "x": 0.6872819627662905,
+          "y": 0.31565771868475273
+        },
+        {
+          "x": 0.6852653509555211,
+          "y": 0.31505273514152193
+        },
+        {
+          "x": 0.6844587062312133,
+          "y": 0.3144477515982911
+        },
+        {
+          "x": 0.6832487391447516,
+          "y": 0.3144477515982911
+        },
+        {
+          "x": 0.6816354496961361,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6804254826096744,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6792155155232127,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6771989037124433,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6759889366259816,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6747789695395199,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6719557130044427,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6703424235558271,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6691324564693655,
+          "y": 0.31323778451182943
+        },
+        {
+          "x": 0.6675191670207499,
+          "y": 0.3144477515982911
+        },
+        {
+          "x": 0.6663091999342883,
+          "y": 0.31565771868475273
+        },
+        {
+          "x": 0.6650992328478266,
+          "y": 0.31565771868475273
+        },
+        {
+          "x": 0.6642925881235188,
+          "y": 0.3162627022279836
+        },
+        {
+          "x": 0.6610660092262877,
+          "y": 0.3180776528576761
+        },
+        {
+          "x": 0.659856042139826,
+          "y": 0.31868263640090694
+        },
+        {
+          "x": 0.6570327856047488,
+          "y": 0.31868263640090694
+        },
+        {
+          "x": 0.655822818518287,
+          "y": 0.31868263640090694
+        },
+        {
+          "x": 0.6546128514318255,
+          "y": 0.31868263640090694
+        },
+        {
+          "x": 0.6538062067075177,
+          "y": 0.31928761994413773
+        }
+      ],
+      "comment": "reduce a bit the surface texture details",
+      "instruction": "Reduce fine surface texture details slightly throughout the image, matching the highlighted stone paving where similar detail appears. Simplify small mottles, scratches, and speckles on the paving, masonry, rocks, terrain, dock, and water, while keeping contours, stone-block seams, broad rock facets, plank joints, and other construction edges crisp. Do not blur or soften the artwork, and leave unrelated features unchanged.",
+      "turns": [
+        {
+          "role": "assistant",
+          "text": "Reduce fine surface texture details slightly throughout the image, matching the highlighted stone paving where similar detail appears. Simplify small mottles, scratches, and speckles on the paving, masonry, rocks, terrain, dock, and water, while keeping contours, stone-block seams, broad rock facets, plank joints, and other construction edges crisp. Do not blur or soften the artwork, and leave unrelated features unchanged."
+        }
+      ],
+      "status": "ready",
+      "slider_targets": {
+        "texture": 10
+      }
+    }
+  ],
+  "focus_annotation_id": "",
+  "deferred_annotation_ids": [],
+  "model_hint": "gpt-6-luna",
+  "allow_layout": true,
+  "state": "queued",
+  "result_revision_id": "",
+  "submitted_at": "",
+  "requested_models": {
+    "mainline": "gpt-6-luna",
+    "image": "gpt-image-2.5-sunburst"
+  },
+  "style_session_id": "",
+  "style_iteration": 0,
+  "bundle_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b7e60c4475d34f9baa06b69965a0d167"
+}

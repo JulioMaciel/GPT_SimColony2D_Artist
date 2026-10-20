@@ -1,0 +1,20 @@
+{
+  "response_id": "resp_054685fae04c6a68016ad540b65a1887d28998d117decfedc7",
+  "usage": {
+    "input_tokens": 24391,
+    "input_tokens_details": {
+      "cache_write_tokens": 21628,
+      "cached_tokens": 0
+    },
+    "output_tokens": 781,
+    "output_tokens_details": {
+      "reasoning_tokens": 109
+    },
+    "total_tokens": 25172
+  },
+  "image_usage": {},
+  "revised_prompt": "Edit the exact supplied Parent image (Graveyard Vale · 10) as the sole starting canvas. Return one landscape PNG, 1536×1024. Keep the locked orthographic mostly top-down camera, square-cell placement logic, existing graveyard layout, composition, and restrained hand-inked dark medieval fantasy game-art language. The master character sheet is style reference only; locator guides are issue pointers only, never restore their obsolete canvases or copy guide tint/marks.\n\nPRIMARY REQUIRED CORRECTIONS — make each visibly true across the full image:\n1) Remove every visible world-grid overlay and all regular square cell boundaries/cell-like patching from grass and dirt, inside and outside the cemetery. Grid is an invisible placement reference only. Ground should read as continuous, softly varied natural earth/grass. Preserve genuine masonry joints, constructed paving seams, grave details, and natural texture; do not draw any grid lines or footprint boxes.\n2) Redraw both visible river routes—the upper-left waterfall channel and lower-right channel—so their courses follow a distinctly grid-tiled, orthogonal flow: horizontal and vertical straight runs, square stepped banks and clear right-angle turns, aligned to the invisible square grid. Keep their general positions, flow direction, rocks, vegetation, and waterfalls; replace smooth/winding/diagonal route geometry as needed. Do not show the grid.\n3) Redraw every north–south vertical stone wall run, including both cemetery perimeter sides and the chapel's vertical wall segments, to show both lateral side faces legibly with clear restrained dark edges and shaded stone depth within the wall footprints. The two lateral sides must visibly read as sides; do not leave the current flat/unreadable vertical wall faces unchanged. Keep horizontal wall runs as they are, with their capstone bands and block construction.\n4) Reduce fine mottling and small busy marks on every natural rock formation, including the large lower-right boulder and rocks around all image edges and waterways. Use only a few broad, crisp facets with quiet, restrained interior variation. Keep silhouettes and outlines crisp and defined—do not blur, soften, or smear rock surfaces. Do not apply this texture reduction to masonry, paths, graves, or foliage.\n5) Remove all visible lighting effects throughout: no glow, halo, bloom, or cast illumination/light pools from the entrance lanterns or sanctuary candles. Keep the lanterns, candles, and small visible flames as physical props, but nearby ground, walls, and objects must remain evenly lit with no localized illumination. Do not remove the light fixtures or flames.\n\nAfter making these corrections, preserve unrelated scene features and placement: cemetery enclosure and gate, chapel/shrine, rows of varied headstones, connected cross-shaped dirt paths, trees, shrubs, perimeter rocks, vegetation, waterfalls, and props. Keep architecture aligned to image axes and snapped to the invisible shared square grid. No characters, creatures, UI, text, labels, selection markers, visible grid, or guide annotations. Use crisp deliberate silhouettes, clean dark outlines, restrained structural seams, muted earthy charcoal stone and olive greens, matte modest cel shading, readable midtones, quiet surface texture, and the established dark medieval mood.",
+  "generated_at": "2026-10-18T21:56:33Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -1,0 +1,20 @@
+{
+  "response_id": "resp_0a8efb43ee63fe0b016ad679a7e51087d2b168f3d9b3dc59f2",
+  "usage": {
+    "input_tokens": 14797,
+    "input_tokens_details": {
+      "cache_write_tokens": 12153,
+      "cached_tokens": 0
+    },
+    "output_tokens": 1180,
+    "output_tokens_details": {
+      "reasoning_tokens": 703
+    },
+    "total_tokens": 15977
+  },
+  "image_usage": {},
+  "revised_prompt": "Edit the supplied Parent image, Fungal Caverns · 24, as the sole starting canvas. Return exactly one 1536×1024 PNG. Keep its fixed orthographic mostly top-down camera, square world grid, dark fungal cavern setting, overall stronghold layout, and established game-asset drawing language. Environment only: no characters, creatures, UI, text, labels, selection markers, or annotation marks.\n\nPRIMARY REQUIRED CHANGE 1 — WORLD-GRID CLIFFS: The lower-left riverbank cliff formation is currently not drawn according to the world-grid alignment rules. Redraw that riverbank edge as a stepped, orthogonal sequence of distinct natural rock units, each snapped to whole square world-grid tiles and contained entirely inside its own assigned tile footprint. Replace any continuous, diagonal, oversized cliff mass with separate readable rock silhouettes that make a grid-aligned stair-step bank; retain a directly overhead feel with broad visible top facets and restrained low side faces. Water meets the bank along clear stepped runs. Apply the same correction to any clearly matching cliff formations elsewhere in the scene: rebuild them as separate grid-contained natural rock units, not continuous out-of-grid masses. Do not add grid lines or footprint boxes. Preserve the river and unrelated terrain, mushrooms, buildings, and props.\n\nPRIMARY REQUIRED CHANGE 2 — CENTRAL HALL BENCHES: Reposition every bench crowded along the long central hall table so that each bench occupies its own snapped whole grid tile and reads as an independent prop. Create a clear visible floor gap between every bench and the table, and between neighboring benches; no touching, overlap, or visual fusion. Retain the benches as separate wooden benches in an orderly arrangement aligned to the cardinal axes, with enough clear walking space around the table. Apply this to all matching benches; do not leave them pressed against the table.\n\nKeep the rest of the scene identity and unrelated layout intact. Draw crisp, clean vector-like contours with restrained dark outlines, muted earthy charcoal stone, warm weathered wood, subdued fungal colors, quiet terrain texture, broad readable facets and masonry joints. Use low-profile walls, modest matte stepped shading, clear midtones, and no blur, glow, heavy gradients, photographic texture, or excessive detail.",
+  "generated_at": "2026-10-19T20:11:48Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

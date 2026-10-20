@@ -1,0 +1,1326 @@
+import fs from "node:fs";
+import { MAX_AUTOMATIC_CORRECTIONS } from "../shared/corrections";
+import path from "node:path";
+import { createHash, randomUUID } from "node:crypto";
+import { branchAnnotations, includesAnnotation } from "../shared/annotations";
+import { WALL_TARGET_ID, WALL_FEATURES } from "../shared/wall-target";
+import { catalogRules } from "./rules";
+import { chooseRandomSceneSetting } from "./random-scenes";
+import { terrainRect, TERRAIN_SIZE } from "./terrain";
+import { validPathSourceSize } from "./paths";
+import { PATH_LAYOUT, PATH_SHEET_SIZE, PATH_TILE_SIZE, PATH_TILES, PATH_WIDTH } from "../shared/paths";
+import { WALL_LAYOUT, WALL_CAP_WIDTH, WALL_TILES, WALL_WIDTH } from "../shared/walls";
+import { CREATURE_FORMATS, CREATURE_RULES, MONSTER_CONCEPT_SAMPLES, creatureBrief, creatureName, isCreature, normalizeCreatureWeights, resolveCreature, PROFESSIONS, EQUIPMENT_SLOTS, type CreatureInput } from "../shared/creatures";
+import type {
+  Annotation,
+  Draft,
+  Feedback,
+  Guide,
+  Job,
+  Library,
+  Reference,
+  Revision,
+  Scene,
+  StyleSession,
+  Weights,
+  PixelRect,
+} from "../shared/types";
+import {
+  DEFAULT_WEIGHTS,
+  MAIN_MODEL,
+  IMAGE_MODEL,
+  normalizeWeights,
+  SETTINGS,
+  RANDOM_SCENE_VARIATIONS,
+} from "../shared/art";
+export const now = () => new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+export const id = () => randomUUID().replaceAll("-", "");
+export const hash = (value: Buffer | string) =>
+  createHash("sha256").update(value).digest("hex");
+export const collections = [
+  "scenes",
+  "revisions",
+  "jobs",
+  "guides",
+  "feedback",
+  "references",
+  "annotations",
+  "refinement_drafts",
+  "style_sessions",
+  "learn_sessions",
+] as const;
+export interface ImageCodec {
+  inspect(bytes: Buffer): { width: number; height: number; thumbnail: Buffer };
+  crop?(bytes: Buffer, rect: PixelRect): Buffer;
+  mask?(width: number, height: number, regions: PixelRect[]): Buffer;
+  clearRegions?(bytes: Buffer, regions: PixelRect[]): Buffer;
+  resize?(bytes: Buffer, width: number, height: number): Buffer;
+  terrain?(bytes: Buffer): Buffer;
+  paths?(bytes: Buffer): Buffer;
+  pathTemplate?(): Buffer;
+  walls?(bytes: Buffer): Buffer;
+  wallTemplate?(): Buffer;
+}
+export function pngHeader(bytes: Buffer) {
+  if (
+    bytes.length < 24 ||
+    bytes.length > 128 * 1024 * 1024 ||
+    !bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+  )
+    throw Error("Choose a valid PNG image, no larger than 128 MB.");
+  const width = bytes.readUInt32BE(16),
+    height = bytes.readUInt32BE(20);
+  if (
+    !width ||
+    !height ||
+    width > 16384 ||
+    height > 16384 ||
+    width * height > 64_000_000
+  )
+    throw Error("This image is too large to open safely.");
+  return { width, height };
+}
+export function migrate(value: unknown): Library {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw Error("The library metadata is invalid.");
+  const data = structuredClone(value) as Library;
+  if (![1, 2, 3, 4].includes(data.schema_version))
+    throw Error("This library uses an unsupported version.");
+  for (const key of collections) {
+    if (
+      data[key] === undefined &&
+      ((data.schema_version < 2 &&
+        ["annotations", "refinement_drafts"].includes(key)) ||
+        (data.schema_version < 3 && key === "style_sessions") ||
+        (data.schema_version < 4 && key === "learn_sessions"))
+    )
+      data[key] = [];
+    if (!Array.isArray(data[key]))
+      throw Error(`The library is missing its ${key} records.`);
+    const seen = new Set<string>();
+    for (const record of data[key]) {
+      if (
+        !record ||
+        typeof record !== "object" ||
+        typeof record.id !== "string" ||
+        !record.id ||
+        seen.has(record.id) ||
+        typeof record.created_at !== "string"
+      )
+        throw Error(`The ${key} records are damaged.`);
+      seen.add(record.id);
+    }
+  }
+  data.schema_version = 4;
+  validate(data);
+  return data;
+}
+function validate(data: Library) {
+  const scenes = new Map(data.scenes.map((x) => [x.id, x]));
+  const revisions = new Map(data.revisions.map((x) => [x.id, x]));
+  const jobs = new Map(data.jobs.map((x) => [x.id, x]));
+  const sessions = new Map(data.style_sessions.map((x) => [x.id, x]));
+  for (const scene of data.scenes) {
+    if (scene.module !== undefined && !["scenes", "creatures"].includes(scene.module)) throw Error("Unknown studio module in a saved record.");
+    if (scene.terrain) {
+      if (isCreature(scene) || scene.aspect !== "1024x1024" || typeof scene.terrain.description !== "string" ||
+        revisions.get(scene.terrain.source_revision_id)?.scene_id !== scene.terrain.source_scene_id ||
+        revisions.get(scene.terrain.source_revision_id)?.sha256 !== scene.terrain.source_sha256)
+        throw Error("A terrain source is damaged.");
+      const source = revisions.get(scene.terrain.source_revision_id)!;
+      terrainRect(scene.terrain.points, source.width, source.height);
+    }
+    if (scene.paths) {
+      const source = revisions.get(scene.paths.source_revision_id);
+      if (isCreature(scene) || scene.terrain || scene.aspect !== "1024x1024" || scene.paths.layout !== PATH_LAYOUT ||
+        typeof scene.paths.description !== "string" || !source || source.scene_id !== scene.paths.source_scene_id ||
+        source.sha256 !== scene.paths.source_sha256) throw Error("A path source is damaged.");
+      terrainRect(scene.paths.points, source.width, source.height, "path");
+    }
+    if (scene.walls) {
+      const source = revisions.get(scene.walls.source_revision_id);
+      if (isCreature(scene) || scene.terrain || scene.paths || scene.aspect !== "1024x1024" || scene.walls.layout !== WALL_LAYOUT ||
+        typeof scene.walls.description !== "string" || !source || source.scene_id !== scene.walls.source_scene_id ||
+        source.sha256 !== scene.walls.source_sha256) throw Error("A wall source is damaged.");
+      terrainRect(scene.walls.points, source.width, source.height, "wall");
+    }
+    if (isCreature(scene)) {
+      const design = scene.creature;
+      if (!design || design.age !== "adult" || !["outfitted", "body", "equipment"].includes(design.asset)) throw Error("A creature specification is damaged.");
+      if (!["pawn", "wild", "monster"].includes(design.kind) || !["male", "female"].includes(design.gender) ||
+        typeof design.species !== "string" || !design.species || typeof design.profession !== "string" ||
+        (design.kind === "pawn" && !design.profession) || (design.kind === "wild" && design.asset !== "outfitted")) throw Error("A creature identity is damaged.");
+      resolveCreature(design);
+      if (design.asset === "equipment" && !EQUIPMENT_SLOTS.some(([key]) => key === design.equipment)) throw Error("A creature equipment slot is damaged.");
+    }
+    if (
+      typeof scene.title !== "string" ||
+      typeof scene.brief !== "string" ||
+      !Array.isArray(scene.tags) ||
+      !scene.tags.every((x) => typeof x === "string") ||
+      !validAspect(scene.aspect) ||
+      typeof scene.accepted_revision_id !== "string"
+    )
+      throw Error("A scene record is damaged.");
+    if (
+      scene.accepted_revision_id &&
+      (revisions.get(scene.accepted_revision_id)?.scene_id !== scene.id ||
+        revisions.get(scene.accepted_revision_id)?.status !== "accepted")
+    )
+      throw Error("A scene points to a missing accepted version.");
+  }
+  for (const revision of data.revisions) {
+    if (
+      !scenes.has(revision.scene_id) ||
+      !jobs.has(revision.job_id) ||
+      !["candidate", "accepted", "rejected"].includes(revision.status) ||
+      typeof revision.image_path !== "string" ||
+      typeof revision.thumbnail_path !== "string" ||
+      typeof revision.prompt !== "string" ||
+      !revision.targets ||
+      !Array.isArray(revision.guide_ids) ||
+      !Array.isArray(revision.reference_ids)
+    )
+      throw Error("An image version record is damaged.");
+    const visited = new Set([revision.id]);
+    let parentId = revision.parent_id;
+    while (parentId) {
+      const parent = revisions.get(parentId);
+      if (
+        !parent ||
+        parent.scene_id !== revision.scene_id ||
+        visited.has(parentId)
+      )
+        throw Error("An image version has an invalid parent.");
+      visited.add(parentId);
+      parentId = parent.parent_id;
+    }
+  }
+  for (const job of data.jobs)
+    if (
+      !scenes.has(job.scene_id) ||
+      (job.parent_id &&
+        revisions.get(job.parent_id)?.scene_id !== job.scene_id) ||
+      ![
+        "queued",
+        "generating",
+        "generation_failed",
+        "awaiting_import",
+        "submitted",
+        "imported",
+        "archived",
+      ].includes(job.state) ||
+      !Array.isArray(job.references) ||
+      (job.result_revision_id &&
+        revisions.get(job.result_revision_id)?.job_id !== job.id)
+    )
+      throw Error("A request record is damaged.");
+  for (const guide of data.guides)
+    if (
+      typeof guide.text !== "string" ||
+      !["global", "environment", "scene", "creature"].includes(guide.scope) ||
+      (guide.scope === "scene" && !scenes.has(guide.scene_id))
+    )
+      throw Error("An art guide record is damaged.");
+  for (const ref of data.references)
+    if (
+      typeof ref.image_path !== "string" ||
+      typeof ref.role !== "string" ||
+      (ref.scene_id && !scenes.has(ref.scene_id))
+    )
+      throw Error("A reference record is damaged.");
+  for (const item of [
+    ...data.feedback,
+    ...data.annotations,
+    ...data.refinement_drafts,
+  ])
+    if (
+      !scenes.has(item.scene_id) ||
+      revisions.get(item.revision_id)?.scene_id !== item.scene_id
+    )
+      throw Error("A feedback or draft record points to a missing image.");
+  for (const session of data.style_sessions)
+    if (
+      !scenes.has(session.scene_id) ||
+      !Array.isArray(session.feedback) ||
+      !Array.isArray(session.revision_ids) ||
+      session.revision_ids.some(
+        (x) => revisions.get(x)?.scene_id !== session.scene_id,
+      ) ||
+      (session.current_revision_id &&
+        !session.revision_ids.includes(session.current_revision_id))
+    )
+      throw Error("A practice session is damaged.");
+  for (const revision of data.revisions)
+    if (
+      revision.style_session_id &&
+      sessions.get(revision.style_session_id)?.scene_id !== revision.scene_id
+    )
+      throw Error("A practice image has a missing session.");
+  for (const session of data.learn_sessions)
+    if (
+      !Array.isArray(session.messages) ||
+      typeof session.reference_path !== "string" ||
+      !Array.isArray(session.requests)
+    )
+      throw Error("A reference-learning session is damaged.");
+}
+export function validAspect(value: string) {
+  const match = /^(\d+)x(\d+)$/.exec(value ?? "");
+  return !!match && match.slice(1).every((x) => +x >= 64 && +x <= 16384);
+}
+export function writeNew(file: string, value: Buffer | string) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, value, { flag: "wx" });
+}
+export function atomicJson(file: string, value: unknown) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const temp = `${file}.${id()}.tmp`;
+  const handle = fs.openSync(temp, "wx");
+  try {
+    fs.writeFileSync(handle, JSON.stringify(value, null, 2));
+    fs.fsyncSync(handle);
+  } finally {
+    fs.closeSync(handle);
+  }
+  try {
+    fs.renameSync(temp, file);
+  } catch (error) {
+    fs.rmSync(temp, { force: true });
+    throw error;
+  }
+}
+export class LibraryStore {
+  data!: Library;
+  private fingerprint = "";
+  private lockPath: string;
+  constructor(
+    public root: string,
+    private resources: string,
+    private codec: ImageCodec,
+  ) {
+    this.root = path.resolve(root);
+    this.lockPath = path.join(this.root, ".electron-library.lock");
+    fs.mkdirSync(this.root, { recursive: true });
+    if (fs.existsSync(this.lockPath)) {
+      let alive = true;
+      try {
+        const pid = Number(fs.readFileSync(this.lockPath, "utf8"));
+        if (!Number.isSafeInteger(pid) || pid < 1) throw Error("Invalid lock");
+        process.kill(pid, 0);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ESRCH") alive = false;
+      }
+      if (alive)
+        throw Error("This library is already open in another desktop app.");
+      fs.unlinkSync(this.lockPath);
+    }
+    fs.writeFileSync(this.lockPath, String(process.pid), { flag: "wx" });
+    try {
+      this.open();
+    } catch (error) {
+      this.close();
+      throw error;
+    }
+  }
+  close() {
+    if (
+      fs.existsSync(this.lockPath) &&
+      fs.readFileSync(this.lockPath, "utf8") === String(process.pid)
+    )
+      fs.unlinkSync(this.lockPath);
+  }
+  private open() {
+    const manifest = path.join(this.root, "library.json");
+    if (fs.existsSync(manifest) || fs.existsSync(manifest + ".bak")) {
+      let text = "";
+      try {
+        text = fs.readFileSync(manifest, "utf8");
+        this.data = migrate(JSON.parse(text));
+      } catch (error) {
+        // Unknown future schemas must never be replaced by an older backup.
+        try {
+          const parsed = JSON.parse(text);
+          if (parsed.schema_version > 4) throw error;
+        } catch (problem) {
+          if (!(problem instanceof SyntaxError)) throw problem;
+        }
+        const recovered = migrate(
+          JSON.parse(fs.readFileSync(manifest + ".bak", "utf8")),
+        );
+        if (fs.existsSync(manifest))
+          fs.copyFileSync(manifest, `${manifest}.damaged-${id()}`);
+        atomicJson(manifest, recovered);
+        this.data = recovered;
+      }
+      this.fingerprint = hash(fs.readFileSync(manifest));
+      if (
+        this.data.schema_version !==
+        JSON.parse(fs.readFileSync(manifest, "utf8")).schema_version
+      )
+        this.commit(() => {});
+      this.recover();
+      for (const guide of this.guides("")) if (!guide.rules)
+        this.saveGuide(guide.text, guide.scope, guide.scene_id, { refresh_catalog: true, summary: "Indexed existing preference sources and scope; instruction text preserved." });
+      return;
+    }
+    for (const directory of [
+      "scenes",
+      "jobs",
+      "art",
+      "feedback",
+      "annotations",
+      "style-sessions",
+      "learning",
+      "references",
+    ])
+      if (
+        fs.existsSync(path.join(this.root, directory)) &&
+        fs.readdirSync(path.join(this.root, directory)).length
+      )
+        throw Error(
+          "This folder contains library files but no manifest. Restore library.json before opening it.",
+        );
+    this.data = {
+      schema_version: 4,
+      created_at: now(),
+      seed_complete: true,
+      ...Object.fromEntries(collections.map((key) => [key, []])),
+    } as unknown as Library;
+    const guideText = fs.readFileSync(
+      path.join(this.resources, "ART_DIRECTION.md"),
+      "utf8",
+    );
+    this.saveGuide(guideText, "global");
+    this.addReference(
+      "",
+      path.join(this.resources, "references/character-style-sheet.png"),
+      "Master style",
+    );
+  }
+  private recover() {
+    const interrupted =
+      this.data.jobs.some((x) => x.state === "generating") ||
+      this.data.annotations.some((x) => x.status === "analyzing" || x.global_guide_learning_status === "updating") ||
+      this.data.style_sessions.some((x) =>
+        ["generating", "refining", "updating_guide"].includes(x.status),
+      ) ||
+      this.data.learn_sessions.some((x) => ["thinking", "saving_preferences"].includes(x.status)) ||
+      [...this.data.annotations, ...this.data.feedback, ...this.data.style_sessions, ...this.data.learn_sessions].some((owner) =>
+        ((owner.guide_rule_reviews || []) as Record<string, unknown>[]).some((review) => review.status === "reviewing")) ||
+      this.data.feedback.some((x) => x.guide_learning_status === "updating") ||
+      [...this.data.feedback, ...this.data.style_sessions].some((record) =>
+        ((record.guide_learning_runs || []) as Record<string, unknown>[]).some((run) => run.status === "reviewing"));
+    if (!interrupted) return;
+    this.commit((data) => {
+      for (const job of data.jobs)
+        if (job.state === "generating") {
+          job.state = "generation_failed";
+          job.generation_error =
+            "The app closed before the request completed. Retry explicitly; the earlier request may have been billed.";
+        }
+      for (const annotation of data.annotations)
+        if (annotation.status === "analyzing") {
+          annotation.status = "analysis_failed";
+          annotation.analysis_error =
+            "The review was interrupted. Your highlight was saved.";
+        }
+      for (const annotation of data.annotations)
+        if (annotation.global_guide_learning_status === "updating") {
+          annotation.global_guide_learning_status = "failed";
+          annotation.global_guide_learning_error = "The reusable preference check was interrupted. The image correction remains available.";
+          for (const review of (annotation.guide_rule_reviews || []) as Record<string, unknown>[])
+            if (review.status === "reviewing") Object.assign(review, { status: "failed", error: "The check was interrupted." });
+        }
+      for (const session of data.style_sessions)
+        if (
+          ["generating", "refining", "updating_guide"].includes(session.status)
+        ) {
+          const guide = session.status === "updating_guide";
+          session.status = guide ? "guide_update_failed" : "generation_failed";
+          session[guide ? "guide_update_error" : "generation_error"] =
+            "The request was interrupted. Retry when ready.";
+        }
+      for (const session of data.learn_sessions)
+        if (["thinking", "saving_preferences"].includes(session.status)) {
+          session.status = session.status === "saving_preferences" ? "ready" : "failed";
+          session.last_error =
+            "The request was interrupted. Your conversation and existing guide were saved. Retry explicitly when ready.";
+        }
+      for (const owner of [...data.annotations, ...data.feedback, ...data.style_sessions, ...data.learn_sessions])
+        for (const review of (owner.guide_rule_reviews || []) as Record<string, unknown>[])
+          if (review.status === "reviewing") Object.assign(review, { status: "failed", error: "The preference check was interrupted. Retry explicitly when ready." });
+      for (const feedback of data.feedback)
+        if (feedback.guide_learning_status === "updating") {
+          feedback.guide_learning_status = "failed";
+          feedback.guide_learning_error = "The guide review was interrupted.";
+        }
+      for (const record of [...data.feedback, ...data.style_sessions])
+        for (const run of (record.guide_learning_runs || []) as Record<string, unknown>[])
+          if (run.status === "reviewing") Object.assign(run, {
+            status: "failed", error: "The guide review was interrupted.",
+          });
+    });
+  }
+  commit<T>(change: (data: Library) => T): T {
+    const manifest = path.join(this.root, "library.json");
+    if (
+      this.fingerprint &&
+      (!fs.existsSync(manifest) ||
+        hash(fs.readFileSync(manifest)) !== this.fingerprint)
+    )
+      throw Error(
+        "Another application changed this library. Close and reopen this app before continuing.",
+      );
+    const before = structuredClone(this.data);
+    try {
+      const result = change(this.data);
+      validate(this.data);
+      if (fs.existsSync(manifest)) {
+        const previous = fs.readFileSync(manifest);
+        JSON.parse(previous.toString());
+        const backup = manifest + ".bak";
+        const temp = backup + "." + id() + ".tmp";
+        fs.writeFileSync(temp, previous, { flag: "wx" });
+        fs.renameSync(temp, backup);
+      }
+      atomicJson(manifest, this.data);
+      this.fingerprint = hash(fs.readFileSync(manifest));
+      return result;
+    } catch (error) {
+      this.data = before;
+      throw error;
+    }
+  }
+  find<K extends (typeof collections)[number]>(
+    collection: K,
+    recordId: string,
+  ): Library[K][number] {
+    const result = this.data[collection].find((x) => x.id === recordId);
+    if (!result)
+      throw Error(
+        `The selected ${collection.replaceAll("_", " ")} record was not found.`,
+      );
+    return result as Library[K][number];
+  }
+  scene(sceneId: string) {
+    return this.find("scenes", sceneId);
+  }
+  revision(revisionId: string) {
+    return this.find("revisions", revisionId);
+  }
+  guide(scope: Guide["scope"] = "global", sceneId = "") {
+    return [...this.data.guides]
+      .reverse()
+      .find(
+        (x) =>
+          x.scope === scope &&
+          (x.scene_id || "") === (scope === "scene" ? sceneId : "") &&
+          x.status === "applied",
+      );
+  }
+  guides(sceneId: string) {
+    return (sceneId && isCreature(this.scene(sceneId)) ? ["creature", "scene"] as const : ["global", "environment", "scene"] as const)
+      .map((scope) => this.guide(scope, sceneId))
+      .filter((x): x is Guide => !!x);
+  }
+  drawingScope(sceneId: string): "global" | "creature" {
+    return isCreature(this.scene(sceneId)) ? "creature" : "global";
+  }
+  normalizeTargets(sceneId: string, targets: Weights) {
+    return isCreature(this.scene(sceneId)) ? normalizeCreatureWeights(targets) : normalizeWeights(targets);
+  }
+  ensureCreatureGuide() {
+    if (!this.guide("creature")) this.saveGuide(CREATURE_RULES, "creature");
+  }
+  saveGuide(
+    text: string,
+    scope: Guide["scope"],
+    sceneId = "",
+    source: Record<string, unknown> = {},
+  ) {
+    if (!text.trim()) throw Error("The art guide cannot be empty.");
+    if (!["global", "environment", "scene", "creature"].includes(scope))
+      throw Error("Unknown guide scope.");
+    if (scope === "scene") this.scene(sceneId);
+    else sceneId = "";
+    const current = this.guide(scope, sceneId);
+    if (current?.text === text && !source.restored_from_id && (!source.refresh_catalog || current.rules)) return current;
+    const origin = source.source_annotation_id ? { kind: "highlight" as const, id: String(source.source_annotation_id) }
+      : source.source_learning_session_id ? { kind: "reference" as const, id: String(source.source_learning_session_id) }
+      : source.source_feedback_id || source.source_style_session_id ? { kind: "score" as const, id: String(source.source_feedback_id || source.source_style_session_id) }
+      : { kind: current ? "manual" as const : "seed" as const, id: "" };
+    const previousRules = current?.rules || (current ? catalogRules(current.text) : []);
+    const record: Guide = {
+      id: id(),
+      created_at: now(),
+      text,
+      scope,
+      scene_id: sceneId,
+      status: "applied",
+      parent_id: current?.id || "",
+      source_feedback_id: "",
+      ...source,
+      rules: catalogRules(text, previousRules, origin, source.superseded_rules as Record<string, string> | undefined,
+        source.rule_scopes as Record<string, string> | undefined),
+    };
+    const folder = path.join(this.root, "art/versions", record.id);
+    writeNew(path.join(folder, "guide.md"), text);
+    writeNew(path.join(folder, "guide.json"), JSON.stringify(record, null, 2));
+    this.commit((data) => data.guides.push(record));
+    return record;
+  }
+  createScene(input: {
+    title: string;
+    brief: string;
+    tags: string[];
+    aspect: string;
+    random?: boolean;
+    practice?: boolean;
+  }) {
+    if (!validAspect(input.aspect))
+      throw Error("Use WIDTHxHEIGHT with each dimension from 64 to 16384.");
+    let biome = "";
+    if (input.random || input.practice) {
+      if (input.practice) {
+        const recent = [...this.data.scenes]
+          .reverse()
+          .filter((x) => x.random_scene || x.style_practice)
+          .slice(0, SETTINGS.length - 1)
+          .map((x) => x.biome);
+        const choices = SETTINGS.filter((x) => !recent.includes(x));
+        biome = choices[Math.floor(Math.random() * choices.length)];
+      } else {
+        biome = chooseRandomSceneSetting(this.data);
+      }
+      const variation = RANDOM_SCENE_VARIATIONS.find((x) => x.biome === biome);
+      input.title = input.practice
+        ? `Style practice · ${biome}`
+        : `${biome} · ${this.data.scenes.filter((x) => x.random_scene).length + 1}`;
+      input.brief = `A dark medieval fantasy ${biome.toLowerCase()} environment with distinctive architecture, natural features, connected walking paths and a small group of readable props.${variation ? ` ${variation.brief}` : ""} Choose a coherent subject. Keep this scene subject fixed through refinements.`;
+      input.tags = [
+        input.practice ? "style-practice" : "random-scene",
+        biome.toLowerCase().replaceAll(" ", "-"),
+        ...(variation ? [`inspired-by-${variation.inspiration.toLowerCase().replaceAll("'", "").replaceAll(" ", "-")}`] : []),
+      ];
+    }
+    if (!input.title.trim()) throw Error("Give this scene a name.");
+    const scene: Scene = {
+      id: id(),
+      created_at: now(),
+      updated_at: now(),
+      title: input.title.trim(),
+      brief: input.brief.trim(),
+      tags: [...new Set(input.tags.map((x) => x.trim()).filter(Boolean))],
+      aspect: input.aspect,
+      accepted_revision_id: "",
+      random_scene: !!input.random,
+      style_practice: !!input.practice,
+      biome,
+    };
+    this.commit((data) => {
+      data.scenes.push(scene);
+      if (input.practice)
+        data.style_sessions.push({
+          id: id(),
+          created_at: now(),
+          updated_at: now(),
+          scene_id: scene.id,
+          biome,
+          status: "ready",
+          base_guide_id: this.guide()?.id || "",
+          revision_ids: [],
+          feedback: [],
+          current_revision_id: "",
+          draft_revision_id: "",
+          draft_score: 0,
+          draft_note: "",
+          active_job_id: "",
+          generation_error: "",
+          guide_revision_id: "",
+          guide_update_error: "",
+          guide_update_usage: {},
+          guide_update_response_id: "",
+          guide_update_started_at: "",
+          finished_at: "",
+        });
+    });
+    return scene;
+  }
+  createCreature(input: CreatureInput) {
+    const design = resolveCreature(input);
+    const aspect = input.aspect || CREATURE_FORMATS[0];
+    if (!(CREATURE_FORMATS as readonly string[]).includes(aspect)) throw Error("Choose a supported creature sheet size.");
+    this.ensureCreatureGuide();
+    const profession = PROFESSIONS.find(([key]) => key === design.profession)?.[1];
+    const scene: Scene = {
+      id: id(), created_at: now(), updated_at: now(), module: "creatures", creature: design,
+      title: input.title?.trim() || `${creatureName(design)}${profession ? ` ${profession.toLowerCase()}` : ""} · ${design.gender}`,
+      brief: [creatureBrief(design), input.notes?.trim()].filter(Boolean).join("\n"),
+      tags: ["creature", design.kind, design.species, design.gender, ...(design.profession ? [design.profession] : [])],
+      aspect, accepted_revision_id: "", random_creature: !!input.random,
+    };
+    this.commit((data) => data.scenes.push(scene));
+    return scene;
+  }
+  deriveCreature(revisionId: string, action: "body" | "equipment" | "opposite", equipment?: string) {
+    const revision = this.revision(revisionId), source = this.scene(revision.scene_id);
+    if (!isCreature(source) || !source.creature) throw Error("Choose a creature version first.");
+    if (!["body", "equipment", "opposite"].includes(action)) throw Error("Unknown creature action.");
+    if (source.creature.asset === "equipment") throw Error("Choose a body or outfitted creature to create variants.");
+    if (action !== "opposite" && source.creature.kind === "wild") throw Error("Base body and clothing extraction are for pawns and monsters.");
+    if (action === "equipment" && source.creature.asset !== "outfitted") throw Error("Extract clothing from an outfitted creature.");
+    const slot = EQUIPMENT_SLOTS.find(([key]) => key === equipment);
+    if (action === "equipment" && !slot) throw Error("Choose one clothing piece to separate.");
+    if (hash(this.image(revision.image_path)) !== revision.sha256) throw Error("The source creature image changed outside the library.");
+    const design = { ...source.creature, source_scene_id: source.id, source_revision_id: revision.id,
+      ...(action === "opposite" ? { gender: source.creature.gender === "male" ? "female" as const : "male" as const }
+        : { asset: action, equipment: action === "equipment" ? equipment : undefined }) };
+    const suffix = action === "opposite" ? design.gender : action === "body" ? "Base body" : slot![1];
+    const scene: Scene = { ...source, id: id(), created_at: now(), updated_at: now(), creature: design,
+      title: `${creatureName(design)} · ${suffix}`, accepted_revision_id: "", random_creature: false,
+      tags: [...new Set([...source.tags.filter((tag) => !["male", "female", "outfitted", "body", "equipment"].includes(tag)), design.gender, design.asset])],
+      brief: `${source.brief}\nDERIVED ASSET: ${suffix}. The structured creature specification overrides the source gender and asset type.`,
+    };
+    delete scene.electron_initial_draft;
+    this.commit((data) => data.scenes.push(scene));
+    this.addReference(scene.id, revision.image_path, "Source creature — identity, alignment and clothing");
+    return scene;
+  }
+  monsterConceptReferences(sceneId: string): Reference[] {
+    const scene = this.scene(sceneId);
+    if (scene.creature?.kind !== "monster") return [];
+    return MONSTER_CONCEPT_SAMPLES.filter((sample) => sample.species.includes(scene.creature!.species)).map((sample) => ({
+      id: sample.file.replace(".png", ""), created_at: now(), scene_id: sceneId,
+      role: "Monster concept sample — identity motifs only", title: sample.title,
+      image_path: path.join(this.resources, "references", "monsters", sample.file),
+    }));
+  }
+  image(file: string, limit = 128 * 1024 * 1024) {
+    if (fs.statSync(file).size > limit)
+      throw Error(`The reference is larger than ${limit / 1024 / 1024} MB.`);
+    const bytes = fs.readFileSync(file);
+    pngHeader(bytes);
+    this.codec.inspect(bytes);
+    return bytes;
+  }
+  crop(bytes: Buffer, rect: PixelRect) {
+    return this.codec.crop?.(bytes, rect);
+  }
+  deriveTerrain(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string) {
+    return this.deriveSurface("terrain", revisionId, points, guide, description);
+  }
+  derivePaths(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string) {
+    return this.deriveSurface("path", revisionId, points, guide, description);
+  }
+  deriveWalls(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string) {
+    return this.deriveSurface("wall", revisionId, points, guide, description);
+  }
+  private deriveSurface(kind: "terrain" | "path" | "wall", revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string) {
+    const revision = this.revision(revisionId), source = this.scene(revision.scene_id);
+    if (isCreature(source)) throw Error(`Choose ${kind} from a drawing in Scenes.`);
+    if (typeof description !== "string" || description.length > 4000) throw Error(`Keep the ${kind} description within 4000 characters.`);
+    const rect = terrainRect(points, revision.width, revision.height, kind);
+    const bytes = this.image(revision.image_path, 18 * 1024 * 1024);
+    if (hash(bytes) !== revision.sha256) throw Error("The source image changed outside the library.");
+    pngHeader(guide);
+    const locator = this.codec.inspect(guide);
+    if (guide.length > 18 * 1024 * 1024 || locator.width !== revision.width || locator.height !== revision.height)
+      throw Error(`The ${kind} locator must match the selected image.`);
+    const crop = this.crop(bytes, rect);
+    if (!crop || (kind === "terrain" ? !this.codec.terrain : kind === "wall" ? !this.codec.walls || !this.codec.wallTemplate : !this.codec.paths || !this.codec.pathTemplate))
+      throw Error(`${kind[0].toUpperCase() + kind.slice(1)} extraction is unavailable in this image runtime.`);
+    const template = kind === "wall" ? this.codec.wallTemplate!() : kind === "path" ? this.codec.pathTemplate!() : undefined;
+    if (template) this.codec.inspect(template);
+    const selection = { source_scene_id: source.id, source_revision_id: revision.id, source_sha256: revision.sha256,
+      points: structuredClone(points), crop: rect, description: description.trim() };
+    const scene: Scene = {
+      id: id(), created_at: now(), updated_at: now(), module: "scenes",
+      title: `${source.title} · ${kind === "terrain" ? "Seamless terrain" : kind === "wall" ? "Tiled walls" : "Tiled paths"}`,
+      brief: kind === "terrain" ? "A seamless ground material selected from the source drawing, ready to repeat in a 2D game." : `A transparent 4 × 4 ${kind} tilemap sheet with sixteen connected 64 × 64 tiles, using the highlighted ${kind} material.`,
+      tags: [...new Set([...source.tags, ...(kind === "terrain" ? ["terrain", "seamless"] : [kind === "wall" ? "walls" : "paths", "tilemap", "64x64"])])],
+      aspect: "1024x1024", accepted_revision_id: "",
+      ...(kind === "terrain" ? { terrain: selection } : kind === "wall" ? { walls: { ...selection, layout: WALL_LAYOUT } } : { paths: { ...selection, layout: PATH_LAYOUT } }),
+    };
+    const references: Reference[] = [
+      { role: `Selected ${kind} — clean close-up`, data: crop },
+      { role: `Selected ${kind} — polygon locator only`, data: guide },
+      ...(template ? [{ role: `${kind === "wall" ? "Wall" : "Path"} connection layout — geometry only`, data: template }] : []),
+    ].map(({ role, data: image }) => {
+      const refId = id(), file = path.join(this.root, "references", refId, "reference.png");
+      writeNew(file, image);
+      return { id: refId, created_at: now(), scene_id: scene.id, role, title: source.title,
+        image_path: file, sha256: hash(image), active: true };
+    });
+    this.commit((data) => { data.scenes.push(scene); data.references.push(...references); });
+    return scene;
+  }
+  processPathResult(bytes: Buffer) {
+    return this.processTilemapResult(bytes, "path");
+  }
+  processWallResult(bytes: Buffer) {
+    return this.processTilemapResult(bytes, "wall");
+  }
+  private processTilemapResult(bytes: Buffer, kind: "path" | "wall") {
+    const size = this.codec.inspect(bytes);
+    if (!validPathSourceSize(size.width, size.height))
+      throw Error(`The ${kind} sheet must be 1024 × 1024 source pixels or 256 × 256 final pixels. Retry the request or import a matching PNG.`);
+    const process = kind === "wall" ? this.codec.walls : this.codec.paths;
+    if (!process) throw Error(`${kind === "wall" ? "Wall" : "Path"} tilemap processing is unavailable in this image runtime.`);
+    const processed = process.call(this.codec, bytes), result = this.codec.inspect(processed);
+    if (result.width !== PATH_SHEET_SIZE || result.height !== PATH_SHEET_SIZE) throw Error(`The processed ${kind} tilemap dimensions are invalid.`);
+    return processed;
+  }
+  wallConstructionReference(sceneId: string, annotationIds: string[], specifications?: import("../shared/wall-target").WallTargetSpec[]): Reference {
+    return {
+      id: specifications ? "cardinal-wall-faces-v1" : WALL_TARGET_ID, created_at: now(), scene_id: sceneId,
+      role: "Wall construction target", title: "Both lateral faces and a narrow top cap — geometry only",
+      image_path: path.join(this.resources, "references", specifications ? "cardinal-wall-faces.png" : "north-south-wall-faces.png"),
+      target_annotation_ids: annotationIds,
+      required_features: specifications ? [...new Set(specifications.flatMap((spec) => spec.required_features))] : [...WALL_FEATURES],
+      ...(specifications ? { wall_targets: structuredClone(specifications) } : {}),
+    };
+  }
+  repaintMask(width: number, height: number, regions: PixelRect[]) {
+    if (!this.codec.mask) throw Error("Targeted repaint masks are unavailable in this image runtime.");
+    return this.codec.mask(width, height, regions);
+  }
+  repaintCanvas(bytes: Buffer, regions: PixelRect[]) {
+    if (!this.codec.clearRegions) throw Error("Temporary repaint canvases are unavailable in this image runtime.");
+    return this.codec.clearRegions(bytes, regions);
+  }
+  addReference(sceneId: string, file: string, role: string) {
+    if (sceneId) this.scene(sceneId);
+    const bytes = this.image(file, 18 * 1024 * 1024),
+      image = this.codec.inspect(bytes);
+    const recordId = id(),
+      destination = path.join(
+        this.root,
+        "references",
+        recordId,
+        "reference.png",
+      );
+    const record: Reference = {
+      id: recordId,
+      created_at: now(),
+      scene_id: sceneId,
+      role: role || "Style",
+      title: path.basename(file, ".png"),
+      name: path.basename(file),
+      image_path: destination,
+      thumbnail_path: destination,
+      sha256: hash(bytes),
+      width: image.width,
+      height: image.height,
+      active: true,
+    };
+    writeNew(destination, bytes);
+    writeNew(
+      path.join(path.dirname(destination), "reference.json"),
+      JSON.stringify(record, null, 2),
+    );
+    this.commit((data) => data.references.push(record));
+    return record;
+  }
+  saveDraft(
+    sceneId: string,
+    revisionId: string,
+    targets: Weights,
+    note: string,
+    annotationIds: string[],
+    focusAnnotationId = "",
+  ) {
+    this.scene(sceneId);
+    if (this.revision(revisionId).scene_id !== sceneId)
+      throw Error("The version belongs to a different scene.");
+    for (const annotationId of annotationIds) {
+      const a = this.find("annotations", annotationId);
+      if (a.scene_id !== sceneId || a.revision_id !== revisionId)
+        throw Error("A highlight belongs to a different image.");
+    }
+    const old = this.data.refinement_drafts.find(
+      (x) => x.scene_id === sceneId && x.revision_id === revisionId,
+    );
+    if (focusAnnotationId && !branchAnnotations(this.data, sceneId, revisionId).some((a) => a.id === focusAnnotationId && includesAnnotation(a)))
+      throw Error("Choose an included highlight from this branch to focus on.");
+    const record: Draft = {
+      ...old,
+      id: old?.id || id(),
+      created_at: old?.created_at || now(),
+      updated_at: now(),
+      scene_id: sceneId,
+      revision_id: revisionId,
+      targets: this.normalizeTargets(sceneId, targets),
+      note,
+      allow_layout: true,
+      annotation_ids: annotationIds,
+      focus_annotation_id: focusAnnotationId,
+    };
+    this.commit((data) => {
+      data.refinement_drafts = data.refinement_drafts.filter(
+        (x) => x.id !== record.id,
+      );
+      data.refinement_drafts.push(record);
+    });
+  }
+  prepare(
+    sceneId: string,
+    parentId: string,
+    targets: Weights,
+    note: string,
+    prompt: string,
+    refs: Reference[],
+    annotationIds: string[] = [],
+    sessionId = "",
+    focusAnnotationId = "",
+    deferredAnnotationIds: string[] = [],
+    automaticCorrection?: Job["automatic_correction"],
+    generationStrategy: Job["generation_strategy"] = "edit",
+    generationInstructions?: string,
+  ) {
+    const scene = this.scene(sceneId),
+      parent = parentId ? this.revision(parentId) : undefined;
+    if (parent && parent.scene_id !== sceneId)
+      throw Error("Select a parent from this scene.");
+    if (
+      parent &&
+      hash(this.image(parent.image_path, 18 * 1024 * 1024)) !== parent.sha256
+    )
+      throw Error(
+        "The parent image changed outside the library. Its saved version was preserved.",
+      );
+    const session = sessionId
+      ? this.find("style_sessions", sessionId)
+      : undefined;
+    if (
+      session &&
+      (session.scene_id !== sceneId ||
+        session.current_revision_id !== parentId ||
+        session.status.startsWith("completed") ||
+        (parentId && !session.feedback.some((x) => x.revision_id === parentId)))
+    )
+      throw Error("Score the latest practice image before continuing.");
+    const available = branchAnnotations(this.data, sceneId, parentId);
+    const annotations = [...new Set(annotationIds)].map((annotationId) => {
+      const annotation = available.find((item) => item.id === annotationId && includesAnnotation(item));
+      if (!annotation) throw Error("A highlight does not match the selected branch.");
+      if (hash(this.image(annotation.image_path)) !== annotation.image_hash)
+        throw Error("The highlighted image changed outside the library.");
+      if (!refs.some((ref) => ref.annotation_id === annotationId && ref.role === "Target region guide"))
+        throw Error("A highlight is missing its region guide.");
+      return {
+        id: annotationId,
+        label: annotation.label || annotation.region_label,
+        revision_id: annotation.revision_id,
+        image_hash: annotation.image_hash,
+        points: structuredClone(annotation.points),
+        comment: annotation.comment,
+        instruction: annotation.instruction,
+        turns: structuredClone(annotation.turns),
+        status: annotation.status,
+        slider_targets: { ...annotation.slider_targets },
+      };
+    });
+    const guides = this.guides(sceneId),
+      jobId = id(),
+      folder = path.join(this.root, "jobs", jobId);
+    const references: Reference[] = refs.map((ref, index) => {
+      const bytes = this.image(ref.image_path, 18 * 1024 * 1024),
+        destination = path.join(
+          folder,
+          "references",
+          `${index.toString().padStart(2, "0")}.png`,
+        );
+      writeNew(destination, bytes);
+      return {
+        ...ref,
+        source_image_path: ref.image_path,
+        image_path: destination,
+        sha256: hash(bytes),
+      };
+    });
+    const job: Job = {
+      id: jobId,
+      created_at: now(),
+      scene_id: sceneId,
+      parent_id: parentId,
+      targets: this.normalizeTargets(sceneId, targets),
+      note,
+      prompt,
+      references,
+      reference_ids: references.map((x) => x.id).filter(Boolean),
+      guide_ids: guides.map((x) => x.id),
+      guide_snapshots: structuredClone(guides),
+      scene_snapshot: structuredClone(scene),
+      parent_snapshot: structuredClone(parent || {}),
+      annotation_ids: annotationIds,
+      annotation_snapshots: annotations,
+      focus_annotation_id: focusAnnotationId,
+      deferred_annotation_ids: deferredAnnotationIds,
+      generation_strategy: generationStrategy,
+      ...(generationInstructions ? { generation_instructions: generationInstructions } : {}),
+      automatic_correction: annotations.length && !session ? automaticCorrection || {
+        root_job_id: jobId, attempt: 0, limit: MAX_AUTOMATIC_CORRECTIONS,
+      } : undefined,
+      model_hint: MAIN_MODEL,
+      allow_layout: true,
+      state: "queued",
+      result_revision_id: "",
+      submitted_at: "",
+      requested_models: { mainline: MAIN_MODEL, image: IMAGE_MODEL },
+      style_session_id: sessionId,
+      style_iteration: session ? session.revision_ids.length + 1 : 0,
+      bundle_path: folder,
+    };
+    writeNew(path.join(folder, "prompt.txt"), prompt);
+    writeNew(path.join(folder, "request.json"), JSON.stringify(job, null, 2));
+    this.commit((data) => {
+      data.jobs.push(job);
+      if (automaticCorrection && parent) {
+        const previous = this.find("jobs", parent.job_id);
+        previous.automatic_correction = {
+          root_job_id: automaticCorrection.root_job_id,
+          attempt: automaticCorrection.attempt - 1,
+          limit: automaticCorrection.limit,
+          next_job_id: job.id,
+        };
+      }
+      if (session) {
+        session.active_job_id = jobId;
+        session.status = "generating";
+        session.generation_error = "";
+        session.updated_at = now();
+      }
+      scene.updated_at = now();
+    });
+    return job;
+  }
+  importResult(jobId: string, bytes: Buffer, generated = false) {
+    const job = this.find("jobs", jobId);
+    if (job.result_revision_id) return this.revision(job.result_revision_id);
+    if (job.state === "archived") throw Error("This request was archived.");
+    pngHeader(bytes);
+    if (job.scene_snapshot.walls) bytes = this.processWallResult(bytes);
+    if (job.scene_snapshot.paths) bytes = this.processPathResult(bytes);
+    if (job.scene_snapshot.terrain) {
+      const size = this.codec.inspect(bytes);
+      if (size.width !== TERRAIN_SIZE || size.height !== TERRAIN_SIZE)
+        throw Error("The terrain result must be exactly 1024 × 1024 pixels. Retry the request or import a matching PNG.");
+      if (!this.codec.terrain) throw Error("Seamless terrain processing is unavailable in this image runtime.");
+      bytes = this.codec.terrain(bytes);
+      const processed = this.codec.inspect(bytes);
+      if (processed.width !== TERRAIN_SIZE || processed.height !== TERRAIN_SIZE) throw Error("The processed terrain dimensions are invalid.");
+    }
+    if (isCreature(job.scene_snapshot) && generated && this.codec.resize) {
+      const [width, height] = job.scene_snapshot.aspect.split("x").map(Number);
+      bytes = this.codec.resize(bytes, width, height);
+    }
+    const image = this.codec.inspect(bytes);
+    const revisionId = id(),
+      folder = path.join(
+        this.root,
+        "scenes",
+        job.scene_id,
+        "versions",
+        revisionId,
+      );
+    const record: Revision = {
+      ...(isCreature(job.scene_snapshot) ? { module: "creatures", creature: structuredClone(job.scene_snapshot.creature) } : {}),
+      id: revisionId,
+      created_at: now(),
+      scene_id: job.scene_id,
+      parent_id: job.parent_id,
+      job_id: job.id,
+      status: "candidate",
+      image_path: path.join(folder, "image.png"),
+      thumbnail_path: path.join(folder, "thumbnail.png"),
+      sha256: hash(bytes),
+      width: image.width,
+      height: image.height,
+      targets: structuredClone(job.targets),
+      prompt: job.prompt,
+      guide_ids: job.guide_ids,
+      reference_ids: job.reference_ids,
+      model_hint: MAIN_MODEL,
+      models: job.requested_models,
+      ...(job.scene_snapshot.terrain ? { terrain: structuredClone(job.scene_snapshot.terrain), terrain_processing: "opposite-edge-feather-v1" } : {}),
+      ...(job.scene_snapshot.paths ? { paths: structuredClone(job.scene_snapshot.paths), path_processing: "cardinal-alpha-matched-ports-v1" } : {}),
+      ...(job.scene_snapshot.walls ? { walls: structuredClone(job.scene_snapshot.walls), wall_processing: "wall-square-alpha-matched-ports-v1" } : {}),
+      model_source: generated
+        ? "openai_api_response"
+        : "user_imported_unverified",
+      response_id: job.response_id || "",
+      usage: job.usage || {},
+      cost_usd_estimate: job.cost_usd_estimate ?? null,
+      cost_estimate_complete: false,
+      annotation_ids: job.annotation_ids || [],
+      annotation_snapshots: job.annotation_snapshots || [],
+    };
+    if (job.style_session_id) {
+      record.style_session_id = job.style_session_id;
+      record.style_iteration = job.style_iteration;
+    }
+    writeNew(record.image_path, bytes);
+    writeNew(record.thumbnail_path, image.thumbnail);
+    writeNew(
+      path.join(folder, "version.json"),
+      JSON.stringify(record, null, 2),
+    );
+    writeNew(path.join(folder, "prompt.txt"), job.prompt);
+    this.commit((data) => {
+      data.revisions.push(record);
+      job.state = "imported";
+      job.result_revision_id = record.id;
+      job.imported_at = now();
+      this.scene(job.scene_id).updated_at = now();
+      if (job.style_session_id) {
+        const session = this.find("style_sessions", job.style_session_id);
+        session.revision_ids.push(record.id);
+        session.current_revision_id = record.id;
+        session.draft_revision_id = record.id;
+        session.draft_score = 0;
+        session.draft_note = "";
+        session.status = "awaiting_feedback";
+        session.active_job_id = "";
+        session.generation_error = "";
+        session.updated_at = now();
+      }
+    });
+    return record;
+  }
+  decide(revisionId: string, decision: "accepted" | "rejected", score = 0) {
+    if (
+      !["accepted", "rejected"].includes(decision) ||
+      !Number.isInteger(score) ||
+      score < 0 ||
+      score > 10
+    )
+      throw Error("Choose a valid decision and score.");
+    const revision = this.revision(revisionId),
+      scene = this.scene(revision.scene_id);
+    const record: Feedback = {
+      id: id(),
+      created_at: now(),
+      scene_id: scene.id,
+      revision_id: revisionId,
+      parent_id: revision.parent_id,
+      decision,
+      score,
+      reason: "",
+      note: "",
+      previous_accepted_revision_id: scene.accepted_revision_id,
+      evidence: "explicit_user_decision",
+      guide_learning_status:
+        decision === "accepted" && revision.parent_id
+          ? score
+            ? "not_started"
+            : "awaiting_score"
+          : "completed_no_change",
+      guide_learning_error: "",
+      guide_learning_usage: {},
+      guide_learning_response_id: "",
+      guide_revision_id: "",
+    };
+    writeNew(
+      path.join(this.root, "feedback", record.id + ".json"),
+      JSON.stringify(record, null, 2),
+    );
+    this.commit((data) => {
+      revision.status = decision;
+      data.feedback.push(record);
+      if (decision === "accepted") scene.accepted_revision_id = revisionId;
+      else if (scene.accepted_revision_id === revisionId)
+        scene.accepted_revision_id =
+          [...data.revisions]
+            .reverse()
+            .find((x) => x.scene_id === scene.id && x.status === "accepted")
+            ?.id || "";
+      scene.updated_at = now();
+    });
+    return record;
+  }
+  createAnnotation(
+    sceneId: string,
+    revisionId: string,
+    points: { x: number; y: number }[],
+    comment: string,
+    guide: Buffer,
+    targets: Weights,
+  ) {
+    const revision = this.revision(revisionId);
+    if (
+      revision.scene_id !== sceneId ||
+      !comment.trim() ||
+      !Array.isArray(points) ||
+      points.length < 3 ||
+      points.length > 600 ||
+      points.some(
+        (p) =>
+          !Number.isFinite(p.x) ||
+          !Number.isFinite(p.y) ||
+          p.x < 0 ||
+          p.x > 1 ||
+          p.y < 0 ||
+          p.y > 1,
+      )
+    )
+      throw Error("Draw a valid region and add a comment.");
+    if (hash(this.image(revision.image_path)) !== revision.sha256)
+      throw Error("The original image changed outside the library.");
+    const area =
+      Math.abs(
+        points.reduce((sum, p, i) => {
+          const q = points[(i + 1) % points.length];
+          return sum + p.x * q.y - q.x * p.y;
+        }, 0),
+      ) / 2;
+    if (area < 0.00005)
+      throw Error("Draw a larger region to highlight the issue.");
+    pngHeader(guide);
+    const image = this.codec.inspect(guide);
+    if (image.width !== revision.width || image.height !== revision.height)
+      throw Error("The region guide must match the original image dimensions.");
+    const annotationId = id(),
+      label = `Region ${String(this.data.annotations.filter((x) => x.revision_id === revisionId).length + 1).padStart(2, "0")}`;
+    const record: Annotation = {
+      id: annotationId,
+      created_at: now(),
+      updated_at: now(),
+      scene_id: sceneId,
+      revision_id: revisionId,
+      image_hash: revision.sha256,
+      image_path: revision.image_path,
+      guide_path: path.join(
+        this.root,
+        "annotations",
+        annotationId,
+        "region-guide.png",
+      ),
+      points,
+      comment: comment.trim(),
+      label,
+      region_label: label,
+      turns: [],
+      status: "queued",
+      instruction: "",
+      slider_targets: {},
+      base_targets: this.normalizeTargets(sceneId, targets),
+      clarifying_question: "",
+      analysis_error: "",
+      analysis_runs: [],
+      applied: false,
+      defer_apply: false,
+      global_rule: "",
+      global_guide_learning_status: "not_started",
+      global_guide_learning_error: "",
+      global_guide_revision_id: "",
+      usage: {},
+    };
+    writeNew(record.guide_path, guide);
+    this.commit((data) => data.annotations.push(record));
+    return record;
+  }
+  exportRevision(revisionId: string, destination: string) {
+    const revision = this.revision(revisionId),
+      bytes = this.image(revision.image_path);
+    if (hash(bytes) !== revision.sha256)
+      throw Error("The original PNG changed outside the library.");
+    if (!destination.toLowerCase().endsWith(".png")) destination += ".png";
+    const outputs: [string, Buffer | string][] = [
+      [destination, bytes],
+      [
+        destination + ".json",
+        JSON.stringify(
+          {
+            schema_version: 1,
+            kind: "stronghold_art_revision_export",
+            exported_at_utc: now(),
+            exported_png: path.basename(destination),
+            png_sha256: hash(bytes),
+            revision_snapshot: revision,
+            ...(this.scene(revision.scene_id).walls ? {
+              walls: revision.walls || this.scene(revision.scene_id).walls,
+              tilemap: { layout: WALL_LAYOUT, width: revision.width, height: revision.height,
+                tile_width: PATH_TILE_SIZE, tile_height: PATH_TILE_SIZE, columns: 4, rows: 4,
+                spacing: 0, margin: 0, transparent_background: true, wall_width: WALL_WIDTH,
+                top_cap_width: WALL_CAP_WIDTH, end_style: "square", connection_bits: { north: 1, east: 2, south: 4, west: 8 },
+                connection_rule: "Choose the mask by adding the bits of connected cardinal neighbors. Only join matching opposite ports. A zero mask is an isolated wall pillar.",
+                processing: revision.wall_processing, tiles: WALL_TILES },
+            } : {}),
+            ...(this.scene(revision.scene_id).paths ? {
+              paths: revision.paths || this.scene(revision.scene_id).paths,
+              tilemap: { layout: PATH_LAYOUT, width: revision.width, height: revision.height,
+                tile_width: PATH_TILE_SIZE, tile_height: PATH_TILE_SIZE, columns: 4, rows: 4,
+                spacing: 0, margin: 0, transparent_background: true, path_width: PATH_WIDTH,
+                connection_bits: { north: 1, east: 2, south: 4, west: 8 },
+                connection_rule: "Choose the mask by adding the bits of connected cardinal neighbors. Only join matching opposite ports. A zero mask is an isolated path patch.",
+                processing: revision.path_processing, tiles: PATH_TILES },
+            } : {}),
+            ...(this.scene(revision.scene_id).terrain ? {
+              terrain: this.scene(revision.scene_id).terrain,
+              texture: { width: revision.width, height: revision.height, repeat_x: true, repeat_y: true,
+                edge_processing: revision.terrain_processing },
+            } : {}),
+            ...(isCreature(this.scene(revision.scene_id)) ? {
+              creature: revision.creature || this.scene(revision.scene_id).creature,
+              sheet_layout: {
+                directions: ["north", "east", "south"],
+                cells: ["north", "east", "south"].map((direction, index) => ({ direction,
+                  x: index * revision.width / 3, y: 0, width: revision.width / 3, height: revision.height })),
+                anchor_convention: "Shared body center and baseline in each equal cell; artwork alignment requires visual verification.",
+              },
+            } : {}),
+            provenance: {
+              source_image_path: revision.image_path,
+              source_hash_verified: true,
+              model_verified: revision.model_source === "openai_api_response",
+              quota_consumption: revision.usage || null,
+              cost_usd_estimate: revision.cost_usd_estimate ?? null,
+            },
+          },
+          null,
+          2,
+        ),
+      ],
+      [destination.slice(0, -4) + ".prompt.txt", revision.prompt],
+    ];
+    if (outputs.some(([file]) => fs.existsSync(file)))
+      throw Error(
+        "An export already exists with this name. Choose a new filename.",
+      );
+    const written: string[] = [];
+    try {
+      for (const [file, contents] of outputs) {
+        writeNew(file, contents);
+        written.push(file);
+      }
+    } catch (error) {
+      for (const file of written) fs.unlinkSync(file);
+      throw error;
+    }
+    return destination;
+  }
+}
+export function rebaseLibrary(
+  value: unknown,
+  previous: string,
+  next: string,
+): unknown {
+  if (typeof value === "string") {
+    const normalized = value.replaceAll("\\", "/"),
+      source = previous.replaceAll("\\", "/").replace(/\/$/, "");
+    return normalized.toLowerCase().startsWith(source.toLowerCase() + "/")
+      ? path.join(next, ...normalized.slice(source.length + 1).split("/"))
+      : value;
+  }
+  if (Array.isArray(value))
+    return value.map((x) => rebaseLibrary(x, previous, next));
+  if (value && typeof value === "object")
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [
+        key,
+        rebaseLibrary(item, previous, next),
+      ]),
+    );
+  return value;
+}

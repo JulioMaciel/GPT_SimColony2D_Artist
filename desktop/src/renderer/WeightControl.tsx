@@ -1,0 +1,36 @@
+import { useId } from "react";
+import { Info, Minus, Plus, RotateCcw } from "lucide-react";
+import { adjustWeight, WEIGHT_STEP } from "../shared/art";
+
+export function WeightControl({ label, value, description, valueLabel, onReset, onChange, onSample }: {
+  label: string;
+  value: number;
+  description?: string;
+  valueLabel?: string;
+  onReset?: () => void;
+  onChange: (value: number) => void;
+  onSample: (element: HTMLElement) => void;
+}) {
+  const id = useId();
+  const change = (direction: -1 | 1) => onChange(adjustWeight(value, direction));
+  return <div className="weight-control" role="group" aria-label={`${label} weight`} aria-describedby={description}>
+    <button type="button" className="weight-step" aria-label={`Decrease ${label} by ${WEIGHT_STEP} weight unit`}
+      aria-describedby={description} onClick={() => change(-1)}>
+      <Minus size={13} />
+    </button>
+    <div className="weight-readout">
+      <button type="button" id={id} className="weight-sample-trigger" aria-label={`${label} samples`}
+        aria-describedby={description} onClick={(event) => onSample(event.currentTarget)}>
+        <span>{label}</span><Info size={10} />
+      </button>
+      <output className="weight-value" aria-label={`${label} weight value`} aria-live="polite" aria-atomic="true">
+        {onReset ? <button type="button" className="weight-inherit" aria-label={`Use Current / inherit for ${label}`}
+          title="Use Current / inherit" onClick={onReset}>{valueLabel ?? value}<RotateCcw size={10} /></button> : valueLabel ?? value}
+      </output>
+    </div>
+    <button type="button" className="weight-step" aria-label={`Increase ${label} by ${WEIGHT_STEP} weight unit`}
+      aria-describedby={description} onClick={() => change(1)}>
+      <Plus size={13} />
+    </button>
+  </div>;
+}

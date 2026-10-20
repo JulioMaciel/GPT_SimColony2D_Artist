@@ -1,0 +1,87 @@
+{
+  "scene": "catacombs",
+  "created_at": "2026-10-18T21:58:19Z",
+  "label_key": {
+    "A": "catacombs-revised",
+    "B": "catacombs-old"
+  },
+  "prompt": "Inspect the actual parent, style reference, correction locators and two clean candidate edits. This is a blind text-only comparison. Do not generate images. Do not infer user style satisfaction or invent user scores. Candidates are unrated experimental outputs.\nUser corrections: [{\"correction\":1,\"annotation_id\":\"3f0ebbcf174244c3aa50ac82ea46518b\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 01 [3f0ebbcf174244c3aa50ac82ea46518b]\",\"original_user_comment\":\"these chests angle are quite wrong to the camera\",\"user_clarifications\":[],\"reviewed_instruction\":\"Correct the camera-facing angle of both chests in the left enclosure, including the two highlighted examples. Render them consistently with the fixed orthographic gameplay view: align their rectangular forms to the image axes and show a clear top and front face in the same shallow three-quarter sprite perspective. Preserve their positions, size, wood details, hardware, and nearby props.\"},{\"correction\":2,\"annotation_id\":\"fd598fdd885e4eca8d01d02a4ab69dc6\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 02 [fd598fdd885e4eca8d01d02a4ab69dc6]\",\"original_user_comment\":\"wierd moss effect\",\"user_clarifications\":[],\"reviewed_instruction\":\"Remove the conspicuous, smeared olive-green moss patch beside the lower-left tomb and correct other matching moss smears across the image where they appear on constructed dungeon floor tiles. Keep the stone floor clean and readable there; preserve moss on natural rock or terrain and all unrelated details.\"},{\"correction\":3,\"annotation_id\":\"876b0343655a4854958030ab1857d61c\",\"source_revision_id\":\"b58cf14374b94094b123a7b443f10493\",\"locator\":\"Region 03 [876b0343655a4854958030ab1857d61c]\",\"original_user_comment\":\"great drawing of the wall right side. try doing the same to the left side as well\",\"user_clarifications\":[],\"reviewed_instruction\":\"On the highlighted left-hand vertical stone wall segment, add a clearly readable lateral face and edge treatment that matches the wall’s existing right-side treatment in perspective, stone construction, shading, and contour weight. Keep the addition within the wall footprint and preserve the adjacent floor, corner stones, and all other scene details.\"}]\nEvaluate each candidate independently against every correction, including preservation of unrelated scene content. Mark satisfied, unmet or uncertain; cite specific visible evidence. Then compare crisp texture simplification, cardinal prop geometry, both wall-side visibility, natural-ground grid invisibility, orthogonal water placement where relevant, absence of light effects, master style and unintended drift. A general polish improvement cannot satisfy an unchanged structural correction. Constructed floor seams are legitimate. If a feature is too small or the intent is ambiguous, say uncertain. Return JSON: {candidates:[{label:\"A\"|\"B\",corrections:[{annotation_id,status,evidence}], strengths:[], regressions:[]}], preferred:\"A\"|\"B\"|\"tie\"|\"uncertain\", reason:string}.",
+  "response": {
+    "candidates": [
+      {
+        "label": "A",
+        "corrections": [
+          {
+            "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+            "status": "satisfied",
+            "evidence": "Both chests in the left enclosure have more axis-aligned rectangular outlines, with their top and front faces readable in a shallow three-quarter view. Their wood slats and hardware remain visible."
+          },
+          {
+            "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+            "status": "satisfied",
+            "evidence": "The conspicuous olive smear beside the lower-left tomb is gone, leaving readable stone tiles. Moss remains along natural terrain and rock edges."
+          },
+          {
+            "annotation_id": "876b0343655a4854958030ab1857d61c",
+            "status": "unmet",
+            "evidence": "The highlighted far-left vertical wall segment still reads mostly as a narrow, front-facing run of blocks; it lacks the clearly visible lateral face and edge treatment seen on the scene’s other wall sides."
+          }
+        ],
+        "strengths": [
+          "The chest geometry is more cardinal and camera-consistent than in B.",
+          "The target floor area is clean without disturbing the natural-ground moss.",
+          "No added glow or other light effect is apparent; the existing small fire remains.",
+          "No ground grid is visible over the natural terrain, and there is no water placement to assess."
+        ],
+        "regressions": [
+          "The central floor’s fine cracks and surface texture appear more smoothed than in B, reducing some of the original crisp stone detail.",
+          "The left-wall visibility correction remains incomplete; the existing right-side wall treatment is still more readable."
+        ]
+      },
+      {
+        "label": "B",
+        "corrections": [
+          {
+            "annotation_id": "3f0ebbcf174244c3aa50ac82ea46518b",
+            "status": "unmet",
+            "evidence": "The two chests retain the parent’s slightly skewed, less cardinal outlines, especially the lower chest, rather than clearly aligning their rectangular forms to the image axes."
+          },
+          {
+            "annotation_id": "fd598fdd885e4eca8d01d02a4ab69dc6",
+            "status": "satisfied",
+            "evidence": "The olive smear beside the lower-left tomb is absent and the constructed floor there reads as stone. Moss remains at natural terrain edges."
+          },
+          {
+            "annotation_id": "876b0343655a4854958030ab1857d61c",
+            "status": "unmet",
+            "evidence": "The highlighted far-left vertical wall segment still has no clearly readable added lateral face or matching edge treatment; the other wall sides remain more legible."
+          }
+        ],
+        "strengths": [
+          "Floor cracks and stone texture remain crisp and close to the parent scene.",
+          "No added glow or other light effect is apparent; the existing small fire remains.",
+          "No grid is visible across natural terrain, and there is no water placement to assess."
+        ],
+        "regressions": [
+          "The chest-angle correction is not visibly carried through.",
+          "The left-wall side treatment remains incomplete."
+        ]
+      }
+    ],
+    "preferred": "A",
+    "reason": "A addresses the chest-angle correction while also removing the floor smear, whereas B mainly preserves the parent’s texture. A still misses the left-wall correction and softens some floor detail, but its structural chest improvement makes it the stronger overall edit."
+  },
+  "usage": {
+    "input_tokens": 12567,
+    "input_tokens_details": {
+      "cache_write_tokens": 12564,
+      "cached_tokens": 0
+    },
+    "output_tokens": 2742,
+    "output_tokens_details": {
+      "reasoning_tokens": 1947
+    },
+    "total_tokens": 15309
+  },
+  "response_id": "resp_073f911ecd8fa0d5016ad5412a62c087d280385fbe59dd896d"
+}

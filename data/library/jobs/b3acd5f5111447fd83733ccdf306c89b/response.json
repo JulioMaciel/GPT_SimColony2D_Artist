@@ -1,0 +1,20 @@
+{
+  "response_id": "resp_0291ee827b90b01c016ad66072af8087d298a496083b971cd6",
+  "usage": {
+    "input_tokens": 17940,
+    "input_tokens_details": {
+      "cache_write_tokens": 15207,
+      "cached_tokens": 0
+    },
+    "output_tokens": 751,
+    "output_tokens_details": {
+      "reasoning_tokens": 135
+    },
+    "total_tokens": 18691
+  },
+  "image_usage": {},
+  "revised_prompt": "Refine the supplied Parent image, Volcanic Crags · 20, as the sole starting canvas. Produce exactly one 1536×1024 PNG. Keep the locked orthographic mostly top-down camera, square world grid alignment, cardinal directions, volcanic stronghold scene identity, central fortress layout, cutaway interiors, river, paths, props, palette and restrained hand-inked dark medieval fantasy game illustration. Do not include characters, creatures, UI, labels, text, or guide marks.\n\nPRIMARY REQUIRED WALL GEOMETRY CHANGE: Rebuild EVERY affected north–south (vertical on the image) masonry wall segment throughout the fortress, especially the vertical wall beside the wooden room on the right, so each has THREE distinct structural planes inside its existing wall footprint: a narrow central top cap, a clearly visible masonry left lateral side face, AND a clearly visible masonry right lateral side face. Both left and right faces must have real visible surface area and readable masonry courses; neither an outline, bevel, seam, contact shadow nor thin shading edge is sufficient. The two broad side planes flank the narrower cap, matching the supplied wall geometry reference while using the scene's existing stone materials and style. Change/rebuild the top-versus-side plane division; remove the current full-width block tops on vertical runs where they prevent the three planes. Retain the wall footprint, grid anchors, cardinal orientation, narrow low-profile cap and modest side-face height; keep both lateral faces legible at gameplay scale without making walls overpower the scene. Horizontal wall runs and other unrelated fortress details remain unchanged.\n\nREQUIRED CLIFF CHANGE ACROSS THE WHOLE IMAGE: Redraw all large cliff formations and natural cliff edges around the perimeter, not only the left-side examples. Make every cliff section fit within assigned whole-cell world-grid footprints, with stepped, grid-aligned silhouettes and no oversized formations spilling across tile bounds. Keep their recognizable volcanic rocky appearance, but change their shapes and angles to read from a more directly overhead view: broad visible top surfaces, reduced dominance of sheer vertical side faces, minimal consistent sprite-perspective side faces. This must be a visible geometry/orientation change, not just added shading. Preserve the cliffs as discrete tile-bounded sections; keep natural irregularity within each footprint. Do not confuse constructed wall planes with natural cliffs.\n\nPreserve unrelated features and the overall scene composition. Shared invisible square grid only—do not draw grid lines, footprint boxes, or cell seams on natural ground. Retain the fortress, terrain, river, shrubs, rocks, dead trees, connected paths, gate and props in their existing positions unless local geometry must adjust to fit the requested corrections. Crisp dark outlines, muted charcoal stone, weathered earthy colors, modest matte cel shading, clear midtones, quiet selective texture; preserve structural masonry and rock facet detail while avoiding noise. No blur, no isometric projection, no tilted map, no horizon, no added objects.",
+  "generated_at": "2026-10-19T18:24:14Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

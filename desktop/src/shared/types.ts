@@ -1,0 +1,404 @@
+import type { CreatureDesign, CreatureInput, StudioModule } from "./creatures";
+export type Weights = Record<string, number>;
+export interface RecordBase {
+  id: string;
+  created_at: string;
+  [key: string]: unknown;
+}
+export interface Scene extends RecordBase {
+  module?: StudioModule;
+  creature?: CreatureDesign;
+  terrain?: TerrainDesign;
+  paths?: TerrainDesign & { layout: "cardinal-16-v1" };
+  walls?: TerrainDesign & { layout: "wall-cardinal-16-v1" };
+  title: string;
+  brief: string;
+  tags: string[];
+  aspect: string;
+  accepted_revision_id: string;
+  updated_at: string;
+  biome?: string;
+  style_practice?: boolean;
+  random_scene?: boolean;
+}
+export interface TerrainDesign {
+  source_scene_id: string;
+  source_revision_id: string;
+  source_sha256: string;
+  points: Point[];
+  crop: PixelRect;
+  description: string;
+}
+export interface Revision extends RecordBase {
+  module?: StudioModule;
+  creature?: CreatureDesign;
+  scene_id: string;
+  parent_id: string;
+  job_id: string;
+  status: "candidate" | "accepted" | "rejected";
+  image_path: string;
+  thumbnail_path: string;
+  targets: Weights;
+  prompt: string;
+  guide_ids: string[];
+  reference_ids: string[];
+  sha256: string;
+  width: number;
+  height: number;
+  style_session_id?: string;
+}
+export interface Reference extends RecordBase {
+  scene_id: string;
+  role: string;
+  title: string;
+  image_path: string;
+  active?: boolean;
+  generation_use?: boolean;
+  target_annotation_ids?: string[];
+  required_features?: string[];
+  wall_targets?: import("./wall-target").WallTargetSpec[];
+}
+export interface Guide extends RecordBase {
+  text: string;
+  scope: "global" | "environment" | "scene" | "creature";
+  scene_id: string;
+  status: string;
+  parent_id: string;
+  rules?: GuideRule[];
+}
+export interface GuideRule {
+  id: string;
+  text: string;
+  applies_to: string;
+  source: { kind: "manual" | "seed" | "highlight" | "reference" | "score"; id: string };
+  confidence: "explicit" | "inferred";
+  status: "active" | "superseded" | "retired";
+  superseded_by?: string;
+}
+export interface Job extends RecordBase {
+  scene_id: string;
+  parent_id: string;
+  targets: Weights;
+  note: string;
+  prompt: string;
+  references: Reference[];
+  guide_ids: string[];
+  reference_ids: string[];
+  state: string;
+  result_revision_id: string;
+  scene_snapshot: Scene;
+  style_session_id?: string;
+  generation_error?: string;
+  usage?: Usage;
+  annotation_snapshots?: AnnotationSnapshot[];
+  correction_review?: CorrectionReview;
+  correction_review_runs?: CorrectionReview[];
+  focus_annotation_id?: string;
+  deferred_annotation_ids?: string[];
+  generation_strategy?: "edit" | "redraw" | "masked_edit";
+  generation_instructions?: string;
+  repaint_plan?: {
+    created_at: string;
+    status: "completed" | "failed";
+    prompt: string;
+    regions: { annotation_ids: string[]; rect: PixelRect }[];
+    response_text?: string;
+    response_id?: string;
+    usage?: Usage;
+    mask_path?: string;
+    mask_sha256?: string;
+    canvas_path?: string;
+    canvas_sha256?: string;
+    error?: string;
+  };
+  repaint_plan_runs?: NonNullable<Job["repaint_plan"]>[];
+  automatic_correction?: {
+    root_job_id: string;
+    attempt: number;
+    limit: number;
+    next_job_id?: string;
+    stop_reason?: "passed" | "limit" | "stalled" | "cancelled" | "check_failed" | "feedback_changed" | "generation_failed" | "preparation_failed";
+    error?: string;
+  };
+}
+export type AnnotationSnapshot = Pick<Annotation,
+  "id" | "revision_id" | "comment" | "instruction" | "turns" | "status"
+> & { label?: string; region_label?: string; points?: Point[]; image_hash?: string };
+export interface PixelRect { x: number; y: number; width: number; height: number }
+export interface CorrectionAssessment {
+  pass: "overview" | "detail";
+  status: CorrectionReview["status"];
+  corrections: CorrectionReview["corrections"];
+  prompt: string;
+  response_text?: string;
+  response_id?: string;
+  usage?: Usage;
+  error?: string;
+}
+export interface CorrectionReview {
+  id: string;
+  created_at: string;
+  status: "passed" | "needs_changes" | "uncertain" | "failed";
+  corrections: {
+    annotation_id: string;
+    status: "satisfied" | "unmet" | "uncertain" | "superseded";
+    evidence: string;
+    repair_instruction: string;
+    visible_change?: "changed" | "unchanged" | "uncertain";
+    features?: { name: string; status: "satisfied" | "unmet" | "uncertain"; evidence: string }[];
+  }[];
+  error?: string;
+  usage?: Usage;
+  response_id?: string;
+  assessments?: CorrectionAssessment[];
+  disagreements?: string[];
+  crops?: { annotation_id: string; rect: PixelRect; parent_path: string; result_path: string; parent_sha256: string; result_sha256: string; inherited_locator?: boolean }[];
+}
+export interface Usage {
+  input_tokens?: number;
+  output_tokens?: number;
+  [key: string]: unknown;
+}
+export interface Feedback extends RecordBase {
+  scene_id: string;
+  revision_id: string;
+  decision: string;
+  score: number;
+  guide_learning_status: string;
+  guide_learning_error?: string;
+}
+export interface Point {
+  x: number;
+  y: number;
+}
+export interface Annotation extends RecordBase {
+  label?: string;
+  scene_id: string;
+  revision_id: string;
+  image_path: string;
+  image_hash: string;
+  points: Point[];
+  comment: string;
+  status: string;
+  region_label: string;
+  guide_path: string;
+  turns: { role: string; text: string }[];
+  instruction: string;
+  slider_targets: Weights;
+  clarifying_question: string;
+  analysis_error: string;
+  base_targets: Weights;
+  global_rule?: string;
+  excluded_from_refinement?: boolean;
+}
+export interface Draft extends RecordBase {
+  scene_id: string;
+  revision_id: string;
+  targets: Weights;
+  note: string;
+  annotation_ids: string[];
+  focus_annotation_id?: string;
+}
+export interface StyleSession extends RecordBase {
+  scene_id: string;
+  biome: string;
+  status: string;
+  revision_ids: string[];
+  current_revision_id: string;
+  feedback: {
+    revision_id: string;
+    iteration: number;
+    score: number;
+    note: string;
+  }[];
+  active_job_id: string;
+  draft_score: number;
+  draft_note: string;
+  draft_revision_id: string;
+  generation_error: string;
+  guide_update_error: string;
+}
+export interface LearningSession extends RecordBase {
+  module?: StudioModule;
+  reference_path: string;
+  reference_name: string;
+  guide_id: string;
+  guide_text: string;
+  messages: { role: string; text: string; [key: string]: unknown }[];
+  instruction_proposals: string;
+  status: string;
+  last_error: string;
+  requests: { created_at: string; usage?: Usage; [key: string]: unknown }[];
+}
+export interface Library {
+  schema_version: number;
+  created_at: string;
+  scenes: Scene[];
+  revisions: Revision[];
+  jobs: Job[];
+  guides: Guide[];
+  feedback: Feedback[];
+  references: Reference[];
+  annotations: Annotation[];
+  refinement_drafts: Draft[];
+  style_sessions: StyleSession[];
+  learn_sessions: LearningSession[];
+  [key: string]: unknown;
+}
+export interface Settings {
+  libraryPath: string;
+  hasKey: boolean;
+  rememberKey: boolean;
+  weights: Weights;
+  creatureWeights?: Weights;
+  godotLibraryPath: string;
+  canImportGodot: boolean;
+  secureStorage: boolean;
+}
+export interface Snapshot {
+  library: Library;
+  settings: Settings;
+  busy: { id: string; label: string } | null;
+}
+export interface GenerateInput {
+  sceneId: string;
+  parentId: string;
+  targets: Weights;
+  note: string;
+  annotationIds: string[];
+  sessionId?: string;
+  focusAnnotationId?: string;
+}
+export interface CommandMap {
+  deriveWalls: {
+    input: { revisionId: string; points: Point[]; guideData: string; description: string };
+    output: string;
+  };
+  derivePaths: {
+    input: { revisionId: string; points: Point[]; guideData: string; description: string };
+    output: string;
+  };
+  deriveTerrain: {
+    input: { revisionId: string; points: Point[]; guideData: string; description: string };
+    output: string;
+  };
+  createCreature: { input: CreatureInput; output: string };
+  deriveCreature: {
+    input: { revisionId: string; action: "body" | "equipment" | "opposite"; equipment?: string };
+    output: string;
+  };
+  snapshot: { input: void; output: Snapshot };
+  createScene: {
+    input: {
+      title: string;
+      brief: string;
+      tags: string[];
+      aspect: string;
+      random?: boolean;
+      practice?: boolean;
+    };
+    output: string;
+  };
+  updateScene: {
+    input: { id: string; brief: string; tags: string[] };
+    output: void;
+  };
+  saveDraft: {
+    input: {
+      sceneId: string;
+      revisionId: string;
+      targets: Weights;
+      note: string;
+      annotationIds: string[];
+      focusAnnotationId?: string;
+    };
+    output: void;
+  };
+  generate: { input: GenerateInput; output: string };
+  redrawLatest: { input: string; output: string };
+  retryJob: { input: string; output: void };
+  checkCorrections: { input: string; output: void };
+  cancel: { input: void; output: void };
+  importPng: {
+    input: { sceneId: string; parentId: string; jobId?: string };
+    output: string | null;
+  };
+  decide: {
+    input: {
+      revisionId: string;
+      decision: "accepted" | "rejected";
+      score?: number;
+    };
+    output: void;
+  };
+  saveSettings: {
+    input: { apiKey?: string; rememberKey: boolean; clearKey?: boolean };
+    output: void;
+  };
+  selectLibrary: { input: void; output: void };
+  importGodot: { input: void; output: void };
+  exportPng: { input: string; output: string | null };
+  addReference: {
+    input: { sceneId: string; role: string; revisionId?: string };
+    output: void;
+  };
+  removeReference: { input: string; output: void };
+  saveGuide: {
+    input: {
+      text: string;
+      scope: Guide["scope"];
+      sceneId: string;
+      restoreId?: string;
+    };
+    output: void;
+  };
+  annotate: {
+    input: {
+      sceneId: string;
+      revisionId: string;
+      points: Point[];
+      comment: string;
+      guideData: string;
+      targets: Weights;
+    };
+    output: string;
+  };
+  analyzeAnnotation: { input: { id: string; answer?: string }; output: void };
+  applyAnnotation: {
+    input: { id: string; undo?: boolean; dismiss?: boolean; includeOnly?: boolean };
+    output: void;
+  };
+  practiceFeedback: {
+    input: { id: string; score: number; note: string; finish: boolean };
+    output: void;
+  };
+  practiceDraft: {
+    input: { id: string; score: number; note: string };
+    output: void;
+  };
+  retryLearning: {
+    input: { kind: "practice" | "scene"; id: string };
+    output: void;
+  };
+  createLearning: { input: { clipboard?: boolean; module?: StudioModule }; output: string | null };
+  discussReference: {
+    input: { id: string; message: string; sample?: boolean; retry?: boolean };
+    output: void;
+  };
+  applyLearning: { input: string; output: void };
+}
+export type Command = keyof CommandMap;
+export interface StudioBridge {
+  invoke<K extends Command>(
+    command: K,
+    input: CommandMap[K]["input"],
+  ): Promise<CommandMap[K]["output"]>;
+  onChanged(callback: () => void): () => void;
+  onBeforeClose(callback: () => Promise<void>): () => void;
+  imageUrl(path: string): string;
+}
+declare global {
+  interface Window {
+    studio: StudioBridge;
+  }
+}

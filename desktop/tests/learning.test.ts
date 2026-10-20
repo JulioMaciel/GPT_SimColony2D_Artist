@@ -1,0 +1,286 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { LibraryStore, pngHeader } from "../src/main/library";
+import { Studio } from "../src/main/studio";
+import { learningHistory, parseGuideRuleReview, parseStyleLearning } from "../src/main/learning";
+import { sameCorrection } from "../src/main/corrections";
+import { compose, correctionRequests, generationGuide, learningPrompt } from "../src/main/prompts";
+import { DEFAULT_WEIGHTS, learnedSection, mergeLearning } from "../src/shared/art";
+import type { ProviderResult } from "../src/main/provider";
+
+const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=", "base64");
+const result = (text: unknown): ProviderResult => ({ text: JSON.stringify(text), responseId: "test",
+  usage: { input_tokens: 30, output_tokens: 20 }, imageUsage: {}, revisedPrompt: "" });
+function setup() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-learning-"));
+  const store = new LibraryStore(root, path.resolve("resources"), {
+    inspect: (bytes) => ({ ...pngHeader(bytes), thumbnail: bytes }),
+  });
+  const scene = store.createScene({ title: "Courtyard", brief: "A stone courtyard", tags: [], aspect: "1536x1024" });
+  const add = (parent = "", note = "", targets = DEFAULT_WEIGHTS) => store.importResult(
+    store.prepare(scene.id, parent, targets, note, "frozen", []).id, png);
+  return { store, scene, add, close() { store.close(); fs.rmSync(root, { recursive: true, force: true }); } };
+}
+
+test("style learning receives every branch, decision score, original frozen correction and actual parent delta", () => {
+  const f = setup();
+  try {
+    const root = f.add(), first = f.add(root.id, "Simplify rock surfaces", { ...DEFAULT_WEIGHTS, texture: 12 });
+    const branch = f.add(root.id, "Make outlines stronger");
+    f.store.createAnnotation(f.scene.id, branch.id, [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }],
+      "The rock surfaces are still too blurred", png, DEFAULT_WEIGHTS);
+    f.store.decide(first.id, "accepted", 4);
+    f.store.decide(first.id, "rejected");
+    f.store.decide(branch.id, "accepted", 7);
+    const job = f.store.find("jobs", first.job_id);
+    f.store.commit(() => {
+      job.annotation_snapshots = [{ id: "frozen", revision_id: root.id, comment: "Fewer marks, never blur",
+        instruction: "Remove fine marks", turns: [{ role: "user", text: "Retain crisp facets" }], status: "ready" }];
+      job.correction_review = { id: "check", created_at: "now", status: "needs_changes", corrections: [
+        { annotation_id: "frozen", status: "unmet", evidence: "Mottling is still visible", repair_instruction: "Remove small marks" },
+      ] };
+    });
+    const history = learningHistory(f.store.data, f.store.data.revisions, branch.id);
+    assert.equal(history.length, 3);
+    assert.equal(history[0].score, null);
+    assert.deepEqual(history[1].decision_history.map((item) => item.score), [4, null]);
+    assert.equal(history[2].score, 7);
+    assert.equal(history[1].requested_corrections[0].original_user_comment, "Fewer marks, never blur");
+    assert.equal(history[1].correction_review?.corrections[0].status, "unmet");
+    assert.deepEqual(history[1].target_changes.texture, { from: 20, to: 12 });
+    assert.equal(history[2].parent_id, root.id);
+    assert.equal(history[2].image_feedback[0].original_user_comment, "The rock surfaces are still too blurred");
+    assert.equal(history[2].is_final_choice, true);
+    assert.match(learningPrompt("guide", history, 4, false), /never a reason to ignore its low score/);
+  } finally { f.close(); }
+});
+
+test("new inferred preferences require valid image evidence; existing preferences and no-change remain valid", () => {
+  const f = setup();
+  try {
+    const revision = f.add(); f.store.decide(revision.id, "accepted", 7);
+    const history = learningHistory(f.store.data, [revision], revision.id);
+    const guide = mergeLearning("Explicit preferences", "- Preserve clear joints.");
+    const value = { no_change: false, summary: "Quieter rocks", learned_preferences: "- Preserve clear joints.\n- Simplify rock mottling.",
+      evidence: [{ preference: "- Simplify rock mottling.", revision_ids: [revision.id], observation: "Fewer marks retain crisp facets in the scored image." }] };
+    assert.equal(parseStyleLearning(JSON.stringify(value), history, guide).evidence.length, 1);
+    assert.throws(() => parseStyleLearning(JSON.stringify({ ...value, evidence: [] }), history, guide), /without supporting/);
+    assert.throws(() => parseStyleLearning(JSON.stringify({ ...value, evidence: [{ ...value.evidence[0], revision_ids: ["invented"] }] }), history, guide), /invalid or missing/);
+    assert.throws(() => parseStyleLearning(JSON.stringify({ ...value, learned_preferences: "# Replacement guide" }), history, guide), /concise preference bullets/);
+    assert.throws(() => parseStyleLearning(JSON.stringify({ ...value, learned_preferences: "- Duplicate.\n- duplicate" }), history, guide), /repeated/);
+    assert.equal(parseStyleLearning(JSON.stringify({ no_change: true, summary: "Ambiguous evidence" }), history, guide).no_change, true);
+    assert.equal(parseStyleLearning(JSON.stringify({ ...value, learned_preferences: "- Preserve clear joints.", evidence: [] }), history, guide).evidence.length, 0);
+  } finally { f.close(); }
+});
+
+test("kept-scene learning uses historical scores and records failed evidence validation and retry usage", async () => {
+  const f = setup();
+  try {
+    const root = f.add(), parent = f.add(root.id), final = f.add(parent.id, "Reduce fine rock marks");
+    f.store.decide(parent.id, "accepted", 4);
+    let attempts = 0, sent = "";
+    const studio = new Studio(f.store, { async request(input, options) {
+      assert.equal(options.image, undefined);
+      if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
+        return result({ decision: "add", reason: "The scored evidence supports quieter rock facets.", existing_rule: "", applies_to: "Rock facets" });
+      attempts++; sent = JSON.stringify(input);
+      return result({ no_change: false, summary: "Quieter rock surfaces", learned_preferences: "- Keep rock facets crisp and quiet.",
+        evidence: attempts === 1 ? [] : [{ preference: "- Keep rock facets crisp and quiet.", revision_ids: [final.id],
+          observation: "The final 7/10 image retains crisp facets with fewer internal marks." }] });
+    } }, () => {}, () => {});
+    const guideCount = f.store.data.guides.length;
+    studio.decide(final.id, "accepted", 7); await studio.pending;
+    const feedback = f.store.data.feedback.at(-1)!;
+    assert.equal(feedback.guide_learning_status, "failed");
+    assert.equal(f.store.data.guides.length, guideCount);
+    assert.match(sent, /Master style/);
+    assert.match(sent, /score\\":4/);
+    assert.match(sent, /score\\":7/);
+    studio.reviewGuide("scene", feedback.id); await studio.pending;
+    assert.equal(feedback.guide_learning_status, "completed");
+    const runs = feedback.guide_learning_runs as Record<string, unknown>[];
+    assert.deepEqual(runs.map((run) => run.status), ["failed", "completed"]);
+    assert.deepEqual(runs[0].usage, { input_tokens: 30, output_tokens: 20 });
+    assert.equal(f.store.guide()!.learning_run_id, runs[1].id);
+    assert.equal(f.store.data.revisions.length, 3);
+    assert.match(String(runs[1].prompt), /Reduce fine rock marks/);
+  } finally { f.close(); }
+});
+
+test("highlight clarifications replace their own reusable rule and remove obsolete interpretations", async () => {
+  const f = setup();
+  try {
+    const revision = f.add();
+    const annotation = f.store.createAnnotation(f.scene.id, revision.id,
+      [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }], "Reduce texture", png, DEFAULT_WEIGHTS);
+    let rule = "Keep natural rock surfaces quiet.";
+    const studio = new Studio(f.store, { async request(input) {
+      if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
+        return result({ decision: "add", reason: "The explicit feedback supports this new reusable preference.", existing_rule: "" });
+      assert.doesNotMatch(JSON.stringify(input), /Keep natural rock surfaces quiet/);
+      assert.doesNotMatch(JSON.stringify(input), /Simplify rock mottling while keeping facet edges crisp/);
+      return result({ status: "ready", instruction: "Simplify the natural rocks",
+      global_rule: rule, slider_targets: {} }); } }, () => {}, () => {});
+    studio.analyzeAnnotation(annotation.id); await studio.pending;
+    assert.match(f.store.guide()!.text, /Keep natural rock surfaces quiet/);
+    rule = "Simplify rock mottling while keeping facet edges crisp.";
+    studio.analyzeAnnotation(annotation.id, "Never blur"); await studio.pending;
+    assert.doesNotMatch(f.store.guide()!.text, /Keep natural rock surfaces quiet/);
+    assert.match(f.store.guide()!.text, /Simplify rock mottling/);
+    const count = f.store.data.guides.length;
+    rule = "Use clean broad rock planes and crisp edges.";
+    studio.analyzeAnnotation(annotation.id); await studio.pending;
+    assert.equal(f.store.data.guides.length, count);
+    assert.match(f.store.guide()!.text, /Simplify rock mottling/);
+    assert.doesNotMatch(f.store.guide()!.text, /Use clean broad rock planes/);
+    rule = "";
+    studio.analyzeAnnotation(annotation.id, "This is only for this scene"); await studio.pending;
+    assert.doesNotMatch(f.store.guide()!.text, /Simplify rock mottling/);
+    assert.equal(learnedSection(f.store.guide()!.text, `HIGHLIGHT LEARNING ${annotation.id}`), "");
+    assert.equal(annotation.instruction, "Simplify the natural rocks");
+  } finally { f.close(); }
+});
+
+test("a semantic preference check blocks a paraphrase without changing the guide or losing the edit", async () => {
+  const f = setup();
+  try {
+    const revision = f.add();
+    const annotation = f.store.createAnnotation(f.scene.id, revision.id,
+      [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }], "remove any and all lighting effect", png, DEFAULT_WEIGHTS);
+    const quote = "add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces.";
+    const before = f.store.guide()!;
+    let calls = 0;
+    const studio = new Studio(f.store, { async request(input) {
+      calls++;
+      return JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")
+        ? result({ decision: "covered", reason: "The existing illumination rule already prohibits these effects.", existing_rule: quote })
+        : result({ status: "ready", instruction: "Remove lantern glow across the image.", global_rule: "Light sources must not cast illumination.", slider_targets: {} });
+    } }, () => {}, () => {});
+    studio.analyzeAnnotation(annotation.id); await studio.pending;
+    assert.equal(calls, 2);
+    assert.equal(annotation.status, "ready");
+    assert.equal(annotation.instruction, "Remove lantern glow across the image.");
+    assert.equal(annotation.global_rule, "");
+    assert.equal(f.store.guide()!.id, before.id);
+    assert.equal(f.store.guide()!.text, before.text);
+    assert.equal((annotation.guide_rule_reviews as Record<string, unknown>[])[0].decision, "covered");
+    assert.throws(() => parseGuideRuleReview(JSON.stringify({ decision: "covered", reason: "Already covered", existing_rule: "invented quote" }), before.text), /did not cite/);
+    assert.equal(parseGuideRuleReview(JSON.stringify({ decision: "add", reason: "A new qualified preference", existing_rule: "" }), before.text).decision, "add");
+  } finally { f.close(); }
+});
+
+test("generation drops application policy while retaining appended explicit preferences and material seams", () => {
+  const text = "# Art\n## Learning rules for the application\nKeep later preferences traceable.\n\nThe locked environment camera remains.\n\nUse strong prop contours.\n\n<!-- BEGIN REFERENCE LEARNING abc -->\n## Confirmed\nUse plain textiles.\n<!-- END REFERENCE LEARNING abc -->";
+  const cleaned = generationGuide(text);
+  assert.doesNotMatch(cleaned, /Learning rules|traceable|<!--/);
+  assert.match(cleaned, /Use strong prop contours/);
+  assert.match(cleaned, /Use plain textiles/);
+  const f = setup();
+  try {
+    const prompt = compose(f.scene, undefined, DEFAULT_WEIGHTS, "", f.store.guides(f.scene.id), []);
+    assert.match(prompt, /Explicit preferences and corrections take precedence/);
+    assert.match(prompt, /Tile patterns apply only to constructed paving/);
+    assert.doesNotMatch(prompt, /more visible square tile patterns|subscription-only/);
+    const parent = f.add("", "", { ...DEFAULT_WEIGHTS, texture: -50 });
+    const signed = compose(f.scene, parent, { ...DEFAULT_WEIGHTS, texture: -70 }, "", f.store.guides(f.scene.id), []);
+    assert.match(signed, /parent weight -50; relative request: -20 weight units/);
+  } finally { f.close(); }
+});
+
+test("a failed preference check preserves the correction and guide, and can be explicitly retried", async () => {
+  const f = setup();
+  try {
+    const revision = f.add();
+    const annotation = f.store.createAnnotation(f.scene.id, revision.id,
+      [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }], "Simplify the rock marks", png, DEFAULT_WEIGHTS);
+    const before = f.store.guide()!;
+    let gate = 0;
+    const studio = new Studio(f.store, { async request(input) {
+      if (!JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
+        return result({ status: "ready", instruction: "Remove fine rock mottling.", global_rule: "Use quiet natural rock facets.", slider_targets: {} });
+      return ++gate === 1 ? result({ decision: "covered", reason: "Existing rule", existing_rule: "invented quote" })
+        : result({ decision: "add", reason: "The user's material-specific feedback supports this preference.", existing_rule: "" });
+    } }, () => {}, () => {});
+    studio.analyzeAnnotation(annotation.id); await studio.pending;
+    assert.equal(annotation.status, "ready");
+    assert.equal(annotation.instruction, "Remove fine rock mottling.");
+    assert.equal(annotation.global_guide_learning_status, "failed");
+    assert.equal(f.store.guide()!.id, before.id);
+    studio.analyzeAnnotation(annotation.id); await studio.pending;
+    assert.equal(annotation.global_guide_learning_status, "completed");
+    assert.match(f.store.guide()!.text, /Use quiet natural rock facets/);
+    assert.deepEqual((annotation.guide_rule_reviews as Record<string, unknown>[]).map((review) => review.status), ["failed", "completed"]);
+  } finally { f.close(); }
+});
+
+test("learning merges are idempotent and repair repeated managed sections without touching other sources", () => {
+  const untouched = "# Explicit guide\n\nKeep crisp outlines.\n\n";
+  assert.equal(mergeLearning(untouched, ""), untouched);
+  assert.equal(mergeLearning(untouched, "  "), untouched);
+  const original = mergeLearning("# Explicit guide", "- Quiet rock surfaces.");
+  const withReference = mergeLearning(original, "- Plain cloth.", "REFERENCE LEARNING test", "Confirmed reference");
+  assert.equal(mergeLearning(withReference, "- Quiet rock surfaces."), withReference);
+  const repaired = mergeLearning(`${original}\n${original}`, "- Crisp rock facets.");
+  assert.equal(repaired.split("<!-- BEGIN STYLE PRACTICE LEARNINGS -->").length, 2);
+  assert.doesNotMatch(repaired, /Quiet rock surfaces/);
+  assert.match(mergeLearning(withReference, "- Crisp rock facets."), /Plain cloth/);
+});
+
+test("legacy frozen highlights without conversation fields retain original evidence", () => {
+  const legacy = { id: "legacy", revision_id: "old", comment: "Fix this wall angle", instruction: "Old interpretation" };
+  const requests = correctionRequests([legacy as Parameters<typeof correctionRequests>[0][number]]);
+  assert.equal(requests[0].original_user_comment, legacy.comment);
+  assert.deepEqual(requests[0].user_clarifications, []);
+  assert.equal(requests[0].reviewed_instruction, "");
+  assert.equal(sameCorrection(legacy as Parameters<typeof sameCorrection>[0],
+    { ...legacy, turns: [] } as unknown as Parameters<typeof sameCorrection>[0]), true);
+});
+
+test("reference saves share the semantic gate, track replacements, and repeat without a new request", async () => {
+  const f = setup();
+  try {
+    f.store.saveGuide("## Materials\nUse dark internal outlines.", "global");
+    const original = f.store.guide()!;
+    let requests = 0;
+    const studio = new Studio(f.store, { async request(input) {
+      requests++;
+      assert.match(JSON.stringify(input), /REVIEW REUSABLE GUIDE PREFERENCE/);
+      return result({ decision: "replace", reason: "The user explicitly replaced the earlier preference.", existing_rule: "Use dark internal outlines.",
+        replacement_quote: "Replace dark internal outlines with lighter ones.", applies_to: "Internal outlines" });
+    } }, () => {}, () => {});
+    const id = studio.createLearning(png, "Outlines.png"), session = f.store.find("learn_sessions", id);
+    f.store.commit(() => { session.instruction_proposals = "- Use light internal outlines.";
+      session.messages.push({ role: "user", text: "Replace dark internal outlines with lighter ones." }); session.status = "ready"; });
+    studio.applyLearning(id); await studio.pending;
+    assert.equal(session.status, "complete"); assert.doesNotMatch(f.store.guide()!.text, /Use dark internal outlines/);
+    assert.match(f.store.guide()!.text, /Use light internal outlines/);
+    assert.equal(f.store.guide()!.rules?.find((r) => r.text === "Use dark internal outlines.")?.status, "superseded");
+    assert.equal(f.store.guide()!.rules?.find((r) => r.text === "Use light internal outlines.")?.source.id, id);
+    assert.match(original.text, /Use dark internal outlines/);
+    const count = f.store.data.guides.length;
+    studio.applyLearning(id); await studio.pending;
+    assert.equal(f.store.data.guides.length, count); assert.equal(requests, 1);
+    assert.equal((session.guide_rule_reviews as unknown[]).length, 1);
+  } finally { f.close(); }
+});
+
+test("score-inferred additions cannot bypass the shared conflict gate", async () => {
+  const f = setup();
+  try {
+    const root = f.add(), final = f.add(root.id, "Quieter rock facets");
+    const before = f.store.guide()!;
+    const studio = new Studio(f.store, { async request(input) {
+      if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")) return result({ decision: "conflict", reason: "This would contradict the established drawing language.", existing_rule: "Draw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading." });
+      return result({ no_change: false, summary: "New outline preference", learned_preferences: "- Remove every outline.",
+        evidence: [{ preference: "- Remove every outline.", revision_ids: [final.id], observation: "The final rated image has quiet facets." }] });
+    } }, () => {}, () => {});
+    studio.decide(final.id, "accepted", 7); await studio.pending;
+    assert.equal(f.store.guide()!.id, before.id);
+    assert.equal(f.store.data.feedback.at(-1)!.guide_learning_status, "completed_no_change");
+    const reviews = f.store.data.feedback.at(-1)!.guide_rule_reviews as Record<string, unknown>[];
+    assert.equal(reviews[0].decision, "conflict"); assert.equal(reviews[0].usage && typeof reviews[0].usage, "object");
+  } finally { f.close(); }
+});

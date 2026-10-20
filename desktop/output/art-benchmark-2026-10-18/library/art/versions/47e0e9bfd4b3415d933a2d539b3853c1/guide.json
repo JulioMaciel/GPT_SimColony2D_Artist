@@ -1,0 +1,2300 @@
+{
+  "id": "47e0e9bfd4b3415d933a2d539b3853c1",
+  "created_at": "2026-10-19T00:17:09Z",
+  "text": "# Stronghold art direction\n\n## Drawing language\n\nCreate an environment from a paused 2D dark medieval fantasy colony simulator. Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading. Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms. Use the sheet for drawing language only.\n\nDraw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading. Small props need especially readable silhouettes. Allow slight hand-inked variation inside exact construction geometry. Every component should communicate material, construction or gameplay purpose.\n\nKeep structural richness and surface texture separate. Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets. Keep surface marks sparse, low-contrast and selective. To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp. Never blur, smear or soften the asset as a substitute. Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.\n\n## Camera and construction grid\n\nUse a fixed orthographic, mostly top-down gameplay view. North–south is vertical; east–west is horizontal. Square ground cells remain square. Align architecture and rectangular props to the image axes. A small front face may establish depth using one consistent sprite perspective. Never rotate a chest or other rectangular asset diagonally to reveal its sides. No isometric projection, tilted map, horizon, vanishing point or cinematic camera.\n\nUse one invisible square grid with a fixed cell size and origin. Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it. Repeat footprint sizes and anchor conventions for matching assets. Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter. Walls follow cell rows and columns; doors replace wall cells. Paths use whole-cell widths and right-angle intersections. Keep walking space clear and connected.\n\nApply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation. Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells. Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells. Follow any supplied placement blueprint.\n\nThe construction grid is a placement rule, never a surface pattern. Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain. Distinguish soil, grass and water through continuous, quiet material variation. Visible masonry seams belong only to constructed walls and paving.\n\n## Materials and gameplay readability\n\n- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear. Show restrained left and right lateral faces on north–south wall runs. Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.\n- Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling. Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face. Keep loose rubble in compact, intentional clusters.\n- Wood: warm plank faces, dark frames, readable joints and modest hardware. Keep repeated built props consistent in proportions and perspective.\n- Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation. Keep individual plants and their occupied cells legible. Subdue background foliage; give interactive plants slightly stronger silhouettes. Use muted blossoms or fruit sparingly.\n- Terrain: subtle biome-specific material cues with open, quiet areas. Paths can be slightly lighter and more worn. Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors. Add puddles only where wet conditions warrant them.\n- Water: Keep calm water mostly smooth, without reflections or glossy gradients.\n- Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving. When focal tables or altars are present, keep nearby torches clear of them. Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.\n\nUse single-level, roofless furnished cutaways when buildings are present. Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors. Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.\n\n## Palette and illumination\n\nUse charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre. Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation. Establish darkness through palette and architecture while keeping gameplay forms readable.\n\nUse even ambient illumination, modest matte stepped shading and small contact shadows for form. Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces. Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.\n\n## Output check\n\nEnvironment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.\n\n<!-- BEGIN REFERENCE LEARNING 60c87f20e1675d45cc62d451e25b13f1 -->\n## Learned from reference: Clipboard image.png\n- Use restrained blue-green tonal variation to make water depth legible.\n<!-- END REFERENCE LEARNING 60c87f20e1675d45cc62d451e25b13f1 -->",
+  "scope": "global",
+  "scene_id": "",
+  "status": "applied",
+  "parent_id": "1c4811844597455c98e3f398440b001c",
+  "source_feedback_id": "",
+  "source_learning_session_id": "60c87f20e1675d45cc62d451e25b13f1",
+  "summary": "Reviewed user-confirmed reference preferences.",
+  "confirmed_preferences": "Use restrained blue-green tonal variation to make water depth legible. Keep water pools contained within clear, tile-sized areas, with subtly irregular edges.",
+  "confirmed_messages": [
+    {
+      "example_path": "",
+      "highlights": [],
+      "role": "user",
+      "text": "i like the clear and obvious positions of the cave walls along the world grid, following tiles organization"
+    },
+    {
+      "example_path": "",
+      "highlights": [],
+      "role": "user",
+      "text": "Keep wall runs snapped to the grid, with irregular stones within them."
+    },
+    {
+      "example_path": "",
+      "highlights": [],
+      "role": "user",
+      "text": "i like that puddle of water. the clear grid tile filling, the amount of textures and its clear depth by blue tonality"
+    },
+    {
+      "example_path": "",
+      "highlights": [],
+      "role": "user",
+      "text": "Keep pools contained within clear tile-sized areas."
+    }
+  ],
+  "superseded_rules": {},
+  "rule_scopes": {
+    "Use restrained blue-green tonal variation to make water depth legible.": "Water where depth needs to read clearly"
+  },
+  "rules": [
+    {
+      "id": "53a0bdf9636a47ef1443",
+      "text": "Create an environment from a paused 2D dark medieval fantasy colony simulator.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "4d64224c15f797a3be6f",
+      "text": "Match the master character sheet's shape design, muted color relationships, line hierarchy and modest matte cel shading.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "0268c332fa0d92973362",
+      "text": "Translate its layered garments, belts, clasps and hair groups into readable construction and layered environmental forms.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "2cd9e6440183445627f7",
+      "text": "Use the sheet for drawing language only.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "d8693e8d8c2673fcf3da",
+      "text": "Draw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "2174ac8ef6eb94be678c",
+      "text": "Small props need especially readable silhouettes.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "2058b493e1c9b2b86908",
+      "text": "Allow slight hand-inked variation inside exact construction geometry.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "85b70e01a6d37b6cf910",
+      "text": "Every component should communicate material, construction or gameplay purpose.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "55a126e0d45e623f4b69",
+      "text": "Keep structural richness and surface texture separate.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "1462bb0cf4f5d28c57fa",
+      "text": "Preserve planks, joints, block boundaries, capstones, fastenings and broad rock facets.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "b47b329cad05ee7e9fb4",
+      "text": "Keep surface marks sparse, low-contrast and selective.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "3ee3e6e9914079d66762",
+      "text": "To reduce texture, remove fine marks and simplify interior color shapes while keeping silhouettes, contours and facet edges crisp.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "7d09c657637d909df709",
+      "text": "Never blur, smear or soften the asset as a substitute.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "c9da5d47a90da3943a1f",
+      "text": "Avoid photographic texture, grain, stippling, uniform weathering and decorative micro-detail.",
+      "applies_to": "Drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "4ad7e118218113d64860",
+      "text": "Use a fixed orthographic, mostly top-down gameplay view.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "1c869619e45a7994f2c9",
+      "text": "North–south is vertical; east–west is horizontal.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "3286e7a97614dd4f0a9d",
+      "text": "Square ground cells remain square.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "f83aed90b2df96844f1b",
+      "text": "Align architecture and rectangular props to the image axes.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "811b854ed681c0bb176e",
+      "text": "A small front face may establish depth using one consistent sprite perspective.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "ec7d6725dfb2db9d6590",
+      "text": "Never rotate a chest or other rectangular asset diagonally to reveal its sides.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "d8bc0a27aaa620c09d5c",
+      "text": "No isometric projection, tilted map, horizon, vanishing point or cinematic camera.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "aca9af2e0004fe8cff01",
+      "text": "Use one invisible square grid with a fixed cell size and origin.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "seed",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "52433f3dc62a4eb827b3",
+      "text": "Assign every placed object a whole-cell footprint and snapped ground anchor before drawing it.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "23ca593158ad237ea66d",
+      "text": "Repeat footprint sizes and anchor conventions for matching assets.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "76f6144364ce1be79bc9",
+      "text": "Furniture, benches, containers and other separate gameplay objects retain distinct footprints; do not fuse them into composite clutter.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "610c49bde007af05fcf6",
+      "text": "Walls follow cell rows and columns; doors replace wall cells.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "dedfe65393679fa0b6ab",
+      "text": "Paths use whole-cell widths and right-angle intersections.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "a1021d63e5a74ea15278",
+      "text": "Keep walking space clear and connected.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "70b96d35c3f6d8572707",
+      "text": "Apply the same placement rules to all rocks, rubble, trees, shrubs and perimeter vegetation.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "69124ff1ef0c85d081b8",
+      "text": "Natural silhouettes can be irregular inside their footprints; natural arrangements use irregular patterns of occupied and empty cells.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "c5d3b06b8b053657bc53",
+      "text": "Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "c1a1c4a2c9eeedb5507e",
+      "text": "Follow any supplied placement blueprint.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "df1c9965562f0c8d6ae2",
+      "text": "The construction grid is a placement rule, never a surface pattern.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "8c6ccf5f3ba583f38459",
+      "text": "Do not draw world-grid lines, footprint boxes, checkerboard grass or dirt, repeated square ground patches or cell-boundary seams on natural terrain.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "d54a64fb1d6eb48d3561",
+      "text": "Distinguish soil, grass and water through continuous, quiet material variation.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "516344451f5061ac23b8",
+      "text": "Visible masonry seams belong only to constructed walls and paving.",
+      "applies_to": "Camera and construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "082de87f2b4a6fa0641a",
+      "text": "Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "0700039d40b5d42b2757",
+      "text": "Show restrained left and right lateral faces on north–south wall runs.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "269344500d2ace42117b",
+      "text": "Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "138eb9a9c1c898ce21fe",
+      "text": "Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "8df6d36748b1f9d3d440",
+      "text": "Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "427fc7693d2a8ed6ff15",
+      "text": "Keep loose rubble in compact, intentional clusters.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "d7ca1af83c94c8fc240a",
+      "text": "Wood: warm plank faces, dark frames, readable joints and modest hardware.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "f1cf35981c9534ee5fc9",
+      "text": "Keep repeated built props consistent in proportions and perspective.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "2715305f89bf81074c3c",
+      "text": "Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "f24ac2b71aa42a458177",
+      "text": "Keep individual plants and their occupied cells legible.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "d28f25f5581590ce9f6d",
+      "text": "Subdue background foliage; give interactive plants slightly stronger silhouettes.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "0a220b46155d89f45daa",
+      "text": "Use muted blossoms or fruit sparingly.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "f7a305327573fb3d9408",
+      "text": "Terrain: subtle biome-specific material cues with open, quiet areas.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "d7b5bab89809d175ded7",
+      "text": "Paths can be slightly lighter and more worn.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "ba2a0b4fb089c60ceccd",
+      "text": "Use irregular muted moss sparingly on suitable exterior terrain, avoiding smeared overlays on constructed floors.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "1f9eba5a83d05885eb0d",
+      "text": "Add puddles only where wet conditions warrant them.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "e2445caece908eee2548",
+      "text": "Water: Keep calm water mostly smooth, without reflections or glossy gradients.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "76114082892b44f8fff9",
+      "text": "Textiles and decoration: mostly plain fabrics; restrained bedding divisions where relevant; rare simple emblems on focal pieces or dungeon paving.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "bf5ff17ce6a7cb267565",
+      "text": "When focal tables or altars are present, keep nearby torches clear of them.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "9b850581b24303398224",
+      "text": "Ruin debris should correspond to plausible placeable gameplay objects; avoid arbitrary fallen-timber decoration.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "e6c2e89355f5d2502774",
+      "text": "Use single-level, roofless furnished cutaways when buildings are present.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "349636cd78e3a89ae459",
+      "text": "Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "330e1b7bde78edac631d",
+      "text": "Scene-specific subjects, object counts and density come from the brief; material preferences do not require adding those objects.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "fd3a0564a3339eff74c3",
+      "text": "Use charcoal stone, weathered warm wood, subdued olive and forest greens, restrained burgundy and occasional dull ochre.",
+      "applies_to": "Palette and illumination",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "b2c3fb36c79d6521b5c9",
+      "text": "Adapt local hues to the biome while preserving muted relationships, clear midtones and material separation.",
+      "applies_to": "Palette and illumination",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "981ac1423ba15d11c7ad",
+      "text": "Establish darkness through palette and architecture while keeping gameplay forms readable.",
+      "applies_to": "Palette and illumination",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "19237b139fdf92bb04d6",
+      "text": "Use even ambient illumination, modest matte stepped shading and small contact shadows for form.",
+      "applies_to": "Palette and illumination",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "163529c7605bc846c4fb",
+      "text": "Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces.",
+      "applies_to": "Palette and illumination",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "01ed8f0591dfdc15fb38",
+      "text": "Avoid elaborate gradients, crushed-black masses, vignettes and cheerful saturation.",
+      "applies_to": "Palette and illumination",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "8f08c04da0d432ea70d2",
+      "text": "Environment only: no characters, creatures, interface, text, labels or selection markers.",
+      "applies_to": "Output check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "97e8597dfb7e9d1ca0c4",
+      "text": "Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale.",
+      "applies_to": "Output check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "ed0706e1ff2f5fd94eac",
+      "text": "Check each explicit requested correction against the visible result.",
+      "applies_to": "Output check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "1de191352c393f5935b6",
+      "text": "This check does not request another generation.",
+      "applies_to": "Output check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "8d66c4892c9baa8342e3",
+      "text": "Use restrained blue-green tonal variation to make water depth legible.",
+      "applies_to": "Water where depth needs to read clearly",
+      "source": {
+        "kind": "reference",
+        "id": "60c87f20e1675d45cc62d451e25b13f1"
+      },
+      "confidence": "explicit",
+      "status": "active"
+    },
+    {
+      "id": "dc4b7417de5c465b3acc",
+      "text": "Draft seed for art-guide revision 1 · 15 October 2026.",
+      "applies_to": "Stronghold — initial art direction",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "32cb34a0d55e7b1723c5",
+      "text": "Source of truth: the user's supplied [environment prompt](C:/Users/User/Documents/GPT_SimColony2D_Artist/references/original-environment-prompt.txt) and [character style sheet](C:/Users/User/Documents/GPT_SimColony2D_Artist/references/character-style-sheet.png).",
+      "applies_to": "Stronghold — initial art direction",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "3763d717edc7e4893965",
+      "text": "The original files are preserved unchanged.",
+      "applies_to": "Stronghold — initial art direction",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "0881c96845c30a96091f",
+      "text": "This draft separates reusable style, environment composition and generation procedure.",
+      "applies_to": "Stronghold — initial art direction",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "8c04b92b9bf0ea87d2bf",
+      "text": "Create restrained, hand-inked dark medieval fantasy game illustration.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "3bf451c2a3e11715f705",
+      "text": "Match the character sheet's color relationships, shape design, shading and detail density.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "4c49ef4e7dd8773b5221",
+      "text": "The environment and characters should convincingly belong to the same game.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "591b035aaa74d9eccd4c",
+      "text": "Use carefully shaped silhouettes, layered flat colors, selective interior linework and modest cel shading.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "253c4e4184be385f3e55",
+      "text": "Define silhouettes with clean dark brown or near-black contours.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "61ac04a3cb9c7fb6661e",
+      "text": "Keep internal seams and material divisions finer and quieter.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "82bd310acc3b46dcee09",
+      "text": "Allow modest hand-drawn contour variation while retaining clear construction.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "c21ed5035f86fce0caa3",
+      "text": "Build richness through structure and layering.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "4fc95558565d9ad8d90f",
+      "text": "The reference's overlapping garments, belts, clasps, fur groups and hair locks demonstrate the organization of detail.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "24e32f9083bb131eb1b5",
+      "text": "Environmental equivalents include stone blocks and bevels, timber joints and brackets, overlapping leaf groups, and distinctive structural components.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "ca7bf482c21fb20c9011",
+      "text": "Flat color technique does not mean empty shapes.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "a2bdc3a18d3226b8743d",
+      "text": "Preserve recognizable craftsmanship and meaningful component detail.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "1458cd52bf1bc1db2e75",
+      "text": "Avoid adding noise as a substitute for structure.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "1239f59e851240cfb663",
+      "text": "Leave quiet areas between selected details so broad color shapes remain readable at gameplay scale.",
+      "applies_to": "Shared drawing language",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "30b4efca7b9bd4b0685c",
+      "text": "Stone: distinct blocks, beveled edges, selective chips and occasional cracks.",
+      "applies_to": "Materials",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "63bbaf93464c264d10ef",
+      "text": "Wood: structural planks, joints, brackets and a few broad grain strokes.",
+      "applies_to": "Materials",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "2dc2faebd10655e5194d",
+      "text": "Vegetation: overlapping leaf groups and some clearly shaped individual leaves; coherent foliage masses.",
+      "applies_to": "Materials",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "99080b4af587b30a58de",
+      "text": "Cloth, metal and decorative elements: selective layering and readable fastenings where appropriate to the subject.",
+      "applies_to": "Materials",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "4e5b76d017c9304675ed",
+      "text": "Details should explain construction, material or silhouette.",
+      "applies_to": "Materials",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "bfa869aa224312d841b2",
+      "text": "Avoid dense microtexture, procedural noise, stippling, photographic surfaces and uniformly weathering every object.",
+      "applies_to": "Materials",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "d4e84f5c568efe592f1c",
+      "text": "Do not simplify all material identity away when reducing texture.",
+      "applies_to": "Materials",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "1a04af1caa84440a940d",
+      "text": "Use muted earthy relationships: charcoal stone, weathered warm brown wood, subdued olive and forest greens, restrained burgundy, with occasional dull ochre accents.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "1a1ad92e4487adbd86b9",
+      "text": "Other biome colors can enter while keeping the same restrained value and saturation relationships.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "56f90b2d214cabf72cdf",
+      "text": "Use limited stepped shading on individual components and small contact shadows beneath overlaps and in recesses.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "8a9eef3c47f6ba4aa2aa",
+      "text": "Keep surfaces matte.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "8236b2aa869561608af3",
+      "text": "Maintain local color variation sufficient to separate adjacent components.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "777a7010f02cdcdf661f",
+      "text": "Avoid glossy highlights and elaborate gradients.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "867031e895b30e172dc0",
+      "text": "Establish dark fantasy through materials, architecture and restrained color.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "38cd84bf037a9ab4cc93",
+      "text": "Use subdued, even ambient lighting and short, simple shadows.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "7fb328fcb903fdc8c1c4",
+      "text": "Keep silhouettes, boundaries and walking routes legible.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "af29029b69c44d16ec9e",
+      "text": "Small amber or muted magical lights may provide local accents.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "c3b9b5394f54831df01e",
+      "text": "Avoid heavy bloom, cinematic vignettes, crushed-black shadow masses, bright tropical greens and cheerful saturation.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "5ebf9e5d6a8d05466ec3",
+      "text": "Improving visibility must preserve the dark medieval mood.",
+      "applies_to": "Color, shading and atmosphere",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "1a918e0731c7f8fc90ba",
+      "text": "Create an environment-only scene resembling a paused 2D colony simulator.",
+      "applies_to": "Environment scene profile",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "0795ef3d33f180330e57",
+      "text": "Use the character sheet for style; do not reproduce its character-sheet layout or add its subjects to the scene.",
+      "applies_to": "Environment scene profile",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "8b00a5fc0df2eec203e1",
+      "text": "Fixed orthographic, mostly top-down gameplay view.",
+      "applies_to": "Camera",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "90314ed65707bc173986",
+      "text": "North–south is vertical and east–west horizontal.",
+      "applies_to": "Camera",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "d045041a467ca3cbb4ec",
+      "text": "Square ground tiles remain square.",
+      "applies_to": "Camera",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "6c6af8cde9b3017ce840",
+      "text": "Objects may show a small front face with one consistent sprite perspective.",
+      "applies_to": "Camera",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "d7e112b95dbd80d25254",
+      "text": "Buildings are rectangular and aligned with the image axes.",
+      "applies_to": "Camera",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "84be7fdccff74ba00525",
+      "text": "No isometric projection, tilted map, horizon, vanishing point or cinematic camera angle.",
+      "applies_to": "Camera",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "4ae9db49926637b6764f",
+      "text": "Walls occupy consistent cell rows/columns.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "b5e3684ae1360c8f7c5e",
+      "text": "Doorways replace wall cells.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "b62a36b6145deaec2fcf",
+      "text": "Paths have whole-cell widths and right-angle intersections.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "679d43b678d326fed7a0",
+      "text": "Keep connected, clear walking space.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "47f349a8093f605ca045",
+      "text": "Assign every object a whole-cell footprint before rendering: 1×1, 1×2, 2×2 or 2×3.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "a0661dd5a2d5dd2daa16",
+      "text": "Snap its ground anchor to that footprint.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "33d2dbbf4154bd997dde",
+      "text": "Apply the same rule to furniture, columns, rubble, trees, shrubs, large-leaf plants, containers and decoration.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "079e07d683fa6d859140",
+      "text": "Repeated assets share footprint dimensions and anchor conventions.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "72db3b7880ac4be3ab8e",
+      "text": "Rectangular objects face cardinal directions.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "c0b3e3835941f1a728d9",
+      "text": "Natural silhouettes may be irregular inside their footprints.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "7167b5e5958928130201",
+      "text": "Natural-looking vegetation comes from irregular arrangements of occupied and empty cells, with exact placement anchors.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "ab088d72a47e354ec5db",
+      "text": "Border trees, rocks and plants follow the same rule as central objects.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "1194f4d4286faa7b47ed",
+      "text": "Do not add freely scattered perimeter decoration.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "039a1f359dc45eab51b3",
+      "text": "If supplied, a placement blueprint defines occupied cells and anchors.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "53b9c9e5f48f13d2f4ef",
+      "text": "Use construction, dimensions and spacing to imply the grid.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "0443dd56b9b908248587",
+      "text": "Draw no visible grid overlay or footprint boxes in the output.",
+      "applies_to": "Shared construction grid",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "1b5ba784305df15e1e77",
+      "text": "Environment only: no characters, creatures, interface elements, text, labels or selection markers.",
+      "applies_to": "Content exclusions",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "e2891ea5526a38649250",
+      "text": "Biome, architecture, weather and specific environmental features are supplied separately in the scene brief.",
+      "applies_to": "Content exclusions",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "da9a2d98d4d5f1a04d21",
+      "text": "Preserve structural richness while keeping surface texture restrained.",
+      "applies_to": "Initial preferences supported by recent feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "09550c26bf2e0b150943",
+      "text": "Check all props for grid alignment, especially objects around the image margins.",
+      "applies_to": "Initial preferences supported by recent feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "758fbfa68700f146ae6f",
+      "text": "Keep useful open ground and readable walking space; density is scene-specific.",
+      "applies_to": "Initial preferences supported by recent feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "9532e0257a0a6c0d5d1d",
+      "text": "Improve visibility without turning the image into a brightly lit fantasy illustration.",
+      "applies_to": "Initial preferences supported by recent feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "5fcaf23c6ae7e863f5de",
+      "text": "Keep the same drawing language across ruins, dungeons, caves, jungle, forests, villages and cold biomes; their content and palettes can vary appropriately.",
+      "applies_to": "Initial preferences supported by recent feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "ce41d2d9e59aa6dce14a",
+      "text": "Before finalizing a requested image, check camera consistency, shared placement conventions, perimeter props, reference-style consistency and readability at reduced gameplay scale.",
+      "applies_to": "Per-request visual check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "886aa3a14520e74cfc88",
+      "text": "Simplify competing decoration while preserving distinctive structural details.",
+      "applies_to": "Per-request visual check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "02a9c994502de449cd5e",
+      "text": "This check belongs to the requested image attempt.",
+      "applies_to": "Per-request visual check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "b0dbd0e3575c3d0e9a98",
+      "text": "It does not request an additional generation.",
+      "applies_to": "Per-request visual check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "fba4b22bdf7cc2dc3639",
+      "text": "The application prepares the selected candidate count and optional second pass; the subscription-only MVP hands those requests to the user in ChatGPT and imports the resulting PNGs.",
+      "applies_to": "Per-request visual check",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "94dc127af06986e19933",
+      "text": "Keep later learned preferences scoped and traceable.",
+      "applies_to": "Learning rules for the application",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "867734134be8d4808f98",
+      "text": "A scene-specific request does not become a universal rule without a deliberate scope choice.",
+      "applies_to": "Learning rules for the application",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "4d6759f9013cbc823f69",
+      "text": "Explicit user feedback outranks model speculation about why an image was kept or rejected.",
+      "applies_to": "Learning rules for the application",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "bf703129cc56b1c57e94",
+      "text": "The locked environment camera/grid/exclusions above remain in effect unless the user explicitly changes the scene profile.",
+      "applies_to": "Learning rules for the application",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "a1a19ea92c972034adca",
+      "text": "Retain every art-guide revision so an unwanted preference can be reverted and older image prompts remain inspectable.",
+      "applies_to": "Learning rules for the application",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "43b981386fa83717d601",
+      "text": "Give small props clear, strong dark outer contours; keep their internal seams finer and quieter.",
+      "applies_to": "Learning rules for the application",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "70a57b533ca6c7ea9c78",
+      "text": "Give small props clear, strong dark outer contours, with finer, quieter internal seams.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b629c7099fe7546a58bec071b113ae22"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "6f51910f4821732a992a",
+      "text": "Keep most textiles plain, reserving simple emblems for rare focal pieces.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b629c7099fe7546a58bec071b113ae22"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "0fcc48e80be8b344e488",
+      "text": "Keep flames bright while nearby surfaces remain mostly evenly lit.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b629c7099fe7546a58bec071b113ae22"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "0bc72757d8f3b82b3f69",
+      "text": "Give each crop type a distinct silhouette and clear, muted color differences.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b629c7099fe7546a58bec071b113ae22"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "1f97de0830c5d89277ad",
+      "text": "Arrange stored props in tidy, clearly separated groups.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b629c7099fe7546a58bec071b113ae22"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "ed2196c266696a6bdfe6",
+      "text": "Keep calm water mostly smooth, with only a few subtle ripples.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b629c7099fe7546a58bec071b113ae22"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "918e80bc1a5dbb5da00f",
+      "text": "Make terrain type clear at the individual world-grid-cell level through restrained material distinctions, without drawing a visible grid overlay.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b629c7099fe7546a58bec071b113ae22"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "fe76dee0afa33307919e",
+      "text": "Use a clear lighter capstone band over darker wall faces.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "cd1df68bb7628de8c62eadab8cf72b0f"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "9e390f9b98a8fb01e934",
+      "text": "Give wooden doors warm plank faces, dark frames, and modest hardware.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "cd1df68bb7628de8c62eadab8cf72b0f"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "3c95dc0f03e9f43d1376",
+      "text": "Use dense, finely scattered small stones and debris to texture terrain while keeping broad terrain patches readable.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "26af688d5a549faa8f2ce5a197b19376"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "f59b4e7e7c3b34194b0e",
+      "text": "Give each plant type a clearly distinct silhouette.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "26af688d5a549faa8f2ce5a197b19376"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "fe205cd1ef96a439cbe6",
+      "text": "Keep repeated built props visually consistent, while allowing natural assets to carry more of the variation.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "90c68fa5156154ba8a9ce004546864c6"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "38b00c9851d146d998c6",
+      "text": "Use sparse, muted blossoms or fruit to accent select plants.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "90c68fa5156154ba8a9ce004546864c6"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "d6b16ce560a2d5d10467",
+      "text": "Use restrained quilt-like divisions on bedding; keep other textiles plain.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "90c68fa5156154ba8a9ce004546864c6"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "3df696f671a7ae7a818b",
+      "text": "Use roofless, furnished cutaway interiors by default.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "4f8312fff7e112d6c775e910f02fbbeb"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "145b750b621c45786c9d",
+      "text": "Give terrain enough subtle, low-contrast texture to read as material while keeping it visually quiet as a clear background.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "4f8312fff7e112d6c775e910f02fbbeb"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "22d28a9865ff9a607b2d",
+      "text": "Keep building interiors evenly lit; avoid localized light pools or glow effects from interior flames.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "4f8312fff7e112d6c775e910f02fbbeb"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "fd8ed083fbde887133d4",
+      "text": "Make paths subtly lighter and more worn than surrounding terrain.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "4f8312fff7e112d6c775e910f02fbbeb"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "baa68ba4caaee3761d80",
+      "text": "Keep terrain cues quiet and specific to the biome, establishing its character without competing for attention with the scene’s main features.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "1b06069222a0e4d8987d18650e8208a0"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "4a9e6c32af4ba1a9f577",
+      "text": "Keep non-interactive background foliage subdued; make plants intended for direct gameplay interaction more visually prominent and easy to distinguish, using slightly stronger silhouettes.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "93ac6ffe40cce2a18349fc3325058e78"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "66606874d2841057bf5d",
+      "text": "Use warm plank faces with bold dark framing on storage props.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "22088ad7de43dde2f40e19739d014def"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "7393bca0377c482b707b",
+      "text": "Show storage props with a clear top and front face in a shallow three-quarter sprite view, consistent with the fixed orthographic scene camera.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "22088ad7de43dde2f40e19739d014def"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "b1ee5f7d621e16d361ec",
+      "text": "Add irregular, muted moss patches to exterior ground tiles for natural visual variation.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "22088ad7de43dde2f40e19739d014def"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "08f1f03718fa9ec56d0f",
+      "text": "Add puddles to exterior ground only when the scene calls for wet terrain.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "22088ad7de43dde2f40e19739d014def"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "9867cd5133bf677c9710",
+      "text": "For stone walls, show a narrow horizontal plane continuously along wall runs, paired with darker vertical faces to convey depth.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b089e2f7f2b999de24b8c27650ab49fc"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "89949cb667d7bc24a360",
+      "text": "Use interlocking corner stones to bridge adjoining wall runs.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b089e2f7f2b999de24b8c27650ab49fc"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "7492d27f29dbaec40ae3",
+      "text": "Use tiled stone textures for dungeon floors, with clearly visible seams and gentle variation between slabs.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b089e2f7f2b999de24b8c27650ab49fc"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "fd61dce298de776b3216",
+      "text": "Use occasional simple, readable emblems as focal accents on dungeon floors, with restrained wear that does not obscure their shapes.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b089e2f7f2b999de24b8c27650ab49fc"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "d839d30a40ceaa3498e8",
+      "text": "Keep focal tables and altars free of nearby torches.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "b089e2f7f2b999de24b8c27650ab49fc"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "e2d0b22a27fe0213631d",
+      "text": "Keep water pools contained within clear, tile-sized areas, with subtly irregular edges.",
+      "applies_to": "Learned from reference: Clipboard image.png",
+      "source": {
+        "kind": "reference",
+        "id": "60c87f20e1675d45cc62d451e25b13f1"
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "5ab635828c06dc3fc077",
+      "text": "Keep wall caps and front faces within their wall footprints; their perspective must not obscure content on neighboring grid slots.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "bcad1e958b4d56cf2d89",
+      "text": "Keep individual plants visually distinct and anchored to world-grid cells; avoid merging multiple plants into indistinct, tangled masses.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "b6d5abf522e897d91d75",
+      "text": "Render assets with crisp, deliberately constructed game-sprite shapes and consistent contours; avoid loose, soft, or blurry hand-drawn edges while preserving material-specific detail.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "f44a293c3dff6e9659f4",
+      "text": "For rocky boundaries, favor a wall-like formation of distinct rocks over broad exposed cliff faces.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "402fd5a695e1a16fffbe",
+      "text": "Use ruin decorations only when they plausibly correspond to objects or debris players could create or place in-game; avoid arbitrary fallen-timber decoration.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "b99d783300bd3fa3e18e",
+      "text": "Do not include assets with a second floor; keep buildings and structures single-level.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "f00899466d4f4d66566f",
+      "text": "Keep loose rubble in compact, intentional clusters; avoid spreading it broadly across open ground.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "5bc9aa5622da809d0b00",
+      "text": "Keep natural rock surfaces readable with a few broad facets and restrained interior mottling; preserve their clear silhouettes and outlines.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "01ce7e718c76dc65b074",
+      "text": "Keep stone wall surfaces slightly quieter than their block construction: use restrained surface mottling and selective wear while preserving clear seams, capstones, and depth.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "7e671982545cdb735ec9",
+      "text": "Show both lateral sides of north–south-oriented stone walls with clear, restrained side faces and edges, keeping them within their grid footprints.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "02378642f9969fd4146d",
+      "text": "Keep the world grid invisible on terrain: avoid regularly spaced square seams or tile-like patches on grass and dirt, while retaining natural material variation and seams that belong to constructed stonework.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "6b4ac283353a99135a06",
+      "text": "Make river routes follow square-grid cells, using orthogonal runs and tile-stepped banks rather than smooth, freely winding curves.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "ee9c28a3a8ca9e4dc413",
+      "text": "Avoid visible glow, halos, and cast illumination from light sources; keep surrounding surfaces evenly lit while retaining the sources themselves.",
+      "applies_to": "Rules learned from highlighted feedback",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "c02b6c41671131e8585f",
+      "text": "Use crisp, deliberately constructed shapes with clear, dark outer contours; keep internal seams finer and quieter.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "e93d9ab0be30a6defcec",
+      "text": "Favor broad, calm color shapes and restrained, low-contrast surface texture.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "74a48f3ea22be8610bdb",
+      "text": "Reduce fine grain, speckling, and scattered micro-detail without flattening materials or losing their identity.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "7f6fd434e7f927279118",
+      "text": "Preserve structural detail that explains form and construction; use selective seams, facets, and wear rather than uniform surface decoration.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "cdc7b0fdb2698589bf57",
+      "text": "Keep shading modest and matte, with muted earthy color relationships, clear midtones, and enough contrast to separate adjacent forms.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "91a85f9eb24813f595cc",
+      "text": "Keep repeated forms visually consistent, while allowing controlled variation in natural shapes and material color.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "e34b981044b3f1142e07",
+      "text": "Keep textiles mostly plain, reserving simple emblems for rare focal accents; use restrained divisions where a textile’s construction calls for them.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "4de26b211d0eeb3e3b4d",
+      "text": "Use warm wood faces, bold dark framing, and modest hardware on wooden props.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "43a4057f5cf9403fe3ed",
+      "text": "For stone construction, retain clear block seams, capstones, and depth, but keep surface mottling and wear quiet.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "8ed47ff3f01f24fe7761",
+      "text": "Keep foliage and plant forms distinct, with layered masses rather than speckled texture; use muted accents sparingly.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "42d068ba550cfbc0b4bb",
+      "text": "Keep calm water mostly smooth, with only subtle ripples and restrained tonal variation.",
+      "applies_to": "Learned drawing-style preferences",
+      "source": {
+        "kind": "score",
+        "id": ""
+      },
+      "confidence": "inferred",
+      "status": "retired"
+    },
+    {
+      "id": "0b327dca564cb7d83d68",
+      "text": "Water: restrained blue-green depth variation and a few subtle ripples.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    },
+    {
+      "id": "65e6bfe6870e3fd0df9c",
+      "text": "Keep calm water mostly smooth, without reflections or glossy gradients.",
+      "applies_to": "Materials and gameplay readability",
+      "source": {
+        "kind": "manual",
+        "id": ""
+      },
+      "confidence": "explicit",
+      "status": "retired"
+    }
+  ]
+}

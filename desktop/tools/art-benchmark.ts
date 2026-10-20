@@ -1,0 +1,188 @@
+import fs from "node:fs";
+import path from "node:path";
+import assert from "node:assert/strict";
+import { LibraryStore, atomicJson, hash, migrate, now } from "../src/main/library";
+import { Studio } from "../src/main/studio";
+import { OpenAIProvider, inputText, inputImage, jsonObject } from "../src/main/provider";
+import { correctionRequests } from "../src/main/prompts";
+import { DEFAULT_WEIGHTS, MAIN_MODEL, IMAGE_MODEL, learnedSection } from "../src/shared/art";
+import { renderBenchmark, validateRatings, summarizeBenchmark } from "./benchmark-report";
+
+const emit = (data: unknown) => process.stdout.write(JSON.stringify(data) + "\n");
+export async function main({ app, safeStorage, nativeImage }: any) {
+  const args = process.argv.slice(2);
+  const configIndex = args.indexOf("--config"), outputIndex = args.indexOf("--output");
+  const configFile = path.resolve(configIndex >= 0 ? args[configIndex + 1] : "tools/art-benchmark.config.json");
+  const folder = path.resolve(outputIndex >= 0 ? args[outputIndex + 1] : "output/art-benchmark-2026-10-18");
+  const configBytes = fs.readFileSync(configFile), config = JSON.parse(configBytes.toString());
+  assert.equal(config.conditions.length, 2, "Use exactly two guide conditions");
+  assert.ok(Number.isInteger(config.repetitions) && config.repetitions >= 2);
+  assert.equal(config.cases.length * config.conditions.length * config.repetitions, config.maximum_paid_images);
+  assert.ok(config.maximum_paid_images <= 12, "This runner caps each benchmark at 12 paid images");
+  const profile = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
+  const settings = JSON.parse(fs.readFileSync(path.join(profile, "settings.json"), "utf8"));
+  const sourceFile = path.join(settings.libraryPath, "library.json"), sourceBytes = fs.readFileSync(sourceFile);
+  const sourceHash = hash(sourceBytes), manifest = path.join(folder, "benchmark.json");
+  const root = path.join(folder, "library"); fs.mkdirSync(root, { recursive: true });
+  if (!fs.existsSync(manifest)) {
+    atomicJson(path.join(root, "library.json"), migrate(JSON.parse(sourceBytes.toString())));
+    atomicJson(manifest, { id: hash(configBytes + now()).slice(0, 20), created_at: now(), config,
+      config_sha256: hash(configBytes), source_manifest_sha256: sourceHash, main_model: MAIN_MODEL, image_model: IMAGE_MODEL,
+      jobs: [], blind_reviews: [], human_ratings: [],
+      design: "Three cases: one focused historical refinement and two fresh biomes, two repetitions of each guide. Within each pair only guide text differs. Alternating execution and blind-label order. No seed control. Same production composer/provider/medium image settings. Model assessments and actual human ratings are separate. No scores or Keep choices are written to the source library." });
+  }
+  const run = JSON.parse(fs.readFileSync(manifest, "utf8"));
+  assert.equal(run.config_sha256, hash(configBytes), "Configuration changed; use a new output folder");
+  const codec = {
+    inspect(bytes: Buffer) { const image = nativeImage.createFromBuffer(bytes); if (image.isEmpty()) throw Error("Invalid PNG");
+      return { ...image.getSize(), thumbnail: image.resize({ width: 480 }).toPNG() }; },
+    crop(bytes: Buffer, rect: any) { return nativeImage.createFromBuffer(bytes).crop(rect).toPNG(); },
+  };
+  const store = new LibraryStore(root, path.resolve("resources"), codec);
+  const save = () => { atomicJson(manifest, run); renderBenchmark(folder, run); summarizeBenchmark(folder, run); };
+  try {
+    if (!run.prepared) {
+      assert.equal(run.jobs.length, 0, "Interrupted preparation requires inspection before rerunning");
+      const studio = new Studio(store, { async request() { throw Error("Preparation cannot call the provider"); } }, () => {}, () => {});
+      for (const [caseIndex, c] of config.cases.entries()) {
+        const scene = c.scene_id ? store.scene(c.scene_id) : store.createScene({ title: c.title, brief: c.brief, tags: ["benchmark", c.id], aspect: c.aspect });
+        for (let repetition = 1; repetition <= config.repetitions; repetition++) {
+          const order = (caseIndex + repetition) % 2 ? [...config.conditions] : [...config.conditions].reverse();
+          for (const condition of order) {
+            const guideText = fs.readFileSync(path.resolve(condition.guide_file), "utf8");
+            store.saveGuide(guideText, "global", "", { benchmark_condition: condition.id });
+            const parent = c.parent_id ? store.revision(c.parent_id) : undefined;
+            const job = studio.prepare({ sceneId: scene.id, parentId: parent?.id || "", targets: parent?.targets || DEFAULT_WEIGHTS,
+              note: "", annotationIds: [], focusAnnotationId: c.focus_annotation_id });
+            const opaque = hash(`${run.id}:${c.id}:${repetition}:${condition.id}`).slice(0, 14);
+            run.jobs.push({ id: opaque, case_id: c.id, title: c.title, repetition, condition: condition.id, job_id: job.id,
+              guide_sha256: hash(guideText), prompt_sha256: hash(job.prompt),
+              reference_hashes: job.references.map((r) => ({ role: r.role, sha256: r.sha256 })),
+              correction_ids: job.annotation_snapshots?.map((a) => a.id), state: "prepared", human_rating: null });
+          }
+          const pair = run.jobs.filter((j: any) => j.case_id === c.id && j.repetition === repetition);
+          assert.deepEqual(pair[0].reference_hashes, pair[1].reference_hashes);
+          assert.deepEqual(pair[0].correction_ids, pair[1].correction_ids);
+        }
+      }
+      run.prepared = true; save();
+    }
+    emit({ event: "prepared", images: run.jobs.length, completed: run.jobs.filter((j: any) => j.image_file).length });
+    const needsKey = args.includes("--run-paid") || args.includes("--review-paid") || args.includes("--growth-paid");
+    const key = needsKey ? process.env.OPENAI_API_KEY?.trim() || safeStorage.decryptString(fs.readFileSync(path.join(profile, "api-key.encrypted"))) : "";
+    const provider = new OpenAIProvider(() => key || "");
+    if (args.includes("--run-paid")) {
+      const generate = async (item: any) => {
+        const job = store.find("jobs", item.job_id), generated = path.join(root, "jobs", job.id, "generated.png");
+        if (!job.result_revision_id) {
+          if (item.attempted_at && !fs.existsSync(generated)) throw Error(`Ambiguous previous paid attempt for ${item.id}; inspect before explicitly retrying in a new run`);
+          item.attempted_at ||= now(); save(); emit({ event: "image_started", case: item.case_id, repetition: item.repetition, condition: item.condition });
+          const studio = new Studio(store, provider, () => {}, () => {}); studio.runJob(job.id); await studio.pending;
+          if (!job.result_revision_id) throw Error(job.generation_error || "No saved image");
+        }
+        const revision = store.revision(job.result_revision_id), file = `${item.id}.png`;
+        if (!fs.existsSync(path.join(folder, file))) store.exportRevision(revision.id, path.join(folder, file));
+        Object.assign(item, { state: "complete", image_file: file, image_sha256: revision.sha256, revision_id: revision.id,
+          usage: job.usage, image_usage: job.image_usage, response_id: job.response_id,
+          correction_review: job.correction_review,
+          parent_file: job.parent_id ? `${item.case_id}-parent.png` : undefined });
+        if (item.parent_file && !fs.existsSync(path.join(folder, item.parent_file))) fs.copyFileSync(job.references.find((r) => r.role === "Parent image")!.image_path, path.join(folder, item.parent_file));
+        save(); emit({ event: "image_saved", case: item.case_id, repetition: item.repetition, condition: item.condition, correction_status: job.correction_review?.status });
+      };
+      for (let i = 0; i < run.jobs.length; i += 2) {
+        const results = await Promise.allSettled(run.jobs.slice(i, i + 2).map(generate));
+        const failure = results.find((r) => r.status === "rejected");
+        if (failure?.status === "rejected") throw failure.reason;
+      }
+    }
+    if (args.includes("--review-paid")) {
+      for (const c of config.cases) for (let repetition = 1; repetition <= config.repetitions; repetition++) {
+        const pairId = `${c.id}-${repetition}`;
+        if (run.blind_reviews.some((r: any) => r.pair_id === pairId)) continue;
+        const pair = run.jobs.filter((j: any) => j.case_id === c.id && j.repetition === repetition);
+        if (pair.some((j: any) => !j.image_file)) throw Error("Complete generation before blind review");
+        const ordered = repetition % 2 ? pair : [...pair].reverse();
+        const job = store.find("jobs", pair[0].job_id);
+        const prompt = `Blind independent visual comparison. No image generation and no invented human ratings. Review clean candidates A and B against the same scene brief, explicit corrections and master drawing style.\nBrief: ${job.scene_snapshot.brief}\nCorrections: ${JSON.stringify(correctionRequests(job.annotation_snapshots || []))}\nCheck crisp simplified materials, cardinal prop and wall geometry with visible side faces, consistent orthographic camera/grid, natural ground without visible world-cell seams, restrained palette without lighting effects, preservation of unrelated content for refinement, and master drawing language. Constructed paving seams are allowed. Judge actual pixels, not intent. For each applicable criterion use satisfied, unmet or uncertain, with visible evidence. Small or ambiguous details are uncertain. A style preference is an evaluator judgment only. Return JSON {candidates:[{label:"A"|"B",criteria:[{criterion,status,evidence}],regressions:[]}],preferred:"A"|"B"|"tie"|"uncertain",reason:string}.`;
+        const refs = job.references.filter((r) => /Master|Parent|Target region|Clean correction/i.test(r.role));
+        const rawFile = path.join(folder, `${pairId}-blind-response.json`);
+        const attempt = (run.review_attempts ||= {})[pairId];
+        if (attempt && !fs.existsSync(rawFile)) throw Error(`An earlier blind review attempt for ${pairId} has no saved response. Inspect it before another paid call.`);
+        run.review_attempts[pairId] ||= now(); save();
+        const result = fs.existsSync(rawFile) ? JSON.parse(fs.readFileSync(rawFile, "utf8")) : await provider.request([{ role: "user", content: [inputText(prompt), ...refs.flatMap((r) => [inputText(`${r.role}: ${r.title}`), inputImage(store.image(r.image_path))]),
+          ...ordered.flatMap((item: any, i: number) => [inputText(`Candidate ${i ? "B" : "A"}`), inputImage(fs.readFileSync(path.join(folder, item.image_file)))]) ] }], { json: true, signal: new AbortController().signal });
+        // Persist raw paid output before validating its structure.
+        atomicJson(rawFile, { text: result.text, responseId: result.responseId, usage: result.usage });
+        const review = { pair_id: pairId, created_at: now(), label_key: { A: ordered[0].id, B: ordered[1].id }, prompt,
+          response_text: result.text, response_id: result.responseId, usage: result.usage, response: jsonObject(result.text) };
+        run.blind_reviews.push(review); save(); emit({ event: "blind_review_saved", pair: pairId, preferred: review.response.preferred });
+      }
+    }
+    if (args.includes("--growth-paid") && !run.growth_checks) {
+      const original = migrate(JSON.parse(sourceBytes.toString()));
+      const sessionId = "60c87f20e1675d45cc62d451e25b13f1";
+      const historical = [...original.guides].reverse().find((g) => g.source_learning_session_id === sessionId);
+      const session = store.find("learn_sessions", sessionId);
+      assert.ok(historical, "Use a preference previously saved by the human user");
+      assert.equal(learnedSection(historical.text, `REFERENCE LEARNING ${sessionId}`), session.instruction_proposals.trim());
+      const full = fs.readFileSync(path.resolve("resources/ART_DIRECTION.md"), "utf8");
+      const withheld = full.replace("restrained blue-green depth variation and a few subtle ripples. ", "");
+      assert.notEqual(full, withheld);
+      store.saveGuide(withheld, "global", "", { benchmark_control: "withheld previously confirmed water preference" });
+      const studio = new Studio(store, provider, () => {}, () => {});
+      const before = store.data.guides.length;
+      studio.applyLearning(sessionId); await studio.pending;
+      if (session.last_error) throw Error(session.last_error);
+      const first = store.data.guides.length - before;
+      const calls = ((session.guide_rule_reviews || []) as unknown[]).length;
+      studio.applyLearning(sessionId); await studio.pending;
+      const repeat = store.data.guides.length - before - first;
+      assert.equal(repeat, 0); assert.equal(((session.guide_rule_reviews || []) as unknown[]).length, calls);
+      // A different source proposes the same historically confirmed preference.
+      const duplicateId = studio.createLearning(store.image(session.reference_path), "Previously confirmed water preference control");
+      const duplicate = store.find("learn_sessions", duplicateId);
+      store.commit(() => { duplicate.instruction_proposals = session.instruction_proposals;
+        duplicate.messages = structuredClone(session.messages); duplicate.status = "ready"; duplicate.confirmed_source_session_id = sessionId; });
+      const beforeDuplicate = store.data.guides.length;
+      studio.applyLearning(duplicateId); await studio.pending;
+      if (duplicate.last_error) throw Error(duplicate.last_error);
+      const duplicateVersions = store.data.guides.length - beforeDuplicate;
+      store.saveGuide(full, "global", "", { benchmark_control: "restore complete consolidated guide" });
+      const feedback = [...original.feedback].reverse().find((f) => f.decision === "accepted" && f.score && original.revisions.find((r) => r.id === f.revision_id)?.parent_id);
+      let learning: any = null;
+      if (feedback) {
+        const record = store.find("feedback", feedback.id);
+        store.commit(() => { record.guide_learning_status = "pending"; });
+        const guideBefore = store.data.guides.length;
+        studio.reviewGuide("scene", record.id); await studio.pending;
+        learning = { source_feedback_id: record.id, actual_human_score: record.score, outcome: record.guide_learning_status,
+          error: record.guide_learning_error, new_guide_versions: store.data.guides.length - guideBefore,
+          run: (record.guide_learning_runs as unknown[]).at(-1), gate_reviews: record.guide_rule_reviews || [] };
+      }
+      run.growth_checks = { previously_confirmed_source_session: sessionId,
+        first_save_new_versions: first, repeat_save_new_versions: repeat, repeat_extra_requests: 0,
+        duplicate_source_new_versions: duplicateVersions,
+        first_gate_reviews: session.guide_rule_reviews || [], duplicate_gate_reviews: duplicate.guide_rule_reviews || [],
+        score_learning: learning, used_new_candidate_ratings: false };
+      save(); emit({ event: "growth_checks_saved", first_versions: first, repeat_versions: repeat, duplicate_versions: duplicateVersions, learning: learning?.outcome });
+    }
+    const ratingIndex = args.indexOf("--ratings");
+    if (ratingIndex >= 0) {
+      const bytes = fs.readFileSync(path.resolve(args[ratingIndex + 1]));
+      const value = JSON.parse(bytes.toString());
+      const ratings = validateRatings(value, run);
+      const archivedFile = `human-ratings-source-${hash(bytes).slice(0, 16)}.json`;
+      if (!fs.existsSync(path.join(folder, archivedFile))) fs.writeFileSync(path.join(folder, archivedFile), bytes, { flag: "wx" });
+      run.human_ratings = ratings;
+      run.human_rating_import = { source_file: archivedFile, source_sha256: hash(bytes), exported_at: value.created_at,
+        imported_at: now(), human_confirmed: true };
+      save();
+    }
+    save();
+  } finally {
+    store.close(); assert.equal(hash(fs.readFileSync(sourceFile)), sourceHash, "The active library must remain unchanged by the benchmark");
+    run.source_manifest_verified_at = now();
+    run.source_manifest_unchanged_since_preparation = sourceHash === run.source_manifest_sha256;
+    save();
+  }
+}

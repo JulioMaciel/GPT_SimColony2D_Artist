@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "completed_at": "2026-10-19T16:46:27Z",
+  "variant": "plain",
+  "responseId": "resp_0332036dc5f1027e016ad64994fb4487d29b027c32fee66b45",
+  "text": "",
+  "usage": {
+    "input_tokens": 4690,
+    "input_tokens_details": {
+      "cache_write_tokens": 2294,
+      "cached_tokens": 0
+    },
+    "output_tokens": 414,
+    "output_tokens_details": {
+      "reasoning_tokens": 93
+    },
+    "total_tokens": 5104
+  },
+  "imageUsage": {},
+  "revisedPrompt": "Edit the provided image, preserving exactly the original 1024x1536 crop, composition, surrounding scene, and hand-inked medieval colony-game style. Modify ONLY the vertical stone wall centered near x=500, running from the top edge to the bottom edge. Keep its existing narrow vertical footprint and centerline (roughly x=410–590); do not alter grass, crates, bed, floor, or any other pixels/objects outside the wall. Reconstruct it as a deliberate two-sided 2D wall sprite: narrow central top cap about 28% of wall width, broad left masonry face about 36%, and broad right masonry face about 36%. Make the cap a narrow vertical strip of muted gray stone blocks, with its two long edges continuous and clean. On both sides, create broad, plainly visible stone wall faces with separate stacked horizontal masonry courses and dark ink mortar seams; both faces must have substantial visible area, not merely thin bevels or shadow. Each face meets the cap along a continuous vertical edge, and both faces are visible simultaneously while the ground view remains top-down and wall axis remains vertical. Use the existing muted gray stones, dark charcoal outlines, softly mottled matte shading, rounded hand-drawn block shapes, and scene's warm dark outline treatment. Maintain natural alignment and the wall's footprint, extending beyond top and bottom image edges. Avoid changing the wall's overall position or adding anything else. No labels, guides, text, or extra objects.",
+  "output_sha256": "a9a1a68629c4480182055d480b78257d2f2c724b119eb765e6a6b4ecaf928cdb",
+  "source_manifest_unchanged": true
+}

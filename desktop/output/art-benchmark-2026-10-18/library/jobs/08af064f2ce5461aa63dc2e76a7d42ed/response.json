@@ -1,0 +1,20 @@
+{
+  "response_id": "resp_06c250030b7b48d1016ad560e40a3087d2bd857486613a10ee",
+  "usage": {
+    "input_tokens": 6120,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 3247
+    },
+    "output_tokens": 975,
+    "output_tokens_details": {
+      "reasoning_tokens": 269
+    },
+    "total_tokens": 7095
+  },
+  "image_usage": {},
+  "revised_prompt": "Create exactly one 1536x1024 landscape PNG: a dark medieval fantasy colony-simulator environment scene titled “Marsh crossing.” Use the supplied master character sheet ONLY as drawing-language reference: restrained hand-inked forms, crisp dark brown/near-black contours, muted earthy colors, clean silhouette design, selective fine interior lines, and modest matte cel shading. Do not depict or reproduce any of the characters or the sheet layout.\n\nScene content: a small ruined stone tollhouse beside a wooden walkway crossing a contained shallow-water marsh channel, with reeds and a few supply crates. No people, characters, creatures, animals, UI, text, labels, or selection markers. Make the crossing and walkable areas clearly connected and readable. Keep natural shoreline silhouettes.\n\nCAMERA AND GRID ARE LOCKED: fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground tiles remain square. No isometric projection, no tilted map, no horizon, no vanishing point, no cinematic camera. Architecture and rectangular props align to image axes; doors replace wall cells. Use one invisible shared square construction grid with consistent origin and cell size. Every object has a whole-cell footprint and snapped ground anchor, including crates, reeds, rocks, rubble, and perimeter plants. Walkway has whole-cell width, straight runs and right-angle turns where needed. Keep paths connected. Irregular shore and plant silhouettes remain within assigned cell footprints. Grid is only a placement rule: do not draw grid lines, footprint boxes, checkerboard grass, square ground patches, or cell-boundary seams across natural terrain.\n\nComposition: show a compact, clearly legible marsh crossing occupying an open game-map view. Place a modest, partially ruined stone tollhouse adjacent to one end/side of the crossing, with a roofless, single-level readable cutaway if its interior is shown. Use charcoal stone block walls with interlocking corners, selective chips, narrow continuous capstones, and restrained lateral faces on north–south runs; keep wall faces within footprints. Include a warm weathered wooden walkway over a narrow, contained shallow-water channel, with readable plank construction and joints, aligned to the grid. Shorelines should step naturally through grid cells, with restrained irregular silhouettes. Place clusters of individually legible reeds along the edges, plus only a few compact supply crates beside the path; crates are distinct separate props, cardinally aligned, not fused into clutter. Keep an open, connected walking route across the bridge and around the tollhouse.\n\nART AND MATERIALS: dark medieval mood but preserve legible midtones. Muted charcoal stone, weathered warm timber, subdued olive and forest greens, restrained blue-green water, small dull ochre accents. Clear material separation, dark clean contours, broad flat color planes, selective stepped shading and small contact shadows. Structural detail belongs in masonry blocks, capstones, plank seams, timber joints and crate construction. Keep texture quiet and sparse, no grain, stippling, uniform weathering, photographic texture, blur, or smeared surfaces. Water mostly smooth with restrained depth variation and a few subtle ripples; no glossy reflections. Even ambient light, no bloom, glow, halos, cast illumination or localized light pools. No excessive decorative clutter; damage is selective and plausible. Subdued background foliage, readable game-asset silhouettes at reduced scale.",
+  "generated_at": "2026-10-19T00:13:41Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

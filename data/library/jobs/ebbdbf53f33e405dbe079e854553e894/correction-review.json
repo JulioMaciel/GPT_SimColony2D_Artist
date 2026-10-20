@@ -1,0 +1,151 @@
+{
+  "id": "824d5788c57045f495ccb0eb138b27d5",
+  "created_at": "2026-10-19T02:49:26Z",
+  "status": "uncertain",
+  "corrections": [
+    {
+      "annotation_id": "ce31d2869db7496a9b947fa53c7bdf5f",
+      "status": "uncertain",
+      "evidence": "overview: The generated scene remains at essentially the same oblique overhead angle as the parent: the left winch still shows substantial side faces, as do other structures. The central fortress also retains tall, tower-like wall sections and raised parapets, so it does not consistently read as a single-level, roofless cutaway.\ndetail: The left winch is reworked: its upper frame and spool read more squarely from above, with less of the skewed side-face view seen in the parent. The fortress remains an open, roofless single-level layout, with no distinct top-floor platform or stacked building level.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "d0ef54ad0d29416f920cfcfaf25ba7ac",
+      "status": "uncertain",
+      "evidence": "overview: The prominent upright sections in the upper-central enclosure appear shorter in the generated image than in the parent, but substantial tall vertical wall faces remain there. The freestanding upper-right masonry tower/wall is also still notably tall, so the requested correction has not been applied to all comparably over-tall sections.\ndetail: The upper-central enclosure’s rear wall and prominent uprights have visibly shorter vertical faces in the result: their capped tops sit lower while the lower arch and steps remain in place. The ordinary low courtyard and perimeter walls are not comparably altered.",
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "8d3152712b5743fb8382c863d26faabd",
+      "status": "uncertain",
+      "evidence": "overview: The overall scene composition and visible object angles remain very similar to the parent. The generated image still shows pronounced side faces on the winches and walls rather than a clearly steeper, more top-down camera view.\ndetail: The result reads more overhead than the parent. In the crane close-up, the support beam is nearly horizontal and the platform is viewed more from above, rather than the parent’s more strongly diagonal beam and angled presentation.",
+      "repair_instruction": ""
+    }
+  ],
+  "assessments": [
+    {
+      "pass": "overview",
+      "prompt": "\nINDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), and repair_instruction (a concrete requested edit when unmet; otherwise empty string).\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"ce31d2869db7496a9b947fa53c7bdf5f\",\"source_revision_id\":\"28e4b8d432b74133b2509529644d8d3b\",\"locator\":\"Region 01 [ce31d2869db7496a9b947fa53c7bdf5f]\",\"original_user_comment\":\"completely broken camera angle; also, no structures should have a \\\"top floor level\\\"\",\"user_clarifications\":[],\"reviewed_instruction\":\"Rework the entire scene to a consistent orthographic, mostly top-down gameplay view, correcting the angled perspective visible in the highlighted winch and elsewhere. Keep the fortress and its objects readable, but remove any apparent top-floor or upper-level structure so buildings read as single-level, roofless cutaways. Preserve unrelated scene content and styling.\"}\n{\"correction\":2,\"annotation_id\":\"d0ef54ad0d29416f920cfcfaf25ba7ac\",\"source_revision_id\":\"28e4b8d432b74133b2509529644d8d3b\",\"locator\":\"Region 02 [d0ef54ad0d29416f920cfcfaf25ba7ac]\",\"original_user_comment\":\"disproportionally high walls, breaking the world topdown perspective\",\"user_clarifications\":[],\"reviewed_instruction\":\"Reduce the apparent height of the tall masonry walls in the upper-central fortress enclosure, including its rear wall and prominent upright wall sections, so their vertical faces no longer dominate the top-down view. Apply the same correction to any comparably over-tall wall sections elsewhere in the image; leave normally proportioned low courtyard and perimeter walls and unrelated elements unchanged.\"}\n{\"correction\":3,\"annotation_id\":\"8d3152712b5743fb8382c863d26faabd\",\"source_revision_id\":\"28e4b8d432b74133b2509529644d8d3b\",\"locator\":\"Region 03 [8d3152712b5743fb8382c863d26faabd]\",\"original_user_comment\":\"wrong angle perspective. the camera is positioned more on the top, like on 75 degrees, instead of 45 degrees like usual rpg games\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "ce31d2869db7496a9b947fa53c7bdf5f",
+          "status": "unmet",
+          "evidence": "The generated scene remains at essentially the same oblique overhead angle as the parent: the left winch still shows substantial side faces, as do other structures. The central fortress also retains tall, tower-like wall sections and raised parapets, so it does not consistently read as a single-level, roofless cutaway.",
+          "repair_instruction": "Rework the scene to a consistent orthographic, more nearly top-down gameplay view, including the winches and other objects. Remove apparent upper-level or top-floor massing so structures read as single-level, roofless cutaways."
+        },
+        {
+          "annotation_id": "d0ef54ad0d29416f920cfcfaf25ba7ac",
+          "status": "unmet",
+          "evidence": "The prominent upright sections in the upper-central enclosure appear shorter in the generated image than in the parent, but substantial tall vertical wall faces remain there. The freestanding upper-right masonry tower/wall is also still notably tall, so the requested correction has not been applied to all comparably over-tall sections.",
+          "repair_instruction": "Further reduce the apparent height of the upper-central rear and upright masonry walls, and shorten the comparably tall freestanding masonry section at the upper right, while preserving normally proportioned low walls."
+        },
+        {
+          "annotation_id": "8d3152712b5743fb8382c863d26faabd",
+          "status": "unmet",
+          "evidence": "The overall scene composition and visible object angles remain very similar to the parent. The generated image still shows pronounced side faces on the winches and walls rather than a clearly steeper, more top-down camera view.",
+          "repair_instruction": "Shift the camera to a clearly steeper, approximately 75-degree top-down view and keep the perspective consistent across the scene."
+        }
+      ],
+      "usage": {
+        "input_tokens": 10185,
+        "input_tokens_details": {
+          "cache_write_tokens": 10182,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1647,
+        "output_tokens_details": {
+          "reasoning_tokens": 1253
+        },
+        "total_tokens": 11832
+      },
+      "response_id": "resp_00dd77d204d7b583016ad58587b09887d28b9a0b39b6ee822c",
+      "response_text": "{\"corrections\":[{\"annotation_id\":\"ce31d2869db7496a9b947fa53c7bdf5f\",\"status\":\"unmet\",\"evidence\":\"The generated scene remains at essentially the same oblique overhead angle as the parent: the left winch still shows substantial side faces, as do other structures. The central fortress also retains tall, tower-like wall sections and raised parapets, so it does not consistently read as a single-level, roofless cutaway.\",\"repair_instruction\":\"Rework the scene to a consistent orthographic, more nearly top-down gameplay view, including the winches and other objects. Remove apparent upper-level or top-floor massing so structures read as single-level, roofless cutaways.\"},{\"annotation_id\":\"d0ef54ad0d29416f920cfcfaf25ba7ac\",\"status\":\"unmet\",\"evidence\":\"The prominent upright sections in the upper-central enclosure appear shorter in the generated image than in the parent, but substantial tall vertical wall faces remain there. The freestanding upper-right masonry tower/wall is also still notably tall, so the requested correction has not been applied to all comparably over-tall sections.\",\"repair_instruction\":\"Further reduce the apparent height of the upper-central rear and upright masonry walls, and shorten the comparably tall freestanding masonry section at the upper right, while preserving normally proportioned low walls.\"},{\"annotation_id\":\"8d3152712b5743fb8382c863d26faabd\",\"status\":\"unmet\",\"evidence\":\"The overall scene composition and visible object angles remain very similar to the parent. The generated image still shows pronounced side faces on the winches and walls rather than a clearly steeper, more top-down camera view.\",\"repair_instruction\":\"Shift the camera to a clearly steeper, approximately 75-degree top-down view and keep the perspective consistent across the scene.\"}]}"
+    },
+    {
+      "pass": "detail",
+      "prompt": "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the parent and result. Never judge a tinted locator as an edit. No matching crop is supplied for inherited locators or changed dimensions; locate the feature in the full current images and use uncertain if it cannot be established. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), and repair_instruction (a concrete requested edit when unmet; otherwise empty string).\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"ce31d2869db7496a9b947fa53c7bdf5f\",\"source_revision_id\":\"28e4b8d432b74133b2509529644d8d3b\",\"locator\":\"Region 01 [ce31d2869db7496a9b947fa53c7bdf5f]\",\"original_user_comment\":\"completely broken camera angle; also, no structures should have a \\\"top floor level\\\"\",\"user_clarifications\":[],\"reviewed_instruction\":\"Rework the entire scene to a consistent orthographic, mostly top-down gameplay view, correcting the angled perspective visible in the highlighted winch and elsewhere. Keep the fortress and its objects readable, but remove any apparent top-floor or upper-level structure so buildings read as single-level, roofless cutaways. Preserve unrelated scene content and styling.\"}\n{\"correction\":2,\"annotation_id\":\"d0ef54ad0d29416f920cfcfaf25ba7ac\",\"source_revision_id\":\"28e4b8d432b74133b2509529644d8d3b\",\"locator\":\"Region 02 [d0ef54ad0d29416f920cfcfaf25ba7ac]\",\"original_user_comment\":\"disproportionally high walls, breaking the world topdown perspective\",\"user_clarifications\":[],\"reviewed_instruction\":\"Reduce the apparent height of the tall masonry walls in the upper-central fortress enclosure, including its rear wall and prominent upright wall sections, so their vertical faces no longer dominate the top-down view. Apply the same correction to any comparably over-tall wall sections elsewhere in the image; leave normally proportioned low courtyard and perimeter walls and unrelated elements unchanged.\"}\n{\"correction\":3,\"annotation_id\":\"8d3152712b5743fb8382c863d26faabd\",\"source_revision_id\":\"28e4b8d432b74133b2509529644d8d3b\",\"locator\":\"Region 03 [8d3152712b5743fb8382c863d26faabd]\",\"original_user_comment\":\"wrong angle perspective. the camera is positioned more on the top, like on 75 degrees, instead of 45 degrees like usual rpg games\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}",
+      "status": "passed",
+      "corrections": [
+        {
+          "annotation_id": "ce31d2869db7496a9b947fa53c7bdf5f",
+          "status": "satisfied",
+          "evidence": "The left winch is reworked: its upper frame and spool read more squarely from above, with less of the skewed side-face view seen in the parent. The fortress remains an open, roofless single-level layout, with no distinct top-floor platform or stacked building level.",
+          "repair_instruction": ""
+        },
+        {
+          "annotation_id": "d0ef54ad0d29416f920cfcfaf25ba7ac",
+          "status": "satisfied",
+          "evidence": "The upper-central enclosure’s rear wall and prominent uprights have visibly shorter vertical faces in the result: their capped tops sit lower while the lower arch and steps remain in place. The ordinary low courtyard and perimeter walls are not comparably altered.",
+          "repair_instruction": ""
+        },
+        {
+          "annotation_id": "8d3152712b5743fb8382c863d26faabd",
+          "status": "satisfied",
+          "evidence": "The result reads more overhead than the parent. In the crane close-up, the support beam is nearly horizontal and the platform is viewed more from above, rather than the parent’s more strongly diagonal beam and angled presentation.",
+          "repair_instruction": ""
+        }
+      ],
+      "usage": {
+        "input_tokens": 12342,
+        "input_tokens_details": {
+          "cache_write_tokens": 12339,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1984,
+        "output_tokens_details": {
+          "reasoning_tokens": 1714
+        },
+        "total_tokens": 14326
+      },
+      "response_id": "resp_006ae3d15b956411016ad585a7968087d2ab69ecb8c95652a6",
+      "response_text": "{\"corrections\":[{\"annotation_id\":\"ce31d2869db7496a9b947fa53c7bdf5f\",\"status\":\"satisfied\",\"evidence\":\"The left winch is reworked: its upper frame and spool read more squarely from above, with less of the skewed side-face view seen in the parent. The fortress remains an open, roofless single-level layout, with no distinct top-floor platform or stacked building level.\",\"repair_instruction\":\"\"},{\"annotation_id\":\"d0ef54ad0d29416f920cfcfaf25ba7ac\",\"status\":\"satisfied\",\"evidence\":\"The upper-central enclosure’s rear wall and prominent uprights have visibly shorter vertical faces in the result: their capped tops sit lower while the lower arch and steps remain in place. The ordinary low courtyard and perimeter walls are not comparably altered.\",\"repair_instruction\":\"\"},{\"annotation_id\":\"8d3152712b5743fb8382c863d26faabd\",\"status\":\"satisfied\",\"evidence\":\"The result reads more overhead than the parent. In the crane close-up, the support beam is nearly horizontal and the platform is viewed more from above, rather than the parent’s more strongly diagonal beam and angled presentation.\",\"repair_instruction\":\"\"}]}"
+    }
+  ],
+  "crops": [
+    {
+      "annotation_id": "ce31d2869db7496a9b947fa53c7bdf5f",
+      "rect": {
+        "x": 0,
+        "y": 280,
+        "width": 301,
+        "height": 382
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ebbdbf53f33e405dbe079e854553e894\\checks\\824d5788c57045f495ccb0eb138b27d5\\ce31d2869db7496a9b947fa53c7bdf5f-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ebbdbf53f33e405dbe079e854553e894\\checks\\824d5788c57045f495ccb0eb138b27d5\\ce31d2869db7496a9b947fa53c7bdf5f-result.png",
+      "parent_sha256": "78569ef94bf00517292ab9f43a5de0f6d2824c40fbe1ef3203fb563659d6456b",
+      "result_sha256": "b9f0e90bd647530d22358f6b46afffd923710401303709b7c865511704c8abc6"
+    },
+    {
+      "annotation_id": "d0ef54ad0d29416f920cfcfaf25ba7ac",
+      "rect": {
+        "x": 387,
+        "y": 0,
+        "width": 755,
+        "height": 622
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ebbdbf53f33e405dbe079e854553e894\\checks\\824d5788c57045f495ccb0eb138b27d5\\d0ef54ad0d29416f920cfcfaf25ba7ac-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ebbdbf53f33e405dbe079e854553e894\\checks\\824d5788c57045f495ccb0eb138b27d5\\d0ef54ad0d29416f920cfcfaf25ba7ac-result.png",
+      "parent_sha256": "fe77682cba60b42947a16d9499c1f5d65f8a643b87a0cdf1b4f3c25949367a18",
+      "result_sha256": "b9020de9588700a91a78773e66bda86c154411b6e6036127f8bae29f3cda8883"
+    },
+    {
+      "annotation_id": "8d3152712b5743fb8382c863d26faabd",
+      "rect": {
+        "x": 1245,
+        "y": 197,
+        "width": 291,
+        "height": 423
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ebbdbf53f33e405dbe079e854553e894\\checks\\824d5788c57045f495ccb0eb138b27d5\\8d3152712b5743fb8382c863d26faabd-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ebbdbf53f33e405dbe079e854553e894\\checks\\824d5788c57045f495ccb0eb138b27d5\\8d3152712b5743fb8382c863d26faabd-result.png",
+      "parent_sha256": "75916cbe7ff2e6270a1d2fca53b423c897b2ff10bf6389f31a625c93cbc8efa5",
+      "result_sha256": "22ebca554aac0468ac9c6028ce99b190734b03ee28377decc59cf9781bd447eb"
+    }
+  ],
+  "disagreements": [
+    "ce31d2869db7496a9b947fa53c7bdf5f",
+    "d0ef54ad0d29416f920cfcfaf25ba7ac",
+    "8d3152712b5743fb8382c863d26faabd"
+  ]
+}

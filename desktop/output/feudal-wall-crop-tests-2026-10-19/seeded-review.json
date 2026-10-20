@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "completed_at": "2026-10-19T16:47:56Z",
+  "variant": "seeded",
+  "responseId": "resp_0c836cef1fe541f2016ad64a03327c87d2ac6776f624a3511e",
+  "text": "{\n  \"enlarged\": {\n    \"left_lateral_face\": {\n      \"status\": \"satisfied\",\n      \"evidence\": \"A broad gray masonry strip lies left of the pale central cap, bounded by the outer wall edge and a distinct seam against the cap. It has repeated stone courses with visible joints and surface texture.\"\n    },\n    \"right_lateral_face\": {\n      \"status\": \"satisfied\",\n      \"evidence\": \"A separate broad gray masonry strip lies right of the cap, with a clear inner boundary and visible outer edge. Its stacked stones and course joints remain distinct from the cap.\"\n    },\n    \"narrow_top_cap\": {\n      \"status\": \"satisfied\",\n      \"evidence\": \"A continuous pale, vertically stacked strip separates the two gray faces. It is visibly narrower than either face and has its own stone divisions.\"\n    }\n  },\n  \"gameplay\": {\n    \"left_lateral_face\": {\n      \"status\": \"satisfied\",\n      \"evidence\": \"At native size, a gray strip with discernible course breaks remains visible between the wall's left edge and the pale central strip.\"\n    },\n    \"right_lateral_face\": {\n      \"status\": \"satisfied\",\n      \"evidence\": \"A separate gray strip and its course divisions are visible to the right of the pale center, bounded by the center seam and the wall's outer edge.\"\n    },\n    \"narrow_top_cap\": {\n      \"status\": \"satisfied\",\n      \"evidence\": \"The pale central strip is readable as a distinct narrow column between the gray faces; it is narrower than the faces at gameplay size.\"\n    }\n  },\n  \"unrelated_changes\": \"The bed, floor, grass, and crates appear intact in the shown output. No obvious alterations are visible, though there is no separate before image for comparison.\",\n  \"summary\": \"Both the enlarged crop and the native gameplay image show two distinct gray masonry faces flanking a narrower, separately bounded pale cap. The face courses remain readable at native size.\"\n}",
+  "usage": {
+    "input_tokens": 2138,
+    "input_tokens_details": {
+      "cache_write_tokens": 2135,
+      "cached_tokens": 0
+    },
+    "output_tokens": 706,
+    "output_tokens_details": {
+      "reasoning_tokens": 274
+    },
+    "total_tokens": 2844
+  },
+  "imageUsage": {},
+  "revisedPrompt": "",
+  "assessment": {
+    "enlarged": {
+      "left_lateral_face": {
+        "status": "satisfied",
+        "evidence": "A broad gray masonry strip lies left of the pale central cap, bounded by the outer wall edge and a distinct seam against the cap. It has repeated stone courses with visible joints and surface texture."
+      },
+      "right_lateral_face": {
+        "status": "satisfied",
+        "evidence": "A separate broad gray masonry strip lies right of the cap, with a clear inner boundary and visible outer edge. Its stacked stones and course joints remain distinct from the cap."
+      },
+      "narrow_top_cap": {
+        "status": "satisfied",
+        "evidence": "A continuous pale, vertically stacked strip separates the two gray faces. It is visibly narrower than either face and has its own stone divisions."
+      }
+    },
+    "gameplay": {
+      "left_lateral_face": {
+        "status": "satisfied",
+        "evidence": "At native size, a gray strip with discernible course breaks remains visible between the wall's left edge and the pale central strip."
+      },
+      "right_lateral_face": {
+        "status": "satisfied",
+        "evidence": "A separate gray strip and its course divisions are visible to the right of the pale center, bounded by the center seam and the wall's outer edge."
+      },
+      "narrow_top_cap": {
+        "status": "satisfied",
+        "evidence": "The pale central strip is readable as a distinct narrow column between the gray faces; it is narrower than the faces at gameplay size."
+      }
+    },
+    "unrelated_changes": "The bed, floor, grass, and crates appear intact in the shown output. No obvious alterations are visible, though there is no separate before image for comparison.",
+    "summary": "Both the enlarged crop and the native gameplay image show two distinct gray masonry faces flanking a narrower, separately bounded pale cap. The face courses remain readable at native size."
+  },
+  "source_manifest_unchanged": true
+}

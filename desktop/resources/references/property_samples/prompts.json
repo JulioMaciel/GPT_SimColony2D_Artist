@@ -1,0 +1,110 @@
+{
+  "created": "2026-10-20",
+  "generator": "Built-in image_gen",
+  "panel_order": [
+    "less",
+    "more"
+  ],
+  "base_prompt": "Use case: stylized-concept. Asset type: production hover comparison image for a 2D colony game's art-direction controls. Create ONE wide 2:1 image made of TWO equally sized SQUARE panels side by side, no gutter, no border. The left square demonstrates LESS, the right square MORE. Render the SAME scene at the SAME scale, framing, positions, object counts, colors and mostly overhead orthographic game-sprite camera in both panels; vary ONLY the specified art property. Match this crafted medieval 2D colony-game illustration: crisp dark contours, layered readable material forms, muted earthy olive grass, warm wooden props, gray stone, modest matte stepped shading, restrained finely painted texture. Polished actual game art, never a diagram, flat vector mockup, 3D render or photorealism. Compose a tight readable scene crop that stays useful at a 300-pixel square display. No text, letters, labels, grid lines, watermarks, UI, people or creatures. Both panels must fill edge to edge and show unmistakably distinct but coherent treatments. ",
+  "reference_base_prompt": "Use case: stylized-concept. Asset type: production hover comparison image for a 2D colony game's art-direction controls. Create ONE wide 2:1 image made of TWO equally sized SQUARE panels side by side, no gutter, no border. The left square demonstrates LESS, the right square MORE. Render the SAME scene at the SAME scale, framing, positions, object counts, colors and mostly overhead orthographic game-sprite camera in both panels; vary ONLY the specified art property. Style reference: the supplied image is a STYLE reference, not an edit target. Match its crafted medieval 2D colony-game illustration: crisp dark contours, layered readable material forms, muted earthy olive grass, warm wooden props, gray stone, modest matte stepped shading, restrained finely painted texture. Polished actual game art, never a diagram, flat vector mockup, 3D render or photorealism. Compose a tight readable scene crop that stays useful at a 300-pixel square display. No text, letters, labels, grid lines, watermarks, UI, people or creatures. Both panels must fill edge to edge and show unmistakably distinct but coherent treatments. ",
+  "creature_samples": "../creature_property_samples/direction-prompts.json",
+  "samples": {
+    "interior_lines": {
+      "file": "interior_lines_comparison.png",
+      "base": "reference_base_prompt",
+      "style_reference": "outlines_with.png",
+      "prompt": "INTERIOR-LINE EMPHASIS: A close overhead crop of a wooden storage chest with planked lid, modest metal hinges and latch, beside a little stone wall corner on olive dirt. LEFT: outer contours crisp, internal plank seams and masonry joints faint and delicate but construction still visible. RIGHT: exactly the same plank seams, hardware edges and masonry joints darker and more prominent; keep outer contours, structural geometry, surface texture and shading identical. Do not add seams, planks, fittings, wear or any objects."
+    },
+    "outline_hierarchy": {
+      "file": "outline_hierarchy_comparison.png",
+      "base": "reference_base_prompt",
+      "style_reference": "outlines_with.png",
+      "prompt": "OUTLINE HIERARCHY: close overhead crop of an interactive wood chest, a short masonry wall, two small bushes and a rock on quiet olive soil. LEFT: chest, wall, bushes and rock have equally prominent dark crisp contours. RIGHT: same objects, stronger dark clear chest and wall contours; quieter thinner material-colored background bush and terrain contours while all shapes remain crisp. Only relative contour prominence changes; same detail, palette, geometry and illumination."
+    },
+    "accent_colors": {
+      "file": "accent_colors_comparison.png",
+      "base": "reference_base_prompt",
+      "style_reference": "outlines_with.png",
+      "prompt": "ACCENT-COLOR AMOUNT: close overhead medieval storage scene: two warm wood chests beside a stone wall with a plain dark-red cloth panel already attached to each chest. LEFT: each cloth panel has a narrow muted terracotta-red colored area, mostly neutral beige fabric. RIGHT: the exact same cloth panels and chest geometry, with the red pigment covering most of those existing cloth panels. Same hue and saturation of red in both. Change coverage only, no new decoration, fittings, cloth or objects."
+    },
+    "contact_shadows": {
+      "file": "contact_shadows_comparison.png",
+      "base": "reference_base_prompt",
+      "style_reference": "outlines_with.png",
+      "prompt": "CONTACT-SHADOW STRENGTH: overhead crop of two wooden chests and a squat round stone well on olive earth. LEFT: very faint tight grounding shadows directly at each object's base. RIGHT: visibly darker compact grounding shadows at the exact same bases. Same shadow widths, same even ambient illumination, material colors and geometry. No long cast shadows, no lighting changes or glow."
+    },
+    "ground_variation": {
+      "file": "ground_variation_comparison.png",
+      "base": "base_prompt",
+      "prompt": "GROUND TONAL VARIATION: overhead crop of a grassy olive-earth courtyard with one small wooden chest in the upper left and a low stone wall at the upper edge. Most of the image is natural continuous open earth. LEFT: relatively uniform olive-brown ground color. RIGHT: same ground, muted broad organic patches of lighter and darker shades of the SAME olive-brown material. Same sparse small surface marks, same objects. No new moss, grasses, puddles, grid seams or new terrain types."
+    },
+    "rock_facets": {
+      "file": "rock_facets_comparison.png",
+      "base": "base_prompt",
+      "prompt": "ROCK FACET COMPLEXITY: close overhead game-art crop of one large angular gray-green natural boulder and two smaller boulders on olive earth. LEFT: each rock has a few broad clearly painted planes. RIGHT: exactly same rock silhouettes, positions, dimensions and colors; each rock is subdivided into noticeably more small crisp angular facets. Keep fine surface grain the same; no added cracks or fragments."
+    },
+    "water_detail": {
+      "file": "water_detail_comparison.png",
+      "base": "base_prompt",
+      "prompt": "WATER SURFACE DETAIL: overhead crop of a quiet blue-green rectangular natural pool bordered by tile-stepped earth and one mossy rock. LEFT: calm matte water with only two delicate ripple strokes. RIGHT: exactly same water and shore shapes, same depth colors and reflection-free surface, but noticeably more subtle crisp matte ripple strokes scattered across the existing water. No waves, foam, reflection, gloss, new objects or changed depth."
+    },
+    "foliage_variety": {
+      "file": "foliage_variety_comparison.png",
+      "base": "base_prompt",
+      "prompt": "FOLIAGE VARIETY: overhead game-art crop of exactly SIX individually anchored small plants in a loose 2-by-3 arrangement on olive earth with clear gaps. LEFT: all six are the same round broadleaf shrub species. RIGHT: same six positions, plant count, occupied areas and equal density, but use a mix of round broadleaf shrub, fern, narrow-leaf bush and small conifer; distinctly readable suitable temperate plant silhouettes, same muted green palette. No additional plants or crowding."
+    },
+    "shape_abstraction": {
+      "file": "shape_abstraction_comparison.png",
+      "base": "base_prompt",
+      "prompt": "SHAPE ABSTRACTION: close overhead crop of a medieval wooden chest and a wooden water barrel with dark metal hoops on olive earth beside a short wall. LEFT: literal nuanced component shapes, each wood plank and fitting has subtle formed edges, modest constructed details. RIGHT: same two recognizable functional objects, same number of boards and hoops, anchors and sizes; simplify into fewer bolder silhouette masses and cleaner geometric components. Keep necessary joints, outer ink weight, color, texture and camera unchanged."
+    },
+    "wall_height": {
+      "file": "wall_height_comparison.png",
+      "base": "base_prompt",
+      "prompt": "WALL APPARENT HEIGHT: mostly overhead orthographic game art, two matching short freestanding straight masonry wall runs, one east-west near top and one north-south below, with grass around them. Each wall must show a narrow light cap centered between TWO genuine visible masonry side planes; opposite wall faces are mandatory. LEFT: both walls have low-profile shallow visible faces, one masonry course high. RIGHT: the same two wall footprints and narrow cap widths, both walls with coherently taller visible faces, three masonry courses high. Use one shared height in both orientations; preserve actual opposite planes and same camera. No perspective camera or floor grid."
+    },
+    "natural_boundaries": {
+      "file": "natural_boundaries_comparison.png",
+      "base": "base_prompt",
+      "prompt": "NATURAL-BOUNDARY SQUARENESS: overhead crop of a riverbank on olive earth, water on the right with an angled bank made of three orthogonal stepped cell runs. LEFT: bank has softened organic irregular edges that remain inside its stepped footprint. RIGHT: same bank route and occupied footprint, much clearer square-cell stepped corners and straight cardinal shoreline segments. Same shore width, water shading, rocks, scene, crop and camera. No visible grid overlay or tiled earth."
+    },
+    "ground_detail": {
+      "file": "ground_detail_comparison.png",
+      "base": "base_prompt",
+      "prompt": "GROUND DETAIL DENSITY: overhead open olive-earth clearing with a short stone wall and one wooden chest along the top edge, most frame is uninterrupted dirt. LEFT: very few tiny painted grass flecks and dirt dash marks, clean broad ground. RIGHT: many more selective, very small crisp low-contrast grass flecks and short dirt dash marks distributed on the same natural earth. These are drawn surface marks only, no physical debris, stones, plants or objects added. Keep broad earth colors identical and no tile seams."
+    },
+    "water_depth": {
+      "file": "water_depth_comparison.png",
+      "base": "base_prompt",
+      "prompt": "WATER DEPTH READABILITY: mostly overhead crop of a contained tile-stepped pool with olive earth shore, one small rock at upper corner, very sparse ripples. LEFT: matte blue-green water has subtle shallow-to-deep tonal separation. RIGHT: same pool outline, shore, level, ripple amount and blue-green hue family, visibly lighter shallow edge tones around the bank and darker deeper interior tones, gentle broad depth bands. Keep ripples identical, no added submerged objects, reflection, foam or glow."
+    },
+    "terrain_overlays": {
+      "file": "terrain_overlays_comparison.png",
+      "base": "base_prompt",
+      "prompt": "TERRAIN OVERLAY AMOUNT: overhead game-art courtyard of bare brown earth with existing muted moss-like green ground-cover patches and a pale straight walking path crossing horizontally through the middle. LEFT: two small flat green ground-cover patches on the earth. RIGHT: same earth, same path and all object positions, more of the SAME flat green cover patches across the earth. Path remains completely clean and clear. Secondary cover is painted ground, no raised objects, plants or new terrain types. Keep within-material texture and tonal variation the same."
+    },
+    "wall_faces": {
+      "file": "wall_faces_comparison.png",
+      "generator": "Built-in image_gen",
+      "reference_geometry": "User-supplied wall comparison, image 2; geometry only.",
+      "source_size": { "width": 1536, "height": 1024 },
+      "display": "The paired upright wall paintings are shown at their native 3:4 aspect ratio, without stretching or cutting off the wall ends.",
+      "prompt": "WALL SIDE-FACE EXPOSURE: Generate a side-by-side game-art comparison of the same north-south masonry wall on muted olive ground, with the same outer width, four pale capstones, courses, camera, light, colors and surroundings. LEFT / LESS: broad cap is 60% of wall width; both actual coursed side-face planes are 20% each. RIGHT / MORE: cap is 30%; both actual side faces are 35% each. Keep crisp boundaries at these positions so the difference reads immediately. Draw distinct hand-painted dark taupe-gray masonry faces with real block joints, not outline strips or shadows. Warm chalky stone cap, clean umber edges, matte shading and selective texture. No other objects, labels, borders or text."
+    },
+    "prop_isolation": {
+      "file": "prop_isolation_comparison.png",
+      "base": "base_prompt",
+      "prompt": "PROP ISOLATION: overhead crop of four identical wooden storage chests in a loose two-by-two arrangement on quiet olive dirt, their anchors and assigned equally sized square footprints fixed, with walking lanes between them. LEFT: each chest's visual silhouette nearly fills its assigned footprint, little clear earth padding. RIGHT: same four chest centers and gameplay scale, slightly more compact visual extremities leaving clear breathing room and earth around every individual chest inside the same footprint. No actual footprint outlines or grid. Do not move the centers or add/remove props, no selection halos."
+    },
+    "tree_crown": {
+      "file": "tree_crown_comparison.png",
+      "base": "base_prompt",
+      "prompt": "TREE CROWN EXPOSURE: mostly overhead fixed orthographic game-art crop of one mature oak and one matching smaller oak on olive earth. LEFT: clearly visible warm trunks below layered green crowns. RIGHT: same tree heights, positions, species, total occupied bounds, palette and camera; more overhead layered crown mass covers more of the trunks, leaving less exposed trunk. The total tree scale stays the same. Crisp layered leaves, no blur, no tilted camera, no extra trees."
+    },
+    "lighting_directionality": {
+      "file": "lighting_directionality_comparison.png",
+      "base": "base_prompt",
+      "prompt": "LIGHTING DIRECTIONALITY: overhead orthographic game-art crop of a short L-shaped masonry wall and a square wooden chest beside a small stone well. LEFT: even ambient matte form shading, similarly oriented opposing faces have similar midtone values. RIGHT: exactly same materials, ambient brightness, geometry, contact shadows and outlines; coherent modest north-west form shading across ALL existing objects, northwest-facing planes lighter and southeast-facing planes darker. No sunbeams, glow, lighting pools, cast illumination or long shadows. The control changes face orientation bias only."
+    }
+  }
+}

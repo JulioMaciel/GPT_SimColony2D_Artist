@@ -1,0 +1,86 @@
+import fs from "node:fs";
+import path from "node:path";
+
+export function validateRatings(value: any, run: any) {
+  if (value?.run_id !== run.id || value?.human_confirmed !== true || value?.source !== "human_gallery" || !Array.isArray(value.ratings) || !value.ratings.length)
+    throw Error("Import actual human ratings exported from this benchmark gallery.");
+  const seen = new Set<string>();
+  return value.ratings.map((rating: any) => {
+    const job = run.jobs.find((j: any) => j.id === rating.id && j.image_file);
+    if (!job || seen.has(rating.id) || rating.image_sha256 !== job.image_sha256 || !Number.isInteger(rating.score) || rating.score < 1 || rating.score > 10 || typeof rating.note !== "string")
+      throw Error("A rating has an invalid image, hash, score or duplicate entry.");
+    seen.add(rating.id);
+    return { id: rating.id, image_sha256: rating.image_sha256, score: rating.score, note: rating.note.slice(0, 4000), source: "human_gallery", imported_at: new Date().toISOString() };
+  });
+}
+export function summarizeHumanRatings(run: any) {
+  const ratings = new Map<string, any>((run.human_ratings || []).map((rating: any) => [rating.id, rating]));
+  const conditions = run.config.conditions.map((condition: any) => {
+    const scores = run.jobs.filter((job: any) => job.condition === condition.id).map((job: any) => ratings.get(job.id)?.score)
+      .filter((score: unknown): score is number => typeof score === "number");
+    return { condition: condition.id, count: scores.length, mean: scores.length ? scores.reduce((sum: number, score: number) => sum + score, 0) / scores.length : null,
+      minimum: scores.length ? Math.min(...scores) : null, maximum: scores.length ? Math.max(...scores) : null };
+  });
+  const pairs = run.config.cases.flatMap((c: any) => Array.from({ length: run.config.repetitions }, (_, index) => {
+    const repetition = index + 1;
+    const jobs = run.jobs.filter((job: any) => job.case_id === c.id && job.repetition === repetition);
+    const scores = Object.fromEntries(jobs.map((job: any) => [job.condition, ratings.get(job.id)?.score ?? null]));
+    const complete = jobs.length === 2 && jobs.every((job: any) => ratings.has(job.id));
+    const highest = complete ? Math.max(...Object.values(scores) as number[]) : null;
+    const winners = complete ? jobs.filter((job: any) => scores[job.condition] === highest) : [];
+    return { case_id: c.id, title: c.title, repetition, scores, preferred: !complete ? "unrated" : winners.length === 2 ? "tie" : winners[0].condition };
+  }));
+  const preferences: Record<string, number> = {};
+  for (const pair of pairs) preferences[pair.preferred] = (preferences[pair.preferred] || 0) + 1;
+  const notes = run.jobs.filter((job: any) => ratings.get(job.id)?.note.trim()).map((job: any) => ({ id: job.id, case_id: job.case_id, repetition: job.repetition,
+    condition: job.condition, score: ratings.get(job.id).score, note: ratings.get(job.id).note }));
+  return { conditions, pair_preferences: preferences, pairs, notes };
+}
+const html = (text: unknown) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+export function renderBenchmark(folder: string, run: any) {
+  const cases = run.config.cases.flatMap((c: any, caseIndex: number) => Array.from({ length: run.config.repetitions }, (_, index) => {
+    const repetition = index + 1;
+    let pair = run.jobs.filter((j: any) => j.case_id === c.id && j.repetition === repetition);
+    // Balanced labels independent of condition and execution order.
+    pair = [...pair].sort((a: any, b: any) => a.condition.localeCompare(b.condition));
+    if ((caseIndex + repetition) % 2) pair.reverse();
+    return `<section><h2>${html(c.title)} · repetition ${repetition}</h2>${pair[0]?.parent_file ? `<details><summary>Clean starting image</summary><img class="parent" src="${html(pair[0].parent_file)}" alt="Clean starting image"></details>` : ""}<div class="pair">${pair.map((j: any, i: number) => `<article data-id="${j.id}"><h3>Candidate ${i ? "B" : "A"}</h3>${j.image_file ? `<div class="canvas"><img src="${j.image_file}" alt="${html(c.title)} candidate ${i ? "B" : "A"}"></div><label>Drawing-style rating <select aria-label="Rating ${j.id}"><option value="">Unrated</option>${Array.from({ length: 10 }, (_, n) => `<option value="${n + 1}">${n + 1}/10</option>`).join("")}</select></label><label>Notes<textarea placeholder="What works or still needs correction?"></textarea></label>` : "<p>Awaiting generation</p>"}</article>`).join("")}</div></section>`;
+  })).join("");
+  const images = run.jobs.filter((j: any) => j.image_file).map((j: any) => ({ id: j.id, image_sha256: j.image_sha256 }));
+  fs.writeFileSync(path.join(folder, "gallery.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Blind art comparison</title><style>
+body{font:16px/1.5 system-ui;background:#15191c;color:#eee;margin:28px}header{max-width:1000px}h1{font-size:30px}h2{font-size:22px}section{border-top:1px solid #4a5258;padding:24px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}article{min-width:0}.canvas{overflow:auto;background:#080b0c;max-height:80vh}.canvas img{width:100%;height:auto;image-rendering:pixelated}.native .canvas img{width:auto;max-width:none}label{display:block;margin:12px 0}textarea{display:block;width:95%;height:70px}select,textarea,button{font:inherit;background:#252e33;color:white;border:1px solid #71818a;border-radius:5px;padding:8px}button{cursor:pointer}.toolbar{position:sticky;top:0;background:#15191ceF;padding:10px;z-index:2}.parent{max-width:100%;image-rendering:pixelated}.status{color:#b5d5be}@media(max-width:900px){.pair{grid-template-columns:1fr}}
+</style><header><h1>Blind art comparison</h1><p>Three cases, repeated twice. Candidate labels hide which guide was used. Rate the drawing style you want for future art. Use 1–3 for substantial correction, 4–6 for partial satisfaction, 7–9 for useful but imperfect direction, and 10 for strong satisfaction.</p><p>Inspect object angles, wall side faces, crisp materials, ground seams and lighting. A nice overall finish can still miss a requested edit. Leave uncertain judgments unrated. Ratings stay in this browser until you export them.</p></header><div class="toolbar"><button id="zoom">View native pixels</button> <button id="export">Export my ratings</button><label><input type="checkbox" id="confirm">These ratings are my own judgments.</label><span id="status" class="status"></span></div>${cases}<script>
+const runId=${JSON.stringify(run.id)},images=${JSON.stringify(images)},storageKey='art-benchmark-'+runId;
+let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{}
+const articles=[...document.querySelectorAll('article[data-id]')].filter(a=>a.querySelector('select'));
+for(const a of articles){const r=saved[a.dataset.id];if(r){a.querySelector('select').value=r.score||'';a.querySelector('textarea').value=r.note||''}for(const field of a.querySelectorAll('select,textarea'))field.addEventListener('input',()=>{saved[a.dataset.id]={score:a.querySelector('select').value,note:a.querySelector('textarea').value};localStorage.setItem(storageKey,JSON.stringify(saved));count()})}
+function count(){document.querySelector('#status').textContent=articles.filter(a=>a.querySelector('select').value).length+' of '+images.length+' rated'}count();
+document.querySelector('#zoom').onclick=()=>{document.body.classList.toggle('native');document.querySelector('#zoom').textContent=document.body.classList.contains('native')?'Fit images':'View native pixels'};
+document.querySelector('#export').onclick=()=>{if(!document.querySelector('#confirm').checked){document.querySelector('#status').textContent='Confirm that these ratings are your judgments before exporting.';return}const ratings=articles.filter(a=>a.querySelector('select').value).map(a=>({...images.find(i=>i.id===a.dataset.id),score:Number(a.querySelector('select').value),note:a.querySelector('textarea').value}));if(!ratings.length){document.querySelector('#status').textContent='Rate at least one image first.';return}const value={run_id:runId,source:'human_gallery',human_confirmed:true,created_at:new Date().toISOString(),ratings};const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='human-ratings-'+runId+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+</script></html>`);
+}
+export function summarizeBenchmark(folder: string, run: any) {
+  const completed = run.jobs.filter((j: any) => j.image_file), ratings = run.human_ratings || [];
+  const human = summarizeHumanRatings(run);
+  const outcomes: Record<string, number> = {};
+  for (const review of run.blind_reviews) {
+    const preferred = review.response?.preferred;
+    const imageId = review.label_key[preferred], condition = run.jobs.find((j: any) => j.id === imageId)?.condition || preferred || "invalid";
+    outcomes[condition] = (outcomes[condition] || 0) + 1;
+  }
+  const growth = run.growth_checks;
+  const growthRequests = growth ? [...growth.first_gate_reviews, ...growth.duplicate_gate_reviews,
+    ...(growth.score_learning?.run ? [growth.score_learning.run] : []), ...(growth.score_learning?.gate_reviews || [])] : [];
+  const requests = [...completed, ...completed.flatMap((j: any) => j.correction_review?.assessments || []), ...run.blind_reviews, ...growthRequests];
+  const usage = requests.reduce((total: any, r: any) => ({ input_tokens: total.input_tokens + (r.usage?.input_tokens || 0), output_tokens: total.output_tokens + (r.usage?.output_tokens || 0) }), { input_tokens: 0, output_tokens: 0 });
+  const summary = { completed_images: completed.length, maximum_paid_images: run.config.maximum_paid_images,
+    independent_text_checks: requests.length - completed.length, model_pair_preferences: outcomes,
+    human_ratings_received: ratings.length, preference_evaluation_complete: ratings.length === run.jobs.length,
+    human_evaluation: human,
+    growth_checks: growth ? { first_save_new_versions: growth.first_save_new_versions, repeat_save_new_versions: growth.repeat_save_new_versions,
+      duplicate_source_new_versions: growth.duplicate_source_new_versions, historical_score_learning: growth.score_learning?.outcome } : null,
+    source_manifest_unchanged_since_preparation: run.source_manifest_unchanged_since_preparation ?? null,
+    usage, image_usage: completed.map((j: any) => ({ id: j.id, usage: j.image_usage })), cost_usd: null };
+  fs.writeFileSync(path.join(folder, "summary.json"), JSON.stringify(summary, null, 2));
+  fs.writeFileSync(path.join(folder, "report.md"), `# Art benchmark\n\n${run.design}\n\nCompleted ${completed.length}/${run.config.maximum_paid_images} paid images and ${run.blind_reviews.length} blind pair comparisons.\n\nModel pair preferences: ${JSON.stringify(outcomes)}. These are evaluator judgments, not user scores. Two repetitions per case expose variability but are too few to establish broad superiority.\n\nHuman ratings received: ${ratings.length}/${run.jobs.length}. ${ratings.length === run.jobs.length ? "Actual imported ratings are recorded separately in benchmark.json." : "Human style preference remains unmeasured for unrated images. Use gallery.html to rate and export your judgments."}\n\n${ratings.length ? `| Guide | Rated images | Mean human style score | Range |\n|---|---:|---:|---|\n${human.conditions.map((c: any) => `| ${c.condition} | ${c.count} | ${c.mean === null ? "Unrated" : c.mean.toFixed(2) + "/10"} | ${c.minimum ?? "—"}–${c.maximum ?? "—"} |`).join("\n")}\n\nPaired human choices inferred only from the user's numeric ratings: ${JSON.stringify(human.pair_preferences)}. These descriptive means and pair counts summarize this small sample; they do not isolate which visual trait caused a rating.\n\n${human.notes.length ? `Explicit human notes:\n\n${human.notes.map((n: any) => `- ${n.case_id}, repetition ${n.repetition}, ${n.condition}, ${n.score}/10: ${n.note}`).join("\n")}\n\n` : ""}` : ""}| Case | Repetition | Guide | Correction check | Human rating |\n|---|---:|---|---|---|\n${completed.map((j: any) => `| ${j.title} | ${j.repetition} | ${j.condition} | ${j.correction_review?.status || "No highlighted corrections"} | ${ratings.find((r: any) => r.id === j.id)?.score || "Unrated"} |`).join("\n")}\n\n${growth ? `Healthy expansion controls: a historically confirmed missing water preference created ${growth.first_save_new_versions} version; repeat save created ${growth.repeat_save_new_versions} with ${growth.repeat_extra_requests} extra requests; the same preference from another source created ${growth.duplicate_source_new_versions}. Learning from actual historical feedback (${growth.score_learning?.actual_human_score}/10) returned ${growth.score_learning?.outcome}. No new candidate received a fabricated rating.\n\n` : ""}Usage returned by the API: ${usage.input_tokens} input and ${usage.output_tokens} output tokens across ${requests.length} recorded calls (${requests.length - completed.length} text calls). Image usage is retained as returned; dollar cost is unavailable.\n\nThe original library is checked for changes after the run. Unchanged since preparation: ${run.source_manifest_unchanged_since_preparation ?? "verification pending"}. All experiment images, frozen prompts, references, correction crops and raw review responses are retained in this folder. No generated candidate is treated as a kept image. Human benchmark ratings remain separate from production learning until explicitly incorporated.\n`);
+}

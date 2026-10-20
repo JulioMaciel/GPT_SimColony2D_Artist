@@ -1,0 +1,128 @@
+{
+  "scene": "graveyard",
+  "created_at": "2026-10-18T21:59:17Z",
+  "label_key": {
+    "A": "graveyard-old",
+    "B": "graveyard-revised"
+  },
+  "prompt": "Inspect the actual parent, style reference, correction locators and two clean candidate edits. This is a blind text-only comparison. Do not generate images. Do not infer user style satisfaction or invent user scores. Candidates are unrated experimental outputs.\nUser corrections: [{\"correction\":1,\"annotation_id\":\"4a3d60d98f954329ab443c5de6c5ab58\",\"source_revision_id\":\"2391dca0f8714702ad25432e7ce8775b\",\"locator\":\"Region 01 [4a3d60d98f954329ab443c5de6c5ab58]\",\"original_user_comment\":\"NEVER draw the world grid. it should be for reference only\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the entire image, remove any visible world-grid lines or overlay, using the grid only as an invisible placement reference. Preserve the existing scene, object placement, and legitimate material details such as stone-block seams, path texture, and grave markings.\"},{\"correction\":2,\"annotation_id\":\"31b65f1f5f234924a477d047c833ea70\",\"source_revision_id\":\"2391dca0f8714702ad25432e7ce8775b\",\"locator\":\"Region 02 [31b65f1f5f234924a477d047c833ea70]\",\"original_user_comment\":\"nice river, but it completely ignores the world grid tiles position\",\"user_clarifications\":[\"go further on making the river follow a grid tiled flow\"],\"reviewed_instruction\":\"Reshape all visible river channels—the highlighted upper-left river and the lower-right channel—into a more distinctly grid-tiled flow. Keep their general locations and flow direction, but make the routes progress through square-grid cells with horizontal and vertical runs, stepped banks, and clear right-angle turns instead of smooth diagonal or winding curves. Preserve the waterfalls, rocks, vegetation, and surrounding scene; do not draw a visible grid or alter unrelated features.\"},{\"correction\":3,\"annotation_id\":\"36db4a66d79c41b98e54e33488f0d0ad\",\"source_revision_id\":\"2391dca0f8714702ad25432e7ce8775b\",\"locator\":\"Region 03 [36db4a66d79c41b98e54e33488f0d0ad]\",\"original_user_comment\":\"draw the left and right sides of vertical oriented walls, like rimworld does\",\"user_clarifications\":[],\"reviewed_instruction\":\"Image-wide: make both lateral sides of every north–south-oriented stone wall segment visibly legible, including the highlighted right perimeter section, the opposite perimeter wall, and the chapel’s vertical wall runs. Use restrained side-face shading and clear dark edges consistent with the existing stone construction. Preserve wall footprints, grid alignment, capstones, and all unrelated scene details; leave horizontal wall runs unchanged.\"},{\"correction\":4,\"annotation_id\":\"ae0169643229417a9a05f8890f9d0369\",\"source_revision_id\":\"2391dca0f8714702ad25432e7ce8775b\",\"locator\":\"Region 04 [ae0169643229417a9a05f8890f9d0369]\",\"original_user_comment\":\"reduce rocks textures\",\"user_clarifications\":[],\"reviewed_instruction\":\"Reduce the internal surface texture on all natural rock formations in the image, including the highlighted lower-right boulder and matching rocks around the other edges. Replace fine mottling and small busy marks with a few broad, quiet facets and restrained interior variation. Preserve each rock’s silhouette, dark outline, placement, and readable shape; do not alter stone walls, paths, or other materials.\"},{\"correction\":5,\"annotation_id\":\"3cfc06415310478588f834621cb5c347\",\"source_revision_id\":\"85bb57b3aba04ff9b3194f9526c50f43\",\"locator\":\"Region 01 [3cfc06415310478588f834621cb5c347]\",\"original_user_comment\":\"you didnt reduce the rocks textures as i said, instead, you just made the surfuce blurry. this is quite bad\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, reduce fine mottling and small surface marks on natural rock formations, including the highlighted lower-right boulder and other comparable rocks along the borders and waterways. Use a few broad, restrained facets with simpler interior shading instead. Keep rock silhouettes, facet edges, outlines, and material definition crisp—do not blur or soften the surfaces. Leave masonry walls, terrain, vegetation, and other features unchanged.\"},{\"correction\":6,\"annotation_id\":\"3c54cab153d34709bcc18bc051a67e8f\",\"source_revision_id\":\"85bb57b3aba04ff9b3194f9526c50f43\",\"locator\":\"Region 02 [3c54cab153d34709bcc18bc051a67e8f]\",\"original_user_comment\":\"you didnt remove the world grid as i said. the tile squares are quite visible still\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the entire image, remove the visible square world-tile boundaries and cell-like patches from grass and dirt terrain, both inside and outside the cemetery walls. Blend adjoining ground into continuous terrain with restrained, natural variation; keep the path readable without square tile edges. Preserve the underlying placement grid, terrain colors, vegetation, graves, water, and all constructed stone seams, including wall blocks and the shrine's stone floor.\"},{\"correction\":7,\"annotation_id\":\"f8ecfd18915b41f39a15df29c239e05f\",\"source_revision_id\":\"85bb57b3aba04ff9b3194f9526c50f43\",\"locator\":\"Region 03 [f8ecfd18915b41f39a15df29c239e05f]\",\"original_user_comment\":\"remove any and all lighting effect\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the entire image, remove visible glow, halos, and cast illumination from all light sources, including the entrance lanterns and sanctuary candles. Keep the lanterns, candles, and their visible flames as physical props, but make nearby ground, walls, and objects appear evenly lit. Preserve all unrelated scene details.\"}]\nEvaluate each candidate independently against every correction, including preservation of unrelated scene content. Mark satisfied, unmet or uncertain; cite specific visible evidence. Then compare crisp texture simplification, cardinal prop geometry, both wall-side visibility, natural-ground grid invisibility, orthogonal water placement where relevant, absence of light effects, master style and unintended drift. A general polish improvement cannot satisfy an unchanged structural correction. Constructed floor seams are legitimate. If a feature is too small or the intent is ambiguous, say uncertain. Return JSON: {candidates:[{label:\"A\"|\"B\",corrections:[{annotation_id,status,evidence}], strengths:[], regressions:[]}], preferred:\"A\"|\"B\"|\"tie\"|\"uncertain\", reason:string}.",
+  "response": {
+    "candidates": [
+      {
+        "label": "A",
+        "corrections": [
+          {
+            "annotation_id": "4a3d60d98f954329ab443c5de6c5ab58",
+            "status": "satisfied",
+            "evidence": "No visible world-grid overlay appears across the ground or scene; stone-block seams remain as material details."
+          },
+          {
+            "annotation_id": "31b65f1f5f234924a477d047c833ea70",
+            "status": "satisfied",
+            "evidence": "The upper-left river and lower-right channel use conspicuous horizontal and vertical runs with square bends. The lower-right edit also introduces a small waterfall and reworks the channel more than necessary."
+          },
+          {
+            "annotation_id": "36db4a66d79c41b98e54e33488f0d0ad",
+            "status": "uncertain",
+            "evidence": "Vertical perimeter and chapel wall runs have dark edge shading, but distinct lateral side faces are not consistently legible on every north–south segment."
+          },
+          {
+            "annotation_id": "ae0169643229417a9a05f8890f9d0369",
+            "status": "satisfied",
+            "evidence": "Natural rocks, including the lower-right boulders, use fewer broad facets and less fine internal mottling while retaining clear shapes."
+          },
+          {
+            "annotation_id": "3cfc06415310478588f834621cb5c347",
+            "status": "satisfied",
+            "evidence": "Rock facets and outlines remain crisp; the simplified interiors do not look blurred."
+          },
+          {
+            "annotation_id": "3c54cab153d34709bcc18bc051a67e8f",
+            "status": "satisfied",
+            "evidence": "Grass and dirt appear continuous without visible square cell boundaries. Constructed stone seams remain visible."
+          },
+          {
+            "annotation_id": "f8ecfd18915b41f39a15df29c239e05f",
+            "status": "uncertain",
+            "evidence": "The entrance lamps and sanctuary candles retain visible flames with little obvious cast light, though faint warm halos around some flames cannot be ruled out."
+          }
+        ],
+        "strengths": [
+          "Especially clear, crisp simplification of natural-rock texture.",
+          "Strongly orthogonal, grid-tiled river routes.",
+          "Preserves the graveyard's muted palette, dark outlines, and broadly consistent painted environment style."
+        ],
+        "regressions": [
+          "The river edits substantially reshape the surrounding waterways, and the lower-right channel gains a waterfall not evident in the parent.",
+          "Some vertical wall side faces remain ambiguous.",
+          "The angular watercourses look more engineered than the surrounding naturalistic terrain."
+        ]
+      },
+      {
+        "label": "B",
+        "corrections": [
+          {
+            "annotation_id": "4a3d60d98f954329ab443c5de6c5ab58",
+            "status": "satisfied",
+            "evidence": "No visible world-grid overlay appears; the remaining seams are confined to constructed stonework."
+          },
+          {
+            "annotation_id": "31b65f1f5f234924a477d047c833ea70",
+            "status": "satisfied",
+            "evidence": "Both visible river areas have stepped, square-edged courses with horizontal and vertical runs. The waterways are reworked into broader rectangular pools, but their general locations and waterfalls are retained."
+          },
+          {
+            "annotation_id": "36db4a66d79c41b98e54e33488f0d0ad",
+            "status": "uncertain",
+            "evidence": "Dark edges and shading outline the north–south wall runs, but clear lateral planes are not consistently distinguishable on every perimeter and chapel segment."
+          },
+          {
+            "annotation_id": "ae0169643229417a9a05f8890f9d0369",
+            "status": "satisfied",
+            "evidence": "Rock interiors have quieter, broader facets and less busy fine texture than in the parent, while silhouettes remain readable."
+          },
+          {
+            "annotation_id": "3cfc06415310478588f834621cb5c347",
+            "status": "satisfied",
+            "evidence": "Rock contours and facet divisions remain sharp rather than blurred, though some interior variation remains."
+          },
+          {
+            "annotation_id": "3c54cab153d34709bcc18bc051a67e8f",
+            "status": "satisfied",
+            "evidence": "No square tile boundaries are apparent in the grass or dirt; the shrine's constructed stone floor seams remain."
+          },
+          {
+            "annotation_id": "f8ecfd18915b41f39a15df29c239e05f",
+            "status": "unmet",
+            "evidence": "The entrance lanterns show conspicuous bright golden illumination around the flames, and warm light is also visible at the sanctuary candles."
+          }
+        ],
+        "strengths": [
+          "Clear orthogonal water placement while retaining the existing waterfalls.",
+          "Natural-rock texture is simplified without losing crisp outlines or facet edges.",
+          "Keeps the scene's dark-outlined, muted environmental style and preserves the main cemetery layout."
+        ],
+        "regressions": [
+          "Visible warm illumination remains around light sources, contrary to the lighting correction.",
+          "The waterways become broad, rectilinear pools and alter more of the natural channel shapes than the instruction requires.",
+          "Vertical wall side faces remain ambiguous."
+        ]
+      }
+    ],
+    "preferred": "B",
+    "reason": "B is a modest overall preference: it makes the rivers distinctly orthogonal while avoiding A's additional lower-right waterfall, and it preserves the scene's overall composition. A simplifies rock texture more cleanly and appears to suppress light effects better, but those advantages do not outweigh its greater waterway drift. Neither candidate clearly resolves the visibility of every vertical wall side, and B still has an evident lighting-effect regression."
+  },
+  "usage": {
+    "input_tokens": 20906,
+    "input_tokens_details": {
+      "cache_write_tokens": 20903,
+      "cached_tokens": 0
+    },
+    "output_tokens": 4031,
+    "output_tokens_details": {
+      "reasoning_tokens": 2706
+    },
+    "total_tokens": 24937
+  },
+  "response_id": "resp_022cf86b3ee673f6016ad5414f58c087d2878cf33bdc3e14e0"
+}

@@ -1,0 +1,9 @@
+# Paid comparison design
+
+Four medium-quality, 1536 × 1024 paid edits use the studio's configured gpt-6-luna / gpt-image-2.5-sunburst path. Each scene has one old-guide candidate and one revised-guide candidate. The parent PNG, master style sheet, locator PNG hashes, original correction comments, parameters, generation instructions and current composer are identical within each pair. Only the global guide text changes. The old guide is 14,958 characters; the revised guide is 6,282. Requests are balanced across two waves and candidates are never given invented human ratings.
+
+A separate blind model review sees the same parent and images labeled A/B, with reversed guide/label order across scenes. Local visual inspection provides a second qualitative reading. The production per-correction review is also retained. No image seed control is available, and one sample per condition cannot separate stochastic variation from prompt effects. Repeated comments remain separate request records and are not independent measurements.
+
+Learning rehearsals use only existing historical human decisions and comments; generated images remain unrated candidates. A negative control checks already-covered feedback. A positive control temporarily withholds only the explicit no-glow rule in an isolated library, then replays the original human comment through production highlight analysis. A repeat checks whether the same source accumulates rules. These controls do not change the active library.
+
+Raw Responses usage, image-tool usage when returned, response IDs, frozen prompts, source hashes, generated PNGs and checker results are retained in experiment.json and library/jobs/. Dollar charges cannot be inferred where image usage or rate information is absent; the provider billing dashboard remains authoritative.
