@@ -19,7 +19,7 @@ import {
   withoutLearning,
   learnedSection,
 } from "../shared/art";
-import { learningHistory, parseStyleLearning } from "./learning";
+import { learningHistory, learningRevisionChain, parseStyleLearning } from "./learning";
 import { LibraryStore, atomicJson, hash, id, now, pngHeader, writeNew } from "./library";
 import { branchAnnotations, includesAnnotation } from "../shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../shared/guides";
@@ -794,14 +794,11 @@ export class Studio {
   }
   decide(revisionId: string, decision: "accepted" | "rejected", score = 0) {
     this.ensureIdle();
-    const feedback = this.store.decide(revisionId, decision, score);
+    this.store.decide(revisionId, decision, score);
     this.changed();
-    if (
-      decision === "accepted" &&
-      this.store.revision(revisionId).parent_id &&
-      score
-    )
-      this.reviewGuide("scene", feedback.id);
+  }
+  learnFromScores(feedbackId: string, intentionalReReview = false) {
+    this.reviewGuide("scene", feedbackId, { intentionalReReview });
   }
   practiceFeedback(
     sessionId: string,
@@ -851,7 +848,7 @@ export class Studio {
         sessionId: session.id,
       });
   }
-  reviewGuide(kind: "practice" | "scene", recordId: string) {
+  reviewGuide(kind: "practice" | "scene", recordId: string, options: { intentionalReReview?: boolean } = {}) {
     this.ensureIdle();
     const record =
       kind === "practice"
@@ -859,27 +856,67 @@ export class Studio {
         : this.store.find("feedback", recordId);
     const scene = this.store.scene(record.scene_id);
     const scope = this.store.drawingScope(scene.id);
-    if (
-      (kind === "practice" && String(record.status).startsWith("completed")) ||
-      (kind === "scene" &&
-        String(record.guide_learning_status).startsWith("completed"))
-    )
-      return;
+    if (kind === "practice" && String(record.status).startsWith("completed")) return;
+    if (kind === "scene" &&
+        (record.decision !== "accepted" || Number(record.score || 0) < 1))
+      throw Error("Learn from a kept version with a saved style score.");
     const session =
       kind === "practice"
         ? this.store.find("style_sessions", recordId)
         : undefined;
-    const revisions = session
-      ? session.revision_ids.map((revisionId) =>
-          this.store.revision(revisionId),
-        )
-      : this.store.data.revisions.filter((x) => x.scene_id === scene.id);
+    const selectedRevisionId = session?.current_revision_id || String(record.revision_id || "");
+    const chain = learningRevisionChain(this.store.data, selectedRevisionId, session?.revision_ids);
+    const revisions = chain.revisions;
     if (!revisions.length) throw Error("There are no images to review.");
-    const history = learningHistory(this.store.data, revisions,
-      session?.current_revision_id || String(record.revision_id), session);
+    for (const revision of revisions)
+      if (hash(this.store.image(revision.image_path)) !== revision.sha256)
+        throw Error(`Saved evidence image ${revision.id} changed outside the library.`);
+    const history = learningHistory(this.store.data, revisions, selectedRevisionId, session);
+    const evidence = {
+      selected_revision_id: selectedRevisionId,
+      revision_ids: revisions.map((revision) => revision.id),
+      chain_warnings: chain.warnings,
+      revisions: history,
+    };
     const finalScore = session
       ? session.feedback.at(-1)?.score || 0
       : Number(record.score || 0);
+    const guideRecord = this.store.guide(scope);
+    const guide = guideRecord?.text || "";
+    const baseGuideId = guideRecord?.id || "";
+    const guideHash = hash(guide);
+    const evidenceSignature = hash(JSON.stringify({
+      evidence,
+      image_hashes: revisions.map((revision) => [revision.id, revision.sha256]),
+    }));
+    const reviewSignature = hash(JSON.stringify({ evidenceSignature, guideId: baseGuideId, guideHash }));
+    const previousRuns = (record.guide_learning_runs || []) as Record<string, unknown>[];
+    if (kind === "scene" && !options.intentionalReReview) {
+      const currentEvidence = hash(JSON.stringify(history.map((item) => ({
+        iteration: item.iteration, revision_id: item.revision_id, parent_id: item.parent_id,
+        decision: item.decision, score: item.score, user_note: item.user_note,
+        decision_history: item.decision_history, edit_request: item.edit_request,
+        requested_corrections: item.requested_corrections, image_feedback: item.image_feedback,
+        correction_review: item.correction_review, targets: item.targets,
+        target_changes: item.target_changes, is_final_choice: item.is_final_choice,
+      }))));
+      const sameCompletedReview = previousRuns.some((run) => {
+        if (!["completed", "completed_no_change"].includes(String(run.status))) return false;
+        if (run.review_signature === reviewSignature) return true;
+        const oldHistory = Array.isArray(run.history) ? run.history as Record<string, unknown>[] : [];
+        const oldEvidence = hash(JSON.stringify(oldHistory.map((item) => ({
+          iteration: item.iteration, revision_id: item.revision_id, parent_id: item.parent_id,
+          decision: item.decision, score: item.score, user_note: item.user_note,
+          decision_history: item.decision_history, edit_request: item.edit_request,
+          requested_corrections: item.requested_corrections, image_feedback: item.image_feedback,
+          correction_review: item.correction_review, targets: item.targets,
+          target_changes: item.target_changes, is_final_choice: item.is_final_choice,
+        }))));
+        const sameGuideVersion = run.base_guide_id === baseGuideId || run.guide_revision_id === baseGuideId;
+        return sameGuideVersion && oldHistory.length > 0 && oldEvidence === currentEvidence;
+      });
+      if (sameCompletedReview) return;
+    }
     this.store.commit(() => {
       if (session) {
         session.status = "updating_guide";
@@ -894,12 +931,13 @@ export class Studio {
       recordId,
       "Learning from your style scores",
       async (signal) => {
-        const guideRecord = this.store.guide(scope);
-        const guide = guideRecord?.text || "";
-        const prompt = learningPrompt(guide, history, finalScore, !!session, scope === "creature");
+        const prompt = learningPrompt(guide, evidence, finalScore, !!session, scope === "creature");
         const run: Record<string, unknown> = {
           id: id(), created_at: now(), status: "reviewing", prompt,
-          history: structuredClone(history), base_guide_id: guideRecord?.id || "",
+          history: structuredClone(evidence), base_guide_id: baseGuideId,
+          base_guide_sha256: guideHash, evidence_signature: evidenceSignature,
+          review_signature: reviewSignature, evidence_revision_ids: evidence.revision_ids,
+          chain_warnings: chain.warnings,
         };
         this.store.commit(() => {
           const runs = (record.guide_learning_runs ||= []) as Record<string, unknown>[];
@@ -919,7 +957,7 @@ export class Studio {
                 ...this.images(
                   revisions.map((revision, index) => ({
                     image_path: revision.image_path,
-                    title: `Iteration ${index + 1}; ${JSON.stringify(history[index])}`,
+                    title: `Iteration ${index + 1}; revision ${revision.id}`,
                     role: "Clean scene image",
                   })),
                 ),

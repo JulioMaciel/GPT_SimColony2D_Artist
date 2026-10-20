@@ -149,7 +149,8 @@ try {
   }
   await page.getByRole("button", { name: "Keep version", exact: true }).click();
   await page.getByRole("button", { name: "Score 8", exact: true }).click();
-  await page.getByRole("button", { name: "Keep and learn", exact: true }).click(); await idle();
+  await page.getByRole("button", { name: "Keep version", exact: true }).last().click(); await idle();
+  await page.getByRole("button", { name: "Learn from scores", exact: true }).click(); await idle();
   await screenshot("creature-workspace");
   const source = (await snapshot()).library.scenes[0];
   await page.getByRole("button", { name: "Draw base body", exact: true }).click(); await idle();

@@ -95,7 +95,8 @@ async function installMock() {
           };
         if (text.includes("Visually compare EVERY")) {
           const prompt = body.input[0].content[0].text;
-          const history = JSON.parse(prompt.split("HISTORY\n")[1].split("\nFinal score:")[0]);
+          const parsedHistory = JSON.parse(prompt.split("HISTORY\n")[1].split("\nFinal score:")[0]);
+          const history = Array.isArray(parsedHistory) ? parsedHistory : parsedHistory.revisions || [];
           value = {
             no_change: false,
             summary: "Preserve the clearer contours.",
@@ -593,7 +594,9 @@ try {
   await page.getByRole("button", { name: "Direction", exact: true }).click();
   await page.getByRole("button", { name: "Keep version", exact: true }).click();
   await page.getByRole("button", { name: "Score 8", exact: true }).click();
-  await page.getByRole("button", { name: "Keep and learn" }).click();
+  await page.getByRole("button", { name: "Keep version", exact: true }).last().click();
+  await idle(page);
+  await page.getByRole("button", { name: "Learn from scores", exact: true }).click();
   await idle(page);
   await page.getByRole("button", { name: "Export PNG", exact: true }).click();
   await page.waitForFunction(() =>

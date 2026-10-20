@@ -372,6 +372,11 @@ async function command<K extends Command>(
       studio.decide(p.revisionId, p.decision, p.score);
       break;
     }
+    case "learnFromScores": {
+      const p = input as CommandMap["learnFromScores"]["input"];
+      studio.learnFromScores(p.id, !!p.intentionalReReview);
+      break;
+    }
     case "saveSettings": {
       const p = input as CommandMap["saveSettings"]["input"];
       if (p.apiKey !== undefined && typeof p.apiKey !== "string")
@@ -564,7 +569,7 @@ async function command<K extends Command>(
     }
     case "retryLearning": {
       const p = input as CommandMap["retryLearning"]["input"];
-      studio.reviewGuide(p.kind, p.id);
+      studio.reviewGuide(p.kind, p.id, { intentionalReReview: p.kind === "scene" });
       break;
     }
     case "createLearning": {

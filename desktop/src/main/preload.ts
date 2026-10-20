@@ -17,6 +17,7 @@ const commands = new Set([
   "cancel",
   "importPng",
   "decide",
+  "learnFromScores",
   "saveSettings",
   "selectLibrary",
   "importGodot",

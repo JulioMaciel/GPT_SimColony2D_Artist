@@ -1,7 +1,7 @@
 # Prompt, learning and cost improvements — ordered coding plan
 
 Date: 20 October 2026
-Status: Phases 1–3 implemented; phases 4–9 planned
+Status: Phases 1–4 implemented; phases 5–9 planned
 Audience: Coding agents implementing this plan one phase at a time
 
 ## Objective
@@ -288,7 +288,7 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | 1 | Implemented | Shared canonical ledger and read-only report; 386 attempts, 377 recorded response scopes, 9 unknown; 104 tests and UI checks pass. See the dated completion record and report. |
 | 2 | Implemented | Sanitized per-attempt provider evidence, image-tool usage, retry accounting and scoped usage display; 110 tests and UI checks pass. See the dated completion record. |
 | 3 | Implemented | Stable prompt structure and authority; live cache-read/write evaluation remains pending. |
-| 4 | Planned | Explicit score learning |
+| 4 | Implemented | Explicit score learning; live art-quality evaluation remains unperformed. See the dated completion record. |
 | 5 | Planned | Semantic control translation |
 | 6 | Planned | Highlight analysis efficiency |
 | 7 | Planned | Rule context and provenance |
@@ -320,6 +320,15 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - A representative default-controls text fixture measured 10,026 characters before (8,165 user-content and 1,861 developer-instruction characters) versus 9,854 after (4,733 user-content and 5,121 developer-policy characters). The text-only total fell by 172 characters (1.7%). The rough estimates `ceil(characters / 4)` are 2,507 and 2,464 tokens, respectively; they are not tokenizer counts and exclude images and request-wrapper overhead. In that fixture the correction payload and latest note each appeared twice before and once after. The cache's actual read/write usage and token savings remain unmeasured.
 - Validation: `npm.cmd test` passed (112 tests); `npm.cmd run test:ui`, `test:creatures`, `test:terrain`, `test:paths` and `test:walls` passed; `npm.cmd run build` and `npm.cmd run package` succeeded. Packaging produced `desktop/release/Stronghold-Art-Studio-Next.exe`.
 - No billable API requests, live image evaluations or production-library changes were made. A live cache-read/write and elapsed-time evaluation remains pending; the implementation does not claim that prompt length changes improve artwork quality.
+
+### Phase 4 — completed 20 October 2026
+
+- A scored Keep now saves the user's decision without starting a provider request. Kept, scored revisions expose a separate **Learn from scores** action with visible reviewing, completed, no-change and failed states. Failed attempts can be explicitly retried; completed reviews expose **Review scores again** for an intentional re-review. Practice completion continues to review scores as before.
+- Scene learning now follows only the selected revision's `parent_id` chain, ordered root-to-selection. It excludes sibling images, reports missing parents and cycles without filling in missing evidence, verifies each saved image hash, and retains the chain's scores, original comments, decisions, frozen request, correction outcomes and image hashes. Captions identify only the iteration and revision; the history JSON is sent once in the prompt. The learning attempt freezes its evidence, chain warnings, guide ID/hash, prompt and evidence signature.
+- Repeating an unchanged completed review does not issue another request. A changed evidence signature or guide version can be reviewed, and the UI marks intentional re-review and failed retry explicitly. Previous completed records without the new signature fields remain readable and are checked against their saved history.
+- Validation: the focused learning suite passed (15 tests); `npm.cmd test` passed (116 tests); `npm.cmd run test:ui` and `npm.cmd run test:creatures` passed. Coverage includes Keep without a request, explicit learning, selected branches, missing/cyclic parents, no-change deduplication, deliberate re-review, changed evidence, failure, cancellation, restart recovery, usage preservation and practice completion.
+- `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`. The final documentation update is followed by the required final packaging run.
+- No billable provider calls, live artwork evaluations or production-library changes were made. Live evaluation of whether learned preferences improve artwork remains pending; no quality claim is made from mocked checks.
 
 ## Copyable assignment for a future coding agent
 

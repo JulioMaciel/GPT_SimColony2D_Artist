@@ -774,7 +774,14 @@ function Workspace({ scene, onBack, onOpen }: { scene: Scene; onBack: () => void
     [score, setScore] = useState(0),
     [details, setDetails] = useState(false);
   const revision = revisions.find((x) => x.id === selected),
-    parent = library.revisions.find((x) => x.id === revision?.parent_id);
+    parent = library.revisions.find((x) => x.id === revision?.parent_id),
+    scoreFeedback = revision?.status === "accepted"
+      ? library.feedback.filter((item) => item.revision_id === revision.id && item.decision === "accepted" && item.score > 0).at(-1)
+      : undefined;
+  const scoreLearningRuns = (scoreFeedback?.guide_learning_runs || []) as Record<string, unknown>[],
+    latestScoreLearningRun = scoreLearningRuns.at(-1),
+    scoreLearningStatus = scoreFeedback?.guide_learning_status || "not_started",
+    scoreLearningSummary = typeof latestScoreLearningRun?.summary === "string" ? latestScoreLearningRun.summary : "";
   const previousLength = useRef(revisions.length);
   useEffect(() => {
     if (revisions.length > previousLength.current) {
@@ -1019,6 +1026,17 @@ function Workspace({ scene, onBack, onOpen }: { scene: Scene; onBack: () => void
             <small>
               Every choice and original image stays in your library.
             </small>
+            {scoreFeedback && <small role="status">
+              {scoreLearningStatus === "updating"
+                ? "Reviewing the selected score and its parent history…"
+                : scoreLearningStatus === "failed"
+                  ? `Score learning failed: ${scoreFeedback.guide_learning_error || "Retry when ready."}`
+                  : scoreLearningStatus === "completed_no_change"
+                    ? `Score review complete; the guide was unchanged.${scoreLearningSummary ? ` ${scoreLearningSummary}` : ""}`
+                    : scoreLearningStatus === "completed"
+                      ? `Score review complete.${scoreLearningSummary ? ` ${scoreLearningSummary}` : ""}`
+                      : "Your score is saved. Learn from it when you are ready."}
+            </small>}
           </span>
           <div className="row">
             <button
@@ -1050,6 +1068,26 @@ function Workspace({ scene, onBack, onOpen }: { scene: Scene; onBack: () => void
               <Check size={16} />
               Keep version
             </button>
+            {scoreFeedback && <button
+              disabled={!!busy || scoreLearningStatus === "updating"}
+              onClick={() => {
+                if (scoreLearningStatus === "failed")
+                  void run("retryLearning", { kind: "scene", id: scoreFeedback.id });
+                else
+                  void run("learnFromScores", {
+                    id: scoreFeedback.id,
+                    intentionalReReview: scoreLearningStatus.startsWith("completed"),
+                  });
+              }}
+            >
+              {scoreLearningStatus === "failed"
+                ? "Retry score learning"
+                : scoreLearningStatus.startsWith("completed")
+                  ? "Review scores again"
+                  : scoreLearningStatus === "updating"
+                    ? "Reviewing scores…"
+                    : "Learn from scores"}
+            </button>}
           </div>
         </div>
       )}
@@ -1148,8 +1186,7 @@ function Workspace({ scene, onBack, onOpen }: { scene: Scene; onBack: () => void
           onClose={() => setScoreModal(false)}
         >
           <p className="muted">
-            Score this kept version. Luna will compare the full image history
-            and save supported style lessons to your art guide.
+            Score this kept version. You can choose “Learn from scores” afterward to review this version and its parent history.
           </p>
           <Score value={score} onChange={setScore} />
           <div className="modal-actions">
@@ -1166,7 +1203,7 @@ function Workspace({ scene, onBack, onOpen }: { scene: Scene; onBack: () => void
                 setScoreModal(false);
               }}
             >
-              Keep and learn
+              Keep version
             </button>
           </div>
         </Modal>
@@ -1761,24 +1798,6 @@ function RefinementPanel({
         </button>
         <small>One PNG per request{includedHighlights > 0 ? " · Includes a visual correction check" : ""} · API usage is billed separately</small>
       </div>
-      {library.feedback
-        .filter(
-          (x) =>
-            x.scene_id === scene.id && x.guide_learning_status === "failed",
-        )
-        .map((feedback) => (
-          <div className="job-notice failed" key={feedback.id}>
-            <p>{feedback.guide_learning_error}</p>
-            <button
-              disabled={!!busy}
-              onClick={() =>
-                void run("retryLearning", { kind: "scene", id: feedback.id })
-              }
-            >
-              Retry style learning
-            </button>
-          </div>
-        ))}
       {library.feedback.filter((f) => f.scene_id === scene.id && f.revision_id === revision?.id).map((f) => <PreferenceReviewNotice key={f.id} owner={f} />)}
       </aside>
     </>

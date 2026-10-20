@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { LibraryStore, pngHeader } from "../src/main/library";
 import { Studio } from "../src/main/studio";
-import { learningHistory, parseGuideRuleReview, parseStyleLearning } from "../src/main/learning";
+import { learningHistory, learningRevisionChain, parseGuideRuleReview, parseStyleLearning } from "../src/main/learning";
 import { sameCorrection } from "../src/main/corrections";
 import { compose, correctionRequests, generationGuide, learningPrompt } from "../src/main/prompts";
 import { DEFAULT_WEIGHTS, learnedSection, mergeLearning } from "../src/shared/art";
@@ -22,14 +22,15 @@ function setup() {
   const scene = store.createScene({ title: "Courtyard", brief: "A stone courtyard", tags: [], aspect: "1536x1024" });
   const add = (parent = "", note = "", targets = DEFAULT_WEIGHTS) => store.importResult(
     store.prepare(scene.id, parent, targets, note, "frozen", []).id, png);
-  return { store, scene, add, close() { store.close(); fs.rmSync(root, { recursive: true, force: true }); } };
+  return { root, store, scene, add, close() { store.close(); fs.rmSync(root, { recursive: true, force: true }); } };
 }
 
-test("style learning receives every branch, decision score, original frozen correction and actual parent delta", () => {
+test("style learning follows only the selected parent chain with scores, frozen requests, checks and actual deltas", () => {
   const f = setup();
   try {
     const root = f.add(), first = f.add(root.id, "Simplify rock surfaces", { ...DEFAULT_WEIGHTS, texture: 12 });
-    const branch = f.add(root.id, "Make outlines stronger");
+    const sibling = f.add(root.id, "Unrelated sibling branch");
+    const branch = f.add(first.id, "Make outlines stronger");
     f.store.createAnnotation(f.scene.id, branch.id, [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }],
       "The rock surfaces are still too blurred", png, DEFAULT_WEIGHTS);
     f.store.decide(first.id, "accepted", 4);
@@ -42,19 +43,43 @@ test("style learning receives every branch, decision score, original frozen corr
       job.correction_review = { id: "check", created_at: "now", status: "needs_changes", corrections: [
         { annotation_id: "frozen", status: "unmet", evidence: "Mottling is still visible", repair_instruction: "Remove small marks" },
       ] };
+      job.correction_review_runs = [structuredClone(job.correction_review)];
     });
-    const history = learningHistory(f.store.data, f.store.data.revisions, branch.id);
+    const chain = learningRevisionChain(f.store.data, branch.id);
+    assert.deepEqual(chain.revisions.map((revision) => revision.id), [root.id, first.id, branch.id]);
+    assert.doesNotMatch(JSON.stringify(chain.revisions), new RegExp(sibling.id));
+    const history = learningHistory(f.store.data, chain.revisions, branch.id);
     assert.equal(history.length, 3);
     assert.equal(history[0].score, null);
     assert.deepEqual(history[1].decision_history.map((item) => item.score), [4, null]);
     assert.equal(history[2].score, 7);
     assert.equal(history[1].requested_corrections[0].original_user_comment, "Fewer marks, never blur");
     assert.equal(history[1].correction_review?.corrections[0].status, "unmet");
+    assert.equal(history[1].frozen_request.version, "legacy");
+    assert.match(history[1].frozen_request.prompt, /frozen/);
+    assert.equal(history[1].correction_review_outcomes[0].status, "needs_changes");
     assert.deepEqual(history[1].target_changes.texture, { from: 20, to: 12 });
-    assert.equal(history[2].parent_id, root.id);
+    assert.equal(history[2].parent_id, first.id);
     assert.equal(history[2].image_feedback[0].original_user_comment, "The rock surfaces are still too blurred");
     assert.equal(history[2].is_final_choice, true);
     assert.match(learningPrompt("guide", history, 4, false), /never a reason to ignore its low score/);
+  } finally { f.close(); }
+});
+
+test("missing parents and cycles are reported and never fabricate revisions", () => {
+  const f = setup();
+  try {
+    const parent = f.add(), child = f.add(parent.id);
+    child.parent_id = "missing-parent";
+    let chain = learningRevisionChain(f.store.data, child.id);
+    assert.deepEqual(chain.revisions.map((revision) => revision.id), [child.id]);
+    assert.match(chain.warnings[0], /missing/);
+    parent.parent_id = child.id;
+    child.parent_id = parent.id;
+    chain = learningRevisionChain(f.store.data, child.id);
+    assert.deepEqual(chain.revisions.map((revision) => revision.id), [parent.id, child.id]);
+    assert.match(chain.warnings[0], /cycle/);
+    assert.equal(new Set(chain.revisions.map((revision) => revision.id)).size, 2);
   } finally { f.close(); }
 });
 
@@ -76,10 +101,11 @@ test("new inferred preferences require valid image evidence; existing preference
   } finally { f.close(); }
 });
 
-test("kept-scene learning uses historical scores and records failed evidence validation and retry usage", async () => {
+test("Keep makes no request; explicit score learning uses the selected chain and retries failed evidence validation", async () => {
   const f = setup();
   try {
     const root = f.add(), parent = f.add(root.id), final = f.add(parent.id, "Reduce fine rock marks");
+    const sibling = f.add(root.id, "Unrelated sibling");
     f.store.decide(parent.id, "accepted", 4);
     let attempts = 0, sent = "";
     const studio = new Studio(f.store, { async request(input, options) {
@@ -94,20 +120,125 @@ test("kept-scene learning uses historical scores and records failed evidence val
     const guideCount = f.store.data.guides.length;
     studio.decide(final.id, "accepted", 7); await studio.pending;
     const feedback = f.store.data.feedback.at(-1)!;
+    assert.equal(attempts, 0);
+    assert.equal(feedback.guide_learning_status, "not_started");
+    studio.learnFromScores(feedback.id); await studio.pending;
     assert.equal(feedback.guide_learning_status, "failed");
     assert.equal(f.store.data.guides.length, guideCount);
-    assert.match(sent, /Master style/);
+    assert.equal(attempts, 1, feedback.guide_learning_error);
     assert.match(sent, /score\\":4/);
     assert.match(sent, /score\\":7/);
-    studio.reviewGuide("scene", feedback.id); await studio.pending;
+    studio.learnFromScores(feedback.id); await studio.pending;
     assert.equal(feedback.guide_learning_status, "completed");
     const runs = feedback.guide_learning_runs as Record<string, unknown>[];
     assert.deepEqual(runs.map((run) => run.status), ["failed", "completed"]);
     assert.deepEqual(runs[0].usage, { input_tokens: 30, output_tokens: 20 });
     assert.equal(f.store.guide()!.learning_run_id, runs[1].id);
-    assert.equal(f.store.data.revisions.length, 3);
+    assert.equal(f.store.data.revisions.length, 4);
     assert.match(String(runs[1].prompt), /Reduce fine rock marks/);
+    assert.deepEqual((runs[1].evidence_revision_ids as string[]), [root.id, parent.id, final.id]);
+    assert.doesNotMatch(JSON.stringify(runs[1].history), new RegExp(sibling.id));
+    const request = JSON.parse(sent) as { content?: { type?: string; text?: string }[] }[];
+    const contents = request.flatMap((message) => message.content || []);
+    const imageCaptions = contents.filter((content) => content.text?.startsWith("Clean scene image"));
+    assert.ok(imageCaptions.some((caption) => caption.text?.includes(`revision ${final.id}`)));
+    assert.ok(imageCaptions.every((caption) => !caption.text?.includes("decision_history")));
+    assert.equal(contents.filter((content) => content.text?.includes('"decision_history"')).length, 1);
   } finally { f.close(); }
+});
+
+test("completed score evidence is not silently reviewed again; explicit re-review and new evidence are allowed", async () => {
+  const f = setup();
+  try {
+    const root = f.add(), final = f.add(root.id);
+    let requests = 0;
+    const studio = new Studio(f.store, { async request() {
+      requests++;
+      return result({ no_change: true, summary: "The evidence does not support a reusable change.", learned_preferences: "", evidence: [] });
+    } }, () => {}, () => {});
+    studio.decide(final.id, "accepted", 7); await studio.pending;
+    const feedback = f.store.data.feedback.at(-1)!;
+    assert.equal(requests, 0);
+    studio.learnFromScores(feedback.id); await studio.pending;
+    assert.equal(requests, 1);
+    assert.equal(feedback.guide_learning_status, "completed_no_change");
+    studio.learnFromScores(feedback.id); await studio.pending;
+    assert.equal(requests, 1);
+    studio.learnFromScores(feedback.id, true); await studio.pending;
+    assert.equal(requests, 2);
+    f.store.commit(() => { feedback.note = "Keep the facets crisp."; });
+    studio.learnFromScores(feedback.id); await studio.pending;
+    assert.equal(requests, 3);
+    const runs = feedback.guide_learning_runs as Record<string, unknown>[];
+    assert.deepEqual(runs.map((run) => run.status), ["completed_no_change", "completed_no_change", "completed_no_change"]);
+    assert.notEqual(runs[0].review_signature, runs[2].review_signature);
+  } finally { f.close(); }
+});
+
+test("cancellation keeps the frozen evidence for an explicit retry", async () => {
+  const f = setup();
+  try {
+    const parent = f.add(), final = f.add(parent.id);
+    let interrupted = true;
+    const studio = new Studio(f.store, { request(_input, options) {
+      if (interrupted) return new Promise<ProviderResult>((_resolve, reject) => {
+        options.signal?.addEventListener("abort", () => reject(Error("cancelled")), { once: true });
+      });
+      return Promise.resolve(result({ no_change: true, summary: "No stable improvement was established.", learned_preferences: "", evidence: [] }));
+    } }, () => {}, () => {});
+    studio.decide(final.id, "accepted", 6);
+    const feedback = f.store.data.feedback.at(-1)!;
+    studio.learnFromScores(feedback.id);
+    studio.cancel();
+    await studio.pending;
+    const runs = feedback.guide_learning_runs as Record<string, unknown>[];
+    assert.equal(feedback.guide_learning_status, "failed");
+    assert.equal(runs[0].status, "failed");
+    assert.deepEqual(runs[0].evidence_revision_ids, [parent.id, final.id]);
+    interrupted = false;
+    studio.learnFromScores(feedback.id);
+    await studio.pending;
+    assert.equal(feedback.guide_learning_status, "completed_no_change");
+    assert.equal((feedback.guide_learning_runs as Record<string, unknown>[]).length, 2);
+  } finally { f.close(); }
+});
+
+test("restart recovery preserves an interrupted learning attempt and its recorded usage", async () => {
+  const f = setup();
+  let activeStore = f.store;
+  try {
+    const parent = f.add(), final = f.add(parent.id);
+    f.store.decide(final.id, "accepted", 8);
+    const feedback = f.store.data.feedback.at(-1)!;
+    const frozenEvidence = { selected_revision_id: final.id, revision_ids: [parent.id, final.id],
+      chain_warnings: [], revisions: [{ revision_id: parent.id }, { revision_id: final.id }] };
+    f.store.commit(() => {
+      feedback.guide_learning_status = "updating";
+      feedback.guide_learning_runs = [{ id: "interrupted-run", status: "reviewing",
+        history: frozenEvidence, evidence_revision_ids: frozenEvidence.revision_ids,
+        usage: { input_tokens: 31, output_tokens: 9 }, response_id: "saved-response" }];
+    });
+    f.store.close();
+    activeStore = new LibraryStore(f.root, path.resolve("resources"), {
+      inspect: (bytes) => ({ ...pngHeader(bytes), thumbnail: bytes }),
+    });
+    const recovered = activeStore.find("feedback", feedback.id);
+    const recoveredRuns = recovered.guide_learning_runs as Record<string, unknown>[];
+    assert.equal(recovered.guide_learning_status, "failed");
+    assert.equal(recoveredRuns[0].status, "failed");
+    assert.deepEqual(recoveredRuns[0].history, frozenEvidence);
+    assert.deepEqual(recoveredRuns[0].usage, { input_tokens: 31, output_tokens: 9 });
+    const studio = new Studio(activeStore, { async request() {
+      return result({ no_change: true, summary: "No new preference was confirmed.", learned_preferences: "", evidence: [] });
+    } }, () => {}, () => {});
+    studio.learnFromScores(feedback.id);
+    await studio.pending;
+    assert.equal(recovered.guide_learning_status, "completed_no_change");
+    assert.deepEqual(recoveredRuns[0].usage, { input_tokens: 31, output_tokens: 9 });
+  } finally {
+    activeStore.close();
+    fs.rmSync(f.root, { recursive: true, force: true });
+  }
 });
 
 test("highlight clarifications replace their own reusable rule and remove obsolete interpretations", async () => {
@@ -278,6 +409,7 @@ test("score-inferred additions cannot bypass the shared conflict gate", async ()
         evidence: [{ preference: "- Remove every outline.", revision_ids: [final.id], observation: "The final rated image has quiet facets." }] });
     } }, () => {}, () => {});
     studio.decide(final.id, "accepted", 7); await studio.pending;
+    studio.learnFromScores(f.store.data.feedback.at(-1)!.id); await studio.pending;
     assert.equal(f.store.guide()!.id, before.id);
     assert.equal(f.store.data.feedback.at(-1)!.guide_learning_status, "completed_no_change");
     const reviews = f.store.data.feedback.at(-1)!.guide_rule_reviews as Record<string, unknown>[];

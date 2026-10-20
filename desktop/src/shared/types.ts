@@ -380,6 +380,10 @@ export interface CommandMap {
     };
     output: void;
   };
+  learnFromScores: {
+    input: { id: string; intentionalReReview?: boolean };
+    output: void;
+  };
   saveSettings: {
     input: { apiKey?: string; rememberKey: boolean; clearKey?: boolean };
     output: void;

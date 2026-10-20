@@ -3,10 +3,48 @@ import { learnedSection } from "../shared/art";
 import { correctionRequests } from "./prompts";
 import { jsonObject } from "./provider";
 
+export function learningRevisionChain(
+  data: Library,
+  selectedRevisionId: string,
+  allowedRevisionIds?: string[],
+) {
+  const selected = data.revisions.find((revision) => revision.id === selectedRevisionId);
+  if (!selected) throw Error("The selected image is no longer available for style learning.");
+  const allowed = allowedRevisionIds ? new Set(allowedRevisionIds) : undefined;
+  const revisions: Revision[] = [];
+  const warnings: string[] = [];
+  const visited = new Set<string>();
+  let current: Revision | undefined = selected;
+  while (current) {
+    if (visited.has(current.id)) {
+      warnings.push(`A parent cycle reaches revision ${current.id}; the cycle was cut.`);
+      break;
+    }
+    if (current.scene_id !== selected.scene_id) {
+      warnings.push(`Revision ${current.id} belongs to a different scene; the chain was cut.`);
+      break;
+    }
+    visited.add(current.id);
+    revisions.push(current);
+    if (!current.parent_id) break;
+    if (allowed && !allowed.has(current.parent_id)) {
+      warnings.push(`Parent revision ${current.parent_id} is outside this practice session; the chain was cut.`);
+      break;
+    }
+    const parent = data.revisions.find((revision) => revision.id === current!.parent_id);
+    if (!parent) {
+      warnings.push(`Parent revision ${current.parent_id} is missing; the chain was cut.`);
+      break;
+    }
+    current = parent;
+  }
+  return { revisions: revisions.reverse(), warnings };
+}
+
 export function learningHistory(data: Library, revisions: Revision[], finalId: string, session?: StyleSession) {
   return revisions.map((revision, index) => {
-    const job = data.jobs.find((item) => item.id === revision.job_id)!;
-    const parent = data.revisions.find((item) => item.id === revision.parent_id);
+    const job = data.jobs.find((item) => item.id === revision.job_id);
+    const parent = data.revisions.find((item) => item.id === revision.parent_id && item.scene_id === revision.scene_id);
     const decisions = data.feedback.filter((item) => item.revision_id === revision.id);
     const practice = session?.feedback.find((item) => item.revision_id === revision.id);
     const latest = decisions.at(-1);
@@ -14,6 +52,7 @@ export function learningHistory(data: Library, revisions: Revision[], finalId: s
       iteration: index + 1,
       revision_id: revision.id,
       parent_id: revision.parent_id,
+      image_sha256: revision.sha256,
       decision: revision.status,
       score: practice?.score || latest?.score || null,
       user_note: practice?.note || "",
@@ -21,13 +60,22 @@ export function learningHistory(data: Library, revisions: Revision[], finalId: s
         feedback_id: item.id, created_at: item.created_at, decision: item.decision,
         score: item.score || null, note: String(item.note || ""), reason: String(item.reason || ""),
       })),
-      edit_request: job.note || "",
-      requested_corrections: correctionRequests(job.annotation_snapshots || []),
+      edit_request: job?.note || "",
+      frozen_request: job?.prompt_structure
+        ? structuredClone(job.prompt_structure)
+        : { version: "legacy", prompt: job?.prompt || revision.prompt,
+            instructions: job?.generation_instructions || "" },
+      requested_corrections: correctionRequests(job?.annotation_snapshots || []),
       // Comments made on this result are observations, not proof that an edit ran.
       image_feedback: correctionRequests(data.annotations.filter((item) =>
         item.revision_id === revision.id && item.status !== "dismissed")),
       // Do not rewrite the evidence using comments edited after generation.
-      correction_review: job.correction_review || null,
+      correction_review: job?.correction_review || null,
+      correction_review_outcomes: (job?.correction_review_runs || []).map((review) => ({
+        id: review.id, created_at: review.created_at, status: review.status,
+        corrections: structuredClone(review.corrections), response_id: review.response_id,
+        usage: review.usage, error: review.error,
+      })),
       targets: revision.targets,
       target_changes: parent ? Object.fromEntries(Object.entries(revision.targets)
         .filter(([key, value]) => value !== parent.targets[key])
