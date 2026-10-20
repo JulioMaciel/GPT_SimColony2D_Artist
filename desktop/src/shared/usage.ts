@@ -346,7 +346,8 @@ export function collectUsageLedger(library: Library | PlainRecord): UsageLedger 
         for (const [assessmentIndex, assessment] of assessments.entries()) {
           const pass = text(assessment.pass) || `assessment-${assessmentIndex + 1}`;
           push(assessment, "correction_assessment", `${jobId}:correction:${reviewId}:${pass}:${assessmentIndex}`,
-            `Correction ${pass} check`, candidates.length);
+            `Correction ${pass} check`, candidates.length,
+            { createdAt: text(assessment.created_at) || text(review.created_at) || undefined });
         }
       } else if (text(review.created_at) || hasUsageEvidence(review) || text(review.status)) {
         push(review, "correction_assessment", `${jobId}:correction:${reviewId}`, "Highlighted correction check", candidates.length);

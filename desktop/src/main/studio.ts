@@ -53,6 +53,7 @@ import {
   inputImage,
   inputText,
   jsonObject,
+  parseResponse,
   type ProviderEvidence,
   type Provider,
   type ProviderResult,
@@ -382,6 +383,25 @@ export class Studio {
     if (job.result_revision_id || job.state === "archived")
       throw Error("This request already has a result or was archived.");
     this.store.commit(() => {
+      // Older jobs keep only one response summary on the owner. Preserve that
+      // attempt before this retry replaces the summary with newer evidence.
+      const legacyTimestamp = job.generated_at || job.generation_started_at;
+      if (!job.provider_response_runs?.length && legacyTimestamp) {
+        (job.provider_response_runs ||= []).push({
+          id: id(),
+          created_at: legacyTimestamp,
+          status: job.response_id || job.generated_at ? "completed" : "failed",
+          ...(job.response_id ? { response_id: job.response_id } : {}),
+          ...(job.provider_status ? { provider_status: job.provider_status } : {}),
+          ...(job.provider_http_status === undefined ? {} : { http_status: job.provider_http_status }),
+          ...(job.usage ? { usage: structuredClone(job.usage) } : {}),
+          ...(job.image_usage ? { image_usage: structuredClone(job.image_usage) } : {}),
+          ...(job.revised_prompt ? { revised_prompt: job.revised_prompt } : {}),
+          ...(job.provider_response_file ? { provider_response_file: job.provider_response_file } : {}),
+          ...(job.cost_usd_estimate === undefined ? {} : { cost_usd_estimate: job.cost_usd_estimate }),
+          ...(job.cost_estimate_complete === undefined ? {} : { cost_estimate_complete: job.cost_estimate_complete }),
+        });
+      }
       job.state = "generating";
       job.generation_error = "";
       job.generation_started_at = now();
@@ -646,7 +666,10 @@ export class Studio {
     const annotations = job.annotation_snapshots || [];
     if (!job.parent_id || !annotations.length || job.style_session_id) return;
     const reviewFile = path.join(this.store.root, "jobs", job.id, "correction-review.json");
-    if (!force && job.correction_review) return;
+    if (!force && job.correction_review) {
+      const passes = new Set(job.correction_review.assessments?.map((assessment) => assessment.pass) || []);
+      if (!job.correction_review.assessments || (passes.has("overview") && passes.has("detail"))) return;
+    }
     const review: CorrectionReview = !force && fs.existsSync(reviewFile)
       ? JSON.parse(fs.readFileSync(reviewFile, "utf8"))
       : { id: id(), created_at: now(), status: "failed", corrections: [], assessments: [], crops: [] };
@@ -677,14 +700,40 @@ export class Studio {
         atomicJson(reviewFile, review);
       }
       for (const pass of ["overview", "detail"] as const) {
-        if (review.assessments.some((a) => a.pass === pass)) continue;
+        const savedAssessment = review.assessments.find((assessment) => assessment.pass === pass);
+        if (savedAssessment) {
+          if (!savedAssessment.response_text && savedAssessment.provider_response_file && fs.existsSync(savedAssessment.provider_response_file)) {
+            try {
+              const root = fs.realpathSync(this.store.root);
+              const evidencePath = fs.realpathSync(savedAssessment.provider_response_file);
+              const relativeEvidencePath = path.relative(root, evidencePath);
+              if (relativeEvidencePath === ".." || relativeEvidencePath.startsWith(`..${path.sep}`) || path.isAbsolute(relativeEvidencePath))
+                throw Error("The saved correction response is outside the selected library.");
+              const savedEvidence = JSON.parse(fs.readFileSync(evidencePath, "utf8")) as ProviderEvidence;
+              if (typeof savedEvidence.httpStatus === "number" && savedEvidence.httpStatus >= 400)
+                throw Error(`The saved correction response failed (${savedEvidence.httpStatus}).`);
+              const recovered = parseResponse(savedEvidence.envelope, savedEvidence.httpStatus);
+              Object.assign(savedAssessment, {
+                response_text: recovered.text,
+                ...parseCorrectionReview(recovered.text, annotations, visualTargetRequirements(job.references)),
+              });
+              delete savedAssessment.error;
+            } catch (error) {
+              savedAssessment.error = cleanError(error);
+              savedAssessment.status = "failed";
+            }
+            atomicJson(reviewFile, review);
+            this.store.commit(() => { job.correction_review = review; });
+          }
+          continue;
+        }
         if (this.busy) this.busy.label = pass === "overview" ? "Checking the whole image" : "Checking correction details";
         this.changed();
         const legacyPrompt = (pass === "overview"
           ? "\nINDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success."
           : "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.") + "\n" + (isCreature(job.scene_snapshot) ? creatureCorrectionPrompt(annotations, job.note, true) : legacyCorrectionReviewPrompt(annotations, job.note, visualTargetRequirements(job.references)));
         const prompt = frozenChecks ? pass === "overview" ? frozenChecks.overview_content : frozenChecks.detail_content : legacyPrompt;
-        const assessment: NonNullable<CorrectionReview["assessments"]>[number] = { id: id(), pass, prompt, status: "failed", corrections: [] };
+        const assessment: NonNullable<CorrectionReview["assessments"]>[number] = { id: id(), created_at: now(), pass, prompt, status: "failed", corrections: [] };
         review.assessments.push(assessment);
         try {
           if (signal.aborted) throw Error("The correction check was cancelled. The generated image was saved.");

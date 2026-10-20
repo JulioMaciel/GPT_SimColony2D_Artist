@@ -102,8 +102,16 @@ export interface Job extends RecordBase {
   scene_snapshot: Scene;
   style_session_id?: string;
   generation_error?: string;
+  generation_started_at?: string;
+  generated_at?: string;
+  response_id?: string;
+  provider_status?: string;
+  provider_http_status?: number;
+  revised_prompt?: string;
   usage?: Usage;
   image_usage?: Usage;
+  cost_usd_estimate?: number | null;
+  cost_estimate_complete?: boolean;
   provider_response_file?: string;
   provider_response_files?: string[];
   provider_response_runs?: ProviderResponseAttempt[];
@@ -148,6 +156,7 @@ export type AnnotationSnapshot = Pick<Annotation,
 export interface PixelRect { x: number; y: number; width: number; height: number }
 export interface CorrectionAssessment {
   id?: string;
+  created_at?: string;
   pass: "overview" | "detail";
   status: CorrectionReview["status"];
   corrections: CorrectionReview["corrections"];
@@ -171,6 +180,8 @@ export interface ProviderResponseAttempt {
   image_usage?: Usage;
   revised_prompt?: string;
   provider_response_file?: string;
+  cost_usd_estimate?: number | null;
+  cost_estimate_complete?: boolean;
   error?: string;
 }
 export interface CorrectionReview {
