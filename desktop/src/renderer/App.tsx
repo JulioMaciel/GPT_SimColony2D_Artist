@@ -1808,7 +1808,9 @@ function PreferenceReviewNotice({ owner }: { owner: { [key: string]: unknown } }
   const held = reviews.filter((r) => ["conflict", "uncertain"].includes(String(r.decision)));
   if (!held.length) return null;
   return <details className="job-notice"><summary>{held.length} guide {held.length === 1 ? "preference needs" : "preferences need"} review</summary>
-    {held.map((r, i) => <p key={String(r.id || i)}><b>{String(r.proposal || "Preference")}</b><br />{String(r.reason || "Review this preference against the art guide.")}</p>)}
+    {held.map((r, i) => <p key={String(r.id || i)}><b>{String(r.proposal || "Preference")}</b><br />{String(r.reason || "Review this preference against the art guide.")}
+      {r.existing_rule_origin === "protected_policy" || r.existing_rule_origin === "editable_guide"
+        ? <><br /><small>Cited rule: {r.existing_rule_origin === "protected_policy" ? "protected policy" : "editable art guide"}</small></> : null}</p>)}
     <small>These proposals were held. Edit the art guide or clarify the intended preference before saving a replacement.</small>
   </details>;
 }
@@ -2343,23 +2345,23 @@ function GuideScreen({ sceneId, module }: { sceneId: string; module: StudioModul
       ),
     current = guides[0],
     historical = guides.find((x) => x.id === historyId);
-  const ruleSource = (rule: NonNullable<Guide["rules"]>[number]) => {
+  const ruleSource = (source: NonNullable<Guide["rules"]>[number]["source"]) => {
     const library = snapshot.library;
-    if (rule.source.kind === "highlight") {
-      const annotation = library.annotations.find((a) => a.id === rule.source.id);
+    if (source.kind === "highlight") {
+      const annotation = library.annotations.find((a) => a.id === source.id);
       return annotation ? `Highlighted feedback: ${annotation.comment}` : "Highlighted feedback";
     }
-    if (rule.source.kind === "reference") {
-      const session = library.learn_sessions.find((s) => s.id === rule.source.id);
+    if (source.kind === "reference") {
+      const session = library.learn_sessions.find((s) => s.id === source.id);
       return session ? `Reference: ${session.reference_name}` : "Reference discussion";
     }
-    if (rule.source.kind === "score") {
-      const feedback = library.feedback.find((f) => f.id === rule.source.id);
-      const practice = library.style_sessions.find((s) => s.id === rule.source.id);
+    if (source.kind === "score") {
+      const feedback = library.feedback.find((f) => f.id === source.id);
+      const practice = library.style_sessions.find((s) => s.id === source.id);
       const scene = library.scenes.find((s) => s.id === (feedback?.scene_id || practice?.scene_id));
       return `${practice ? "Style practice" : "Style feedback"}${scene ? `: ${scene.title}` : ""}${feedback?.score ? ` · ${feedback.score}/10` : ""}`;
     }
-    return rule.source.kind === "seed" ? "Original guide" : "Guide edit";
+    return source.kind === "seed" ? "Original guide" : "Guide edit";
   };
   useEffect(() => {
     setText(current?.text || "");
@@ -2441,7 +2443,9 @@ function GuideScreen({ sceneId, module }: { sceneId: string; module: StudioModul
             <summary>Preference sources and scope · {current.rules.filter((r) => r.status === "active").length} active</summary>
             {current.rules.map((rule) => <p key={rule.id}>
               <b>{rule.status === "active" ? rule.confidence === "inferred" ? "Inferred from scores" : "Explicit instruction" : rule.status === "superseded" ? "Replaced" : "Retired"}</b>
-              <br />{rule.text}<br /><small>Applies to: {rule.applies_to}<br />{ruleSource(rule)}</small>
+              <br />{rule.text}<br /><small>Applies to: {rule.applies_to}<br />{(rule.contributors?.length ? rule.contributors : [{ source: rule.source, applies_to: rule.applies_to, confidence: rule.confidence }])
+                .map((item) => `${item.confidence === "inferred" ? "Score-inferred" : "Explicit"} · ${ruleSource(item.source)}`)
+                .filter((value, index, all) => all.indexOf(value) === index).join("; ")}</small>
               {rule.superseded_by && <small><br />Replaced by: {rule.superseded_by}</small>}
             </p>)}
           </details>}

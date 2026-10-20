@@ -247,20 +247,30 @@ test("highlight clarifications replace their own reusable rule and remove obsole
     const revision = f.add();
     const annotation = f.store.createAnnotation(f.scene.id, revision.id,
       [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }], "Reduce texture", png, DEFAULT_WEIGHTS);
+    const other = f.store.createAnnotation(f.scene.id, revision.id,
+      [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }], "Warm the wood frames", png, DEFAULT_WEIGHTS);
     let rule = "Keep natural rock surfaces quiet.";
+    const otherRule = "Use warm wood frames on storage props.";
     const studio = new Studio(f.store, { async request(input) {
-      if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
+      const prompt = JSON.stringify(input);
+      if (prompt.includes("REVIEW REUSABLE GUIDE PREFERENCE"))
         return result({ decision: "add", reason: "The explicit feedback supports this new reusable preference.", existing_rule: "" });
-      assert.doesNotMatch(JSON.stringify(input), /Keep natural rock surfaces quiet/);
-      assert.doesNotMatch(JSON.stringify(input), /Simplify rock mottling while keeping facet edges crisp/);
-      return result({ status: "ready", instruction: "Simplify the natural rocks",
-      global_rule: rule, slider_targets: {} }); } }, () => {}, () => {});
+      if (prompt.includes("Reduce texture")) {
+        assert.doesNotMatch(prompt, /Keep natural rock surfaces quiet/);
+        assert.doesNotMatch(prompt, /Simplify rock mottling while keeping facet edges crisp/);
+        return result({ status: "ready", instruction: "Simplify the natural rocks", global_rule: rule, slider_targets: {} });
+      }
+      return result({ status: "ready", instruction: "Warm the wood frames", global_rule: otherRule, slider_targets: {} });
+    } }, () => {}, () => {});
     studio.analyzeAnnotation(annotation.id); await studio.pending;
     assert.match(f.store.guide()!.text, /Keep natural rock surfaces quiet/);
+    studio.analyzeAnnotation(other.id); await studio.pending;
+    assert.match(f.store.guide()!.text, /Use warm wood frames on storage props/);
     rule = "Simplify rock mottling while keeping facet edges crisp.";
     studio.analyzeAnnotation(annotation.id, "Never blur"); await studio.pending;
     assert.doesNotMatch(f.store.guide()!.text, /Keep natural rock surfaces quiet/);
     assert.match(f.store.guide()!.text, /Simplify rock mottling/);
+    assert.match(f.store.guide()!.text, /Use warm wood frames on storage props/);
     const count = f.store.data.guides.length;
     rule = "Use clean broad rock planes and crisp edges.";
     studio.analyzeAnnotation(annotation.id); await studio.pending;
@@ -270,6 +280,7 @@ test("highlight clarifications replace their own reusable rule and remove obsole
     rule = "";
     studio.analyzeAnnotation(annotation.id, "This is only for this scene"); await studio.pending;
     assert.doesNotMatch(f.store.guide()!.text, /Simplify rock mottling/);
+    assert.match(f.store.guide()!.text, /Use warm wood frames on storage props/);
     assert.equal(learnedSection(f.store.guide()!.text, `HIGHLIGHT LEARNING ${annotation.id}`), "");
     assert.equal(annotation.instruction, "Simplify the natural rocks");
   } finally { f.close(); }
@@ -281,13 +292,13 @@ test("a semantic preference check blocks a paraphrase without changing the guide
     const revision = f.add();
     const annotation = f.store.createAnnotation(f.scene.id, revision.id,
       [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }], "remove any and all lighting effect", png, DEFAULT_WEIGHTS);
-    const quote = "add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces.";
+    const quote = "Flames can retain bright local color as physical props, but add no glow, halos, bloom, cast illumination or localized light pools to nearby surfaces.";
     const before = f.store.guide()!;
     let calls = 0;
     const studio = new Studio(f.store, { async request(input) {
       calls++;
       return JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")
-        ? result({ decision: "covered", reason: "The existing illumination rule already prohibits these effects.", existing_rule: quote })
+        ? result({ decision: "covered", reason: "The existing illumination rule already prohibits these effects.", existing_rule: quote, existing_rule_origin: "editable_guide" })
         : result({ status: "ready", instruction: "Remove lantern glow across the image.", global_rule: "Light sources must not cast illumination.", slider_targets: {} });
     } }, () => {}, () => {});
     studio.analyzeAnnotation(annotation.id); await studio.pending;
@@ -333,7 +344,7 @@ test("a failed preference check preserves the correction and guide, and can be e
     const studio = new Studio(f.store, { async request(input) {
       if (!JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
         return result({ status: "ready", instruction: "Remove fine rock mottling.", global_rule: "Use quiet natural rock facets.", slider_targets: {} });
-      return ++gate === 1 ? result({ decision: "covered", reason: "Existing rule", existing_rule: "invented quote" })
+      return ++gate === 1 ? result({ decision: "covered", reason: "Existing rule", existing_rule: "invented quote", existing_rule_origin: "editable_guide" })
         : result({ decision: "add", reason: "The user's material-specific feedback supports this preference.", existing_rule: "" });
     } }, () => {}, () => {});
     studio.analyzeAnnotation(annotation.id); await studio.pending;
@@ -356,7 +367,7 @@ test("learning merges are idempotent and repair repeated managed sections withou
   const withReference = mergeLearning(original, "- Plain cloth.", "REFERENCE LEARNING test", "Confirmed reference");
   assert.equal(mergeLearning(withReference, "- Quiet rock surfaces."), withReference);
   const repaired = mergeLearning(`${original}\n${original}`, "- Crisp rock facets.");
-  assert.equal(repaired.split("<!-- BEGIN STYLE PRACTICE LEARNINGS -->").length, 2);
+  assert.equal(repaired.split("<!-- BEGIN LEARNED DRAWING PREFERENCES -->").length, 2);
   assert.doesNotMatch(repaired, /Quiet rock surfaces/);
   assert.match(mergeLearning(withReference, "- Crisp rock facets."), /Plain cloth/);
 });
@@ -380,7 +391,7 @@ test("reference saves share the semantic gate, track replacements, and repeat wi
     const studio = new Studio(f.store, { async request(input) {
       requests++;
       assert.match(JSON.stringify(input), /REVIEW REUSABLE GUIDE PREFERENCE/);
-      return result({ decision: "replace", reason: "The user explicitly replaced the earlier preference.", existing_rule: "Use dark internal outlines.",
+      return result({ decision: "replace", reason: "The user explicitly replaced the earlier preference.", existing_rule: "Use dark internal outlines.", existing_rule_origin: "editable_guide",
         replacement_quote: "Replace dark internal outlines with lighter ones.", applies_to: "Internal outlines" });
     } }, () => {}, () => {});
     const id = studio.createLearning(png, "Outlines.png"), session = f.store.find("learn_sessions", id);
@@ -405,7 +416,7 @@ test("score-inferred additions cannot bypass the shared conflict gate", async ()
     const root = f.add(), final = f.add(root.id, "Quieter rock facets");
     const before = f.store.guide()!;
     const studio = new Studio(f.store, { async request(input) {
-      if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")) return result({ decision: "conflict", reason: "This would contradict the established drawing language.", existing_rule: "Draw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading." });
+      if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")) return result({ decision: "conflict", reason: "This would contradict the established drawing language.", existing_rule: "Draw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading.", existing_rule_origin: "editable_guide" });
       return result({ no_change: false, summary: "New outline preference", learned_preferences: "- Remove every outline.",
         evidence: [{ preference: "- Remove every outline.", revision_ids: [final.id], observation: "The final rated image has quiet facets." }] });
     } }, () => {}, () => {});

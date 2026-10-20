@@ -1,4 +1,5 @@
 import type { Weights } from "./types";
+import { learnedRuleTextForSource, learnedSourceForMarker, mergeLearnedRules, readLearnedRules } from "./learned-rules.ts";
 import { SCENE_PARAMETER_CONTROLS, normalizeLightingDirection } from "./direction-parameters.ts";
 export const MAIN_MODEL = "gpt-6-luna";
 export const IMAGE_MODEL = "gpt-image-2.5-sunburst";
@@ -276,33 +277,23 @@ export function mergeLearning(
   base: string,
   content: string,
   marker = "STYLE PRACTICE LEARNINGS",
-  heading = "Score-inferred drawing-style preferences",
+  _heading = "Score-inferred drawing-style preferences",
 ) {
-  if (learnedSection(base, marker) === content.trim() &&
-      base.includes(`<!-- BEGIN ${marker} -->`) &&
-      base.split(`<!-- BEGIN ${marker} -->`).length === 2) return base;
-  const begin = `<!-- BEGIN ${marker} -->`,
-    end = `<!-- END ${marker} -->`;
-  base = withoutLearning(base, marker);
-  return content.trim()
-    ? `${base.trim()}\n\n${begin}\n## ${heading}\n${content.trim()}\n${end}`
-    : base;
+  const source = learnedSourceForMarker(marker);
+  if (!source) return base;
+  const hasLegacySource = base.includes(`<!-- BEGIN ${marker} -->`);
+  if (!content.trim() && !hasLegacySource && !base.includes(`<!-- BEGIN LEARNED DRAWING PREFERENCES -->`)) return base;
+  const accepted = content.split(/\r?\n/).flatMap((line) => /^\s*[-*]\s+/.test(line)
+    ? [line.replace(/^\s*[-*]\s+/, "").trim()] : []).filter(Boolean);
+  return mergeLearnedRules(base, accepted, { source });
 }
 export function withoutLearning(base: string, marker: string) {
-  const original = base;
-  const begin = `<!-- BEGIN ${marker} -->`, end = `<!-- END ${marker} -->`;
-  let start = base.indexOf(begin), finish = base.indexOf(end, start);
-  while (start >= 0 && finish >= 0) {
-    base = base.slice(0, start) + base.slice(finish + end.length);
-    start = base.indexOf(begin);
-    finish = base.indexOf(end, start);
-  }
-  return base === original ? original : base.trim();
+  const source = learnedSourceForMarker(marker);
+  if (source) return mergeLearnedRules(base, [], { source });
+  return base;
 }
 export function learnedSection(base: string, marker = "STYLE PRACTICE LEARNINGS") {
-  const begin = `<!-- BEGIN ${marker} -->`, end = `<!-- END ${marker} -->`;
-  const start = base.indexOf(begin), finish = base.indexOf(end, start);
-  return start >= 0 && finish >= 0
-    ? base.slice(start + begin.length, finish).replace(/^\s*##[^\n]*\n/, "").trim()
-    : "";
+  const source = learnedSourceForMarker(marker);
+  if (!source) return "";
+  return learnedRuleTextForSource(readLearnedRules(base), source).split(/\r?\n/).filter(Boolean).map((rule) => `- ${rule}`).join("\n");
 }

@@ -1,7 +1,7 @@
 # Prompt, learning and cost improvements — ordered coding plan
 
 Date: 20 October 2026
-Status: Phases 1–6 implemented; visual rollout pending where recorded; phases 7–9 planned
+Status: Phases 1–7 implemented; visual rollout pending where recorded; phases 8–9 planned
 Audience: Coding agents implementing this plan one phase at a time
 
 ## Objective
@@ -291,7 +291,7 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | 4 | Implemented | Explicit score learning; live art-quality evaluation remains unperformed. See the dated completion record. |
 | 5 | Implemented / rollout pending | Semantic control translation and paired shading-direction benchmark preparation; live visual reliability evaluation remains pending. See the dated completion record. |
 | 6 | Implemented / rollout pending | Highlight interpretation uses targeted guide context and a bounded high-detail crop while retaining full-scene scope; lower-detail overview coverage remains unverified. See the dated completion record. |
-| 7 | Planned | Rule context and provenance |
+| 7 | Implemented / rollout pending | Complete scoped protected-rule citations and source-aware consolidated learned preferences; no semantic rewrite or live-guide migration. See the dated completion record. |
 | 8 | Planned | Conditional checks; default rollout requires evaluation |
 | 9 | Planned | Storage profiling and migration |
 
@@ -348,6 +348,15 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - Validation: focused highlight/provider checks passed; `npm.cmd test` passed (129 tests); `npm.cmd run test:ui` and `npm.cmd run test:creatures` passed. Coverage includes boundary, invalid and oversized locators, small close-ups, scene-wide and local instructions, explicit guide references, rule-review ordering, crop fallback, clarification and cancellation/retry.
 - `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`. The required package run after this completion-record update is performed before finishing.
 - No billable provider requests or production-library changes were made. The lower-detail overview's ability to find small features and matching instances outside the crop remains pending visual evaluation; implementation and prompt tests do not establish that result.
+
+### Phase 7 — implemented 20 October 2026; visual guide rollout pending
+
+- Rule reviews now receive the complete editable guide and a scope-appropriate protected-policy set: global environment reviews include the fixed camera, exclusions and grid/footprint rules; creature reviews include the three-view layout, anatomy, equipment exclusions, identity, alignment and creature output constraints. Every covered/conflict/replacement citation names its origin (`editable_guide` or `protected_policy`) and is checked against an exact active rule. Replacement remains limited to an explicit user quote that targets an eligible editable style rule; protected geometry/output constraints and score-inferred proposals cannot be replaced. Adjustable art-style language is not automatically treated as protected.
+- Learned preferences now render under one `## Learned preferences` heading, grouped by topic, with source IDs, scope and confidence in metadata. Identical rules render once while preserving every contributor. Re-reviewing a source updates only that source's contribution; other contributors survive. Legacy per-source marker blocks are read and consolidated when learning changes the guide, guide history remains immutable, and existing saved versions provide the rollback path for future requests. Frozen jobs retain their recorded inputs. Prompt rendering strips the metadata comments from scene and creature generation, score-learning and reference-learning context; the review UI labels protected-policy versus editable-guide citations.
+- Added a read-only candidate renderer and before/after coverage report, run with `npm run rules:report -- --source <library.json> --out <folder-outside-library>`. The active-library report was written to `C:\Users\User\AppData\Local\Temp\stronghold-phase7-rule-report-2026-10-20`. It found 83 active rules before and after, 13 learned source contributions before and after, 0 lost contributions or rule texts, and 0 repeated learned lines before and after. The candidate adds 774 characters for source/scope/confidence metadata; this is a rendering/provenance consolidation, not semantic condensation. The source manifest SHA-256 remained `3756d673918da59ada637754d6eb13c2ddf4e3f0a9cfb6017156cf62c5fe70fd` and read-only verification passed.
+- Validation: the focused rules and learning tests passed; `npm.cmd test` passed (132 tests); `npm.cmd run test:ui`, `test:creatures`, `test:terrain`, `test:paths` and `test:walls` passed; `npm.cmd run build` passed. Coverage includes exact citation origins, scoped protected rules, explicit editable replacements, inferred-replacement rejection, duplicate-source preservation, source-specific updates/removal, legacy marker conversion, metadata-free prompts and read-only report verification.
+- Final package validation after this completion-record update: `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`.
+- No billable provider requests or production-library changes were made. No semantic guide rewrite or live guide migration was applied. Visual review of the candidate against the approved guide remains pending; exact duplicate handling and code tests do not establish that an artistic rewrite improves image quality.
 
 ## Copyable assignment for a future coding agent
 

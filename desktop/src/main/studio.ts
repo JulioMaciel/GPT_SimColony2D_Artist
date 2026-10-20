@@ -13,7 +13,6 @@ import type {
 import {
   CONTROLS,
   DEFAULT_WEIGHTS,
-  mergeLearning,
   normalizeWeights,
   roundWeight,
   withoutLearning,
@@ -29,7 +28,8 @@ import { boundedRegionRect, MAX_HIGHLIGHT_CROP_SIDE, regionRect } from "./region
 import { highlightGuideContext } from "./highlight-context";
 import { usesWallSideTarget, visualTargetRequirements, WALL_FEATURES, wallTargetInstruction, wallTargetSpec } from "../shared/wall-target";
 import { parseRepaintPlan } from "./repaint";
-import { catalogRules, preferences, preferenceReviewPrompt, parsePreferenceReview } from "./rules";
+import { catalogRules, preferences, preferenceReviewPrompt, parsePreferenceReview, protectedRuleContext, type RuleReviewScope } from "./rules";
+import { learnedRuleKey, readLearnedRules, mergeLearnedRules } from "../shared/learned-rules.ts";
 import { composeTerrain, TERRAIN_INSTRUCTIONS, TERRAIN_SIZE } from "./terrain";
 import { composePaths, PATH_INSTRUCTIONS } from "./paths";
 import { composeWalls, WALL_INSTRUCTIONS } from "./walls";
@@ -44,6 +44,7 @@ import {
   freezePromptStructure,
   renderFrozenPrompt,
   compose,
+  generationGuide,
   correctionReviewPrompt,
   legacyCorrectionReviewPrompt,
   learningPrompt,
@@ -163,20 +164,27 @@ export class Studio {
       inputImage(bytes, detail),
     ];
   }
-  private async reviewPreferences(base: string, content: string, marker: string, heading: string,
-    source: { kind: string; feedback: unknown }, owner: Record<string, unknown>, signal: AbortSignal) {
-    const previous = preferences(learnedSection(base, marker));
+  private async reviewPreferences(base: string, content: string,
+    source: { kind: "highlight" | "reference" | "score"; feedback: unknown }, owner: Record<string, unknown>,
+    scope: RuleReviewScope, signal: AbortSignal) {
+    const currentGuide = this.store.guide(scope);
+    const sourceId = String(owner.id || "unknown");
+    const contributorSource = { kind: source.kind, id: sourceId } as const;
+    const previous = readLearnedRules(base, currentGuide?.rules || []).filter((rule) => rule.contributors.some((item) =>
+      item.source.kind === contributorSource.kind && item.source.id === contributorSource.id)).map((rule) => rule.text);
     const proposed = preferences(content);
     if (proposed.length > 12 || content.length > 2400 || proposed.some((p) => p.includes("<!--") || /^#/.test(p)))
       throw Error("Keep reusable preferences within 12 concise instructions and 2400 characters, without headings or markers.");
-    let context = withoutLearning(base, marker);
+    let context = base;
+    const protectedRules = protectedRuleContext(scope);
     const accepted: string[] = [];
     const superseded: Record<string, string> = {}, scopes: Record<string, string> = {};
     const outcomes: ReturnType<typeof parsePreferenceReview>[] = [];
     for (const proposal of proposed) {
-      if (previous.includes(proposal)) { accepted.push(proposal); continue; }
-      const prompt = preferenceReviewPrompt(context, proposal, source);
-      const review: Record<string, unknown> = { id: id(), created_at: now(), status: "reviewing", prompt, proposal, source_kind: source.kind };
+      if (previous.some((old) => learnedRuleKey(old) === learnedRuleKey(proposal))) { accepted.push(proposal); continue; }
+      const prompt = preferenceReviewPrompt(context, proposal, source, scope, protectedRules);
+      const review: Record<string, unknown> = { id: id(), created_at: now(), status: "reviewing", prompt, proposal, source_kind: source.kind,
+        source_id: sourceId, rule_scope: scope, protected_rule_ids: protectedRules.map((rule) => rule.id) };
       this.store.commit(() => {
         ((owner.guide_rule_reviews ||= []) as Record<string, unknown>[]).push(review);
         if (source.kind === "highlight") { owner.global_guide_learning_status = "updating"; owner.global_guide_learning_error = ""; }
@@ -191,8 +199,8 @@ export class Studio {
             }));
           });
         this.store.commit(() => Object.assign(review, { response_text: result.text, response_id: result.responseId, usage: result.usage }));
-        const checked = parsePreferenceReview(result.text, context, proposal, source, catalogRules(context));
-        if (checked.decision === "replace" && !base.includes(checked.existing_rule)) checked.decision = "conflict";
+        const checked = parsePreferenceReview(result.text, context, proposal, source,
+          catalogRules(context, currentGuide?.rules || []), protectedRules);
         outcomes.push(checked);
         this.store.commit(() => Object.assign(review, { ...checked, status: "completed" }));
         if (checked.decision === "add" || checked.decision === "replace") {
@@ -215,7 +223,8 @@ export class Studio {
     let updated = base;
     for (const [old] of Object.entries(superseded)) updated = updated.replace(old, "");
     updated = updated.replace(/^\s*[-*]\s*$/gm, "");
-    return { text: mergeLearning(updated, bullets, marker, heading), content: bullets,
+    return { text: mergeLearnedRules(updated, accepted, { source: contributorSource, scopes, superseded,
+      previousRules: currentGuide?.rules || [] }), content: bullets,
       outcomes, superseded_rules: superseded, rule_scopes: scopes, blocked };
   }
   prepare(input: GenerateInput, automaticCorrection?: Job["automatic_correction"]) {
@@ -1003,8 +1012,8 @@ export class Studio {
         let guideId = "";
         if (!value.no_change) {
           const base = this.store.guide(scope)?.text || "";
-          const checked = await this.reviewPreferences(base, value.learned_preferences, "STYLE PRACTICE LEARNINGS",
-            "Score-inferred drawing-style preferences", { kind: "score", feedback: { history, evidence: value.evidence } }, record, signal);
+          const checked = await this.reviewPreferences(base, value.learned_preferences,
+            { kind: "score", feedback: { history, evidence: value.evidence } }, record, scope, signal);
           this.store.commit(() => { run.rule_review_outcomes = checked.outcomes; });
           if (checked.text !== base)
             guideId = this.store.saveGuide(
@@ -1083,7 +1092,7 @@ export class Studio {
       async (signal) => {
         const guideSnapshot = this.store.guide(scope);
         const contextGuide = withoutLearning(guideSnapshot?.text || "", `HIGHLIGHT LEARNING ${annotationId}`);
-        const selectedGuide = highlightGuideContext(contextGuide, annotation);
+        const selectedGuide = highlightGuideContext(generationGuide(contextGuide), annotation);
         const preferenceSignature = hash(JSON.stringify({ image_hash: annotation.image_hash,
           comment: annotation.comment, clarifications: annotation.turns.filter((turn) => turn.role === "user"),
           guide: contextGuide.trim() }));
@@ -1229,10 +1238,9 @@ export class Studio {
         if (annotation.status === "ready") {
           const base = this.store.guide(scope)?.text || "";
           try {
-            const checked = await this.reviewPreferences(base, annotation.global_rule || "", 
-              `HIGHLIGHT LEARNING ${annotationId}`, "Explicit preference from highlighted feedback",
+            const checked = await this.reviewPreferences(base, annotation.global_rule || "",
               { kind: "highlight", feedback: { comment: annotation.comment,
-                clarifications: annotation.turns.filter((turn) => turn.role === "user").map((turn) => turn.text) } }, annotation, signal);
+                clarifications: annotation.turns.filter((turn) => turn.role === "user").map((turn) => turn.text) } }, annotation, scope, signal);
             const guide = checked.text !== base ? this.store.saveGuide(checked.text, scope, "", {
               source_annotation_id: annotationId, user_comment: annotation.comment,
               user_clarifications: annotation.turns.filter((turn) => turn.role === "user"),
@@ -1573,10 +1581,9 @@ export class Studio {
     this.launch(sessionId, "Checking confirmed reference preferences", async (signal) => {
       const base = this.store.guide(scope)?.text || "";
       const checked = await this.reviewPreferences(base, session.instruction_proposals,
-        `REFERENCE LEARNING ${sessionId}`,
-        `Learned from reference: ${session.reference_name.replace(/[\r\n]/g, " ").slice(0, 80)}`,
         { kind: "reference", feedback: { messages: session.messages.filter((m) => m.role === "user").map((m) => m.text),
-          save_action: "The user explicitly chose Save for these proposed preferences.", confirmed_proposals: session.instruction_proposals } }, session, signal);
+          save_action: "The user explicitly chose Save for these proposed preferences.", confirmed_proposals: session.instruction_proposals } }, session,
+        session.module === "creatures" ? "creature" : "global", signal);
       const guide = checked.text !== base ? this.store.saveGuide(checked.text, scope, "", {
         source_learning_session_id: sessionId, summary: "Reviewed user-confirmed reference preferences.",
         confirmed_preferences: session.instruction_proposals,

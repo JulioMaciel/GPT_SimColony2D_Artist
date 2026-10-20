@@ -17,6 +17,7 @@
     "test:paths": "node tools/paths-smoke.mjs",
     "test:walls": "node tools/paths-smoke.mjs --walls",
     "usage:report": "tsx tools/usage-report.ts",
+    "rules:report": "tsx tools/rule-render-report.ts",
     "package": "npm run build && electron-builder --win portable --publish never"
   },
   "dependencies": {

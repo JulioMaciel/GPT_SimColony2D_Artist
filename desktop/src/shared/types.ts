@@ -71,6 +71,11 @@ export interface GuideRule {
   text: string;
   applies_to: string;
   source: { kind: "manual" | "seed" | "highlight" | "reference" | "score"; id: string };
+  contributors?: {
+    source: GuideRule["source"];
+    applies_to: string;
+    confidence: "explicit" | "inferred";
+  }[];
   confidence: "explicit" | "inferred";
   status: "active" | "superseded" | "retired";
   superseded_by?: string;
