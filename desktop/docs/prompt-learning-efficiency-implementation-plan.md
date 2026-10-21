@@ -272,12 +272,18 @@ Official implementation references, to recheck when coding: [prompt caching](htt
 
 ## Separate future work
 
-These items need their own scoped plans and user direction after the core phases. They are not required for completion of this document's coding sequence:
+Remaining future work is separate from completion of this document's coding sequence:
 
 - Replace numeric UI controls with named levels, remove/merge controls or migrate their values. First establish which axes users need and which mappings improve visual direction without losing distinct properties.
 - Add scene style-anchor references. Compare them experimentally and preserve their explicit visual role instead of assuming a best-rated scene is an ideal general reference.
-- Automatically batch score learning. Start from the explicit action and measured evidence reuse introduced in phase 4.
-- Expand production assets with prop-sprite extraction, Godot TileSet export and a combined layout preview. Existing local tile validation establishes dimensions, masks and connections; it does not validate all generated masonry planes or artistic consistency. Prototype and inspect assembled assets before changing whole-scene generation's purpose or disabling its correction workflows.
+- Add unattended automatic score learning. A user-triggered batch of up to eight explicitly selected kept, scored scenes now runs sequentially and reuses the existing unchanged-evidence check.
+- Expand production assets with prop-sprite extraction and Godot TileSet export. Existing local tile validation establishes dimensions, masks and connections; it does not validate all generated masonry planes or artistic consistency. Prototype and inspect assembled assets before changing whole-scene generation's purpose or disabling its correction workflows. A local combined terrain/path/wall layout preview is now available for inspecting existing assets together.
+
+### Follow-up quick wins — 2026-10-21
+
+- Added a local unified evaluation review builder for completed image comparisons, highlight interpretations and saved checker disagreements. It copies and hash-checks image evidence, preserves browser review progress, supports keyboard navigation and exports only after complete ratings and explicit human confirmation. It does not make model calls or edit the source library. See [art evaluation review and assets](art-evaluation-review-and-assets.md).
+- Added the combined terrain/path/wall preview and the explicit sequential selected-score learning queue described above. Both are available from the Scenes workspace navigation. Score learning may make paid text requests only after the user starts the selected batch; failed requests are not retried by the queue.
+- Godot TileSet export, automatic prop extraction and scene style anchors remain separate experiments. No whole-scene generation or correction workflow was changed.
 
 ## Phase completion record
 

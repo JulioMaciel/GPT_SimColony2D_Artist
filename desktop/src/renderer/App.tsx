@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -20,7 +21,9 @@ import {
   ImagePlus,
   Images,
   LibraryBig,
+  LayoutGrid,
   LoaderCircle,
+  ListChecks,
   MessageSquare,
   MoreHorizontal,
   Plus,
@@ -40,6 +43,7 @@ import type {
   Annotation,
   Command,
   CommandMap,
+  Feedback,
   Guide,
   Job,
   Point,
@@ -58,6 +62,7 @@ import { CreatureActions, CreatureGallery, NewCreature } from "./CreatureStudio"
 import { CreatureControls } from "./CreatureControls";
 import { isCreature, normalizeCreatureWeights, type CreatureInput, type StudioModule } from "../shared/creatures";
 import { Viewer } from "./Viewer";
+import { AssetLayoutPreview } from "./AssetLayoutPreview";
 import { TERRAIN_CONTROL_KEYS } from "../shared/terrain";
 import { WALL_CONTROL_KEYS } from "../shared/walls";
 import { DirectionSliders } from "./DirectionSliders";
@@ -292,6 +297,16 @@ export function App() {
               <MessageSquare size={18} />
               Learn from reference
             </button>
+            {module === "scenes" && <>
+              <button className={screen === "layout" ? "selected" : ""} onClick={() => setScreen("layout")}>
+                <LayoutGrid size={18} />
+                Combined layout preview
+              </button>
+              <button className={screen === "batch-learning" ? "selected" : ""} onClick={() => setScreen("batch-learning")}>
+                <ListChecks size={18} />
+                Learn from selected scores
+              </button>
+            </>}
             <button
               className={screen === "guide" ? "selected" : ""}
               onClick={() => setScreen("guide")}
@@ -343,6 +358,10 @@ export function App() {
                   ? scene?.title || "Scene workspace"
                   : screen === "learn"
                     ? "Reference learning"
+                    : screen === "layout"
+                      ? "Combined layout preview"
+                      : screen === "batch-learning"
+                        ? "Learn from selected scores"
                     : screen === "guide"
                       ? "Art guide"
                       : screen === "usage"
@@ -412,6 +431,11 @@ export function App() {
               onPaste={() => void learn(true)}
             />
           )}
+          {screen === "layout" && module === "scenes" && <AssetLayoutPreview
+            scenes={snapshot.library.scenes.filter((item) => !isCreature(item))}
+            revisions={snapshot.library.revisions.filter((item) => !isCreature(snapshot.library.scenes.find((sceneItem) => sceneItem.id === item.scene_id)))}
+          />}
+          <BatchScoreLearningScreen active={screen === "batch-learning" && module === "scenes"} />
           {screen === "guide" && <GuideScreen key={module} module={module} sceneId={scene?.id || ""} />}
           {screen === "usage" && <UsageScreen />}
           {screen === "settings" && <SettingsScreen />}
@@ -659,6 +683,144 @@ function Gallery({
     </div>
   );
 }
+
+interface ScoreCandidate {
+  feedback: Feedback;
+  scene: Scene;
+  revision: Revision;
+}
+interface ScoreBatchOutcome {
+  feedbackId: string;
+  sceneTitle: string;
+  status: "completed" | "completed_no_change" | "failed" | "skipped" | "needs_attention";
+  summary: string;
+  requests: number;
+  inputTokens: number | null;
+  outputTokens: number | null;
+}
+interface ScoreBatchRun {
+  id: string;
+  feedbackIds: string[];
+  currentIndex: number;
+  status: "running" | "completed";
+  outcomes: ScoreBatchOutcome[];
+}
+
+const SCORE_BATCH_LIMIT = 8;
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const learningRuns = (feedback: Feedback | undefined) => Array.isArray(feedback?.guide_learning_runs)
+  ? feedback!.guide_learning_runs as Record<string, unknown>[] : [];
+
+function BatchScoreLearningScreen({ active }: { active: boolean }) {
+  const { snapshot } = useStudio();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [batch, setBatch] = useState<ScoreBatchRun | null>(null);
+  const worker = useRef("");
+  const candidates = useMemo(() => {
+    const values: ScoreCandidate[] = [];
+    for (const scene of snapshot.library.scenes.filter((item) => !isCreature(item) && !!item.accepted_revision_id)) {
+      const revision = snapshot.library.revisions.find((item) => item.id === scene.accepted_revision_id);
+      if (!revision) continue;
+      const feedback = snapshot.library.feedback.filter((item) => item.scene_id === scene.id && item.revision_id === revision.id && item.decision === "accepted" && item.score > 0)
+        .sort((a, b) => a.created_at.localeCompare(b.created_at)).at(-1);
+      if (feedback) values.push({ feedback, scene, revision });
+    }
+    return values.sort((a, b) => b.feedback.created_at.localeCompare(a.feedback.created_at));
+  }, [snapshot.library]);
+  const candidateById = useMemo(() => new Map(candidates.map((item) => [item.feedback.id, item])), [candidates]);
+  const eligibleCandidates = useMemo(() => candidates.filter(({ feedback }) => !["updating", "failed"].includes(String(feedback.guide_learning_status || "not_started"))), [candidates]);
+  const eligibleIds = useMemo(() => new Set(eligibleCandidates.map((item) => item.feedback.id)), [eligibleCandidates]);
+
+  useEffect(() => {
+    if (!batch || batch.status !== "running" || worker.current === batch.id) return;
+    worker.current = batch.id;
+    const feedbackIds = [...batch.feedbackIds];
+    void (async () => {
+      const outcomes: ScoreBatchOutcome[] = [];
+      for (let index = 0; index < feedbackIds.length; index++) {
+        const feedbackId = feedbackIds[index];
+        const candidate = candidateById.get(feedbackId);
+        if (!candidate) continue;
+        let before: Snapshot;
+        try {
+          before = await window.studio.invoke("snapshot", undefined);
+          while (before.busy) { await pause(500); before = await window.studio.invoke("snapshot", undefined); }
+          const oldFeedback = before.library.feedback.find((item) => item.id === feedbackId);
+          const oldRunCount = learningRuns(oldFeedback).length;
+          const seenRequests = new Set(collectUsageLedger(before.library).entries.map((entry) => entry.key));
+          await window.studio.invoke("learnFromScores", { id: feedbackId });
+          let after = await window.studio.invoke("snapshot", undefined);
+          while (after.busy) { await pause(500); after = await window.studio.invoke("snapshot", undefined); }
+          const currentFeedback = after.library.feedback.find((item) => item.id === feedbackId);
+          const runs = learningRuns(currentFeedback);
+          const latest = runs.at(-1);
+          const newEntries = collectUsageLedger(after.library).entries.filter((entry) => !seenRequests.has(entry.key) && ["score_learning", "reusable_rule_check"].includes(entry.category));
+          const usage = summarizeUsage(newEntries);
+          const status = String(currentFeedback?.guide_learning_status || "");
+          const resultStatus: ScoreBatchOutcome["status"] = runs.length === oldRunCount ? "skipped"
+            : status === "completed" ? "completed"
+              : status === "completed_no_change" ? "completed_no_change"
+                : status === "failed" ? "failed" : "needs_attention";
+          outcomes.push({ feedbackId, sceneTitle: candidate.scene.title, status: resultStatus,
+            summary: resultStatus === "skipped" ? "No new request: this evidence has already been reviewed against the current guide."
+              : String(latest?.summary || currentFeedback?.guide_learning_error || (resultStatus === "completed_no_change" ? "The guide stayed unchanged." : "Review finished.")),
+            requests: usage.requestCount, inputTokens: usage.responseUsage.inputTokens, outputTokens: usage.responseUsage.outputTokens });
+        } catch (error) {
+          outcomes.push({ feedbackId, sceneTitle: candidate.scene.title, status: "failed", summary: (error as Error).message,
+            requests: 0, inputTokens: null, outputTokens: null });
+        }
+        setBatch((current) => current?.id === batch.id ? { ...current, currentIndex: index + 1, outcomes: [...outcomes] } : current);
+      }
+      setBatch((current) => current?.id === batch.id ? { ...current, currentIndex: feedbackIds.length, status: "completed", outcomes } : current);
+    })();
+  }, [batch?.id, batch?.status, candidateById]);
+
+  const toggle = (id: string) => setSelected((current) => current.includes(id)
+    ? current.filter((item) => item !== id)
+    : current.length >= SCORE_BATCH_LIMIT ? current : [...current, id]);
+  const startBatch = () => {
+    const feedbackIds = selected.filter((id) => eligibleIds.has(id));
+    if (!feedbackIds.length || snapshot.busy || batch?.status === "running") return;
+    setBatch({ id: crypto.randomUUID(), feedbackIds, currentIndex: 0, status: "running", outcomes: [] });
+  };
+  const totalUsage = (batch?.outcomes || []).reduce((sum, item) => ({
+    requests: sum.requests + item.requests,
+    input: sum.input === null || item.inputTokens === null ? null : sum.input + item.inputTokens,
+    output: sum.output === null || item.outputTokens === null ? null : sum.output + item.outputTokens,
+  }), { requests: 0, input: 0 as number | null, output: 0 as number | null });
+
+  return <div className="page score-batch-page" style={{ display: active ? "block" : "none" }}>
+    <div className="page-heading"><div><span className="eyebrow">EXPLICIT, SEQUENTIAL REVIEW</span><h1>Learn from selected scores<span className="heading-dot">.</span></h1>
+      <p>Select kept scene versions with saved style scores. Each selection reviews that version and its parent history against the current guide.</p></div></div>
+    <div className="score-batch-note">The action can use paid text requests and may update the shared art guide. The studio reviews one score at a time, records request usage, and skips evidence already reviewed against the current guide. Failed requests are not retried automatically.</div>
+    <div className="score-batch-controls">
+      <span>{selected.length} of {SCORE_BATCH_LIMIT} selected</span>
+      <button disabled={!eligibleCandidates.length || !!snapshot.busy || batch?.status === "running"} onClick={() => setSelected(selected.length === Math.min(eligibleCandidates.length, SCORE_BATCH_LIMIT) ? [] : eligibleCandidates.slice(0, SCORE_BATCH_LIMIT).map((item) => item.feedback.id))}>
+        {selected.length === Math.min(eligibleCandidates.length, SCORE_BATCH_LIMIT) && selected.length > 0 ? "Clear selection" : "Select first eligible scores"}
+      </button>
+      <button className="primary" disabled={!selected.length || !!snapshot.busy || batch?.status === "running"} onClick={startBatch}>
+        {batch?.status === "running" ? "Reviewing selected scores…" : `Review ${selected.length} selected ${selected.length === 1 ? "score" : "scores"}`}
+      </button>
+    </div>
+    {candidates.length ? <div className="score-candidate-list">{candidates.map(({ feedback, scene, revision }) => {
+      const status = String(feedback.guide_learning_status || "not_started");
+      const disabled = ["updating", "failed"].includes(status) || batch?.status === "running" || !!snapshot.busy;
+      return <label className={`score-candidate${selected.includes(feedback.id) ? " selected" : ""}`} key={feedback.id}>
+        <input type="checkbox" checked={selected.includes(feedback.id)} disabled={disabled || (!selected.includes(feedback.id) && selected.length >= SCORE_BATCH_LIMIT)} onChange={() => toggle(feedback.id)} />
+        <img src={imageUrl(revision.thumbnail_path || revision.image_path)} alt="" />
+        <span className="score-candidate-copy"><strong>{scene.title}</strong><small>Kept version · style score {feedback.score}/10</small></span>
+        <span className={`score-candidate-status ${status}`}>{status === "not_started" ? "Ready" : status.replaceAll("_", " ")}</span>
+        {status === "failed" && <small className="score-candidate-warning">Retry this review directly from the scene workspace.</small>}
+      </label>;
+    })}</div> : <div className="empty-library"><h2>No scored kept scenes yet.</h2><p>Keep a refined scene with a style score, then review it here.</p></div>}
+    {batch && <section className="score-batch-results" aria-live="polite"><div className="score-batch-results-heading"><h2>{batch.status === "running" ? `Progress · ${Math.min(batch.currentIndex + 1, batch.feedbackIds.length)} of ${batch.feedbackIds.length}` : "Batch results"}</h2>
+      <span>{totalUsage.requests} recorded requests · {totalUsage.input === null ? "input unavailable" : `${totalUsage.input.toLocaleString()} input tokens`} · {totalUsage.output === null ? "output unavailable" : `${totalUsage.output.toLocaleString()} output tokens`}</span></div>
+      {batch.outcomes.map((item) => <article className="score-batch-result" key={item.feedbackId}><strong>{item.sceneTitle}</strong><span className={`score-candidate-status ${item.status}`}>{item.status.replaceAll("_", " ")}</span><p>{item.summary}</p></article>)}
+      {batch.status === "completed" && <button onClick={() => setBatch(null)}>Clear results</button>}
+    </section>}
+  </div>;
+}
+
 function NewScene({
   onClose,
   onCreated,
