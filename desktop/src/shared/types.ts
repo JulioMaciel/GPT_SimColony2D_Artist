@@ -3,7 +3,15 @@ export type Weights = Record<string, number>;
 export interface RecordBase {
   id: string;
   created_at: string;
+  _frozen_payloads?: Record<string, FrozenPayloadReference>;
   [key: string]: unknown;
+}
+export interface FrozenPayloadReference {
+  version: 1;
+  format: "json" | "text";
+  path: string;
+  sha256: string;
+  bytes: number;
 }
 export interface Scene extends RecordBase {
   module?: StudioModule;
@@ -299,6 +307,7 @@ export interface LearningSession extends RecordBase {
 }
 export interface Library {
   schema_version: number;
+  frozen_payload_storage_version?: 1;
   created_at: string;
   scenes: Scene[];
   revisions: Revision[];

@@ -1158,6 +1158,7 @@ test("library migrations preserve unknown fields and reject damaged links and fu
   try {
     const old = structuredClone(fixture.store.data);
     old.schema_version = 1;
+    delete (old as Record<string, unknown>).frozen_payload_storage_version;
     delete (old as Record<string, unknown>).annotations;
     delete (old as Record<string, unknown>).refinement_drafts;
     delete (old as Record<string, unknown>).style_sessions;

@@ -19,6 +19,7 @@
     "usage:report": "tsx tools/usage-report.ts",
     "rules:report": "tsx tools/rule-render-report.ts",
     "corrections:replay": "tsx tools/correction-replay-report.ts",
+    "frozen:report": "tsx tools/frozen-payload-report.ts",
     "package": "npm run build && electron-builder --win portable --publish never"
   },
   "dependencies": {

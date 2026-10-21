@@ -1,7 +1,8 @@
-import type { Library, Revision, StyleSession } from "../shared/types";
+import type { Job, Library, Revision, StyleSession } from "../shared/types";
 import { learnedSection } from "../shared/art";
 import { correctionRequests } from "./prompts";
 import { jsonObject } from "./provider";
+import { loadFrozenPayload } from "./library";
 
 export function learningRevisionChain(
   data: Library,
@@ -48,6 +49,12 @@ export function learningHistory(data: Library, revisions: Revision[], finalId: s
     const decisions = data.feedback.filter((item) => item.revision_id === revision.id);
     const practice = session?.feedback.find((item) => item.revision_id === revision.id);
     const latest = decisions.at(-1);
+    const frozenStructure = job ? loadFrozenPayload<Job["prompt_structure"]>(job, "prompt_structure") : undefined;
+    const frozenRequest = frozenStructure ? structuredClone(frozenStructure) : {
+      version: "legacy" as const,
+      prompt: job ? loadFrozenPayload<string>(job, "prompt") || loadFrozenPayload<string>(revision, "prompt") : loadFrozenPayload<string>(revision, "prompt"),
+      instructions: job ? loadFrozenPayload<string>(job, "generation_instructions") || "" : "",
+    };
     return {
       iteration: index + 1,
       revision_id: revision.id,
@@ -61,10 +68,7 @@ export function learningHistory(data: Library, revisions: Revision[], finalId: s
         score: item.score || null, note: String(item.note || ""), reason: String(item.reason || ""),
       })),
       edit_request: job?.note || "",
-      frozen_request: job?.prompt_structure
-        ? structuredClone(job.prompt_structure)
-        : { version: "legacy", prompt: job?.prompt || revision.prompt,
-            instructions: job?.generation_instructions || "" },
+      frozen_request: frozenRequest,
       requested_corrections: correctionRequests(job?.annotation_snapshots || []),
       // Comments made on this result are observations, not proof that an edit ran.
       image_feedback: correctionRequests(data.annotations.filter((item) =>

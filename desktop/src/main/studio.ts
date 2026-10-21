@@ -19,7 +19,7 @@ import {
   learnedSection,
 } from "../shared/art";
 import { learningHistory, learningRevisionChain, parseStyleLearning } from "./learning";
-import { LibraryStore, atomicJson, hash, id, now, pngHeader, writeNew } from "./library";
+import { LibraryStore, atomicJson, hash, id, loadFrozenPayload, now, pngHeader, writeNew } from "./library";
 import { branchAnnotations, includesAnnotation } from "../shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../shared/guides";
 import { parseCorrectionReview, reconcileCorrections, sameCorrection } from "./corrections";
@@ -527,10 +527,10 @@ export class Studio {
       return;
     }
     const mask = job.generation_strategy === "masked_edit" ? await this.prepareRepaint(job, signal) : undefined;
-    const frozenPrompt = job.prompt_structure;
+    const frozenPrompt = loadFrozenPayload<Job["prompt_structure"]>(job, "prompt_structure");
     if (frozenPrompt && frozenPrompt.version !== 3) throw Error("This saved prompt structure is not supported by this app version.");
     const content = [
-      inputText(frozenPrompt?.user_content || job.prompt + "\nGenerate exactly one PNG now."),
+      inputText(frozenPrompt?.user_content || loadFrozenPayload<string>(job, "prompt") + "\nGenerate exactly one PNG now."),
       ...this.images(job.references.filter((ref) => ref.generation_use !== false).map((ref) =>
         mask && ref.role === "Parent image" ? { ...ref, image_path: job.repaint_plan!.canvas_path!,
           title: "Current scene working canvas with defective wall pixels cleared; reconstruct the transparent wall regions using the positive construction target" } : ref)),
@@ -546,7 +546,7 @@ export class Studio {
     this.store.commit(() => { (job.provider_response_runs ||= []).push(attempt); });
     const result = await this.requestWithEvidence(
       [
-        { role: "developer", content: [inputText(frozenPrompt?.developer_policy || job.generation_instructions || (isCreature(job.scene_snapshot) ? CREATURE_GENERATION_INSTRUCTIONS : GENERATION_INSTRUCTIONS), !!frozenPrompt?.cache)] },
+        { role: "developer", content: [inputText(frozenPrompt?.developer_policy || loadFrozenPayload<string>(job, "generation_instructions") || (isCreature(job.scene_snapshot) ? CREATURE_GENERATION_INSTRUCTIONS : GENERATION_INSTRUCTIONS), !!frozenPrompt?.cache)] },
         { role: "user", content },
       ],
       { image: true, transparent: isCreature(job.scene_snapshot) || !!job.scene_snapshot.paths || !!job.scene_snapshot.walls, edit: (!!job.parent_id || !!job.scene_snapshot.creature?.source_revision_id) && job.generation_strategy !== "redraw", mask, aspect: job.scene_snapshot.aspect, ...(frozenPrompt?.cache ? { promptCache: frozenPrompt.cache } : {}), signal },
@@ -708,7 +708,8 @@ export class Studio {
       const parentBytes = this.store.image(parent.image_path);
       const overviewImages = [inputText("Clean Parent image"), inputImage(parentBytes), inputText("Generated result — clean image"), inputImage(bytes),
         ...this.images(job.references.filter((ref) => ["Wall construction target", "Target region guide"].includes(ref.role)))];
-      const frozenChecks = job.prompt_structure?.version === 3 ? job.prompt_structure.checks : undefined;
+      const savedPrompt = loadFrozenPayload<Job["prompt_structure"]>(job, "prompt_structure");
+      const frozenChecks = savedPrompt?.version === 3 ? savedPrompt.checks : undefined;
       const resultSize = this.store.revision(job.parent_id);
       const resultHeader = bytes.length >= 24 ? { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) } : undefined;
       if (!review.crops?.length && resultHeader?.width === resultSize.width && resultHeader.height === resultSize.height) {

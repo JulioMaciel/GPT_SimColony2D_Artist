@@ -1,7 +1,7 @@
 # Prompt, learning and cost improvements — ordered coding plan
 
 Date: 20 October 2026
-Status: Phases 1–8 implemented; visual rollout pending where recorded; phase 9 planned
+Status: Phases 1–9 implemented; visual rollout and explicitly authorized live-library migration pending where recorded
 Audience: Coding agents implementing this plan one phase at a time
 
 ## Objective
@@ -293,7 +293,7 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | 6 | Implemented / rollout pending | Highlight interpretation uses targeted guide context and a bounded high-detail crop while retaining full-scene scope; lower-detail overview coverage remains unverified. See the dated completion record. |
 | 7 | Implemented / rollout pending | Complete scoped protected-rule citations and source-aware consolidated learned preferences; no semantic rewrite or live-guide migration. See the dated completion record. |
 | 8 | Implemented / rollout pending | Read-only replay: 5 of 28 complete pairs qualify; 52,226 detail tokens recorded; 4 overview-unmet/detail-satisfied cases remain potential false failures; 5 wall-target reviews excluded. Paid pilot and default rollout remain pending. |
-| 9 | Planned | Storage profiling and migration |
+| 9 | Implemented / live migration pending | Isolated profiling and reversible frozen-payload migration; production-library migration remains separately selected and pending authorization. |
 
 ### Phase 1 — completed 20 October 2026
 
@@ -369,6 +369,16 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - Validation: `npm.cmd test` passed (139 tests); `npm.cmd run test:ui`, `test:creatures`, `test:terrain`, `test:paths` and `test:walls` passed using mocked providers and temporary libraries. Focused coverage includes all eligibility branches, partial failure, feature-target exclusion, explicit skip display data, recheck/restart, frozen-policy retries and automatic children, legacy jobs, and unchanged stall requirements. The replay fixture verifies alias handling, incomplete token coverage and the four potential false failures.
 - Final packaging after this completion-record update: `npm.cmd run package` from `desktop/` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`.
 - No billable calls, artistic preference changes or production-library migrations were made. A paid pilot remains pending authorization; default rollout stays dual-check until a pilot evaluates whole-sequence tokens and costs, human-reviewed false passes and failures, correction completion and latency. The counterfactual report and mocked tests do not establish artwork quality or human outcomes.
+
+### Phase 9 — implemented 20 October 2026; live migration pending
+
+- Added versioned frozen-payload references with bounded relative paths, byte counts and SHA-256 verification. Large immutable prompt, review and learning-history fields are externalized into owner-scoped files; existing matching prompt files are reused. Legacy inline records remain readable and are left inline on load. Existing schema-4 libraries keep their storage format unless an explicit migration is selected; newly created libraries use the external-payload format. Retry, learning, export, comparison and copy paths resolve the same frozen content, and later saves do not inflate the manifest by rehydrating sidecars.
+- Payloads are written and verified before the manifest is atomically replaced. The existing backup, optimistic-write check and recovery path remain active. Missing, corrupt or out-of-library references fail with actionable errors; interrupted writes and competing commits preserve the last valid manifest. Migration and guarded restoration are available for an isolated copy, and the profiling command creates a copied library plus a pre-migration manifest rather than opening the source through the store.
+- Added `npm run frozen:report -- --source <library-folder> --out <new-folder-outside-source>`. On the synthetic 468 KB fixture, it found 355,177 bytes of eligible frozen fields and reduced the manifest from 467,917 to 113,351 bytes (75.8%); two sidecar files were written and hash-verified, with the original manifest retained for recovery. The source SHA-256 stayed `74534a785252725009567dbd25ac0e2ae716ee229c053c058b67e904ef89b87e`.
+- In the same fixture, open time measured 7.52 ms before and 5.52 ms after. No-op save time after opening measured 16.82 ms before and 8.09 ms after reopening the migrated copy. Directional memory snapshots after no-op save were 78.5 → 86.9 MiB RSS, 13.4 → 18.7 MiB heap and 3.7 → 7.5 MiB external memory. These process snapshots varied with the environment and do not demonstrate a memory reduction; profile a representative real library before choosing any memory-related target.
+- Validation: `npm.cmd test` passed (143 tests); the focused frozen-payload failure/recovery tests passed. `npm.cmd run test:ui`, `test:creatures`, `test:terrain`, `test:paths` and `test:walls` passed with mocked providers and temporary libraries. Coverage includes inline compatibility, retry/history/learning/export/copy equivalence, missing/corrupt/escaping references, interrupted payload and manifest writes, competing commits, backup recovery, reversible copied-library migration and source-hash verification.
+- `npm.cmd run package` from `desktop/` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`. The package command is repeated after this record update as required by the workspace instructions.
+- No billable requests, artistic preference changes or production-library migration were made. Synthetic profiling does not establish the production library's storage impact; its separate profile and any live migration remain pending explicit authorization.
 
 ## Copyable assignment for a future coding agent
 

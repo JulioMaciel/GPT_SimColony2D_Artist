@@ -15,6 +15,7 @@ import type {
   Annotation,
   Draft,
   Feedback,
+  FrozenPayloadReference,
   Guide,
   Job,
   Library,
@@ -49,6 +50,163 @@ export const collections = [
   "style_sessions",
   "learn_sessions",
 ] as const;
+type CollectionName = (typeof collections)[number];
+const FROZEN_PAYLOAD_MIN_BYTES = 8 * 1024;
+const FROZEN_PAYLOAD_FIELDS: Partial<Record<CollectionName, readonly string[]>> = {
+  jobs: ["prompt", "prompt_structure", "generation_instructions", "annotation_snapshots", "correction_review", "correction_review_runs", "repaint_plan", "repaint_plan_runs", "provider_response_runs"],
+  revisions: ["prompt", "annotation_snapshots"],
+  annotations: ["analysis_runs", "guide_rule_reviews"],
+  feedback: ["guide_learning_runs", "guide_rule_reviews"],
+  style_sessions: ["guide_learning_runs", "guide_rule_reviews"],
+  learn_sessions: ["messages", "requests", "guide_text", "instruction_proposals"],
+};
+type PayloadState = {
+  ref: FrozenPayloadReference;
+  collection: CollectionName;
+  recordId: string;
+  field: string;
+  loaded: boolean;
+  value?: unknown;
+};
+const payloadStates = new WeakMap<object, Map<string, PayloadState>>();
+
+function safeRecordSegment(id: string) {
+  if (/^[a-zA-Z0-9_-]{1,128}$/.test(id)) return id;
+  const readable = id.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64) || "record";
+  return `${readable}-${hash(id).slice(0, 12)}`;
+}
+function recordDirectory(collection: CollectionName, record: Record<string, unknown>) {
+  const id = String(record.id || "");
+  if (!id) throw Error("A frozen payload owner has no record ID.");
+  const segment = safeRecordSegment(id);
+  if (collection === "revisions") {
+    const sceneId = String(record.scene_id || "");
+    if (!sceneId) throw Error("A frozen image version has no scene ID.");
+    return path.join("scenes", safeRecordSegment(sceneId), "versions", segment);
+  }
+  const folders: Partial<Record<CollectionName, string>> = {
+    jobs: "jobs", annotations: "annotations", feedback: "feedback",
+    style_sessions: "style-sessions", learn_sessions: "learning",
+  };
+  const folder = folders[collection];
+  if (!folder) throw Error(`Frozen payloads are not supported for ${collection}.`);
+  return path.join(folder, segment);
+}
+function recordPayloadDirectory(collection: CollectionName, record: Record<string, unknown>) {
+  return path.join(recordDirectory(collection, record), "payloads");
+}
+function relativePayloadPath(collection: CollectionName, record: Record<string, unknown>, field: string, digest: string) {
+  return path.join(recordPayloadDirectory(collection, record), `${field}-${digest}.json`).replaceAll("\\", "/");
+}
+function reusableTextPath(collection: CollectionName, record: Record<string, unknown>, field: string) {
+  if (field !== "prompt" || !["jobs", "revisions"].includes(collection)) return undefined;
+  return path.join(recordDirectory(collection, record), "prompt.txt").replaceAll("\\", "/");
+}
+function expectedPayloadPath(collection: CollectionName, record: Record<string, unknown>, field: string, ref: FrozenPayloadReference) {
+  if (ref.format === "text") {
+    const reusable = reusableTextPath(collection, record, field);
+    if (!reusable) throw Error(`The saved ${field} payload format is invalid.`);
+    return reusable;
+  }
+  return relativePayloadPath(collection, record, field, ref.sha256);
+}
+function payloadReference(record: Record<string, unknown>, field: string): FrozenPayloadReference | undefined {
+  const refs = record._frozen_payloads;
+  if (!refs || typeof refs !== "object" || Array.isArray(refs)) return undefined;
+  const ref = (refs as Record<string, unknown>)[field];
+  if (!ref || typeof ref !== "object" || Array.isArray(ref)) return undefined;
+  const value = ref as Partial<FrozenPayloadReference>;
+  return value.version === 1 && (value.format === "json" || value.format === "text") && typeof value.path === "string" &&
+    /^[a-f0-9]{64}$/.test(value.sha256 || "") && Number.isSafeInteger(value.bytes) &&
+    (value.bytes || 0) >= 0 && (value.bytes || 0) <= 128 * 1024 * 1024
+    ? value as FrozenPayloadReference : undefined;
+}
+function pathInside(root: string, candidate: string) {
+  const relative = path.relative(root, candidate);
+  return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+}
+function safePayloadFile(root: string, collection: CollectionName, record: Record<string, unknown>, field: string, ref: FrozenPayloadReference) {
+  const expected = expectedPayloadPath(collection, record, field, ref);
+  if (ref.path.replaceAll("\\", "/") !== expected)
+    throw Error(`The saved ${field} payload path is invalid. Restore the library backup before retrying.`);
+  const absoluteRoot = path.resolve(root), target = path.resolve(absoluteRoot, ref.path);
+  if (!pathInside(absoluteRoot, target))
+    throw Error(`The saved ${field} payload points outside the selected library.`);
+  let current = absoluteRoot;
+  for (const segment of ref.path.split(/[\\/]/)) {
+    current = path.join(current, segment);
+    if (!fs.existsSync(current)) throw Error(`The saved ${field} payload is missing. Restore the library backup before retrying.`);
+    if (fs.lstatSync(current).isSymbolicLink()) throw Error(`The saved ${field} payload uses an unsafe linked path. Restore the library backup before retrying.`);
+  }
+  return target;
+}
+function readPayload(root: string, collection: CollectionName, record: Record<string, unknown>, field: string, ref: FrozenPayloadReference) {
+  const file = safePayloadFile(root, collection, record, field, ref);
+  let bytes: Buffer;
+  try { bytes = fs.readFileSync(file); }
+  catch { throw Error(`The saved ${field} payload cannot be read. Restore the library backup before retrying.`); }
+  if (bytes.length !== ref.bytes || hash(bytes) !== ref.sha256)
+    throw Error(`The saved ${field} payload failed its integrity check. Restore the library backup before retrying.`);
+  if (ref.format === "text") return bytes.toString("utf8");
+  try { return JSON.parse(bytes.toString("utf8")) as unknown; }
+  catch { throw Error(`The saved ${field} payload is not valid JSON. Restore the library backup before retrying.`); }
+}
+function verifyPayloadFiles(root: string, data: Library) {
+  for (const collection of collections) for (const record of data[collection] as Record<string, unknown>[]) {
+    const refs = record._frozen_payloads;
+    if (!refs || typeof refs !== "object" || Array.isArray(refs)) continue;
+    for (const [field, rawRef] of Object.entries(refs)) {
+      if (!(FROZEN_PAYLOAD_FIELDS[collection] || []).includes(field))
+        throw Error(`The library contains an unsupported frozen payload field (${field}).`);
+      const ref = payloadReference(record, field);
+      if (!ref) throw Error(`The saved ${field} payload reference is damaged.`);
+      readPayload(root, collection, record, field, ref);
+    }
+  }
+}
+function installPayloadLoaders(root: string, data: Library) {
+  for (const collection of collections) for (const record of data[collection] as Record<string, unknown>[]) {
+    const refs = record._frozen_payloads;
+    if (!refs || typeof refs !== "object" || Array.isArray(refs)) continue;
+    const states = payloadStates.get(record) || new Map<string, PayloadState>();
+    for (const [field, ref] of Object.entries(refs as Record<string, FrozenPayloadReference>)) {
+      if (!(FROZEN_PAYLOAD_FIELDS[collection] || []).includes(field)) continue;
+      const cachedState = states.get(field);
+      const currentDescriptor = Object.getOwnPropertyDescriptor(record, field);
+      if (cachedState && currentDescriptor?.get) {
+        cachedState.ref = ref;
+        states.set(field, cachedState);
+        continue;
+      }
+      const existing = Object.getOwnPropertyDescriptor(record, field);
+      const hasCachedValue = !!existing && Object.prototype.hasOwnProperty.call(existing, "value");
+      const state: PayloadState = { ref, collection, recordId: String(record.id), field,
+        loaded: hasCachedValue, ...(hasCachedValue ? { value: existing!.value } : {}) };
+      states.set(field, state);
+      Object.defineProperty(record, field, {
+        enumerable: true,
+        configurable: true,
+        get() {
+          if (!state.loaded) {
+            state.value = readPayload(root, collection, record, field, state.ref);
+            state.loaded = true;
+          }
+          return state.value;
+        },
+        set(value: unknown) { state.value = value; state.loaded = true; },
+      });
+    }
+    if (states.size) payloadStates.set(record, states);
+  }
+}
+export function loadFrozenPayload<T = unknown>(record: Record<string, unknown>, field: string): T {
+  return record[field] as T;
+}
+function hasStringPayloadOrInlineValue(record: Record<string, unknown>, field: string) {
+  if (payloadReference(record, field)) return true;
+  const descriptor = Object.getOwnPropertyDescriptor(record, field);
+  return !!descriptor && (typeof descriptor.get === "function" || typeof descriptor.value === "string");
+}
 export interface ImageCodec {
   inspect(bytes: Buffer): { width: number; height: number; thumbnail: Buffer };
   crop?(bytes: Buffer, rect: PixelRect): Buffer;
@@ -84,7 +242,7 @@ export function migrate(value: unknown): Library {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw Error("The library metadata is invalid.");
   const data = structuredClone(value) as Library;
-  if (![1, 2, 3, 4].includes(data.schema_version))
+  if (![1, 2, 3, 4, 5].includes(data.schema_version))
     throw Error("This library uses an unsupported version.");
   for (const key of collections) {
     if (
@@ -109,13 +267,29 @@ export function migrate(value: unknown): Library {
       )
         throw Error(`The ${key} records are damaged.`);
       seen.add(record.id);
+      const refs = (record as Record<string, unknown>)._frozen_payloads;
+      if (refs !== undefined) {
+        if (data.schema_version < 5) throw Error("Frozen payload references require library schema version 5.");
+        if (!refs || typeof refs !== "object" || Array.isArray(refs))
+          throw Error(`The ${key} frozen payload index is damaged.`);
+        for (const field of Object.keys(refs)) {
+          const ref = payloadReference(record as Record<string, unknown>, field);
+          if (!(FROZEN_PAYLOAD_FIELDS[key] || []).includes(field) || !ref ||
+            ref.path.replaceAll("\\", "/") !== expectedPayloadPath(key, record as Record<string, unknown>, field, ref))
+            throw Error(`The ${key} frozen payload reference is damaged.`);
+        }
+      }
     }
   }
-  data.schema_version = 4;
+  data.schema_version = Math.max(data.schema_version, 4);
   validate(data);
   return data;
 }
 function validate(data: Library) {
+  if (data.frozen_payload_storage_version !== undefined && data.frozen_payload_storage_version !== 1)
+    throw Error("This library uses an unsupported frozen-payload storage version.");
+  if (data.frozen_payload_storage_version === 1 && data.schema_version < 5)
+    throw Error("Frozen payload storage requires library schema version 5.");
   const scenes = new Map(data.scenes.map((x) => [x.id, x]));
   const revisions = new Map(data.revisions.map((x) => [x.id, x]));
   const jobs = new Map(data.jobs.map((x) => [x.id, x]));
@@ -176,7 +350,7 @@ function validate(data: Library) {
       !["candidate", "accepted", "rejected"].includes(revision.status) ||
       typeof revision.image_path !== "string" ||
       typeof revision.thumbnail_path !== "string" ||
-      typeof revision.prompt !== "string" ||
+      (!hasStringPayloadOrInlineValue(revision as unknown as Record<string, unknown>, "prompt")) ||
       !revision.targets ||
       !Array.isArray(revision.guide_ids) ||
       !Array.isArray(revision.reference_ids)
@@ -273,33 +447,211 @@ export function writeNew(file: string, value: Buffer | string) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, value, { flag: "wx" });
 }
-export function atomicJson(file: string, value: unknown) {
+export function atomicJson(file: string, value: unknown, beforeReplace?: () => void) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temp = `${file}.${id()}.tmp`;
-  const handle = fs.openSync(temp, "wx");
   try {
-    fs.writeFileSync(handle, JSON.stringify(value, null, 2));
-    fs.fsyncSync(handle);
-  } finally {
-    fs.closeSync(handle);
-  }
-  try {
+    const handle = fs.openSync(temp, "wx");
+    try {
+      fs.writeFileSync(handle, JSON.stringify(value, null, 2));
+      fs.fsyncSync(handle);
+    } finally { fs.closeSync(handle); }
+    beforeReplace?.();
     fs.renameSync(temp, file);
   } catch (error) {
     fs.rmSync(temp, { force: true });
     throw error;
   }
 }
+function atomicBytes(file: string, value: Buffer, beforeReplace?: () => void) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const temp = `${file}.${id()}.tmp`;
+  try {
+    const handle = fs.openSync(temp, "wx");
+    try { fs.writeFileSync(handle, value); fs.fsyncSync(handle); }
+    finally { fs.closeSync(handle); }
+    beforeReplace?.();
+    fs.renameSync(temp, file);
+  } catch (error) {
+    fs.rmSync(temp, { force: true });
+    throw error;
+  }
+}
+export interface LibraryStorageHooks {
+  beforePayloadReplace?: (file: string) => void;
+  afterPayloadsStaged?: () => void;
+  beforeManifestReplace?: () => void;
+}
+type CompactLibraryResult = {
+  data: Library;
+  refs: Map<Record<string, unknown>, Record<string, FrozenPayloadReference>>;
+  inlineValues: Map<Record<string, unknown>, Map<string, unknown>>;
+  cachedValues: Map<Record<string, unknown>, Map<string, unknown>>;
+  externalizedBytes: number;
+  externalizedCount: number;
+};
+function createDirectoriesUnderRoot(root: string, relativeDirectory: string) {
+  let current = path.resolve(root);
+  for (const segment of relativeDirectory.split(/[\\/]/)) {
+    if (!segment || segment === "." || segment === "..") throw Error("A frozen payload directory is invalid.");
+    current = path.join(current, segment);
+    if (fs.existsSync(current)) {
+      const stat = fs.lstatSync(current);
+      if (stat.isSymbolicLink() || !stat.isDirectory()) throw Error("A frozen payload directory is unsafe.");
+    } else fs.mkdirSync(current);
+  }
+}
+function writePayload(root: string, relative: string, bytes: Buffer, ref: FrozenPayloadReference, hooks?: LibraryStorageHooks) {
+  const file = path.resolve(root, relative);
+  if (!pathInside(path.resolve(root), file)) throw Error("A frozen payload points outside the selected library.");
+  const directory = path.dirname(relative);
+  createDirectoriesUnderRoot(root, directory);
+  if (fs.existsSync(file)) {
+    const stat = fs.lstatSync(file);
+    if (stat.isSymbolicLink() || !stat.isFile()) throw Error("An existing frozen payload path is unsafe.");
+    const current = fs.readFileSync(file);
+    if (current.length !== ref.bytes || hash(current) !== ref.sha256)
+      throw Error("An existing frozen payload failed its integrity check. The library was not changed.");
+    return;
+  }
+  const temp = `${file}.${id()}.tmp`;
+  try {
+    const handle = fs.openSync(temp, "wx");
+    try { fs.writeFileSync(handle, bytes); fs.fsyncSync(handle); }
+    finally { fs.closeSync(handle); }
+    hooks?.beforePayloadReplace?.(file);
+    if (fs.existsSync(file)) {
+      const current = fs.readFileSync(file);
+      if (current.length !== ref.bytes || hash(current) !== ref.sha256)
+        throw Error("A competing writer created a different frozen payload.");
+      fs.rmSync(temp, { force: true });
+    } else fs.renameSync(temp, file);
+  } catch (error) {
+    fs.rmSync(temp, { force: true });
+    throw error;
+  }
+}
+function reusableTextReference(root: string, collection: CollectionName, record: Record<string, unknown>, field: string, value: unknown) {
+  const relative = reusableTextPath(collection, record, field);
+  if (!relative || typeof value !== "string") return undefined;
+  const bytes = Buffer.from(value, "utf8");
+  const ref: FrozenPayloadReference = { version: 1, format: "text", path: relative, sha256: hash(bytes), bytes: bytes.length };
+  const file = path.resolve(root, relative);
+  if (!pathInside(path.resolve(root), file) || !fs.existsSync(file)) return undefined;
+  try {
+    const current = fs.readFileSync(safePayloadFile(root, collection, record, field, ref));
+    return current.equals(bytes) ? ref : undefined;
+  } catch { return undefined; }
+}
+function compactLibrary(root: string, data: Library, externalizationEnabled: boolean, hooks?: LibraryStorageHooks): CompactLibraryResult {
+  const compact = {} as Library;
+  const refs = new Map<Record<string, unknown>, Record<string, FrozenPayloadReference>>();
+  const inlineValues = new Map<Record<string, unknown>, Map<string, unknown>>();
+  const cachedValues = new Map<Record<string, unknown>, Map<string, unknown>>();
+  let externalizedBytes = 0, externalizedCount = 0;
+  for (const key of Object.keys(data)) {
+    const collection = key as CollectionName;
+    if (collections.includes(collection) && Array.isArray(data[collection])) {
+      (compact as unknown as Record<string, unknown>)[key] = (data[collection] as unknown as Record<string, unknown>[]).map((record) => {
+        const output: Record<string, unknown> = {};
+        const currentRefs: Record<string, FrozenPayloadReference> = {};
+        const inlined: Map<string, unknown> = new Map();
+        const fields = FROZEN_PAYLOAD_FIELDS[collection] || [];
+        const states = payloadStates.get(record);
+        for (const prop of Object.keys(record)) {
+          if (prop === "_frozen_payloads" || fields.includes(prop)) continue;
+          output[prop] = structuredClone(record[prop]);
+        }
+        const oldRefs = record._frozen_payloads && typeof record._frozen_payloads === "object"
+          ? record._frozen_payloads as Record<string, FrozenPayloadReference> : {};
+        for (const field of fields) {
+          const descriptor = Object.getOwnPropertyDescriptor(record, field);
+          const state = states?.get(field);
+          if (!descriptor && state) continue;
+          if (state && !state.loaded) {
+            currentRefs[field] = state.ref;
+            continue;
+          }
+          if (!descriptor && oldRefs[field] && !state) {
+            currentRefs[field] = oldRefs[field];
+            continue;
+          }
+          const value = state?.loaded ? state.value : descriptor?.value;
+          if (value === undefined) continue;
+          const bytes = Buffer.from(JSON.stringify(value));
+          if (externalizationEnabled && bytes.length >= FROZEN_PAYLOAD_MIN_BYTES) {
+            const reusable = reusableTextReference(root, collection, record, field, value);
+            const storedBytes = reusable ? Buffer.from(value as string, "utf8") : bytes;
+            const digest = hash(storedBytes);
+            const ref: FrozenPayloadReference = reusable || {
+              version: 1,
+              format: "json",
+              path: relativePayloadPath(collection, record, field, digest),
+              sha256: digest,
+              bytes: storedBytes.length,
+            };
+            if (!reusable) writePayload(root, ref.path, storedBytes, ref, hooks);
+            currentRefs[field] = ref;
+            const cached = cachedValues.get(record) || new Map<string, unknown>();
+            cached.set(field, value);
+            cachedValues.set(record, cached);
+            externalizedBytes += storedBytes.length;
+            externalizedCount++;
+          } else {
+            const clone = structuredClone(value);
+            output[field] = clone;
+            inlined.set(field, value);
+          }
+        }
+        if (Object.keys(currentRefs).length) {
+          output._frozen_payloads = currentRefs;
+          refs.set(record, currentRefs);
+        }
+        if (inlined.size) inlineValues.set(record, inlined);
+        return output;
+      }) as never;
+    } else (compact as unknown as Record<string, unknown>)[key] = structuredClone((data as unknown as Record<string, unknown>)[key]);
+  }
+  hooks?.afterPayloadsStaged?.();
+  return { data: compact, refs, inlineValues, cachedValues, externalizedBytes, externalizedCount };
+}
+function cloneLibraryForRollback(data: Library): Library {
+  const copy = {} as Library;
+  for (const key of Object.keys(data)) {
+    const collection = key as CollectionName;
+    if (collections.includes(collection) && Array.isArray(data[collection])) {
+      (copy as unknown as Record<string, unknown>)[key] = (data[collection] as unknown as Record<string, unknown>[]).map((record) => {
+        const out: Record<string, unknown> = {};
+        const states = payloadStates.get(record);
+        for (const prop of Object.keys(record)) {
+          const state = states?.get(prop);
+          if (state && !state.loaded) continue;
+          const descriptor = Object.getOwnPropertyDescriptor(record, prop);
+          const value = state?.loaded ? state.value : descriptor?.value;
+          if (value !== undefined) out[prop] = structuredClone(value);
+        }
+        const refs = record._frozen_payloads;
+        if (refs) out._frozen_payloads = structuredClone(refs);
+        return out;
+      }) as never;
+    } else (copy as unknown as Record<string, unknown>)[key] = structuredClone((data as unknown as Record<string, unknown>)[key]);
+  }
+  return copy;
+}
 export class LibraryStore {
   data!: Library;
   private fingerprint = "";
   private lockPath: string;
+  private storageHooks?: LibraryStorageHooks;
+  lastStorageCommit = { externalized_count: 0, externalized_bytes: 0 };
   constructor(
     public root: string,
     private resources: string,
     private codec: ImageCodec,
+    storageHooks?: LibraryStorageHooks,
   ) {
     this.root = path.resolve(root);
+    this.storageHooks = storageHooks;
     this.lockPath = path.join(this.root, ".electron-library.lock");
     fs.mkdirSync(this.root, { recursive: true });
     if (fs.existsSync(this.lockPath)) {
@@ -337,22 +689,31 @@ export class LibraryStore {
       try {
         text = fs.readFileSync(manifest, "utf8");
         this.data = migrate(JSON.parse(text));
+        verifyPayloadFiles(this.root, this.data);
       } catch (error) {
         // Unknown future schemas must never be replaced by an older backup.
         try {
           const parsed = JSON.parse(text);
-          if (parsed.schema_version > 4) throw error;
+          if (parsed.schema_version > 5) throw error;
         } catch (problem) {
           if (!(problem instanceof SyntaxError)) throw problem;
         }
-        const recovered = migrate(
-          JSON.parse(fs.readFileSync(manifest + ".bak", "utf8")),
-        );
+        const backup = manifest + ".bak";
+        if (!fs.existsSync(backup))
+          throw Error(`The library could not be opened and has no recovery backup: ${String((error as Error)?.message || error)}`);
+        let recovered: Library;
+        try {
+          recovered = migrate(JSON.parse(fs.readFileSync(backup, "utf8")));
+          verifyPayloadFiles(this.root, recovered);
+        } catch (recoveryError) {
+          throw Error(`The library and its recovery backup could not be verified. Restore a known-good library copy before retrying. ${String((recoveryError as Error)?.message || recoveryError)}`);
+        }
         if (fs.existsSync(manifest))
           fs.copyFileSync(manifest, `${manifest}.damaged-${id()}`);
         atomicJson(manifest, recovered);
         this.data = recovered;
       }
+      installPayloadLoaders(this.root, this.data);
       this.fingerprint = hash(fs.readFileSync(manifest));
       if (
         this.data.schema_version !==
@@ -382,7 +743,8 @@ export class LibraryStore {
           "This folder contains library files but no manifest. Restore library.json before opening it.",
         );
     this.data = {
-      schema_version: 4,
+      schema_version: 5,
+      frozen_payload_storage_version: 1,
       created_at: now(),
       seed_complete: true,
       ...Object.fromEntries(collections.map((key) => [key, []])),
@@ -472,25 +834,94 @@ export class LibraryStore {
       throw Error(
         "Another application changed this library. Close and reopen this app before continuing.",
       );
-    const before = structuredClone(this.data);
+    const before = cloneLibraryForRollback(this.data);
     try {
       const result = change(this.data);
       validate(this.data);
+      const compact = compactLibrary(this.root, this.data,
+        this.data.frozen_payload_storage_version === 1, this.storageHooks);
+      if (this.fingerprint && (!fs.existsSync(manifest) || hash(fs.readFileSync(manifest)) !== this.fingerprint))
+        throw Error("Another application changed this library while the save was being prepared. Close and reopen this app before continuing.");
       if (fs.existsSync(manifest)) {
         const previous = fs.readFileSync(manifest);
         JSON.parse(previous.toString());
         const backup = manifest + ".bak";
-        const temp = backup + "." + id() + ".tmp";
-        fs.writeFileSync(temp, previous, { flag: "wx" });
-        fs.renameSync(temp, backup);
+        atomicBytes(backup, previous);
       }
-      atomicJson(manifest, this.data);
+      atomicJson(manifest, compact.data, this.storageHooks?.beforeManifestReplace);
       this.fingerprint = hash(fs.readFileSync(manifest));
+      this.lastStorageCommit = { externalized_count: compact.externalizedCount, externalized_bytes: compact.externalizedBytes };
+      for (const collection of collections) for (const record of this.data[collection] as Record<string, unknown>[]) {
+        const refs = compact.refs.get(record);
+        const inline = compact.inlineValues.get(record);
+        const states = payloadStates.get(record);
+        for (const field of FROZEN_PAYLOAD_FIELDS[collection] || []) {
+          if (refs?.[field]) {
+            const state = states?.get(field);
+            if (state) state.ref = refs[field];
+            else {
+              const cached = compact.cachedValues.get(record)?.get(field);
+              if (cached === undefined) delete record[field];
+              else record[field] = cached;
+            }
+          } else if (inline?.has(field) || states?.has(field)) delete record[field];
+          if (inline?.has(field)) record[field] = inline.get(field);
+        }
+        if (refs) record._frozen_payloads = refs;
+        else delete record._frozen_payloads;
+      }
+      installPayloadLoaders(this.root, this.data);
       return result;
     } catch (error) {
       this.data = before;
+      installPayloadLoaders(this.root, this.data);
       throw error;
     }
+  }
+  migrateFrozenPayloads() {
+    if (this.data.frozen_payload_storage_version === 1)
+      throw Error("This library already uses frozen-payload storage.");
+    const manifest = path.join(this.root, "library.json");
+    const preimage = manifest + ".pre-frozen-payload-migration";
+    const marker = manifest + ".payload-migration.json";
+    if (fs.existsSync(preimage)) throw Error("A frozen-payload migration backup already exists. Keep it intact and choose a new library copy.");
+    const original = fs.readFileSync(manifest);
+    atomicBytes(preimage, original);
+    try {
+      this.commit((data) => { data.schema_version = 5; data.frozen_payload_storage_version = 1; });
+      atomicJson(marker, { version: 1, before_sha256: hash(original), after_sha256: this.fingerprint,
+        created_at: now(), preimage: path.basename(preimage) });
+    } catch (error) {
+      if (hash(fs.readFileSync(manifest)) === hash(original)) fs.rmSync(preimage, { force: true });
+      throw error;
+    }
+    return {
+      manifest_before_bytes: original.length,
+      manifest_after_bytes: fs.statSync(manifest).size,
+      externalized_count: this.lastStorageCommit.externalized_count,
+      externalized_bytes: this.lastStorageCommit.externalized_bytes,
+      recovery_copy: path.basename(preimage),
+    };
+  }
+  restoreFrozenPayloadMigration() {
+    const manifest = path.join(this.root, "library.json");
+    const markerFile = manifest + ".payload-migration.json";
+    if (!fs.existsSync(markerFile)) throw Error("This library has no frozen-payload migration recovery record.");
+    const marker = JSON.parse(fs.readFileSync(markerFile, "utf8")) as { version?: number; before_sha256?: string; after_sha256?: string; preimage?: string };
+    const preimage = path.join(this.root, String(marker.preimage || ""));
+    if (marker.version !== 1 || !pathInside(this.root, preimage) || !fs.existsSync(preimage))
+      throw Error("The frozen-payload migration recovery copy is missing or damaged.");
+    const current = fs.readFileSync(manifest), original = fs.readFileSync(preimage);
+    if (hash(current) !== marker.after_sha256 || hash(original) !== marker.before_sha256)
+      throw Error("The library changed after migration. Keep the recovery copy and review the newer library before restoring.");
+    const recovered = migrate(JSON.parse(original.toString("utf8")));
+    verifyPayloadFiles(this.root, recovered);
+    atomicBytes(manifest + ".post-frozen-payload-migration", current);
+    atomicBytes(manifest, original);
+    this.data = recovered;
+    installPayloadLoaders(this.root, this.data);
+    this.fingerprint = hash(original);
+    return { restored_sha256: this.fingerprint, preserved_current: path.basename(manifest + ".post-frozen-payload-migration") };
   }
   find<K extends (typeof collections)[number]>(
     collection: K,
@@ -1042,7 +1473,7 @@ export class LibraryStore {
       width: image.width,
       height: image.height,
       targets: structuredClone(job.targets),
-      prompt: job.prompt,
+      prompt: loadFrozenPayload<string>(job, "prompt"),
       guide_ids: job.guide_ids,
       reference_ids: job.reference_ids,
       model_hint: MAIN_MODEL,
@@ -1070,7 +1501,7 @@ export class LibraryStore {
       path.join(folder, "version.json"),
       JSON.stringify(record, null, 2),
     );
-    writeNew(path.join(folder, "prompt.txt"), job.prompt);
+    writeNew(path.join(folder, "prompt.txt"), loadFrozenPayload<string>(job, "prompt"));
     this.commit((data) => {
       data.revisions.push(record);
       job.state = "imported";
@@ -1226,7 +1657,7 @@ export class LibraryStore {
   }
   exportRevision(revisionId: string, destination: string) {
     const revision = this.revision(revisionId),
-      bytes = this.image(revision.image_path);
+      bytes = this.image(revision.image_path), prompt = loadFrozenPayload<string>(revision, "prompt");
     if (hash(bytes) !== revision.sha256)
       throw Error("The original PNG changed outside the library.");
     if (!destination.toLowerCase().endsWith(".png")) destination += ".png";
@@ -1286,7 +1717,7 @@ export class LibraryStore {
           2,
         ),
       ],
-      [destination.slice(0, -4) + ".prompt.txt", revision.prompt],
+      [destination.slice(0, -4) + ".prompt.txt", prompt],
     ];
     if (outputs.some(([file]) => fs.existsSync(file)))
       throw Error(
