@@ -3,12 +3,55 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { validateArtConfiguration, conditionTargets, directionConditions, auditPreparedPrompt } from "../tools/benchmark-preparation";
+import { validateArtConfiguration, conditionTargets, conditionPromptOptions, directionConditions, auditPreparedPrompt } from "../tools/benchmark-preparation";
 import { loadHistoricalComposer } from "../tools/historical-composer";
 import { LibraryStore, pngHeader } from "../src/main/library";
 import { DEFAULT_WEIGHTS } from "../src/shared/art";
 
 const configuration = (name: string) => JSON.parse(fs.readFileSync(path.resolve(`tools/art-benchmark-${name}.config.json`), "utf8"));
+
+const correctionFidelityConfiguration = () => ({
+  comparison_type: "correction_fidelity",
+  repetitions: 1,
+  maximum_paid_images: 4,
+  maximum_paid_image_calls: 4,
+  maximum_paid_text_calls: 12,
+  automatic_corrections: 0,
+  paid_call_schedule: {
+    image_calls: 4,
+    correction_check_text_calls: 8,
+    paired_review_text_calls: 2,
+    text_calls_planned: 10,
+    text_call_cap: 12,
+    automatic_image_follow_ups: 0,
+    additional_localization_calls: 0,
+  },
+  conditions: [
+    { id: "existing-path", guide_source: "active" },
+    { id: "clean-crop-bounds", guide_source: "active", image_treatment_experiment: "clean-crop-bounds/v1" },
+  ],
+  cases: [
+    { id: "wall", scene_id: "wall-scene", parent_id: "wall-parent", focus_annotation_id: "wall-correction" },
+    { id: "rock", scene_id: "rock-scene", parent_id: "rock-parent", focus_annotation_id: "rock-correction" },
+  ],
+});
+
+test("correction-fidelity mode freezes the four-image pair and bounded text schedule", () => {
+  const config = correctionFidelityConfiguration();
+  assert.doesNotThrow(() => validateArtConfiguration(config));
+
+  const followUps = structuredClone(config);
+  followUps.automatic_corrections = 1;
+  assert.throws(() => validateArtConfiguration(followUps), /automatic image follow-ups/);
+
+  const extraLocalization = structuredClone(config);
+  extraLocalization.paid_call_schedule.additional_localization_calls = 1;
+  assert.throws(() => validateArtConfiguration(extraLocalization), /without an extra provider localization call/);
+
+  const changedTreatment = structuredClone(config);
+  changedTreatment.conditions[1].image_treatment_experiment = "other-treatment/v1";
+  assert.throws(() => validateArtConfiguration(changedTreatment), /one IMG-02 clean-crop\/bounds treatment/);
+});
 
 test("parent pilots budget genuine setup images and express both directions relative to the saved parent", () => {
   const config = configuration("parent-controls");
@@ -29,6 +72,43 @@ test("parent pilots budget genuine setup images and express both directions rela
   assert.throws(() => validateArtConfiguration(mixed), /current composer/);
   const bad = structuredClone(config); bad.cases[0].id = "../escape";
   assert.throws(() => validateArtConfiguration(bad), /without paths/);
+});
+
+test("stable-prefix reuse freezes distinct briefs, two arms, and the assignment call caps", () => {
+  const config = {
+    comparison_type: "stable_prefix_reuse",
+    repetitions: 2,
+    maximum_paid_images: 8,
+    maximum_paid_image_calls: 8,
+    maximum_paid_text_calls: 16,
+    automatic_corrections: 0,
+    paid_call_schedule: {
+      image_calls: 8,
+      text_calls_planned: 0,
+      text_call_cap: 16,
+      automatic_image_follow_ups: 0,
+      additional_localization_calls: 0,
+    },
+    conditions: [
+      { id: "baseline", guide_source: "active" },
+      { id: "stable-prefix", guide_source: "active", prompt_experiment: "stable-prefix/v1" },
+    ],
+    cases: [
+      { id: "marsh", brief: "A roofless stone tollhouse beside a timber crossing over a contained marsh channel, with reeds and two short boundary walls.", aspect: "1536x1024" },
+      { id: "tundra", brief: "Two roofless stone-and-timber storehouses around a paved tundra courtyard, with a low wall, snow patches and natural rocks.", aspect: "1536x1024" },
+    ],
+  };
+  assert.deepEqual(conditionPromptOptions(config.conditions[0]), {});
+  assert.deepEqual(conditionPromptOptions(config.conditions[1]), { promptExperiment: "stable-prefix/v1" });
+  assert.doesNotThrow(() => validateArtConfiguration(config));
+
+  const unsupported = structuredClone(config);
+  unsupported.conditions[1].prompt_experiment = "unknown/v1";
+  assert.throws(() => validateArtConfiguration(unsupported), /supported prompt experiment/);
+
+  const duplicateBrief = structuredClone(config);
+  duplicateBrief.cases[1].brief = duplicateBrief.cases[0].brief;
+  assert.throws(() => validateArtConfiguration(duplicateBrief), /distinct briefs/);
 });
 
 test("historical Phase 3 preparers retain matched references and controls while freezing different request structures", (context) => {

@@ -1,8 +1,9 @@
 import { CONTROLS, DEFAULT_WEIGHTS, normalizeWeights } from "../shared/art";
-import { CREATURE_CONTROLS, CREATURE_WEIGHTS, normalizeCreatureWeights, type StudioModule } from "../shared/creatures";
+import { CREATURE_CHOICE_CONTROLS, CREATURE_CONTROLS, CREATURE_WEIGHTS, isCreatureChoice, normalizeCreatureWeights, type StudioModule } from "../shared/creatures";
 import { CONTROL_SEMANTICS, controlStrength } from "../shared/control-semantics";
-import { isInheritedControl, LIGHTING_DIRECTIONS, SCENE_DIRECTION_PARAMETERS, SHARED_DIRECTION_PARAMETERS } from "../shared/direction-parameters";
+import { CREATURE_DIRECTION_PARAMETERS, isInheritedControl, LIGHTING_DIRECTIONS, SCENE_DIRECTION_PARAMETERS, SHARED_DIRECTION_PARAMETERS } from "../shared/direction-parameters";
 import type { Weights } from "../shared/types";
+import { CREATURE_FEATURES, isCreatureFeature } from "../shared/creature-features";
 
 type ControlRow = readonly [string, string, number, string?];
 type ControlInstructionsOptions = {
@@ -18,7 +19,7 @@ function defaultsFor(module: StudioModule) {
   return module === "creatures" ? CREATURE_WEIGHTS : DEFAULT_WEIGHTS;
 }
 function optionalParameters(module: StudioModule) {
-  return module === "creatures" ? SHARED_DIRECTION_PARAMETERS : SCENE_DIRECTION_PARAMETERS;
+  return module === "creatures" ? [...SHARED_DIRECTION_PARAMETERS, ...CREATURE_DIRECTION_PARAMETERS] : SCENE_DIRECTION_PARAMETERS;
 }
 function optionalInstruction(key: string, label: string, value: number, parent: number | undefined) {
   const parameter = optionalParametersForKey(key);
@@ -46,7 +47,23 @@ function optionalInstruction(key: string, label: string, value: number, parent: 
 }
 
 function optionalParametersForKey(key: string) {
-  return [...SCENE_DIRECTION_PARAMETERS, ...SHARED_DIRECTION_PARAMETERS].find((parameter) => parameter.key === key);
+  return [...SCENE_DIRECTION_PARAMETERS, ...SHARED_DIRECTION_PARAMETERS, ...CREATURE_DIRECTION_PARAMETERS].find((parameter) => parameter.key === key);
+}
+
+function creatureChoiceInstruction(key: string, value: number, parent: number | undefined) {
+  const choice = CREATURE_CHOICE_CONTROLS.find((item) => item.key === key);
+  if (!choice) return "";
+  const index = Math.max(0, Math.min(choice.options.length - 1, Math.round(value)));
+  if (parent !== undefined && index === parent) return "";
+  if (index === 0) return parent === undefined ? "" : `- ${choice.label}: withdraw the explicit eye-treatment choice and inherit the current guide and Parent treatment; keep the same eye identity and view alignment.`;
+  const wording = [
+    "solid dark filled eye shapes, with no pupil highlight or emitted light",
+    "outlined eyes with a clearly readable iris and pupil; matte, with no emitted light",
+    "dark hollow eye sockets, without a pupil or glow",
+    "solid pale opaque eyes, with no emitted light or halo",
+    "subtly luminous eyes with a contained soft inner light; keep light inside the eyes with no halo, bloom, cast light or illumination on the face",
+  ][index - 1];
+  return `- ${choice.label}: use ${wording}. Apply only to the existing eyes, consistently in every applicable view; preserve their size, species and expression.`;
 }
 
 function standardInstruction(key: string, label: string, value: number, baseline: number, parent: number | undefined) {
@@ -87,6 +104,10 @@ export function controlInstructions(
     if (allowed && !allowed.has(key)) return [];
     const target = targets[key];
     const prior = before?.[key];
+    if (module === "creatures" && isCreatureChoice(key)) {
+      const instruction = creatureChoiceInstruction(key, target, before ? prior : undefined);
+      return instruction ? [instruction] : [];
+    }
     const instruction = isInheritedControl(key)
       ? optionalInstruction(key, label, target, before ? prior : undefined)
       : standardInstruction(key, label, target, defaults[key], before ? prior : undefined);
@@ -96,7 +117,10 @@ export function controlInstructions(
 
   const title = options.title || "ART-DIRECTION CONTROL INTENT";
   const scope = options.scope ? ` Apply these changes only to ${options.scope}.` : "";
-  const base = `A selected control direction overrides conflicting guide wording only for its named property and scope; every unlisted guide rule stays in force. For a new image, a standard control's saved default means the documented base-style treatment. For a refinement, compare changed standard controls with the Parent and preserve every unchanged control's visible treatment. Optional controls use Current / inherit at zero; when an active Parent adjustment is reset to zero, inherit its visible treatment instead of trying to reverse it. Latest user notes and corrections still take precedence. Never override camera, cardinal orientation, square grid, footprints, required wall planes, connected paths, anatomy, identity, asset type, directional views, anchors or transparency. Strength words are provisional per-control descriptions, not visual percentages.${scope}`;
+  const fixedRules = module === "creatures"
+    ? "Never override camera, creature identity, fixed exclusions against arms, legs, feet and paws, asset type, directional views, shared sheet alignment, anchors or transparency. Head-to-body ratio may change only under its named control, within the assigned compact adult body template."
+    : "Never override camera, cardinal orientation, square grid, footprints, required wall planes, connected paths, identity, asset type, anchors or transparency.";
+  const base = `A selected control direction overrides conflicting guide wording only for its named property and scope; every unlisted guide rule stays in force. For a new image, a standard control's saved default means the documented base-style treatment. For a refinement, compare changed standard controls with the Parent and preserve every unchanged control's visible treatment. Optional controls use Current / inherit at zero; when an active Parent adjustment is reset to zero, inherit its visible treatment instead of trying to reverse it. Latest user notes and corrections still take precedence. ${fixedRules} Strength words are provisional per-control descriptions, not visual percentages.${scope}`;
   const lighting = module === "scenes" && targets.lighting_directionality > 0 &&
     (!before || targets.lighting_directionality !== before.lighting_directionality || targets.lighting_direction !== before.lighting_direction)
     ? `\n- Shared form-shading direction: from ${LIGHTING_DIRECTIONS[targets.lighting_direction]}. Use it consistently on structures; it is not a new light source.`
@@ -116,6 +140,9 @@ export function directionParameterInstructions(module: StudioModule, values: Wei
 /** Instructions used by highlight reviewers to return targets in the saved control contract. */
 export function controlSuggestionGuidance(module: StudioModule) {
   return rowsFor(module).map(([key, label]) => {
+    if (isCreatureFeature(key)) return `- ${key} (${label}): nonnegative integer presence target; 0 omits the feature completely, 1 draws it very subtly, higher values make it more prominent and defined. Never suggest a negative feature value. ${CREATURE_FEATURES.find((feature) => feature.key === key)!.scope}`;
+    const choice = module === "creatures" && isCreatureChoice(key) ? CREATURE_CHOICE_CONTROLS.find((item) => item.key === key) : undefined;
+    if (choice) return `- ${key} (${label}): integer choice index only: ${choice.options.map((option, index) => `${index} = ${option}`).join("; ")}. Zero inherits the current guide and Parent treatment. Suggest a changed option only when the user explicitly requests an eye treatment.`;
     const parameter = optionalParametersForKey(key);
     const semantic = CONTROL_SEMANTICS[key];
     if (isInheritedControl(key)) {

@@ -10,6 +10,7 @@ import { Studio } from "../src/main/studio";
 import { annotationPrompt } from "../src/main/prompts";
 import type { Provider, ProviderResult } from "../src/main/provider";
 import { DEFAULT_WEIGHTS } from "../src/shared/art";
+import { preferenceReviewResponse } from "./preference-review-fixture";
 
 const onePixelPng = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=", "base64");
 const sizedPng = (width: number, height: number) => {
@@ -50,7 +51,7 @@ test("highlight analysis uses targeted guide context, a bounded close-up and a f
       calls.push(input);
       const prompt = JSON.stringify(input);
       return prompt.includes("REVIEW REUSABLE GUIDE PREFERENCE")
-        ? response({ decision: "add", reason: "The explicit feedback supports this reusable preference.", existing_rule: "", applies_to: "Stone surfaces" }, `response-${calls.length}`)
+        ? response(preferenceReviewResponse(input, { decision: "add", reason: "The explicit feedback supports this reusable preference.", applies_to: "Stone surfaces" }), `response-${calls.length}`)
         : response({ status: "ready", instruction: "Reduce fine mottling across matching stone surfaces while retaining crisp facets.",
           global_rule: "Use quiet stone facets with crisp edges.", slider_targets: {} }, `response-${calls.length}`);
     } };

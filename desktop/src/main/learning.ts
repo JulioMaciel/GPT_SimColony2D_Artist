@@ -3,6 +3,9 @@ import { learnedSection } from "../shared/art";
 import { correctionRequests } from "./prompts";
 import { jsonObject } from "./provider";
 import { loadFrozenPayload } from "./library";
+import { mergeScoreDelta, type ScoreDeltaInput, type ScoreDeltaOperation } from "./learning-score-delta";
+import type { FrozenRuleCatalog } from "./rules";
+import { SCORE_LEARNING_DELTA_CONTRACT_VERSION } from "../shared/types";
 
 export function learningRevisionChain(
   data: Library,
@@ -123,6 +126,54 @@ export function parseStyleLearning(text: string, history: ReturnType<typeof lear
         !evidence.some((item) => preferenceKey(String(item.preference)) === preferenceKey(bullet)))
       throw Error("The style review added a preference without supporting image evidence.");
   return { no_change: false, summary: value.summary, learned_preferences: preferences, evidence };
+}
+
+export function scoreDeltaRevisionEvidence(history: ReturnType<typeof learningHistory>, revisions: Revision[]) {
+  const userEvidence = (entry: Record<string, unknown>) => {
+    const found: string[] = [];
+    const add = (value: unknown) => {
+      if (typeof value === "string" && value.trim()) found.push(value.trim());
+    };
+    const addCorrections = (value: unknown) => {
+      if (!Array.isArray(value)) return;
+      for (const correction of value) {
+        if (!correction || typeof correction !== "object") continue;
+        const item = correction as Record<string, unknown>;
+        add(item.original_user_comment);
+        if (Array.isArray(item.user_clarifications)) item.user_clarifications.forEach(add);
+      }
+    };
+    add(entry.user_note);
+    add(entry.edit_request);
+    if (Array.isArray(entry.decision_history)) for (const decision of entry.decision_history) {
+      if (!decision || typeof decision !== "object") continue;
+      const item = decision as Record<string, unknown>;
+      add(item.note);
+      add(item.reason);
+    }
+    addCorrections(entry.requested_corrections);
+    addCorrections(entry.image_feedback);
+    return [...new Set(found)];
+  };
+  return history.map((entry, index) => ({
+    revision_id: entry.revision_id,
+    scene_id: revisions[index].scene_id,
+    parent_id: revisions[index].parent_id || null,
+    score: typeof entry.score === "number" ? entry.score : null,
+    user_evidence: userEvidence(entry as unknown as Record<string, unknown>),
+  }));
+}
+
+export function parseScoreLearningDelta(text: string, catalog: FrozenRuleCatalog, input: ScoreDeltaInput) {
+  const value = jsonObject(text);
+  if (value.contract_version !== SCORE_LEARNING_DELTA_CONTRACT_VERSION ||
+      value.base_catalog_id !== input.base_catalog_id || value.selected_revision_id !== input.selected_revision_id)
+    throw Error("The score review did not return a delta for the frozen guide and selected revision.");
+  if (typeof value.summary !== "string" || !value.summary.trim() || !Array.isArray(value.operations))
+    throw Error("The score review did not return a valid delta summary and operations.");
+  const merged = mergeScoreDelta(catalog, { ...input, operations: value.operations as ScoreDeltaOperation[] });
+  if (!merged.ok) throw Error(`The score review returned an invalid delta (${merged.reason}); no guide changes were saved.`);
+  return { summary: value.summary.trim(), operations: value.operations as ScoreDeltaOperation[], ...merged };
 }
 
 export function parseGuideRuleReview(text: string, guide: string) {

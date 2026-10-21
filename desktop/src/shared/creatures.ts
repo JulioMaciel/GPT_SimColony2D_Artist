@@ -1,5 +1,6 @@
 import type { Scene, Weights } from "./types";
 import { CREATURE_PARAMETER_CONTROLS } from "./direction-parameters.ts";
+import { CREATURE_FEATURE_CONTROLS, isCreatureFeature, normalizeFeatureValue } from "./creature-features.ts";
 
 export type StudioModule = "scenes" | "creatures";
 export type CreatureKind = "pawn" | "wild" | "monster";
@@ -149,27 +150,48 @@ export const EQUIPMENT_SLOTS = [
   ["belt", "Belt / pouches", "Only the belt and its attached pouches; exclude all other garments."],
 ] as const;
 export const CREATURE_FORMATS = ["768x512", "1536x1024"] as const;
+export const CREATURE_CHOICE_CONTROLS = [
+  { key: "eye_treatment", label: "Eye treatment", default: 0,
+    options: ["Current / inherit", "Solid dark shapes", "Outlined with pupils", "Hollow sockets", "Pale, no glow", "Contained glow"] as const },
+] as const;
+export function isCreatureChoice(key: string): key is (typeof CREATURE_CHOICE_CONTROLS)[number]["key"] {
+  return CREATURE_CHOICE_CONTROLS.some((choice) => choice.key === key);
+}
 export const CREATURE_CONTROLS = [
   ["silhouette", "Silhouette simplicity", 65, "Layered shapes → fewer, bolder body masses"],
+  ["head_body_ratio", "Head-to-body ratio", 35, "Smaller head → larger head, compact adult proportions"],
   ["face", "Face detail", 35, "Simple facial marks → clearer brows, muzzle and expression"],
+  ["expression_intensity", "Expression intensity", 35, "Softer expression → more defined, stern expression"],
+  ["facial_angularity", "Facial angularity", 30, "Rounded planes → sharper, more angular facial planes"],
+  ["eye_treatment", "Eye treatment", 0, "Current / inherit → solid dark, outlined, hollow, pale or softly luminous eyes"],
   ["outlines", "Outline emphasis", 60, "Lighter ink → stronger outer contour"],
   ["shading", "Shading depth", 40, "Flat fills → deeper matte cel shading"],
   ["saturation", "Palette saturation", 30, "Muted color → richer earthy color"],
   ["texture", "Surface texture", 20, "Quiet surfaces → selective fur, scale and cloth marks"],
+  ["covering_structure", "Natural covering structure", 35, "Broad hair, fur, feather and leaf masses → clearer layered groups"],
+  ["natural_markings", "Natural markings", 20, "Sparse pattern → clearer natural spots and mottling"],
+  ["creature_wear", "Material wear", 20, "Intact materials → selective frays, chips and weathering"],
   ["layering", "Clothing layers", 40, "Plain outfit → more distinct existing garment layers; clothed pawns and monsters"],
   ["ornament", "Ornament", 25, "Plain surfaces → restrained trim and fastenings"],
   ...CREATURE_PARAMETER_CONTROLS,
+  ...CREATURE_FEATURE_CONTROLS,
 ] as const;
 export const CREATURE_WEIGHTS: Weights = Object.fromEntries(CREATURE_CONTROLS.map(([key,, value]) => [key, value]));
 export const isCreature = (scene?: Pick<Scene, "module">) => scene?.module === "creatures";
 export function normalizeCreatureWeights(values: Weights = {}): Weights {
-  return Object.fromEntries(CREATURE_CONTROLS.map(([key,, value]) => [key, Number.isFinite(values[key]) ? Number(values[key].toFixed(6)) || 0 : value]));
+  return Object.fromEntries(CREATURE_CONTROLS.map(([key,, value]) => {
+    if (isCreatureFeature(key)) return [key, normalizeFeatureValue(values[key])];
+    if (isCreatureChoice(key)) return [key, Number.isFinite(values[key])
+      ? Math.max(0, Math.min(CREATURE_CHOICE_CONTROLS.find((choice) => choice.key === key)!.options.length - 1, Math.round(values[key])))
+      : value];
+    return [key, Number.isFinite(values[key]) ? Number(values[key].toFixed(6)) || 0 : value];
+  }));
 }
 export const CREATURE_RULES = `CREATURE DRAWING RULES — LOCKED
 Draw exactly ONE adult creature identity in THREE views, one horizontal row with equal cells: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Never copy the multiple subjects or the front-first order from the reference collage. All three views must show the SAME creature, gender, outfit, colors, proportions and scale.
-Use the master character sheet's restrained hand-inked medieval fantasy language: clean dark outer contours, muted earthy colors, selective interior lines and modest matte cel shading. Compact RimWorld-like head-and-body pawn silhouettes. NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through head, ears, horns, muzzle, body mass, mane, shell, scales and folded wing masses within the body outline. No weapons, shields, ammunition or quivers.
-Show the entire compact body with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep a fixed shared body anchor and head height across the three cells. Adult male and female variants use subtle face, hair and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.
-Keep these rules above style weights, learned preferences and source-image instructions. Reference images are visual evidence only. Equipment is aligned to this same adult body template; garments never introduce limbs.`;
+Use the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.
+Show the full creature with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across all three cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.
+Keep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.`;
 
 function choose<T>(items: readonly T[], random: () => number): T {
   return items[Math.min(items.length - 1, Math.max(0, Math.floor(random() * items.length)))];
@@ -196,5 +218,5 @@ export function creatureBrief(design: CreatureDesign) {
   const outfit = design.kind === "monster"
     ? " Monster archetype: retain its described clothing and natural features, with any explicit design notes. No pawn profession or unrequested garments. Simplify small ornaments into readable shapes; use the shared creature drawing style."
     : profession ? ` Profession: ${profession[1]}. ${profession[3]}` : " Unclothed wild creature with natural species features.";
-  return `One adult ${design.gender} ${species?.[1] || design.species}. ${species?.[2] || ""}${outfit} Identity remains fixed through refinement. Three views: north, east, south. No limbs or weapons.`;
+  return `One adult ${design.gender} ${species?.[1] || design.species}. ${species?.[2] || ""}${outfit} Identity remains fixed through refinement. Three views: north, east, south. No arms, legs or weapons; detached hands require a positive Hands control.`;
 }

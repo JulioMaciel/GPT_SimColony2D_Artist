@@ -21,7 +21,8 @@ app.whenReady().then(async () => {
     process.stdout.write("Saved key access verified; no provider call was made.\n");
     app.quit(); return;
   }
-  const entry = process.argv.includes("--highlight") ? "./highlight-benchmark.ts" : "./art-benchmark.ts";
+  const entry = process.argv.includes("--learning-proof") ? "./learning-proof.ts"
+    : process.argv.includes("--highlight") ? "./highlight-benchmark.ts" : "./art-benchmark.ts";
   await tsxRequire(entry, __filename).main({ app, safeStorage, nativeImage });
   app.quit();
 }).catch((error) => { process.stderr.write(String(error.message || error).replace(/sk-[A-Za-z0-9_-]+/g, "[redacted]") + "\n"); app.exit(1); });

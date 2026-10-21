@@ -4,8 +4,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { CREATURE_CONTROLS } from "../src/shared/creatures.ts";
+import { CREATURE_CONTROLS, isCreatureChoice } from "../src/shared/creatures.ts";
 import { SHARED_DIRECTION_PARAMETERS, isDirectionParameter } from "../src/shared/direction-parameters.ts";
+import { CREATURE_FEATURES, isCreatureFeature } from "../src/shared/creature-features.ts";
 const data = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-creature-ui-"));
 const fixture = path.resolve("tests/fixtures/stronghold-ruins.png"), output = path.join(data, "creature.png");
 const env = { ...process.env, STUDIO_DATA_DIR: data, STUDIO_TEST: "1", OPENAI_API_KEY: "" };
@@ -71,10 +72,21 @@ try {
   await screenshot("creature-create");
   await page.getByRole("button", { name: "Draw this creature", exact: true }).click(); await idle();
   await page.getByRole("heading", { name: "Mara the smith", exact: true }).waitFor();
-  assert.equal(await page.locator(".creature-slider").count(), 10);
+  assert.equal(await page.locator(".creature-slider").count(), CREATURE_CONTROLS.length);
   assert.equal(await page.locator('.creature-sliders input[type="range"]').count(), 0);
   const first = (await snapshot()).library.revisions[0];
   assert.equal(first.width, 768); assert.equal(first.height, 512);
+  for (const [key] of CREATURE_CONTROLS) {
+    const shortcuts = page.locator(`.creature-slider[data-control="${key}"] .weight-strength-shortcuts`);
+    assert.equal(await shortcuts.count(), isCreatureFeature(key) || isCreatureChoice(key) ? 0 : 1,
+      `${key} coarse-strength eligibility`);
+  }
+  const interiorShortcuts = page.locator('[data-control="interior_lines"] .weight-strength-shortcuts');
+  await interiorShortcuts.locator("summary").click();
+  await page.getByRole("button", { name: "Set Interior-line emphasis to a slight decrease from the Parent or documented base style", exact: true }).click();
+  assert.equal(await page.locator('[data-control="interior_lines"] .weight-value').textContent(), "-4");
+  await page.getByRole("button", { name: "Use Current / inherit for Interior-line emphasis", exact: true }).click();
+  assert.equal(await page.locator('[data-control="interior_lines"] .weight-value').textContent(), "Current / inherit");
   const beforeSamples = await snapshot();
   const requestsBeforeSamples = await app.evaluate(() => globalThis.creatureRequests.length);
   for (const [key, label] of CREATURE_CONTROLS) {
@@ -83,26 +95,54 @@ try {
     await row.hover();
     const tooltip = page.getByRole("tooltip");
     await tooltip.getByRole("heading", { name: label, exact: true }).waitFor();
-    await tooltip.getByText("MIN · LESS", { exact: true }).waitFor();
-    await tooltip.getByText("MAX · MORE", { exact: true }).waitFor();
-    assert.equal(await tooltip.locator("img").count(), 2);
-    await page.waitForFunction(() => [...document.querySelectorAll(".creature-sample-popover img")]
-      .every((img) => img.complete && img.naturalWidth > 0 && img.naturalWidth === 2 * img.naturalHeight));
-    const images = await tooltip.locator("img").evaluateAll((imgs) => imgs.map((img) => ({ src: img.src, alt: img.alt, left: getComputedStyle(img).left })));
-    assert.ok(images.every((img) => img.src.includes(`${key}_comparison`) && !img.src.includes("undefined")));
-    assert.match(images[0].alt, /^Minimum/); assert.match(images[1].alt, /^Maximum/);
-    assert.equal(images[0].left, "0px"); assert.ok(parseFloat(images[1].left) < 0);
-    if (isDirectionParameter(key)) await screenshot(`creature-sample-${key}`);
-    const edge = await tooltip.locator(".property-sample-image").first().evaluate((el) => el.getBoundingClientRect().width);
-    assert.equal(edge, 297, "Creature art samples should also be 50% larger");
+    if (isCreatureFeature(key)) {
+      for (const caption of ["0 · NONE", "1 · VERY SUBTLE", "6 · DEFINED"])
+        await tooltip.getByText(caption, { exact: true }).waitFor();
+      assert.equal(await tooltip.locator(".creature-feature-image[role=img]").count(), 3);
+      await page.waitForFunction(() => [...document.querySelectorAll(".creature-feature-samples img")]
+        .every((img) => img.complete && img.naturalWidth > 0 && img.naturalWidth === 2 * img.naturalHeight));
+      assert.equal(await row.locator(".weight-value").textContent(), "0 · None");
+      assert.ok(await row.getByRole("button", { name: `Decrease ${label} by 1 weight unit`, exact: true }).isDisabled());
+      await screenshot(`creature-feature-${key}`);
+      await page.keyboard.press("Escape"); await tooltip.waitFor({ state: "detached" });
+      await row.getByRole("button", { name: `${label} samples`, exact: true }).focus();
+      await tooltip.getByRole("heading", { name: label, exact: true }).waitFor();
+      await page.keyboard.press("Escape"); await tooltip.waitFor({ state: "detached" });
+      continue;
+    }
+    if (isCreatureChoice(key)) {
+      assert.equal(await tooltip.locator(".creature-eye-cell[role=img]").count(), 6);
+      await page.waitForFunction(() => [...document.querySelectorAll(".creature-eye-samples img")]
+        .every((img) => img.complete && img.naturalWidth > 0 && img.naturalWidth * 2 === img.naturalHeight * 3));
+    } else {
+      await tooltip.getByText("MIN · LESS", { exact: true }).waitFor();
+      await tooltip.getByText("MAX · MORE", { exact: true }).waitFor();
+      if (await tooltip.locator("img").count() === 2) {
+        assert.equal(await tooltip.locator("img").count(), 2);
+        await page.waitForFunction(() => [...document.querySelectorAll(".creature-sample-popover img")]
+          .every((img) => img.complete && img.naturalWidth > 0 && img.naturalWidth === 2 * img.naturalHeight));
+        const images = await tooltip.locator("img").evaluateAll((imgs) => imgs.map((img) => ({ src: img.src,
+          label: img.alt || img.closest('[role="img"]')?.getAttribute("aria-label") || "", left: getComputedStyle(img).left })));
+        assert.ok(images.every((img) => img.src.includes(`${key}_comparison`) && !img.src.includes("undefined")));
+        assert.match(images[0].label, /^Minimum/i); assert.match(images[1].label, /^Maximum/i);
+        assert.equal(images[0].left, "0px"); assert.ok(parseFloat(images[1].left) < 0);
+        if (isDirectionParameter(key)) await screenshot(`creature-sample-${key}`);
+      } else {
+        assert.equal(await tooltip.locator(".creature-art-sample svg[role=img]").count(), 2);
+      }
+      const edge = await tooltip.locator(".property-sample-image").first().evaluate((el) => el.getBoundingClientRect().width);
+      assert.equal(edge, 297, "Creature art samples should also be 50% larger");
+    }
     const rect = await tooltip.boundingBox(), viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
     assert.ok(rect.x >= 0 && rect.y >= 0 && rect.x + rect.width <= viewport.width && rect.y + rect.height <= viewport.height);
     if (key === "outlines") await screenshot("creature-hover-samples");
     await page.keyboard.press("Escape"); await tooltip.waitFor({ state: "detached" });
     // Keyboard users receive the same preview without changing a weight.
-    await row.getByRole("button", { name: `${label} samples`, exact: true }).focus();
-    await tooltip.getByRole("heading", { name: label, exact: true }).waitFor();
-    await page.keyboard.press("Escape"); await tooltip.waitFor({ state: "detached" });
+    if (!isCreatureChoice(key)) {
+      await row.getByRole("button", { name: `${label} samples`, exact: true }).focus();
+      await tooltip.getByRole("heading", { name: label, exact: true }).waitFor();
+      await page.keyboard.press("Escape"); await tooltip.waitFor({ state: "detached" });
+    }
   }
   const afterSamples = await snapshot();
   assert.equal(afterSamples.library.jobs.length, beforeSamples.library.jobs.length);
@@ -217,7 +257,7 @@ try {
   assert.equal(monsterSource.creature.profession, "");
   assert.equal(monsterSource.creature.gender, "female");
   assert.equal(state.library.revisions.at(-1).width, 768);
-  assert.equal(await page.locator(".creature-slider").count(), 10);
+  assert.equal(await page.locator(".creature-slider").count(), CREATURE_CONTROLS.length);
   assert.ok(monsterJob.references.some((ref) => ref.role.startsWith("Monster concept sample")));
   assert.ok(monsterJob.prompt.includes("not a target style or required ornament density"));
   assert.ok(monsterJob.prompt.includes("One bronze skull clasp, no crown."));
@@ -289,8 +329,56 @@ try {
   await screenshot("creature-hover-small");
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1120, 780));
   await page.getByRole("tooltip").waitFor({ state: "detached" });
+
+  // Feature trials stay with the chosen artwork across generation and restart.
+  await mock();
+  await page.evaluate(() => window.studio.invoke("saveSettings", { apiKey: "creature-ui-test-key", rememberKey: false }));
+  const featureSource = (await snapshot()).library.scenes.find((s) => s.title === "Mara the smith");
+  const guideBeforeFeatures = (await snapshot()).library.guides.findLast((g) => g.scope === "creature").id;
+  for (const [key, value] of [["nose", 1], ["hands", 3], ["waist", 6]]) {
+    const label = CREATURE_FEATURES.find((feature) => feature.key === key).label;
+    for (let step = 0; step < value; step++) await page.getByRole("button", { name: `Increase ${label} by 1 weight unit`, exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Generate refinement", exact: true }).click(); await idle();
+  state = await snapshot();
+  const featureJob = state.library.jobs.at(-1);
+  assert.equal(featureJob.targets.hands, 3); assert.equal(featureJob.targets.waist, 6);
+  assert.equal(state.settings.creatureWeights.hands, 0);
+  assert.equal(state.library.guides.findLast((g) => g.scope === "creature").id, guideBeforeFeatures);
+  assert.equal(await page.locator('[data-control="hands"] .weight-value').textContent(), "3");
+  await page.getByRole("button", { name: "Waist definition samples", exact: true }).focus();
+  await page.getByRole("tooltip").getByText("0 · NONE", { exact: true }).waitFor();
+  tip = await page.getByRole("tooltip").boundingBox();
+  const featureViewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+  assert.ok(tip.x >= 0 && tip.y >= 0 && tip.x + tip.width <= featureViewport.width && tip.y + tip.height <= featureViewport.height);
+  await screenshot("creature-feature-trials");
+  await page.keyboard.press("Escape");
+  await app.close(); app = null;
+  await launch(); await mock();
+  await page.evaluate(() => window.studio.invoke("saveSettings", { apiKey: "creature-ui-test-key", rememberKey: false }));
+  await page.getByRole("button", { name: "Creatures", exact: true }).click();
+  await page.locator(".scene-card").filter({ hasText: "Mara the smith" }).first().click();
+  assert.equal(await page.locator('[data-control="hands"] .weight-value').textContent(), "3");
+  const newTrial = await page.evaluate(() => window.studio.invoke("createCreature", { title: "Isolated trial", kind: "pawn", species: "human", random: true })); await idle();
+  state = await snapshot();
+  assert.equal(state.library.jobs.findLast((job) => job.scene_id === newTrial).targets.hands, 0);
+  await page.getByRole("button", { name: "Export features to global Art Direction", exact: true }).click();
+  await page.waitForFunction(() => document.querySelector(".toast")?.textContent.includes("Features exported"));
+  state = await snapshot();
+  assert.equal(state.settings.creatureWeights.hands, 3);
+  const exportedGuide = state.library.guides.findLast((guide) => guide.scope === "creature");
+  assert.match(exportedGuide.text, /Hands = 3:/);
+  assert.equal(exportedGuide.source_scene_id, featureSource.id);
+  const future = await page.evaluate(() => window.studio.invoke("createCreature", { title: "Global features", kind: "pawn", species: "human", random: true })); await idle();
+  state = await snapshot();
+  assert.equal(state.library.jobs.findLast((job) => job.scene_id === future).targets.hands, 3);
+  assert.equal(state.library.jobs.findLast((job) => job.scene_id === newTrial).targets.hands, 0);
+  await page.getByRole("button", { name: "Set Hands to None", exact: true }).click();
+  assert.equal(await page.locator('[data-control="hands"] .weight-value').textContent(), "0 · None");
+  await page.waitForTimeout(400);
+  assert.equal((await snapshot()).settings.creatureWeights.hands, 3);
   assert.equal(errors.length, 0, errors.join("\n"));
-  fs.writeFileSync("test-results/creature-ui-summary.json", JSON.stringify({ passed: true, creatures: 8, requests: requests.length,
+  fs.writeFileSync("test-results/creature-ui-summary.json", JSON.stringify({ passed: true, creatures: state.library.scenes.length, requests: requests.length,
     checks: ["70-species roster including 20 monster archetypes", "Custom adult pawn", "Transparent provider request", "Compact dimensions", "Ten controls and saved draft", "Ten painted comparison pairs at 150% sample size", "Optional signed offsets, inherit reset and frozen scoped instructions", "Hover, focus and sample-button previews", "Escape, mouse leave, scroll and resize dismissal", "Samples cause no provider calls or weight changes", "Small-window popover bounds", "Version refinement and Keep", "Base body", "One clothing layer", "Male variant", "Directional export frames", "Separate reference learning", "Monster family, roster and search", "Family switching clears incompatible profession", "Custom and random monster generation", "Shared creature guide and controls", "Frozen concept evidence only for new monsters", "Monster refinement, base body and clothing", "Restart persistence", "Scene library isolation"], errors }, null, 2));
   console.log("Creature Electron checks passed.");
 } catch (error) {

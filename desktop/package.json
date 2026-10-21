@@ -10,7 +10,7 @@
     "dev": "node tools/dev.mjs",
     "build": "tsc --noEmit && node tools/build.mjs",
     "start": "npm run build && electron .",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
     "test:ui": "node tools/smoke.mjs",
     "test:creatures": "node tools/creature-smoke.mjs",
     "test:terrain": "node tools/terrain-smoke.mjs",
@@ -20,6 +20,9 @@
     "rules:report": "tsx tools/rule-render-report.ts",
     "corrections:replay": "tsx tools/correction-replay-report.ts",
     "frozen:report": "tsx tools/frozen-payload-report.ts",
+    "work:next": "node tools/work-order.mjs next",
+    "work:status": "node tools/work-order.mjs status",
+    "test:work-orders": "node --test tests/work-order.test.mjs",
     "package": "npm run build && electron-builder --win portable --publish never"
   },
   "dependencies": {

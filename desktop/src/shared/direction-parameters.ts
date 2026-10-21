@@ -9,6 +9,15 @@ export const SHARED_DIRECTION_PARAMETERS = [
     replaces: "restrained or occasional accent-color coverage" },
 ] as const;
 
+export const CREATURE_DIRECTION_PARAMETERS = [
+  { key: "line_cleanliness", label: "Line cleanliness", less: "more organic, slightly varied ink contours", more: "smoother, more uniform contours",
+    scope: "Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.",
+    replaces: "fixed slight hand-inked contour variation" },
+  { key: "matte_transitions", label: "Matte color transitions", less: "flatter fills with clearer cel steps", more: "smoother, restrained matte transitions within existing forms",
+    scope: "Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.",
+    replaces: "fixed broad fills with modest stepped matte shading" },
+] as const;
+
 export const GEOMETRY_DIRECTION_PARAMETERS = [
   { key: "wall_height", label: "Wall apparent height", less: "Lower wall faces", more: "Taller wall faces",
     scope: "Use one shared apparent height relative to world cells for every matching wall, interpreted consistently in both horizontal and vertical runs. Keep the cap-to-side-face balance set by Wall side-face exposure, both required opposite faces, corners, doors, footprints and the fixed camera; do not independently stretch one wall orientation.", replaces: "fixed low-profile wall height" },
@@ -59,14 +68,16 @@ export const SCENE_DIRECTION_PARAMETERS = [
   ...GEOMETRY_DIRECTION_PARAMETERS,
 ] as const;
 
-export type DirectionParameterKey = (typeof SCENE_DIRECTION_PARAMETERS)[number]["key"];
-const parameterControl = <T extends (typeof SCENE_DIRECTION_PARAMETERS)[number]>(parameter: T) =>
+export type DirectionParameterKey = (typeof SCENE_DIRECTION_PARAMETERS)[number]["key"] | (typeof CREATURE_DIRECTION_PARAMETERS)[number]["key"];
+type DirectionParameter = (typeof SCENE_DIRECTION_PARAMETERS)[number] | (typeof CREATURE_DIRECTION_PARAMETERS)[number];
+const parameterControl = (parameter: DirectionParameter) =>
   [parameter.key, parameter.label, 0, `Current / inherit: preserve the established guide or parent treatment. Less: ${parameter.less}. More: ${parameter.more}. Scope: ${parameter.scope}`] as const;
 export const SCENE_PARAMETER_CONTROLS = SCENE_DIRECTION_PARAMETERS.map(parameterControl);
-export const CREATURE_PARAMETER_CONTROLS = SHARED_DIRECTION_PARAMETERS.map(parameterControl);
+export const CREATURE_PARAMETER_CONTROLS = [...SHARED_DIRECTION_PARAMETERS, ...CREATURE_DIRECTION_PARAMETERS].map(parameterControl);
 
 export function isDirectionParameter(key: string): key is DirectionParameterKey {
-  return SCENE_DIRECTION_PARAMETERS.some((parameter) => parameter.key === key);
+  return SCENE_DIRECTION_PARAMETERS.some((parameter) => parameter.key === key) ||
+    CREATURE_DIRECTION_PARAMETERS.some((parameter) => parameter.key === key);
 }
 export function isInheritedControl(key: string) {
   return key === "outline_hierarchy" || isDirectionParameter(key);

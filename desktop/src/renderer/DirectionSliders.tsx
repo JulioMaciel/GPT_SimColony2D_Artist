@@ -1,10 +1,10 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { GripVertical, RotateCcw } from "lucide-react";
-import { CONTROLS } from "../shared/art";
+import { CONTROLS, DEFAULT_WEIGHTS } from "../shared/art";
 import type { Weights } from "../shared/types";
 import { WeightControl } from "./WeightControl";
-import { controlDescription } from "../shared/control-semantics";
+import { controlDescription, controlStrengthOffset } from "../shared/control-semantics";
 import { inheritedValueLabel, isDirectionParameter, isInheritedControl, LIGHTING_DIRECTIONS } from "../shared/direction-parameters";
 import { ParameterSample } from "./ParameterSample";
 import { fitSamplePair } from "./sample-layout";
@@ -76,11 +76,12 @@ function Sample({ property, more }: { property: ControlKey; more: boolean }) {
   </div>;
 }
 
-export function DirectionSliders({ baseline, targets, onChange, allowedKeys, surfaceLabel = "TERRAIN SURFACE" }: {
+export function DirectionSliders({ baseline, targets, onChange, allowedKeys, parentTargets, surfaceLabel = "TERRAIN SURFACE" }: {
   allowedKeys?: string[];
   surfaceLabel?: string;
   baseline: Weights;
   targets: Weights;
+  parentTargets?: Weights;
   onChange: (targets: Weights) => void;
 }) {
   const [order, setOrder] = useState(savedOrder);
@@ -216,6 +217,12 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
           <WeightControl label={label} value={targets[key]}
             valueLabel={isInheritedControl(key) ? inheritedValueLabel(targets[key]) : undefined}
             onReset={isInheritedControl(key) && targets[key] !== 0 ? () => onChange({ ...targets, [key]: 0 }) : undefined}
+            onSetStrength={controlStrengthOffset(key, "slight") === undefined ? undefined : (direction, strength) => {
+              const offset = controlStrengthOffset(key, strength);
+              if (offset === undefined) return;
+              const reference = parentTargets?.[key] ?? (isInheritedControl(key) ? 0 : DEFAULT_WEIGHTS[key]);
+              onChange({ ...targets, [key]: reference + direction * offset });
+            }}
             description={preview?.key === key ? previewId : undefined}
             onSample={(element) => showSample(key, element.closest<HTMLElement>(".slider-control")!, 0)}
             onChange={(value) => onChange({ ...targets, [key]: value })} />

@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { CONTROLS, DEFAULT_WEIGHTS, normalizeWeights } from "../src/shared/art";
 import { CREATURE_CONTROLS, CREATURE_WEIGHTS, creatureBrief, normalizeCreatureWeights, resolveCreature } from "../src/shared/creatures";
-import { CONTROL_SEMANTICS, controlDescription, controlStrength } from "../src/shared/control-semantics";
+import { CONTROL_SEMANTICS, CONTROL_STRENGTH_THRESHOLDS, controlDescription, controlStrength, controlStrengthOffset } from "../src/shared/control-semantics";
 import { SCENE_DIRECTION_PARAMETERS, SHARED_DIRECTION_PARAMETERS } from "../src/shared/direction-parameters";
 import { controlInstructions, controlSuggestionGuidance, directionParameterInstructions } from "../src/main/direction-parameters";
 import { annotationPrompt, compose } from "../src/main/prompts";
@@ -24,7 +24,7 @@ function setup() {
 
 test("all optional scene controls and two creature controls restore at inherit for legacy settings", () => {
   assert.equal(CONTROLS.length, 38);
-  assert.equal(CREATURE_CONTROLS.length, 10);
+  assert.equal(CREATURE_CONTROLS.length, 28);
   assert.equal(new Set(CONTROLS.map(([key]) => key)).size, 38);
   const old = normalizeWeights({ texture: -125, structure: 730 });
   for (const { key } of SCENE_DIRECTION_PARAMETERS) {
@@ -46,9 +46,14 @@ test("inherit keeps new and refinement prompts stable for the version 3 composer
   // Intentional snapshot change: numeric control lists were replaced by semantic directions.
   assert.equal(hash(compose(s, undefined, DEFAULT_WEIGHTS, "", [], [])), "913bb020409fdceb38165554d0a943bc26b87c31f1c9ec58fc160d9af7f7cf12");
   assert.equal(hash(compose(s, { targets: DEFAULT_WEIGHTS } as Revision, DEFAULT_WEIGHTS, "", [], [])), "c7e5d281c6a569341b6186ce326d048742798ea0a6d9f6bc55198a52b94cdd2a");
-  // The shared clothing control now includes existing monster outfits.
-  assert.equal(hash(composeCreature(c, undefined, CREATURE_WEIGHTS, "", [], [], [])), "fa87fdc848468446728d78f301833ac75bf13f08296a3d0ea952b9ffe2abab3e");
-  assert.equal(hash(composeCreature(c, { targets: CREATURE_WEIGHTS } as Revision, CREATURE_WEIGHTS, "", [], [], [])), "bbf65971428d478d317d40244af3915ecea45409c54186e5b2d03a43bba37e6b");
+  // Creature defaults intentionally add absent-feature instructions on every request.
+  for (const parent of [undefined, { targets: CREATURE_WEIGHTS } as Revision]) {
+    const prompt = composeCreature(c, parent, CREATURE_WEIGHTS, "", [], [], []);
+    assert.match(prompt, /PER-ART CREATURE FEATURES/);
+    assert.match(prompt, /Nose = 0 \(none\): omit/);
+    assert.match(prompt, /Waist definition = 0 \(none\)/);
+    assert.doesNotMatch(prompt, /ART-DIRECTION CONTROL INTENT/);
+  }
 });
 
 test("each signed parameter has independent direction, scope, inherited reset and parent change instructions", () => {
@@ -116,6 +121,21 @@ test("control semantics cover large legacy values, material precedence, and modu
   assert.doesNotMatch(creature, /Contact-shadow strength|Ground detail density/);
   assert.match(controlStrength("shading", 5), /slight/);
   assert.match(controlStrength("wear", 4), /clear/);
+});
+
+test("coarse shortcuts land on each control's provisional instruction-strength band", () => {
+  for (const [key, thresholds] of Object.entries(CONTROL_STRENGTH_THRESHOLDS)) {
+    const slight = controlStrengthOffset(key, "slight")!;
+    const clear = controlStrengthOffset(key, "clear")!;
+    const pronounced = controlStrengthOffset(key, "pronounced")!;
+    assert.equal(slight, thresholds.slight);
+    assert.equal(clear, thresholds.clear);
+    assert.equal(controlStrength(key, slight), "slight", `${key} slight shortcut`);
+    assert.equal(controlStrength(key, clear), "clear", `${key} clear shortcut`);
+    assert.equal(controlStrength(key, pronounced), "pronounced", `${key} pronounced shortcut`);
+  }
+  assert.equal(controlStrengthOffset("eye_treatment", "slight"), undefined);
+  assert.equal(controlStrengthOffset("nose", "slight"), undefined);
 });
 
 test("highlight prompts share semantic controls while returning saved numeric targets", () => {

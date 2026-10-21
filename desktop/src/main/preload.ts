@@ -5,6 +5,7 @@ const commands = new Set([
   "createScene",
   "createCreature",
   "deriveCreature",
+  "promoteCreatureFeatures",
   "deriveTerrain",
   "derivePaths",
   "deriveWalls",

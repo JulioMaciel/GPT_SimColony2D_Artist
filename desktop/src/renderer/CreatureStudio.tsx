@@ -19,7 +19,7 @@ export function NewCreature({ onClose, onCreated, preset }: { onClose: () => voi
       const id = await run("createCreature", { ...form, random: true });
       setSaving(false); if (id) onCreated(id);
     }}>
-      <div className="creature-contract"><Dna size={20} /><span><b>One adult. Three directions. No limbs.</b><small>North · back / East · right profile / South · front</small></span></div>
+      <div className="creature-contract"><Dna size={20} /><span><b>One adult. Three directions. No arms or legs.</b><small>North · back / East · right profile / South · front</small></span></div>
       <div className="form-grid">
         <label>Creature family<select aria-label="Creature family" value={form.kind || ""} onChange={(e) => set({ kind: e.target.value as CreatureKind || undefined, species: undefined, profession: undefined })}>
           <option value="">Any family</option><option value="pawn">Humanoid pawn</option><option value="wild">Wild creature</option><option value="monster">Monster</option>

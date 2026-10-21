@@ -7,6 +7,7 @@ import { CREATURE_CONTROLS, CREATURE_WEIGHTS, EQUIPMENT_SLOTS, MONSTERS, MONSTER
 import { LibraryStore, pngHeader, hash, migrate } from "../src/main/library";
 import { Studio } from "../src/main/studio";
 import { OpenAIProvider, type Provider, type ProviderResult } from "../src/main/provider";
+import { preferenceReviewResponse } from "./preference-review-fixture";
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=", "base64");
 function setup() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-creatures-"));
@@ -200,7 +201,7 @@ test("creature reference discussions and saved preferences never alter the scene
   const provider: Provider = { async request(input) {
     const prompt = JSON.stringify(input); calls.push(prompt);
     return response(JSON.stringify(prompt.includes("REVIEW REUSABLE GUIDE PREFERENCE")
-      ? { decision: "add", reason: "Explicit creature reference preference.", existing_rule: "" }
+      ? preferenceReviewResponse(input, { decision: "add", reason: "Explicit creature reference preference." })
       : { message: "A clear fur silhouette.", instruction_proposals: "- Use broad fur masses on furry creatures.", quick_replies: [] }));
   } };
   try {

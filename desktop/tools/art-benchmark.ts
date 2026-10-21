@@ -5,10 +5,10 @@ import { LibraryStore, atomicJson, hash, migrate, now } from "../src/main/librar
 import { Studio } from "../src/main/studio";
 import { OpenAIProvider, inputText, inputImage, jsonObject } from "../src/main/provider";
 import { correctionRequests } from "../src/main/prompts";
-import { DEFAULT_WEIGHTS, MAIN_MODEL, IMAGE_MODEL, learnedSection } from "../src/shared/art";
+import { DEFAULT_WEIGHTS, MAIN_MODEL, IMAGE_MODEL } from "../src/shared/art";
 import { renderBenchmark, validateRatings, summarizeBenchmark } from "./benchmark-report";
 import { EvaluationProvider, EVALUATION_RUNTIME, summarizeEvaluationCalls, assertEvaluationOutput, snapshotEvaluationLibrary } from "./evaluation-provider";
-import { validateArtConfiguration, conditionTargets, auditPreparedPrompt } from "./benchmark-preparation";
+import { validateArtConfiguration, conditionTargets, conditionPromptOptions, auditPreparedPrompt } from "./benchmark-preparation";
 import { loadHistoricalComposer } from "./historical-composer";
 
 const emit = (data: unknown) => process.stdout.write(JSON.stringify(data) + "\n");
@@ -140,7 +140,9 @@ export async function main({ app, safeStorage, nativeImage }: any) {
             const captured = historical.get(condition.id);
             const preparer: Studio = captured ? new captured.Studio(store, unavailable, () => {}, () => {}) : currentPreparer;
             const job = preparer.prepare({ sceneId: scene.id, parentId: parent?.id || "", targets,
-              note: "", annotationIds: [], focusAnnotationId: c.focus_annotation_id });
+              note: "", annotationIds: [], focusAnnotationId: c.focus_annotation_id,
+              ...conditionPromptOptions(condition),
+              ...(condition.image_treatment_experiment ? { imageTreatmentExperiment: condition.image_treatment_experiment } : {}) });
             if (captured && !job.prompt_structure && !job.generation_instructions)
               store.commit(() => { job.generation_instructions = captured.generationInstructions; });
             assert.ok(config.automatic_corrections === undefined || [0, 3].includes(config.automatic_corrections), "Choose zero or the production correction limit");
@@ -149,6 +151,8 @@ export async function main({ app, safeStorage, nativeImage }: any) {
             const opaque = hash(`${run.id}:${c.id}:${repetition}:${condition.id}`).slice(0, 14);
             run.jobs.push({ id: opaque, case_id: c.id, title: c.title, repetition, condition: condition.id, job_id: job.id,
               guide_sha256: hash(guideText), prompt_sha256: hash(job.prompt),
+              generation_strategy: job.generation_strategy || "edit",
+              image_treatment_experiment: job.image_treatment_experiment || null,
               composer_commit: captured?.provenance.commit || null,
               parent_targets: parent?.targets || null, effective_targets: job.targets,
               reference_hashes: job.references.map((r) => ({ role: r.role, sha256: r.sha256 })),
@@ -183,7 +187,9 @@ export async function main({ app, safeStorage, nativeImage }: any) {
         if (pair.some((j: any) => !j.image_file)) throw Error("Complete generation before blind review");
         const ordered = repetition % 2 ? pair : [...pair].reverse();
         const job = store.find("jobs", pair[0].job_id);
-        const prompt = `Blind independent visual comparison. No image generation and no invented human ratings. Review clean candidates A and B against the same scene brief, explicit corrections and master drawing style.\nBrief: ${job.scene_snapshot.brief}\nCorrections: ${JSON.stringify(correctionRequests(job.annotation_snapshots || []))}\nCheck crisp simplified materials, cardinal prop and wall geometry with visible side faces, consistent orthographic camera/grid, natural ground without visible world-cell seams, restrained palette without lighting effects, preservation of unrelated content for refinement, and master drawing language. Constructed paving seams are allowed. Judge actual pixels, not intent. For each applicable criterion use satisfied, unmet or uncertain, with visible evidence. Small or ambiguous details are uncertain. A style preference is an evaluator judgment only. Return JSON {candidates:[{label:"A"|"B",criteria:[{criterion,status,evidence}],regressions:[]}],preferred:"A"|"B"|"tie"|"uncertain",reason:string}.`;
+        const prompt = config.comparison_type === "correction_fidelity"
+          ? `Blind correction-fidelity comparison. No image generation and no invented human ratings. Candidate A and Candidate B are the two edits for this case; do not infer which used a treatment from its label. Compare each candidate to the same clean Parent, explicit user correction, target-region guide and clean close-up.\nCase: ${c.id} — ${c.title}\nBrief: ${job.scene_snapshot.brief}\nCorrections: ${JSON.stringify(correctionRequests(job.annotation_snapshots || []))}\nReport these dimensions separately for each candidate: (1) marker reproduction — whether any colored locator/annotation mark appears in the edited result, with visible evidence; (2) required change — whether the requested wall geometry or rock-surface treatment is satisfied, unmet or uncertain; (3) matching-instance coverage — whether every instance included by the correction's wording is covered in the full scene, using partial/covered/missed/uncertain and evidence; (4) unrelated redraws — identify unrelated scene changes, or say none observed/uncertain with evidence. Inspect actual full-scene pixels as well as the highlighted detail. Do not treat a local crop improvement as proof of whole-scene coverage. Preserve ambiguity and distinguish what cannot be established. Then compare the candidates for correction fidelity only. Return JSON {candidates:[{label:"A"|"B",marker_reproduction:{status:"present"|"not_observed"|"uncertain",evidence:string},required_change:{status:"satisfied"|"partially_satisfied"|"unmet"|"uncertain",evidence:string},matching_instances:{status:"covered"|"partial"|"missed"|"uncertain",evidence:string},unrelated_redraws:{status:"none_observed"|"present"|"uncertain",evidence:string}}],preferred:"A"|"B"|"tie"|"uncertain",reason:string}. This is a model assessment, not a human rating.`
+          : `Blind independent visual comparison. No image generation and no invented human ratings. Review clean candidates A and B against the same scene brief, explicit corrections and master drawing style.\nBrief: ${job.scene_snapshot.brief}\nCorrections: ${JSON.stringify(correctionRequests(job.annotation_snapshots || []))}\nCheck crisp simplified materials, cardinal prop and wall geometry with visible side faces, consistent orthographic camera/grid, natural ground without visible world-cell seams, restrained palette without lighting effects, preservation of unrelated content for refinement, and master drawing language. Constructed paving seams are allowed. Judge actual pixels, not intent. For each applicable criterion use satisfied, unmet or uncertain, with visible evidence. Small or ambiguous details are uncertain. A style preference is an evaluator judgment only. Return JSON {candidates:[{label:"A"|"B",criteria:[{criterion,status,evidence}],regressions:[]}],preferred:"A"|"B"|"tie"|"uncertain",reason:string}.`;
         const refs = job.references.filter((r) => /Master|Parent|Target region|Clean correction/i.test(r.role));
         const rawFile = path.join(folder, `${pairId}-blind-response.json`);
         const attempt = (run.review_attempts ||= {})[pairId];
@@ -204,7 +210,12 @@ export async function main({ app, safeStorage, nativeImage }: any) {
       const historical = [...original.guides].reverse().find((g) => g.source_learning_session_id === sessionId);
       const session = store.find("learn_sessions", sessionId);
       assert.ok(historical, "Use a preference previously saved by the human user");
-      assert.equal(learnedSection(historical.text, `REFERENCE LEARNING ${sessionId}`), session.instruction_proposals.trim());
+      // Legacy reference blocks can contain prose instead of the current catalog's preference bullets.
+      const savedBlock = historical.text.split(`<!-- BEGIN REFERENCE LEARNING ${sessionId} -->`)[1];
+      const endMarker = `<!-- END REFERENCE LEARNING ${sessionId} -->`;
+      assert.ok(savedBlock?.includes(endMarker), "The original saved reference block must be complete");
+      const savedPreference = savedBlock.split(endMarker)[0].replace(/^\s*### [^\n]*\r?\n/, "").trim();
+      assert.equal(savedPreference, session.instruction_proposals.trim(), "The original saved reference block must confirm the exact preference");
       const full = fs.readFileSync(path.resolve("resources/ART_DIRECTION.md"), "utf8");
       const withheld = full.replace("restrained blue-green depth variation and a few subtle ripples. ", "");
       assert.notEqual(full, withheld);

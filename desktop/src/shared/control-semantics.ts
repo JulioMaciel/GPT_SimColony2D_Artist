@@ -151,7 +151,43 @@ export const CONTROL_SEMANTICS: Record<string, ControlSemantic> = {
     less: "simpler facial marks and expression details",
     more: "clearer brows, muzzle and readable expression details",
     baseline: "a simple, readable adult face consistent with the creature guide",
-    scope: "Change facial detail only; preserve adult identity, species, expression intent, head shape and view alignment.",
+    scope: "Change smaller facial marks only, independently of the Eye treatment, Expression intensity, Facial angularity and per-art feature controls. Preserve adult identity, species, chosen head proportions and view alignment.",
+  },
+  head_body_ratio: {
+    less: "a smaller head relative to a longer body",
+    more: "a larger head relative to a shorter, compact body",
+    baseline: "compact adult proportions with a readable head-to-body relationship",
+    scope: "Adjust the head-to-body ratio consistently across all three views while preserving adult identity, species, overall sheet scale, head position, body anchor, garment fit and cell margins. Keep the assigned compact body silhouette and all limb exclusions; do not add juvenile features.",
+  },
+  expression_intensity: {
+    less: "softer, less pronounced expression shapes",
+    more: "more clearly defined, intense expression shapes",
+    baseline: "a readable expression with restrained facial tension",
+    scope: "Change the strength of the chosen expression through brows, eyes and mouth only. Preserve expression intent, identity and head shape; do not add wrinkles, teeth, gore or a different eye treatment.",
+  },
+  facial_angularity: {
+    less: "rounder, softer facial planes",
+    more: "sharper, more angular facial planes",
+    baseline: "clear, gently rounded planes matched to the species",
+    scope: "Adjust the shape language of existing facial planes only. Preserve the head-to-body ratio, species identity, age, eye treatment and all independently controlled feature presence.",
+  },
+  covering_structure: {
+    less: "broader, smoother existing hair, fur, feather, scale, leaf or bark masses",
+    more: "clearer overlapping groups in the existing hair, fur, feather, scale, leaf or bark covering",
+    baseline: "readable broad natural-material groups with selective edges",
+    scope: "Change grouping and layering of a covering already required by the design; apply only to relevant existing hair, fur, feathers, scales, leaves or bark. Keep species, silhouette, clothing, pattern and fine surface texture independent; add no limbs, garments, loose objects or new coverings.",
+  },
+  natural_markings: {
+    less: "fewer, quieter biological spots and mottled patches",
+    more: "broader, clearer biological spots and mottled patches",
+    baseline: "restrained species-appropriate biological markings",
+    scope: "Adjust only biological pigment patterns on naturally suitable existing skin, fur or scales, retaining each species' established pattern family. Keep pattern size distinct from Surface texture. Add no tattoos, scars, dirt, wounds, lettering or new body parts.",
+  },
+  creature_wear: {
+    less: "cleaner, more intact existing materials",
+    more: "more visible cloth fraying, armor chips and natural-surface weathering",
+    baseline: "selective, restrained wear on materials suited to it",
+    scope: "Adjust existing material damage only: cloth fraying, armor chips, or wear on bark, shell or stone. Keep damage localized to those materials; add no skin wounds, gore, new objects, construction changes or extra ornaments.",
   },
   layering: {
     less: "plainer existing outfit layers",
@@ -179,12 +215,29 @@ export const CONTROL_STRENGTH_THRESHOLDS: Record<string, { slight: number; clear
   contact_shadows: { slight: 4, clear: 12 }, ground_variation: { slight: 4, clear: 12 },
   rock_facets: { slight: 4, clear: 12 }, water_detail: { slight: 3, clear: 9 },
   foliage_variety: { slight: 4, clear: 12 }, shape_abstraction: { slight: 5, clear: 15 },
+  // These creature controls now state the existing 4/12 fallback explicitly; their prompt strength is unchanged.
+  head_body_ratio: { slight: 4, clear: 12 }, expression_intensity: { slight: 4, clear: 12 },
+  facial_angularity: { slight: 4, clear: 12 }, covering_structure: { slight: 4, clear: 12 },
+  natural_markings: { slight: 4, clear: 12 }, creature_wear: { slight: 4, clear: 12 },
+  line_cleanliness: { slight: 4, clear: 12 }, matte_transitions: { slight: 4, clear: 12 },
   wall_height: { slight: 3, clear: 10 }, natural_boundaries: { slight: 4, clear: 12 },
   ground_detail: { slight: 3, clear: 9 }, water_depth: { slight: 4, clear: 12 },
   terrain_overlays: { slight: 4, clear: 12 }, wall_faces: { slight: 3, clear: 10 },
   prop_isolation: { slight: 4, clear: 12 }, tree_crown: { slight: 4, clear: 12 },
   lighting_directionality: { slight: 3, clear: 9 },
 };
+
+export const CONTROL_STRENGTH_LEVELS = ["slight", "clear", "pronounced"] as const;
+export type ControlStrengthLevel = (typeof CONTROL_STRENGTH_LEVELS)[number];
+
+/** The smallest control-specific offset that belongs to a requested instruction-strength band. */
+export function controlStrengthOffset(key: string, level: ControlStrengthLevel): number | undefined {
+  const thresholds = CONTROL_STRENGTH_THRESHOLDS[key];
+  if (!thresholds) return undefined;
+  if (level === "slight") return thresholds.slight;
+  if (level === "clear") return thresholds.clear;
+  return thresholds.clear + 1;
+}
 
 export function controlStrength(key: string, delta: number) {
   const amount = Math.abs(delta);

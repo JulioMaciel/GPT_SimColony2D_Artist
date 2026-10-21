@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { catalogRules, parsePreferenceReview, preferences, protectedRuleContext } from "../src/main/rules";
+import { catalogRules, freezeRuleCatalog, parsePreferenceReview, parsePreferenceReviewV2, preferenceReviewPromptV2, preferenceReviewRequestV2, preferences, protectedRuleContext, resolveRuleCitation } from "../src/main/rules";
 import { regionRect } from "../src/main/regions";
 import { reconcileCorrections } from "../src/main/corrections";
 import { validateRatings, summarizeHumanRatings } from "../tools/benchmark-report";
@@ -90,6 +90,103 @@ test("compatible scoped style rules can be added without treating drawing langua
     "Use a looser hand-inked finish on stone.", { kind: "highlight", feedback: ["Replace quiet facets with a looser hand-inked finish."] },
     rules, protectedRuleContext("global"));
   assert.equal(replace.decision, "replace");
+});
+
+test("frozen rule citations resolve by module and snapshot, retaining lineage and replacement eligibility", () => {
+  const poolSentence = "Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells.";
+  const guideText = fs.readFileSync(path.resolve("resources", "ART_DIRECTION.md"), "utf8");
+  assert.ok(guideText.includes(poolSentence), "the historically misattributed sentence must remain in the editable art direction");
+  const rules = catalogRules(guideText);
+  const protectedRules = protectedRuleContext("global");
+  const catalog = freezeRuleCatalog({ module: "scenes", guide: { id: "guide-scene-1", text: guideText, rules }, protected_rules: protectedRules });
+  const poolRule = catalog.guide.rules.find((rule) => rule.text === poolSentence)!;
+  const poolCitation = { id: poolRule.citation_id, catalog_id: catalog.catalog_id, module: "scenes" as const };
+  const resolvedPool = resolveRuleCitation(catalog, poolCitation);
+  assert.equal(resolvedPool.ok, true);
+  if (!resolvedPool.ok) throw new Error("The editable pool/grid rule should resolve.");
+  assert.equal(resolvedPool.text, poolSentence);
+  assert.equal(resolvedPool.origin, "editable_guide");
+  assert.equal(resolvedPool.eligible_for_replacement, true);
+
+  assert.deepEqual(resolveRuleCitation(catalog, { ...poolCitation, id: "unknown-rule" }), { ok: false, reason: "unknown_id" });
+  const inactiveRules = rules.map((rule) => ({ ...rule, status: "retired" as const }));
+  const inactiveCatalog = freezeRuleCatalog({ module: "scenes", guide: { id: "guide-inactive", text: guideText, rules: inactiveRules }, protected_rules: protectedRules });
+  const inactive = inactiveCatalog.guide.rules.find((rule) => rule.text === poolSentence)!;
+  assert.deepEqual(resolveRuleCitation(inactiveCatalog, { id: inactive.citation_id, catalog_id: inactiveCatalog.catalog_id, module: "scenes" }),
+    { ok: false, reason: "inactive" });
+  assert.deepEqual(resolveRuleCitation(catalog, { ...poolCitation, module: "creatures" }), { ok: false, reason: "wrong_module" });
+  assert.deepEqual(resolveRuleCitation(catalog, { ...poolCitation, catalog_id: "old-frozen-catalog" }), { ok: false, reason: "stale_identity" });
+
+  const ambiguousRules = [rules[0], { ...rules[0], text: "A second rule sharing the first rule ID." }];
+  const ambiguousCatalog = freezeRuleCatalog({ module: "scenes", guide: { id: "guide-ambiguous", text: guideText, rules: ambiguousRules }, protected_rules: protectedRules });
+  const ambiguous = ambiguousCatalog.guide.rules[0];
+  assert.deepEqual(resolveRuleCitation(ambiguousCatalog, { id: ambiguous.citation_id, catalog_id: ambiguousCatalog.catalog_id, module: "scenes" }),
+    { ok: false, reason: "ambiguous" });
+
+  const policy = catalog.protected_policy.rules[0];
+  const policyCitation = { id: policy.citation_id, catalog_id: catalog.catalog_id, module: "scenes" as const };
+  const resolvedPolicy = resolveRuleCitation(catalog, policyCitation);
+  assert.equal(resolvedPolicy.ok, true);
+  if (!resolvedPolicy.ok) throw new Error("A protected policy citation should resolve for reference.");
+  assert.equal(resolvedPolicy.origin, "protected_policy");
+  assert.equal(resolvedPolicy.eligible_for_replacement, false);
+  assert.deepEqual(resolveRuleCitation(catalog, policyCitation, "replace"), { ok: false, reason: "ineligible_replacement_target" });
+  const creatureCatalog = freezeRuleCatalog({ module: "creatures", guide: { id: "creature-guide", text: "Use clean silhouettes.", rules: catalogRules("Use clean silhouettes.") },
+    protected_rules: protectedRuleContext("creature") });
+  const creatureRule = creatureCatalog.guide.rules[0];
+  assert.deepEqual(resolveRuleCitation(catalog, { id: creatureRule.citation_id, catalog_id: catalog.catalog_id, module: "scenes" }),
+    { ok: false, reason: "wrong_module" });
+
+  const oldRules = catalogRules("Use dark outlines.");
+  const revisedRules = catalogRules("Use light outlines.", oldRules, { kind: "manual", id: "guide-edit" },
+    { "Use dark outlines.": "Use light outlines." });
+  const revisedCatalog = freezeRuleCatalog({ module: "scenes", guide: { id: "guide-scene-2", text: "Use light outlines.", rules: revisedRules }, protected_rules: protectedRules });
+  assert.deepEqual(revisedCatalog.lineage, [{ from_rule_id: oldRules[0].id, to_rule_id: revisedRules[0].id }]);
+  assert.deepEqual(resolveRuleCitation(revisedCatalog, poolCitation), { ok: false, reason: "stale_identity" });
+});
+
+test("versioned preference review resolves the saved pool/grid citation to its editable origin", () => {
+  const poolSentence = "Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells.";
+  const guideText = fs.readFileSync(path.resolve("resources", "ART_DIRECTION.md"), "utf8");
+  const rules = catalogRules(guideText);
+  const catalog = freezeRuleCatalog({ module: "scenes", guide: { id: "saved-guide", text: guideText, rules },
+    protected_rules: protectedRuleContext("global") });
+  const request = preferenceReviewRequestV2(catalog, "Keep rivers and pools grid-aligned.",
+    { kind: "highlight", feedback: { comment: "Keep rivers and pools grid-aligned.", clarifications: [] } }, "annotation-1", "global");
+  const editable = request.editable_rules.find((rule) => rule.text === poolSentence)!;
+  assert.ok(editable);
+  assert.ok(request.protected_rules.every((rule) => rule.origin === "protected_policy"));
+  assert.ok(request.editable_rules.every((rule) => rule.origin === "editable_guide"));
+  assert.doesNotMatch(preferenceReviewPromptV2(request), /existing_rule_origin/);
+  const response = { contract_version: request.contract_version, catalog_id: request.catalog_id, module: request.module,
+    decision: "covered", reason: "The existing rule already covers the pool and river grid treatment.",
+    citation_id: editable.citation_id, applies_to: "Rivers, shorelines and pools", replacement_quote: "" };
+  const parsed = parsePreferenceReviewV2(JSON.stringify(response), catalog, request.proposal,
+    { kind: "highlight", feedback: { comment: "Keep rivers and pools grid-aligned.", clarifications: [] } });
+  assert.equal(parsed.existing_rule, poolSentence);
+  assert.equal(parsed.existing_rule_origin, "editable_guide");
+  assert.equal(parsed.existing_rule_id, editable.citation_id);
+
+  assert.throws(() => parsePreferenceReviewV2(JSON.stringify({ ...response, citation_id: "unknown-citation" }), catalog,
+    request.proposal, { kind: "highlight", feedback: [] }), /invalid rule ID \(unknown_id\)/);
+  assert.throws(() => parsePreferenceReviewV2(JSON.stringify({ ...response, catalog_id: "stale-catalog" }), catalog,
+    request.proposal, { kind: "highlight", feedback: [] }), /mismatched contract or frozen catalog identity/);
+  const policyCitation = request.protected_rules[0].citation_id;
+  assert.throws(() => parsePreferenceReviewV2(JSON.stringify({ ...response, decision: "replace", citation_id: policyCitation,
+    replacement_quote: "Replace this policy." }), catalog, request.proposal,
+  { kind: "reference", feedback: { messages: ["Replace this policy."] } }), /invalid rule ID \(ineligible_replacement_target\)/);
+
+  const replaceGuide = "Use dark internal outlines.";
+  const replaceCatalog = freezeRuleCatalog({ module: "scenes", guide: { id: "replace-guide", text: replaceGuide,
+    rules: catalogRules(replaceGuide) }, protected_rules: protectedRuleContext("global") });
+  const replaceId = replaceCatalog.guide.rules[0].citation_id;
+  const replacement = { contract_version: "preference-review/v2", catalog_id: replaceCatalog.catalog_id, module: "scenes",
+    decision: "replace", reason: "The user clearly changed this style preference.", citation_id: replaceId,
+    applies_to: "Internal outlines", replacement_quote: "Replace dark internal outlines with lighter ones." };
+  const referenceSource = { kind: "reference" as const, feedback: { messages: [replacement.replacement_quote] } };
+  assert.equal(parsePreferenceReviewV2(JSON.stringify(replacement), replaceCatalog, "Use light internal outlines.", referenceSource).decision, "replace");
+  assert.equal(parsePreferenceReviewV2(JSON.stringify(replacement), replaceCatalog, "Use light internal outlines.",
+    { kind: "score", feedback: [replacement.replacement_quote] }).decision, "conflict");
 });
 
 test("legacy learned sources consolidate once and removing one source preserves duplicates from others", () => {

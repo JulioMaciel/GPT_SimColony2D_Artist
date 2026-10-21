@@ -27,16 +27,23 @@ import {
   adjustWeight,
   describeWeightChange,
 } from "../src/shared/art";
-import { compose, GENERATION_INSTRUCTIONS, resolveMentions } from "../src/main/prompts";
+import { compose, GENERATION_INSTRUCTIONS, resolveMentions, validateStablePrefixPromptStructure } from "../src/main/prompts";
 import { branchAnnotations, includesAnnotation } from "../src/shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../src/shared/guides";
 import { WALL_FEATURES } from "../src/shared/wall-target";
 import { collectUsageLedger, summarizeUsage } from "../src/shared/usage";
+import { preferenceReviewResponse } from "./preference-review-fixture";
 const resources = path.resolve("resources");
 const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=",
   "base64",
 );
+function pngWithDimensions(width: number, height: number) {
+  const bytes = Buffer.from(png);
+  bytes.writeUInt32BE(width, 16);
+  bytes.writeUInt32BE(height, 20);
+  return bytes;
+}
 const codec = {
   inspect: (bytes: Buffer) => ({ ...pngHeader(bytes), thumbnail: bytes }),
 };
@@ -340,6 +347,115 @@ test("version 3 prompts freeze authority, keep dynamic evidence once, and invali
       targets: { ...DEFAULT_WEIGHTS, svg_style: 50, shading: 24 }, note: "A different scene request.", annotationIds: [] });
     assert.equal(changedGuide.prompt_structure!.developer_policy, structure.developer_policy);
     assert.notEqual(changedGuide.prompt_structure!.stable_input_hash, structure.stable_input_hash);
+  } finally { f.close(); }
+});
+
+test("stable-prefix/v1 is opt-in, freezes guide and master references before dynamic context, and records cache identity", async () => {
+  const f = setup();
+  try {
+    const s = scene(f.store), parent = imported(f.store, s.id);
+    f.store.saveGuide("Stable guide preference: keep stone marks quiet and crisp.", "global");
+    f.store.addReference(s.id, parent.image_path, "Layout reference");
+    const requests: unknown[][] = [], optionsSeen: any[] = [];
+    const studio = new Studio(f.store, { async request(input, options) {
+      requests.push(structuredClone(input)); optionsSeen.push(options);
+      return result({ image: png });
+    } }, () => {}, () => {});
+    const jobId = studio.generate({ sceneId: s.id, parentId: parent.id,
+      targets: { ...DEFAULT_WEIGHTS, svg_style: 33, shading: 15 }, note: "Vary this edit note.",
+      annotationIds: [], promptExperiment: "stable-prefix/v1" });
+    await studio.pending;
+    const sent = requests[0] as any[];
+    assert.deepEqual(sent.map((message) => message.role), ["developer", "user", "user"]);
+    assert.equal(f.store.find("jobs", jobId).prompt_structure?.version, 4);
+    const stableMessage = sent[1], dynamicMessage = sent[2];
+    const stableText = stableMessage.content.filter((part: any) => part.type === "input_text").map((part: any) => part.text).join("\n");
+    const dynamicText = dynamicMessage.content.filter((part: any) => part.type === "input_text").map((part: any) => part.text).join("\n");
+    assert.match(stableText, /Stable guide preference: keep stone marks quiet and crisp/);
+    assert.match(stableText, /Master style/);
+    assert.doesNotMatch(stableText, /Vary this edit note|SCENE BRIEF|PARENT IMAGE/);
+    assert.match(dynamicText, /Vary this edit note/);
+    assert.match(dynamicText, /SCENE BRIEF/);
+    assert.match(dynamicText, /PARENT IMAGE/);
+    assert.ok(stableMessage.content.some((part: any) => part.type === "input_image"));
+    assert.ok(dynamicMessage.content.some((part: any) => part.type === "input_image"));
+    const breakpoints = sent.flatMap((message) => message.content)
+      .map((part: any, index: number) => part.prompt_cache_breakpoint?.mode === "explicit" ? index : -1)
+      .filter((index: number) => index >= 0);
+    assert.equal(breakpoints.length, 1);
+    assert.equal(stableMessage.content.at(-1).prompt_cache_breakpoint.mode, "explicit");
+    assert.equal(optionsSeen[0].promptCache.mode, "explicit");
+    assert.equal(optionsSeen[0].promptCache.ttl, "30m");
+
+    const annotation = highlight(f.store, s.id, parent.id, "Remove the duplicate western stair.");
+    const input = { sceneId: s.id, parentId: parent.id, targets: { ...DEFAULT_WEIGHTS, svg_style: 33 },
+      note: "Latest edit note.", annotationIds: [annotation.id], promptExperiment: "stable-prefix/v1" as const };
+    const prepared = studio.prepare(input), structure = prepared.prompt_structure;
+    assert.ok(structure && structure.version === 4);
+    if (!structure || structure.version !== 4) throw Error("Expected a frozen v4 stable-prefix payload.");
+    assert.equal(validateStablePrefixPromptStructure(structure), true);
+    assert.deepEqual(structure.payload_identity.ordered_message_roles, ["developer", "user", "user"]);
+    assert.ok(structure.payload_identity.ordered_reference_roles[0].includes("Master"));
+    assert.equal(structure.payload_identity.cache.mode, "explicit");
+    assert.equal(structure.payload_identity.cache.ttl, "30m");
+    assert.equal(structure.payload_identity.stable.references[0].image_detail, "high");
+    assert.match(structure.dynamic_user_content, /SVG drawing style/);
+    assert.match(structure.dynamic_user_content, /Remove the duplicate western stair/);
+    assert.match(structure.dynamic_user_content, /SCENE BRIEF/);
+    assert.match(structure.dynamic_user_content, /PARENT IMAGE/);
+    const changedDynamic = studio.prepare({ ...input, note: "A different edit note.", targets: { ...DEFAULT_WEIGHTS, svg_style: 60 } });
+    assert.equal(changedDynamic.prompt_structure?.version, 4);
+    if (changedDynamic.prompt_structure?.version !== 4) throw Error("Expected the opt-in payload to remain version 4.");
+    assert.equal(changedDynamic.prompt_structure.stable_input_hash, structure.stable_input_hash);
+    assert.notEqual(changedDynamic.prompt_structure.payload_identity_hash, structure.payload_identity_hash);
+
+    const unsupportedCache = structuredClone(structure);
+    (unsupportedCache.cache as any).ttl = "12h";
+    assert.equal(validateStablePrefixPromptStructure(unsupportedCache), false);
+    const master = f.store.data.references.find((ref) => /master/i.test(ref.role))! as any;
+    f.store.commit(() => { master.detail = "low"; });
+    const changedDetail = studio.prepare(input);
+    assert.ok(changedDetail.prompt_structure?.version === 4);
+    if (changedDetail.prompt_structure?.version !== 4) throw Error("Expected the opt-in payload to remain version 4.");
+    assert.notEqual(changedDetail.prompt_structure.stable_input_hash, structure.stable_input_hash);
+    assert.equal(changedDetail.prompt_structure.payload_identity.stable.references[0].image_detail, "low");
+    f.store.commit(() => { master.image_path = parent.image_path; });
+    const changedReference = studio.prepare(input);
+    assert.ok(changedReference.prompt_structure?.version === 4);
+    if (changedReference.prompt_structure?.version !== 4) throw Error("Expected the opt-in payload to remain version 4.");
+    assert.notEqual(changedReference.prompt_structure.stable_input_hash, changedDetail.prompt_structure.stable_input_hash);
+    assert.notEqual(changedReference.prompt_structure.payload_identity.stable.references[0].sha256,
+      changedDetail.prompt_structure.payload_identity.stable.references[0].sha256);
+    f.store.saveGuide("Stable guide preference: use crisp but broader stone joints.", "global");
+    const changedGuide = studio.prepare(input);
+    assert.ok(changedGuide.prompt_structure?.version === 4);
+    if (changedGuide.prompt_structure?.version !== 4) throw Error("Expected the opt-in payload to remain version 4.");
+    assert.notEqual(changedGuide.prompt_structure.stable_input_hash, changedReference.prompt_structure.stable_input_hash);
+  } finally { f.close(); }
+});
+
+test("version 3 frozen generation retries preserve their original provider input order", async () => {
+  const f = setup();
+  try {
+    const s = scene(f.store), parent = imported(f.store, s.id);
+    const requests: string[] = [];
+    let failFirst = true;
+    const studio = new Studio(f.store, { async request(input) {
+      requests.push(JSON.stringify(input));
+      if (failFirst) { failFirst = false; throw Error("Offline retry fixture"); }
+      return result({ image: png });
+    } }, () => {}, () => {});
+    const jobId = studio.generate({ sceneId: s.id, parentId: parent.id,
+      targets: DEFAULT_WEIGHTS, note: "Frozen version 3 request.", annotationIds: [] });
+    await studio.pending;
+    assert.equal(f.store.find("jobs", jobId).state, "generation_failed");
+    assert.equal(f.store.find("jobs", jobId).prompt_structure?.version, 3);
+    studio.runJob(jobId);
+    await studio.pending;
+    assert.equal(f.store.find("jobs", jobId).state, "imported");
+    assert.equal(requests.length, 2);
+    assert.equal(requests[0], requests[1]);
+    assert.deepEqual((JSON.parse(requests[0]) as any[]).map((message) => message.role), ["developer", "user"]);
   } finally { f.close(); }
 });
 
@@ -648,6 +764,111 @@ test("older saved unmet wall checks trigger redraw without changing original his
     f.store.commit(() => { wall.comment = saved.annotation_snapshots![0].comment; wall.excluded_from_refinement = true; });
     assert.equal(studio.prepare(input).generation_strategy, "edit");
   } finally { f.close(); }
+});
+
+test("opt-in clean-crop bounds requests keep the Parent first, retain wall constraints and freeze retries", async () => {
+  const full = fs.readFileSync(path.resolve("tests/fixtures/stronghold-ruins.png"));
+  const cropCodec: ImageCodec = { ...codec, crop: (_bytes, rect) => pngWithDimensions(rect.width, rect.height) };
+  const f = setup(cropCodec);
+  try {
+    const s = scene(f.store);
+    const parent = f.store.importResult(f.store.prepare(s.id, "", DEFAULT_WEIGHTS, "", "initial", []).id, full);
+    const wall = highlight(f.store, s.id, parent.id, "make the vertical oriented walls to show their lateral sides", "ready",
+      "make the vertical oriented walls to show their lateral sides", full);
+    const points = [
+      { x: 0.0107456, y: 0.5490872 }, { x: 0.0470791, y: 0.5490872 },
+      { x: 0.0470791, y: 0.6286672 }, { x: 0.0107456, y: 0.6286672 },
+    ];
+    f.store.commit(() => { wall.points = points; });
+    const imageBodies: string[] = [];
+    const studio = new Studio(f.store, { async request(input, options) {
+      if (options.image) {
+        imageBodies.push(JSON.stringify(input));
+        if (imageBodies.length === 1) throw Error("Temporary transport failure for frozen retry coverage.");
+        return result({ image: full });
+      }
+      return result({ text: JSON.stringify({ corrections: [{
+        annotation_id: wall.id, status: "satisfied", evidence: "The requested separate wall planes are visible.",
+        repair_instruction: "", visible_change: "changed",
+        features: WALL_FEATURES.map((name) => ({ name, status: "satisfied", evidence: "Both wall faces and the narrow cap are visible." })),
+      }] }) });
+    } }, () => {}, () => {});
+    const input = { sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] };
+    const legacy = studio.prepare(input);
+    assert.equal(legacy.image_treatment_experiment, undefined);
+    assert.equal(legacy.references.find((ref) => ref.role === "Target region guide")?.generation_use, true);
+    const job = studio.prepare({ ...input, imageTreatmentExperiment: "clean-crop-bounds/v1" });
+    const treatment = job.image_treatment_experiment!;
+    assert.equal(treatment.mode, "clean_crop_bounds");
+    assert.equal(treatment.parent_revision_id, parent.id);
+    assert.equal(treatment.parent_sha256, parent.sha256);
+    assert.equal(treatment.source_sha256, parent.sha256);
+    assert.deepEqual(treatment.normalized_bounds, {
+      x: points[0].x, y: points[0].y, width: points[1].x - points[0].x, height: points[3].y - points[0].y,
+    });
+    const parentRef = job.references.find((ref) => ref.role === "Parent image")!;
+    const locatorRef = job.references.find((ref) => ref.role === "Target region guide")!;
+    const cropRef = job.references.find((ref) => ref.role === "Clean correction close-up")!;
+    assert.equal(parentRef.id, parent.id);
+    assert.equal(parentRef.sha256, parent.sha256);
+    assert.equal(locatorRef.generation_use, false);
+    assert.equal(cropRef.generation_use, true);
+    assert.equal(cropRef.sha256, treatment.crop_sha256);
+    assert.deepEqual(cropRef.crop_rect, treatment.crop_rect);
+    assert.match(job.prompt_structure!.user_content, /REQUIRED WALL CONSTRUCTION TARGET/);
+    assert.match(job.prompt_structure!.user_content, /inspect the full parent for clear matching instances/i);
+    assert.doesNotMatch(job.prompt_structure!.user_content, /Target region guide:/);
+    const requestSnapshot = JSON.parse(fs.readFileSync(path.join(f.root, "jobs", job.id, "request.json"), "utf8"));
+    assert.deepEqual(requestSnapshot.image_treatment_experiment, treatment);
+    assert.match(job.prompt_structure!.stable_input_hash, /^[a-f0-9]{64}$/);
+
+    studio.runJob(job.id);
+    await studio.pending;
+    assert.equal(job.state, "generation_failed");
+    studio.runJob(job.id);
+    await studio.pending;
+    assert.equal(imageBodies.length, 2);
+    assert.equal(imageBodies[0], imageBodies[1]);
+    const request = JSON.parse(imageBodies[1]) as { role: string; content: { type: string; text?: string; image_url?: string }[] }[];
+    const userContent = request.find((message) => message.role === "user")!.content;
+    const parentCaptionIndex = userContent.findIndex((item) => item.type === "input_text" && item.text?.startsWith("Parent image —"));
+    const wallCaptionIndex = userContent.findIndex((item) => item.type === "input_text" && item.text?.startsWith("Wall construction target —"));
+    assert.ok(parentCaptionIndex >= 0 && wallCaptionIndex > parentCaptionIndex);
+    assert.equal(userContent[parentCaptionIndex + 1].image_url, `data:image/png;base64,${full.toString("base64")}`);
+    assert.equal(userContent.some((item) => item.type === "input_text" && item.text?.startsWith("Target region guide —")), false);
+    const cropBytes = fs.readFileSync(cropRef.image_path);
+    assert.match(userContent.at(-2)!.text!, /Normalized bounds in the full Parent image/);
+    assert.match(userContent.at(-2)!.text!, new RegExp(JSON.stringify(treatment.normalized_bounds).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.equal(userContent.at(-1)!.image_url, `data:image/png;base64,${cropBytes.toString("base64")}`);
+    assert.equal(job.result_revision_id.length > 0, true);
+  } finally { f.close(); }
+});
+
+test("opt-in crop experiment falls back to the locator when a clean crop is invalid or missing", () => {
+  const full = fs.readFileSync(path.resolve("tests/fixtures/stronghold-ruins.png"));
+  for (const [codecForCase, expectedReason] of [
+    [{ ...codec, crop: () => pngWithDimensions(1, 1) }, "clean_crop_dimensions_mismatch"],
+    [codec, "clean_crop_missing"],
+  ] as [ImageCodec, string][]) {
+    const f = setup(codecForCase);
+    try {
+      const s = scene(f.store);
+      const parent = f.store.importResult(f.store.prepare(s.id, "", DEFAULT_WEIGHTS, "", "initial", []).id, full);
+      const wall = highlight(f.store, s.id, parent.id, "Show the vertical wall side faces", "ready", "Show the vertical wall side faces", full);
+      f.store.commit(() => { wall.points = [
+        { x: 0.0107456, y: 0.5490872 }, { x: 0.0470791, y: 0.5490872 },
+        { x: 0.0470791, y: 0.6286672 }, { x: 0.0107456, y: 0.6286672 },
+      ]; });
+      const studio = new Studio(f.store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
+      const job = studio.prepare({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [],
+        imageTreatmentExperiment: "clean-crop-bounds/v1" });
+      assert.equal(job.image_treatment_experiment?.mode, "locator_fallback");
+      assert.equal(job.image_treatment_experiment?.fallback_reason, expectedReason);
+      assert.equal(job.references.find((ref) => ref.role === "Target region guide")?.generation_use, true);
+      assert.equal(job.references.some((ref) => ref.role === "Clean correction close-up"), false);
+      assert.match(job.prompt_structure!.user_content, /Target region guide:/);
+    } finally { f.close(); }
+  }
 });
 
 test("a stalled wall redraw uses a frozen targeted mask and reuses localization after an explicit generation retry", async () => {
@@ -1440,16 +1661,21 @@ test("practice scoring preserves history, fixes the setting, finishes and learns
     const provider: Provider = {
       async request(input, options) {
         if (options.image) return result({ image: png });
-        if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")) return result({ text: JSON.stringify({ decision: "add", reason: "Supported by actual style feedback.", existing_rule: "" }) });
+        if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
+          return result({ text: JSON.stringify(preferenceReviewResponse(input, { decision: "add", reason: "Supported by actual style feedback." })) });
         reviews++;
         assert.match(JSON.stringify(input), /Final score: 9\/10/);
+        const runs = session.guide_learning_runs as Record<string, unknown>[];
+        const request = runs.at(-1)?.score_delta_request as Record<string, unknown>;
         return result({
           text: JSON.stringify({
-            no_change: false,
+            contract_version: request.contract_version,
+            base_catalog_id: request.base_catalog_id,
+            selected_revision_id: request.selected_revision_id,
             summary: "Better contours",
-            learned_preferences: "- Keep selective dark contours.",
-            evidence: [{ preference: "- Keep selective dark contours.", revision_ids: [session.current_revision_id],
-              observation: "The final image has clearer selective contours and received a 9/10 style score." }],
+            operations: [{ kind: "add", text: "Keep selective dark contours.", applies_to: "Character contours",
+              evidence: [{ revision_id: session.current_revision_id,
+                visual_observation: "The final image has clearer selective contours after scoring." }] }],
           }),
         });
       },
@@ -1516,7 +1742,7 @@ test("highlight review asks clarification, applies and undoes the draft without 
         assert.equal(options.image, undefined);
         requests++;
         if (JSON.stringify(_input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
-          return result({ text: JSON.stringify({ decision: "add", reason: "The feedback supports the preference.", existing_rule: "" }) });
+          return result({ text: JSON.stringify(preferenceReviewResponse(_input, { decision: "add", reason: "The feedback supports the preference." })) });
         return result({
           text: JSON.stringify(
             ++turn === 1
@@ -1571,7 +1797,7 @@ test("reference learning stays a draft until explicitly saved", async () => {
   try {
     const provider: Provider = {
       async request(input) {
-        if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")) return result({ text: JSON.stringify({ decision: "add", reason: "The saved preference is confirmed.", existing_rule: "" }) });
+        if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")) return result({ text: JSON.stringify(preferenceReviewResponse(input, { decision: "add", reason: "The saved preference is confirmed." })) });
         return result({
           text: JSON.stringify({
             message: "Would you prefer lighter internal lines?",

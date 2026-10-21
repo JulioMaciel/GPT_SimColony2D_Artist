@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Focused learning proof",
+  "output_directory": "appdata:learning-proofs/learning-proof-2026-10-21",
+  "budget": {
+    "text_calls": 16,
+    "image_calls": 0
+  },
+  "score_delta_max_operations": 12,
+  "confirmed_addition": {
+    "source_session_id": "4f8312fff7e112d6c775e910f02fbbeb",
+    "proposal": "Use roofless, furnished cutaway interiors by default.",
+    "confirmed_user_quote": "Use roofless, furnished cutaway interiors by default.",
+    "withheld_guide_block": "Use single-level, roofless furnished cutaways when buildings are present. Keep interiors readable without roof transparency, unnecessary roof-support clutter or upper floors."
+  },
+  "score_feedback_id": "f23d8e468f2249efae2534549457b326",
+  "cases": [
+    { "id": "confirmed-addition", "kind": "reference-add", "max_text_calls": 1, "expected_decision": "add" },
+    { "id": "same-source-repeat", "kind": "reference-repeat", "max_text_calls": 0, "expected_decision": "no-change-no-request" },
+    { "id": "covered-duplicate", "kind": "reference-covered-duplicate", "max_text_calls": 1, "expected_decision": "covered" },
+    { "id": "invalid-evidence", "kind": "offline-invalid-score-evidence", "max_text_calls": 0, "expected_error": "invalid_evidence" },
+    { "id": "score-no-change", "kind": "score-learning", "max_text_calls": 13, "expected_decision": "completed_no_change" }
+  ],
+  "accounting": {
+    "reference_gate_calls": 2,
+    "score_learning_calls": 1,
+    "score_operation_gate_calls_max": 12,
+    "planned_max_text_calls": 15,
+    "planned_max_image_calls": 0
+  }
+}

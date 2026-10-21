@@ -3,3 +3,9 @@
 After every change anywhere in this workspace, including documentation, tests, and instruction files, rebuild the desktop app and its Windows portable executable before finishing the task.
 
 Run `npm.cmd run package` from `desktop/`. This command rebuilds the app and then creates the portable executable. Wait for it to finish successfully; report any packaging failure clearly.
+
+## Continue one scoped work order
+
+When the user says "Continue the next work order" or invokes `$simcolony-next-task`, read `C:/Users/User/.codex/skills/simcolony-next-task/SKILL.md` and `desktop/docs/work-orders-2026-10-21/NEXT.md`. From this checkout's root run `node desktop/tools/work-order.mjs next`. This request authorizes selecting exactly one ready card, or resuming the unfinished selected card; it does not authorize executing the queue.
+
+Read the returned checkpoint and handoff, claim that one task with a unique chat owner token, and preserve other work. Save exact remaining steps with the checkpoint command. Never take over another active owner without the user's instruction that the prior agent stopped. Finish through the handoff command, which writes progress before the required packaging and records its result outside the workspace. Report the result and stop after one card. If no task is ready, report the concrete missing input.

@@ -5,8 +5,10 @@ import {
   inputImage,
   inputText,
   parseResponse,
+  sanitizeProviderResponse,
   type ProviderEvidence,
 } from "../src/main/provider";
+import { collectUsageLedger, summarizeUsage } from "../src/shared/usage";
 
 const png = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=",
@@ -76,6 +78,107 @@ test("image tool usage is read without an image result and stays unavailable whe
     output: [{ type: "image_generation_call", id: "ig-absent" }],
   });
   assert.deepEqual(absent.imageUsage, {});
+});
+
+test("sanitized saved usage envelopes keep response and image-tool availability separate", () => {
+  // These small, synthetic envelopes mirror saved provider evidence without request content or credentials.
+  const responseUsageEnvelope = sanitizeProviderResponse({
+    id: "fixture-response-usage",
+    status: "completed",
+    usage: {
+      input_tokens: 41,
+      output_tokens: 6,
+      total_tokens: 47,
+      input_tokens_details: { cached_tokens: 12, cache_write_tokens: 3 },
+    },
+    output: [],
+  });
+  const imageToolUsageEnvelope = sanitizeProviderResponse({
+    id: "fixture-image-tool-usage",
+    status: "completed",
+    output: [{
+      type: "image_generation_call",
+      id: "fixture-image-tool-call",
+      usage: { output_tokens: 8, generated_image_tokens: 8 },
+    }],
+  });
+  const absentImageToolUsageEnvelope = sanitizeProviderResponse({
+    id: "fixture-image-tool-usage-absent",
+    status: "completed",
+    usage: { input_tokens: 29, output_tokens: 4 },
+    output: [{ type: "image_generation_call", id: "fixture-image-tool-call-absent" }],
+  });
+
+  // Reparse the sanitized envelopes, as the ledger does with persisted response metadata.
+  const responseUsage = parseResponse(responseUsageEnvelope.envelope);
+  const imageToolUsage = parseResponse(imageToolUsageEnvelope.envelope);
+  const absentImageToolUsage = parseResponse(absentImageToolUsageEnvelope.envelope);
+  assert.deepEqual(responseUsage.usage, {
+    input_tokens: 41,
+    output_tokens: 6,
+    total_tokens: 47,
+    input_tokens_details: { cached_tokens: 12, cache_write_tokens: 3 },
+  });
+  assert.deepEqual(imageToolUsage.imageUsage, { output_tokens: 8, generated_image_tokens: 8 });
+  assert.deepEqual(absentImageToolUsage.imageUsage, {});
+
+  const ledger = collectUsageLedger({
+    annotations: [{
+      id: "response-only",
+      analysis_runs: [{
+        id: "response-only-attempt",
+        status: "completed",
+        response_id: responseUsage.responseId,
+        usage: responseUsage.usage,
+        image_usage: responseUsage.imageUsage,
+      }],
+    }],
+    jobs: [
+      {
+        id: "image-tool-measured",
+        provider_response_runs: [{
+          id: "image-tool-measured-attempt",
+          status: "completed",
+          response_id: imageToolUsage.responseId,
+          usage: imageToolUsage.usage,
+          image_usage: imageToolUsage.imageUsage,
+        }],
+      },
+      {
+        id: "image-tool-unavailable",
+        provider_response_runs: [{
+          id: "image-tool-unavailable-attempt",
+          status: "completed",
+          response_id: absentImageToolUsage.responseId,
+          usage: absentImageToolUsage.usage,
+          image_usage: absentImageToolUsage.imageUsage,
+        }],
+      },
+    ],
+  });
+  const summary = summarizeUsage(ledger.entries, ledger);
+  const responseEntry = ledger.entries.find((entry) => entry.responseId === responseUsage.responseId)!;
+  const imageToolEntry = ledger.entries.find((entry) => entry.responseId === imageToolUsage.responseId)!;
+  const absentToolEntry = ledger.entries.find((entry) => entry.responseId === absentImageToolUsage.responseId)!;
+
+  assert.equal(responseEntry.responseUsage.availability, "recorded");
+  assert.deepEqual(responseEntry.usageEnvelope, responseUsage.usage);
+  assert.equal(responseEntry.toolUsage.availability, "not_applicable");
+  assert.equal(imageToolEntry.responseUsage.availability, "unavailable");
+  assert.equal(imageToolEntry.toolUsage.availability, "recorded");
+  assert.deepEqual(imageToolEntry.imageUsageEnvelope, { output_tokens: 8, generated_image_tokens: 8 });
+  assert.equal(absentToolEntry.responseUsage.availability, "recorded");
+  assert.equal(absentToolEntry.responseUsage.inputTokens, 29);
+  assert.equal(absentToolEntry.toolUsage.availability, "unavailable");
+  assert.deepEqual(absentToolEntry.imageUsageEnvelope, {});
+  assert.deepEqual(absentToolEntry.toolUsage.raw, {});
+  assert.equal(absentToolEntry.toolUsage.outputTokens, null);
+  assert.equal(summary.responseUsage.recordedRequests, 2);
+  assert.equal(summary.responseUsage.unavailableRequests, 1);
+  assert.equal(summary.toolUsage.recordedRequests, 1);
+  assert.equal(summary.toolUsage.unavailableRequests, 1);
+  assert.equal(summary.toolUsage.notApplicableRequests, 1);
+  assert.equal(summary.toolUsage.outputTokens, 8);
 });
 
 test("incomplete and failed provider responses report evidence before parse errors", async () => {

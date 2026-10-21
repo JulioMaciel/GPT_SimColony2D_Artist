@@ -18,6 +18,7 @@ const env = {
 };
 delete env.ELECTRON_RUN_AS_NODE;
 const errors = [];
+const controlStrengthOnlyComplete = Symbol("control-strength-only-complete");
 let app;
 async function launch() {
   app = await electron.launch({
@@ -276,6 +277,76 @@ try {
   assert.ok(layout.row.height <= 55, `Weight rows should be compact: ${layout.row.height}`);
   const startingValues = await page.locator('.slider-control').evaluateAll((rows) =>
     Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent])));
+  const savedDraftsBeforeShortcuts = await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts);
+  const parentStructure = await page.evaluate(async (revisionId) => {
+    const snapshot = await window.studio.invoke("snapshot", undefined);
+    return snapshot.library.revisions.find((revision) => revision.id === revisionId).targets.structure;
+  }, original.id);
+  const structureShortcuts = page.locator('[data-control="structure"] .weight-strength-shortcuts');
+  await structureShortcuts.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await structureShortcuts.getAttribute("open"), "");
+  assert.equal(await structureShortcuts.getByText("Provisional instruction bands, not measured image percentages.", { exact: false }).count(), 1);
+  assert.deepEqual(await page.locator('.slider-control').evaluateAll((rows) =>
+    Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), startingValues);
+  assert.deepEqual(await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts), savedDraftsBeforeShortcuts);
+  await page.getByRole("button", { name: "Set Structural detail to a clear increase from the Parent or documented base style", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  const structureValue = page.locator('[data-control="structure"] .weight-value');
+  assert.equal(await structureValue.textContent(), String(parentStructure + 18));
+  await page.getByRole("button", { name: "Increase Structural detail by 1 weight unit", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await structureValue.textContent(), String(parentStructure + 19));
+  await page.getByRole("button", { name: "Decrease Structural detail by 1 weight unit", exact: true }).click();
+  assert.equal(await structureValue.textContent(), String(parentStructure + 18));
+  const hierarchyShortcuts = page.locator('[data-control="outline_hierarchy"] .weight-strength-shortcuts');
+  await hierarchyShortcuts.locator("summary").click();
+  await page.getByRole("button", { name: "Set Outline hierarchy to a slight decrease from the Parent or documented base style", exact: true }).click();
+  assert.equal(await page.locator('[data-control="outline_hierarchy"] .weight-value').textContent(), "-2");
+  await page.getByRole("button", { name: "Increase Outline hierarchy by 1 weight unit", exact: true }).click();
+  assert.equal(await page.locator('[data-control="outline_hierarchy"] .weight-value').textContent(), "-1");
+  await page.getByRole("button", { name: "Use Current / inherit for Outline hierarchy", exact: true }).click();
+  assert.equal(await page.locator('[data-control="outline_hierarchy"] .weight-value').textContent(), "Current / inherit");
+  await page.getByRole("button", { name: "Reset weights to their starting values" }).click();
+  assert.deepEqual(await page.locator('.slider-control').evaluateAll((rows) =>
+    Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), startingValues);
+  if (process.env.STUDIO_CONTROL_STRENGTH_ONLY === "1") {
+    await page.getByRole("button", { name: "Increase Surface texture by 1 weight unit", exact: true }).click();
+    await page.getByLabel("Edit instruction", { exact: true }).fill("Keep this saved draft while checking strength shortcuts.");
+    await page.waitForFunction(async (revisionId) => {
+      const snapshot = await window.studio.invoke("snapshot", undefined);
+      return snapshot.library.refinement_drafts.some((draft) => draft.revision_id === revisionId &&
+        draft.targets.texture === 21 && draft.note === "Keep this saved draft while checking strength shortcuts.");
+    }, original.id);
+    await app.close(); app = null;
+    const reopened = await launch();
+    await reopened.getByRole("button", { name: /The old abbey/ }).click();
+    await reopened.waitForFunction(() => !document.querySelector(".viewer-empty"));
+    await reopened.waitForFunction(() => document.querySelector("textarea")?.value ===
+      "Keep this saved draft while checking strength shortcuts.");
+    const valuesBeforeReopenCheck = await reopened.locator('.slider-control').evaluateAll((rows) =>
+      Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent])));
+    const draftTargetsBeforeShortcut = await reopened.evaluate(async (revisionId) => {
+      const snapshot = await window.studio.invoke("snapshot", undefined);
+      return snapshot.library.refinement_drafts.find((draft) => draft.revision_id === revisionId)?.targets;
+    }, original.id);
+    assert.ok(draftTargetsBeforeShortcut);
+    assert.equal(draftTargetsBeforeShortcut.texture, 21);
+    assert.equal(await reopened.locator('[data-control="texture"] .weight-value').textContent(), "21");
+    const reopenedStrengthShortcuts = reopened.locator('[data-control="structure"] .weight-strength-shortcuts');
+    await reopenedStrengthShortcuts.locator("summary").focus();
+    await reopened.keyboard.press("Enter");
+    assert.deepEqual(await reopened.locator('.slider-control').evaluateAll((rows) =>
+      Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), valuesBeforeReopenCheck);
+    const draftTargetsAfterShortcut = await reopened.evaluate(async (revisionId) => {
+      const snapshot = await window.studio.invoke("snapshot", undefined);
+      return snapshot.library.refinement_drafts.find((draft) => draft.revision_id === revisionId)?.targets;
+    }, original.id);
+    assert.deepEqual(draftTargetsAfterShortcut, draftTargetsBeforeShortcut);
+    await reopenedStrengthShortcuts.locator("summary").click();
+    assert.equal(errors.length, 0, errors.join("\n"));
+    throw controlStrengthOnlyComplete;
+  }
   await page.getByRole("button", { name: "Reorder Palette saturation", exact: true }).dragTo(
     page.locator('[data-control="structure"]'), { targetPosition: { x: 90, y: 31 } });
   await page.waitForFunction(() => document.querySelector(".slider-control")?.dataset.control === "structure");
@@ -773,6 +844,16 @@ try {
       document.querySelector("textarea")?.value ===
       "A draft saved immediately before closing.",
   );
+  const savedDraftValuesBeforeShortcuts = await reopened.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts);
+  const reopenedValuesBeforeShortcuts = await reopened.locator('.slider-control').evaluateAll((rows) =>
+    Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent])));
+  const reopenedShortcuts = reopened.locator('[data-control="structure"] .weight-strength-shortcuts');
+  await reopenedShortcuts.locator("summary").focus();
+  await reopened.keyboard.press("Enter");
+  assert.deepEqual(await reopened.locator('.slider-control').evaluateAll((rows) =>
+    Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), reopenedValuesBeforeShortcuts);
+  assert.deepEqual(await reopened.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts), savedDraftValuesBeforeShortcuts);
+  await reopenedShortcuts.locator("summary").click();
   assert.equal(await reopened.locator(".slider-control").first().getAttribute("data-control"), "structure");
   assert.equal(await reopened.locator('.sliders-panel .weight-control').count(), 38);
   assert.equal(await reopened.getByLabel("Form-shading light direction", { exact: true }).inputValue(), "4");
@@ -868,6 +949,9 @@ try {
     "Electron UI checks passed. Screenshots saved in desktop/test-results.",
   );
 } catch (error) {
+  if (error === controlStrengthOnlyComplete) {
+    console.log("UI: coarse and fine adjustments, inherited reset, negative targets, parent-relative bands, and reopened draft preservation passed.");
+  } else {
   console.error("UI check failed:", error.message, errors);
   if (app) {
     await app
@@ -880,6 +964,7 @@ try {
       await saveScreenshot(pages[0], "test-results/failure.png").catch(() => {});
   }
   throw error;
+  }
 } finally {
   if (app) await app.close();
   fs.rmSync(data, {

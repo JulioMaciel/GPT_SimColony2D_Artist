@@ -60,6 +60,7 @@ import {
 } from "../shared/art";
 import { CreatureActions, CreatureGallery, NewCreature } from "./CreatureStudio";
 import { CreatureControls } from "./CreatureControls";
+import { creatureFeatureValues } from "../shared/creature-features";
 import { isCreature, normalizeCreatureWeights, type CreatureInput, type StudioModule } from "../shared/creatures";
 import { Viewer } from "./Viewer";
 import { AssetLayoutPreview } from "./AssetLayoutPreview";
@@ -1290,7 +1291,7 @@ function Workspace({ scene, onBack, onOpen }: { scene: Scene; onBack: () => void
                 points: highlight.points,
                 guideData: highlight.guide,
                 comment,
-                targets: draft?.targets || (isCreature(scene) ? snapshot.settings.creatureWeights || {} : snapshot.settings.weights),
+                targets: draft?.targets || (isCreature(scene) ? { ...snapshot.settings.creatureWeights, ...creatureFeatureValues(revision.targets) } : snapshot.settings.weights),
               });
               if (result) setHighlight(null);
             }}
@@ -1654,7 +1655,7 @@ function RefinementPanel({
     initial = scene.electron_initial_draft as
       { note?: string; targets?: Weights } | undefined;
   const [targets, setTargets] = useState<Weights>(
-      normalize(draft?.targets || initial?.targets || moduleWeights),
+      normalize(draft?.targets || (creature && revision ? { ...moduleWeights, ...creatureFeatureValues(revision.targets) } : initial?.targets || moduleWeights)),
     ),
     [note, setNote] = useState(draft?.note || initial?.note || ""),
     [focus, setFocus] = useState(draft?.focus_annotation_id || ""),
@@ -1747,11 +1748,19 @@ function RefinementPanel({
   }
   return (
     <>
-      {creature ? <CreatureControls baseline={baseline.current} targets={targets} onChange={(values) => { dirty.current = true; setTargets(values); }} /> : <DirectionSliders
+      {creature ? <CreatureControls baseline={baseline.current} targets={targets} parentTargets={revision?.targets} busy={!!busy}
+        onPromote={async () => {
+          try {
+            await window.studio.invoke("promoteCreatureFeatures", { sceneId: scene.id, targets });
+            notify("Features exported to global creature Art Direction and future artwork defaults.");
+          } catch (error) { notify((error as Error).message); }
+        }}
+        onChange={(values) => { dirty.current = true; setTargets(values); }} /> : <DirectionSliders
         allowedKeys={scene.walls ? WALL_CONTROL_KEYS : scene.terrain || scene.paths ? TERRAIN_CONTROL_KEYS : undefined}
         surfaceLabel={scene.walls ? "WALL SURFACE" : scene.paths ? "PATH SURFACE" : undefined}
         baseline={baseline.current}
         targets={targets}
+        parentTargets={revision?.targets}
         onChange={(values) => {
           dirty.current = true;
           setTargets(values);

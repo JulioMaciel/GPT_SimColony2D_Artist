@@ -11,6 +11,7 @@ import { validPathSourceSize } from "./paths";
 import { PATH_LAYOUT, PATH_SHEET_SIZE, PATH_TILE_SIZE, PATH_TILES, PATH_WIDTH } from "../shared/paths";
 import { WALL_LAYOUT, WALL_CAP_WIDTH, WALL_TILES, WALL_WIDTH } from "../shared/walls";
 import { CREATURE_FORMATS, CREATURE_RULES, MONSTER_CONCEPT_SAMPLES, creatureBrief, creatureName, isCreature, normalizeCreatureWeights, resolveCreature, PROFESSIONS, EQUIPMENT_SLOTS, type CreatureInput } from "../shared/creatures";
+import { creatureFeatureValues, withGlobalCreatureFeatures } from "../shared/creature-features";
 import type {
   Annotation,
   Draft,
@@ -971,6 +972,15 @@ export class LibraryStore {
   ensureCreatureGuide() {
     if (!this.guide("creature")) this.saveGuide(CREATURE_RULES, "creature");
   }
+  promoteCreatureFeatures(sceneId: string, targets: Weights) {
+    if (!isCreature(this.scene(sceneId))) throw Error("Choose creature artwork to export feature rules.");
+    this.ensureCreatureGuide();
+    const values = creatureFeatureValues(targets);
+    return this.saveGuide(withGlobalCreatureFeatures(this.guide("creature")!.text, values), "creature", "", {
+      source_scene_id: sceneId, creature_feature_defaults: values,
+      summary: "Creature features explicitly exported to global Art Direction.",
+    });
+  }
   saveGuide(
     text: string,
     scope: Guide["scope"],
@@ -1317,6 +1327,7 @@ export class LibraryStore {
     generationInstructions?: string,
     promptStructure?: Job["prompt_structure"],
     correctionCheckPolicy: Job["correction_check_policy"] = { version: 1, mode: "dual" },
+    imageTreatmentExperiment?: Job["image_treatment_experiment"],
   ) {
     const scene = this.scene(sceneId),
       parent = parentId ? this.revision(parentId) : undefined;
@@ -1387,6 +1398,7 @@ export class LibraryStore {
       targets: this.normalizeTargets(sceneId, targets),
       note,
       prompt,
+      ...(imageTreatmentExperiment ? { image_treatment_experiment: structuredClone(imageTreatmentExperiment) } : {}),
       ...(promptStructure ? { prompt_structure: structuredClone(promptStructure) } : {}),
       ...(correctionCheckPolicy ? { correction_check_policy: structuredClone(correctionCheckPolicy) } : {}),
       references,

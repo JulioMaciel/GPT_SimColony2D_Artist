@@ -74,6 +74,51 @@ export interface Guide extends RecordBase {
   parent_id: string;
   rules?: GuideRule[];
 }
+export interface PromptCacheSettings {
+  mode: "explicit";
+  ttl: "30m";
+}
+export interface PromptReferenceIdentityV4 {
+  id: string;
+  role: string;
+  sha256: string;
+  image_detail: "auto" | "low" | "high" | "original";
+}
+export interface StablePrefixPayloadIdentityV1 {
+  schema: "stable-prefix/v1";
+  ordered_message_roles: ["developer", "user", "user"];
+  ordered_reference_roles: string[];
+  breakpoint_after: "stable-user-context";
+  cache: PromptCacheSettings;
+  stable: {
+    developer_policy_sha256: string;
+    user_content_sha256: string;
+    guides: { id: string; scope: Guide["scope"]; sha256: string }[];
+    references: PromptReferenceIdentityV4[];
+  };
+  dynamic: {
+    user_content_sha256: string;
+    references: PromptReferenceIdentityV4[];
+  };
+}
+export interface FrozenPromptStructureV4 {
+  version: 4;
+  developer_policy: string;
+  stable_user_content: string;
+  dynamic_user_content: string;
+  /** Combined display form retained for existing prompt inspection surfaces. */
+  user_content: string;
+  stable_input_hash: string;
+  payload_identity: StablePrefixPayloadIdentityV1;
+  payload_identity_hash: string;
+  cache: PromptCacheSettings;
+  checks?: {
+    developer_policy: string;
+    overview_content: string;
+    detail_content: string;
+    cache: PromptCacheSettings;
+  };
+}
 export interface GuideRule {
   id: string;
   text: string;
@@ -88,12 +133,65 @@ export interface GuideRule {
   status: "active" | "superseded" | "retired";
   superseded_by?: string;
 }
+export const PREFERENCE_REVIEW_CONTRACT_VERSION = "preference-review/v2" as const;
+export const SCORE_LEARNING_DELTA_CONTRACT_VERSION = "score-learning-delta/v1" as const;
+export type PreferenceReviewDecision = "add" | "covered" | "local" | "replace" | "conflict" | "uncertain";
+export interface PreferenceReviewRuleEntry {
+  citation_id: string;
+  rule_id: string;
+  text: string;
+  origin: "editable_guide" | "protected_policy";
+  eligible_for_replacement: boolean;
+  applies_to?: string;
+  status?: GuideRule["status"];
+  source?: GuideRule["source"];
+  contributors?: readonly NonNullable<GuideRule["contributors"]>[number][];
+}
+export interface PreferenceReviewRequestV2 {
+  contract_version: typeof PREFERENCE_REVIEW_CONTRACT_VERSION;
+  catalog_id: string;
+  module: StudioModule;
+  guide_id: string;
+  guide_version: string;
+  protected_policy_version: string;
+  rule_scope: "global" | "creature";
+  editable_rules: readonly PreferenceReviewRuleEntry[];
+  protected_rules: readonly PreferenceReviewRuleEntry[];
+  proposal: string;
+  source_kind: "highlight" | "reference" | "score";
+  source_id: string;
+  source_evidence: unknown;
+}
+export interface PreferenceReviewResponseV2 {
+  contract_version: typeof PREFERENCE_REVIEW_CONTRACT_VERSION;
+  catalog_id: string;
+  module: StudioModule;
+  decision: PreferenceReviewDecision;
+  reason: string;
+  citation_id: string;
+  applies_to: string;
+  replacement_quote: string;
+}
 export interface Job extends RecordBase {
   scene_id: string;
   parent_id: string;
   targets: Weights;
   note: string;
   prompt: string;
+  image_treatment_experiment?: {
+    experiment: "clean-crop-bounds/v1";
+    mode: "clean_crop_bounds" | "locator_fallback";
+    fallback_reason?: string;
+    annotation_id?: string;
+    parent_revision_id?: string;
+    parent_sha256?: string;
+    locator_reference_id?: string;
+    crop_reference_id?: string;
+    crop_sha256?: string;
+    source_sha256?: string;
+    crop_rect?: PixelRect;
+    normalized_bounds?: { x: number; y: number; width: number; height: number };
+  };
   prompt_structure?: {
     version: 3;
     developer_policy: string;
@@ -106,7 +204,7 @@ export interface Job extends RecordBase {
       detail_content: string;
       cache: { mode: "explicit"; ttl: "30m" };
     };
-  };
+  } | FrozenPromptStructureV4;
   references: Reference[];
   guide_ids: string[];
   reference_ids: string[];
@@ -346,6 +444,10 @@ export interface GenerateInput {
   focusAnnotationId?: string;
   /** Opt in to the phase 8 experiment for this new job. Omission preserves dual checks. */
   correctionCheckPolicy?: "dual" | "conditional";
+  /** Opt in to the clean-crop/bounds image request experiment for this new job. */
+  imageTreatmentExperiment?: "clean-crop-bounds/v1";
+  /** Opt in to the versioned stable guide/reference prefix for this new job. */
+  promptExperiment?: "stable-prefix/v1";
 }
 export interface CommandMap {
   deriveWalls: {
@@ -361,6 +463,7 @@ export interface CommandMap {
     output: string;
   };
   createCreature: { input: CreatureInput; output: string };
+  promoteCreatureFeatures: { input: { sceneId: string; targets: Weights }; output: void };
   deriveCreature: {
     input: { revisionId: string; action: "body" | "equipment" | "opposite"; equipment?: string };
     output: string;

@@ -10,10 +10,18 @@ import { sameCorrection } from "../src/main/corrections";
 import { compose, correctionRequests, generationGuide, learningPrompt } from "../src/main/prompts";
 import { DEFAULT_WEIGHTS, learnedSection, mergeLearning } from "../src/shared/art";
 import type { ProviderResult } from "../src/main/provider";
+import { preferenceReviewResponse } from "./preference-review-fixture";
 
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII=", "base64");
 const result = (text: unknown): ProviderResult => ({ text: JSON.stringify(text), responseId: "test",
   usage: { input_tokens: 30, output_tokens: 20 }, imageUsage: {}, revisedPrompt: "" });
+function scoreDeltaReply(record: Record<string, unknown>, operations: unknown[] = [], summary = "No supported score changes.") {
+  const runs = Array.isArray(record.guide_learning_runs) ? record.guide_learning_runs as Record<string, unknown>[] : [];
+  const request = runs.at(-1)?.score_delta_request as Record<string, unknown> | undefined;
+  assert.ok(request, "the frozen score delta request is saved before the provider call");
+  return result({ contract_version: request.contract_version, base_catalog_id: request.base_catalog_id,
+    selected_revision_id: request.selected_revision_id, summary, operations });
+}
 function setup() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-learning-"));
   const store = new LibraryStore(root, path.resolve("resources"), {
@@ -111,11 +119,13 @@ test("Keep makes no request; explicit score learning uses the selected chain and
     const studio = new Studio(f.store, { async request(input, options) {
       assert.equal(options.image, undefined);
       if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
-        return result({ decision: "add", reason: "The scored evidence supports quieter rock facets.", existing_rule: "", applies_to: "Rock facets" });
+        return result(preferenceReviewResponse(input, { decision: "add", reason: "The scored evidence supports quieter rock facets.", applies_to: "Rock facets" }));
       attempts++; sent = JSON.stringify(input);
-      return result({ no_change: false, summary: "Quieter rock surfaces", learned_preferences: "- Keep rock facets crisp and quiet.",
-        evidence: attempts === 1 ? [] : [{ preference: "- Keep rock facets crisp and quiet.", revision_ids: [final.id],
-          observation: "The final 7/10 image retains crisp facets with fewer internal marks." }] });
+      const supported = { kind: "add", text: "Keep rock facets crisp and quiet.", applies_to: "Rock facets",
+        evidence: [{ revision_id: final.id, visual_observation: "The final scored image retains crisp facets with fewer internal marks." }] };
+      return scoreDeltaReply(f.store.data.feedback.at(-1)!, attempts === 1
+        ? [supported, { kind: "add", text: "Reduce moonlight glare.", applies_to: "Moonlight", evidence: [] }]
+        : [supported], "Quieter rock surfaces");
     } }, () => {}, () => {});
     const guideCount = f.store.data.guides.length;
     studio.decide(final.id, "accepted", 7); await studio.pending;
@@ -126,8 +136,13 @@ test("Keep makes no request; explicit score learning uses the selected chain and
     assert.equal(feedback.guide_learning_status, "failed");
     assert.equal(f.store.data.guides.length, guideCount);
     assert.equal(attempts, 1, feedback.guide_learning_error);
+    const failedRuns = feedback.guide_learning_runs as Record<string, unknown>[];
+    assert.match(String(failedRuns[0].error), /invalid_evidence/);
     assert.match(sent, /score\\":4/);
     assert.match(sent, /score\\":7/);
+    assert.match(sent, /SCORE LEARNING DELTA REVIEW/);
+    assert.match(sent, /ELIGIBLE SCORE CONTRIBUTIONS/);
+    assert.match(sent, /EXPLICIT GUIDE CONTEXT/);
     studio.learnFromScores(feedback.id); await studio.pending;
     assert.equal(feedback.guide_learning_status, "completed");
     const runs = feedback.guide_learning_runs as Record<string, unknown>[];
@@ -138,12 +153,19 @@ test("Keep makes no request; explicit score learning uses the selected chain and
     assert.match(String(runs[1].prompt), /Reduce fine rock marks/);
     assert.deepEqual((runs[1].evidence_revision_ids as string[]), [root.id, parent.id, final.id]);
     assert.doesNotMatch(JSON.stringify(runs[1].history), new RegExp(sibling.id));
+    const frozenDeltaInput = runs[1].score_delta_input as { revisions: { revision_id: string }[] };
+    assert.deepEqual(frozenDeltaInput.revisions.map((revision) => revision.revision_id), [root.id, parent.id, final.id]);
     const request = JSON.parse(sent) as { content?: { type?: string; text?: string }[] }[];
     const contents = request.flatMap((message) => message.content || []);
     const imageCaptions = contents.filter((content) => content.text?.startsWith("Clean scene image"));
     assert.ok(imageCaptions.some((caption) => caption.text?.includes(`revision ${final.id}`)));
     assert.ok(imageCaptions.every((caption) => !caption.text?.includes("decision_history")));
     assert.equal(contents.filter((content) => content.text?.includes('"decision_history"')).length, 1);
+    const savedGuideCount = f.store.data.guides.length, frozenFailedPrompt = runs[0].prompt;
+    studio.learnFromScores(feedback.id); await studio.pending;
+    assert.equal(attempts, 2);
+    assert.equal(f.store.data.guides.length, savedGuideCount);
+    assert.equal(runs[0].prompt, frozenFailedPrompt);
   } finally { f.close(); }
 });
 
@@ -154,7 +176,7 @@ test("completed score evidence is not silently reviewed again; explicit re-revie
     let requests = 0;
     const studio = new Studio(f.store, { async request() {
       requests++;
-      return result({ no_change: true, summary: "The evidence does not support a reusable change.", learned_preferences: "", evidence: [] });
+      return scoreDeltaReply(f.store.data.feedback.at(-1)!);
     } }, () => {}, () => {});
     studio.decide(final.id, "accepted", 7); await studio.pending;
     const feedback = f.store.data.feedback.at(-1)!;
@@ -184,7 +206,7 @@ test("cancellation keeps the frozen evidence for an explicit retry", async () =>
       if (interrupted) return new Promise<ProviderResult>((_resolve, reject) => {
         options.signal?.addEventListener("abort", () => reject(Error("cancelled")), { once: true });
       });
-      return Promise.resolve(result({ no_change: true, summary: "No stable improvement was established.", learned_preferences: "", evidence: [] }));
+      return Promise.resolve(scoreDeltaReply(f.store.data.feedback.at(-1)!));
     } }, () => {}, () => {});
     studio.decide(final.id, "accepted", 6);
     const feedback = f.store.data.feedback.at(-1)!;
@@ -195,11 +217,14 @@ test("cancellation keeps the frozen evidence for an explicit retry", async () =>
     assert.equal(feedback.guide_learning_status, "failed");
     assert.equal(runs[0].status, "failed");
     assert.deepEqual(runs[0].evidence_revision_ids, [parent.id, final.id]);
+    const frozenPrompt = runs[0].prompt;
+    assert.equal(runs[0].contract_version, "score-learning-delta/v1");
     interrupted = false;
     studio.learnFromScores(feedback.id);
     await studio.pending;
     assert.equal(feedback.guide_learning_status, "completed_no_change");
     assert.equal((feedback.guide_learning_runs as Record<string, unknown>[]).length, 2);
+    assert.equal(runs[0].prompt, frozenPrompt);
   } finally { f.close(); }
 });
 
@@ -229,7 +254,7 @@ test("restart recovery preserves an interrupted learning attempt and its recorde
     assert.deepEqual(recoveredRuns[0].history, frozenEvidence);
     assert.deepEqual(recoveredRuns[0].usage, { input_tokens: 31, output_tokens: 9 });
     const studio = new Studio(activeStore, { async request() {
-      return result({ no_change: true, summary: "No new preference was confirmed.", learned_preferences: "", evidence: [] });
+      return scoreDeltaReply(recovered);
     } }, () => {}, () => {});
     studio.learnFromScores(feedback.id);
     await studio.pending;
@@ -254,7 +279,7 @@ test("highlight clarifications replace their own reusable rule and remove obsole
     const studio = new Studio(f.store, { async request(input) {
       const prompt = JSON.stringify(input);
       if (prompt.includes("REVIEW REUSABLE GUIDE PREFERENCE"))
-        return result({ decision: "add", reason: "The explicit feedback supports this new reusable preference.", existing_rule: "" });
+        return result(preferenceReviewResponse(input, { decision: "add", reason: "The explicit feedback supports this new reusable preference." }));
       if (prompt.includes("Reduce texture")) {
         assert.doesNotMatch(prompt, /Keep natural rock surfaces quiet/);
         assert.doesNotMatch(prompt, /Simplify rock mottling while keeping facet edges crisp/);
@@ -298,7 +323,7 @@ test("a semantic preference check blocks a paraphrase without changing the guide
     const studio = new Studio(f.store, { async request(input) {
       calls++;
       return JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")
-        ? result({ decision: "covered", reason: "The existing illumination rule already prohibits these effects.", existing_rule: quote, existing_rule_origin: "editable_guide" })
+        ? result(preferenceReviewResponse(input, { decision: "covered", reason: "The existing illumination rule already prohibits these effects.", citationText: quote, citationOrigin: "editable_guide" }))
         : result({ status: "ready", instruction: "Remove lantern glow across the image.", global_rule: "Light sources must not cast illumination.", slider_targets: {} });
     } }, () => {}, () => {});
     studio.analyzeAnnotation(annotation.id); await studio.pending;
@@ -344,8 +369,8 @@ test("a failed preference check preserves the correction and guide, and can be e
     const studio = new Studio(f.store, { async request(input) {
       if (!JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
         return result({ status: "ready", instruction: "Remove fine rock mottling.", global_rule: "Use quiet natural rock facets.", slider_targets: {} });
-      return ++gate === 1 ? result({ decision: "covered", reason: "Existing rule", existing_rule: "invented quote", existing_rule_origin: "editable_guide" })
-        : result({ decision: "add", reason: "The user's material-specific feedback supports this preference.", existing_rule: "" });
+      return ++gate === 1 ? result(preferenceReviewResponse(input, { decision: "covered", reason: "Existing rule", citationId: "unknown-citation" }))
+        : result(preferenceReviewResponse(input, { decision: "add", reason: "The user's material-specific feedback supports this preference." }));
     } }, () => {}, () => {});
     studio.analyzeAnnotation(annotation.id); await studio.pending;
     assert.equal(annotation.status, "ready");
@@ -356,6 +381,34 @@ test("a failed preference check preserves the correction and guide, and can be e
     assert.equal(annotation.global_guide_learning_status, "completed");
     assert.match(f.store.guide()!.text, /Use quiet natural rock facets/);
     assert.deepEqual((annotation.guide_rule_reviews as Record<string, unknown>[]).map((review) => review.status), ["failed", "completed"]);
+    const reviews = annotation.guide_rule_reviews as Record<string, unknown>[];
+    assert.deepEqual(reviews[0].frozen_payload, reviews[1].frozen_payload);
+    assert.equal(reviews[1].retry_of, reviews[0].id);
+  } finally { f.close(); }
+});
+
+test("a frozen preference result cannot commit over a changed guide and leaves quote-based history intact", async () => {
+  const f = setup();
+  try {
+    const revision = f.add();
+    const annotation = f.store.createAnnotation(f.scene.id, revision.id,
+      [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }], "Quiet the rock facets", png, DEFAULT_WEIGHTS);
+    const base = f.store.guide()!;
+    const legacy = { id: "legacy-review", status: "completed", existing_rule: "Old quote-based citation.", existing_rule_origin: "protected_policy" };
+    f.store.commit(() => { annotation.guide_rule_reviews = [structuredClone(legacy)]; });
+    const studio = new Studio(f.store, { async request(input) {
+      if (!JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
+        return result({ status: "ready", instruction: "Reduce the noisy rock marks.", global_rule: "Keep rock facets quiet.", slider_targets: {} });
+      f.store.saveGuide(`${base.text}\nExternal guide edit while review is in flight.`, "global");
+      return result(preferenceReviewResponse(input, { decision: "add", reason: "The preference is supported." }));
+    } }, () => {}, () => {});
+    studio.analyzeAnnotation(annotation.id); await studio.pending;
+    assert.equal(f.store.guide()!.id === base.id, false);
+    assert.match(f.store.guide()!.text, /External guide edit while review is in flight/);
+    assert.doesNotMatch(f.store.guide()!.text, /Keep rock facets quiet/);
+    assert.deepEqual((annotation.guide_rule_reviews as Record<string, unknown>[])[0], legacy);
+    assert.equal((annotation.guide_rule_reviews as Record<string, unknown>[])[1].status, "failed");
+    assert.match(String((annotation.guide_rule_reviews as Record<string, unknown>[])[1].error), /guide changed during its preference review/);
   } finally { f.close(); }
 });
 
@@ -391,8 +444,8 @@ test("reference saves share the semantic gate, track replacements, and repeat wi
     const studio = new Studio(f.store, { async request(input) {
       requests++;
       assert.match(JSON.stringify(input), /REVIEW REUSABLE GUIDE PREFERENCE/);
-      return result({ decision: "replace", reason: "The user explicitly replaced the earlier preference.", existing_rule: "Use dark internal outlines.", existing_rule_origin: "editable_guide",
-        replacement_quote: "Replace dark internal outlines with lighter ones.", applies_to: "Internal outlines" });
+      return result(preferenceReviewResponse(input, { decision: "replace", reason: "The user explicitly replaced the earlier preference.", citationText: "Use dark internal outlines.",
+        citationOrigin: "editable_guide", replacement_quote: "Replace dark internal outlines with lighter ones.", applies_to: "Internal outlines" }));
     } }, () => {}, () => {});
     const id = studio.createLearning(png, "Outlines.png"), session = f.store.find("learn_sessions", id);
     f.store.commit(() => { session.instruction_proposals = "- Use light internal outlines.";
@@ -410,21 +463,47 @@ test("reference saves share the semantic gate, track replacements, and repeat wi
   } finally { f.close(); }
 });
 
-test("score-inferred additions cannot bypass the shared conflict gate", async () => {
+test("score-inferred additions retain the semantic conflict gate before atomic commit", async () => {
   const f = setup();
   try {
     const root = f.add(), final = f.add(root.id, "Quieter rock facets");
     const before = f.store.guide()!;
     const studio = new Studio(f.store, { async request(input) {
-      if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE")) return result({ decision: "conflict", reason: "This would contradict the established drawing language.", existing_rule: "Draw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading.", existing_rule_origin: "editable_guide" });
-      return result({ no_change: false, summary: "New outline preference", learned_preferences: "- Remove every outline.",
-        evidence: [{ preference: "- Remove every outline.", revision_ids: [final.id], observation: "The final rated image has quiet facets." }] });
+      if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
+        return result(preferenceReviewResponse(input, { decision: "conflict", reason: "This contradicts the established drawing language.",
+          citationText: "Draw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading.", citationOrigin: "editable_guide" }));
+      return scoreDeltaReply(f.store.data.feedback.at(-1)!, [{ kind: "add", text: "Remove every outline.",
+        applies_to: "Outlines", evidence: [{ revision_id: final.id,
+          visual_observation: "The final scored image has quiet facets." }] }], "New outline preference");
+    } }, () => {}, () => {});
+    studio.decide(final.id, "accepted", 7); await studio.pending;
+    const feedback = f.store.data.feedback.at(-1)!;
+    studio.learnFromScores(feedback.id); await studio.pending;
+    assert.equal(f.store.guide()!.id, before.id);
+    assert.equal(feedback.guide_learning_status, "completed_no_change");
+    const runs = feedback.guide_learning_runs as Record<string, unknown>[];
+    assert.equal(runs[0].score_delta_review_blocked, true);
+    assert.equal((runs[0].rule_review_outcomes as Record<string, unknown>[])[0].decision, "conflict");
+  } finally { f.close(); }
+});
+
+test("legacy full-section score responses cannot be accepted as score deltas", async () => {
+  const f = setup();
+  try {
+    const root = f.add(), final = f.add(root.id, "Quieter rock facets");
+    const before = f.store.guide()!;
+    const copiedRules = Array.from({ length: 9 }, (_, index) => `- Copied guide rule ${index + 1} without score evidence.`).join("\n");
+    const studio = new Studio(f.store, { async request() {
+      return result({ no_change: false, summary: "Legacy response with one valid change and nine unsupported copied rules",
+        learned_preferences: `- Keep rock facets crisp.\n${copiedRules}`,
+        evidence: [{ preference: "- Keep rock facets crisp.", revision_ids: [final.id], observation: "The final rated image has quiet facets." }] });
     } }, () => {}, () => {});
     studio.decide(final.id, "accepted", 7); await studio.pending;
     studio.learnFromScores(f.store.data.feedback.at(-1)!.id); await studio.pending;
     assert.equal(f.store.guide()!.id, before.id);
-    assert.equal(f.store.data.feedback.at(-1)!.guide_learning_status, "completed_no_change");
-    const reviews = f.store.data.feedback.at(-1)!.guide_rule_reviews as Record<string, unknown>[];
-    assert.equal(reviews[0].decision, "conflict"); assert.equal(reviews[0].usage && typeof reviews[0].usage, "object");
+    assert.equal(f.store.data.feedback.at(-1)!.guide_learning_status, "failed");
+    const runs = f.store.data.feedback.at(-1)!.guide_learning_runs as Record<string, unknown>[];
+    assert.match(String(runs[0].error), /frozen guide and selected revision/);
+    assert.equal(runs[0].contract_version, "score-learning-delta/v1");
   } finally { f.close(); }
 });

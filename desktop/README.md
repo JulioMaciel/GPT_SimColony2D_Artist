@@ -33,6 +33,10 @@ Choose **Creatures** in the sidebar for three-view adult pawn, wild-creature and
 
 Run `npm run test:creatures` for the isolated mocked-provider creature interface checks.
 
+Creature style controls also set head-to-body ratio, expression intensity, facial angularity, eye treatment, natural covering structure, natural markings and material wear. Eye treatment inherits from the current guide by default, with options for solid dark eyes, pupils, hollow sockets, pale eyes or contained glow. Separate inherited controls adjust line cleanliness and matte color transitions.
+
+Creature artwork has nine **Per-art experiments** controls: nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist definition. **0 · None** omits a feature; **1** is very subtle; higher values make it more prominent. Teeth require a visible mouth. Feature trials stay with each artwork until **Export features to global Art Direction** explicitly saves them as creature-guide rules and future defaults. Defined waists can show a lower abdomen and pelvis; legs remain excluded. Positive Hands values permit compact detached hands on humanoids.
+
 ## Available workflows
 
 - Scene creation, search, tags, and kept-scene filters. New random scenes favor settings with fewer saved drawings in the active library, including older Godot random scenes and drawing-style practice. Each setting's weight is `1 / (1 + saved drawings)`, so unused settings have the best odds and every setting remains eligible. Empty scenes and failed requests do not count as drawings. Drawing-style practice retains its setting cycle.

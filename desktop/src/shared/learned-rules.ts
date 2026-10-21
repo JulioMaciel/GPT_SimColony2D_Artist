@@ -201,6 +201,13 @@ export function mergeLearnedRules(base: string, accepted: string[], options: {
   return rendered ? `${cleaned}${cleaned ? "\n\n" : ""}${rendered}` : cleaned;
 }
 
+/** Replace managed learned sections from application-owned rule state. */
+export function replaceLearnedRules(base: string, rules: LearnedRule[]) {
+  const cleaned = removeLearnedSections(base);
+  const rendered = renderLearnedRules(rules);
+  return rendered ? `${cleaned}${cleaned ? "\n\n" : ""}${rendered}` : cleaned;
+}
+
 /** Consolidate legacy blocks without changing their active contributors. */
 export function consolidateLearnedRules(base: string, previousRules: GuideRule[] = []) {
   const rules = readLearnedRules(base, previousRules);

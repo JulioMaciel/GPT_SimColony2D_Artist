@@ -22,6 +22,7 @@ import {
   type ImageCodec,
 } from "./library";
 import { Studio } from "./studio";
+import { creatureFeatureValues, persistentCreatureWeights } from "../shared/creature-features";
 import { OpenAIProvider } from "./provider";
 import { repaintBitmap, clearRepaintPixels } from "./repaint";
 import { seamlessTerrainPixels } from "./terrain";
@@ -166,7 +167,7 @@ function openStore(root: string) {
     new OpenAIProvider(() => key),
     changed,
     (weights, module) => {
-      if (module === "creatures") config.creatureWeights = weights;
+      if (module === "creatures") config.creatureWeights = persistentCreatureWeights(config.creatureWeights, weights);
       else config.weights = weights;
       saveConfig();
     },
@@ -280,6 +281,14 @@ async function command<K extends Command>(
       studio.generate({ sceneId: scene.id, parentId: "", targets: source.targets, note: "", annotationIds: [] });
       return scene.id;
     }
+    case "promoteCreatureFeatures": {
+      studio.ensureIdle();
+      const p = input as CommandMap["promoteCreatureFeatures"]["input"];
+      store.promoteCreatureFeatures(p.sceneId, p.targets);
+      config.creatureWeights = { ...config.creatureWeights, ...creatureFeatureValues(p.targets) };
+      saveConfig();
+      break;
+    }
     case "updateScene": {
       const p = input as CommandMap["updateScene"]["input"];
       const scene = store.scene(p.id);
@@ -315,7 +324,7 @@ async function command<K extends Command>(
           };
         });
       }
-      if (isCreature(store.scene(p.sceneId))) config.creatureWeights = normalizeCreatureWeights(p.targets);
+      if (isCreature(store.scene(p.sceneId))) config.creatureWeights = persistentCreatureWeights(config.creatureWeights, normalizeCreatureWeights(p.targets));
       else config.weights = normalizeWeights(p.targets);
       saveConfig();
       break;
@@ -336,7 +345,7 @@ async function command<K extends Command>(
       return scene.id;
     }
     case "redrawLatest":
-      return studio.redrawLatest(String(input));
+      return studio.redrawLatest(String(input), isCreature(store.scene(String(input))) ? config.creatureWeights : undefined);
     case "retryJob":
       studio.runJob(String(input));
       break;
@@ -352,12 +361,18 @@ async function command<K extends Command>(
       const file = await pickPng();
       if (!file) return null;
       studio.ensureIdle();
+      const creatureScene = isCreature(store.scene(p.sceneId));
+      const artworkDraft = creatureScene ? store.data.refinement_drafts.find((draft) => draft.scene_id === p.sceneId && draft.revision_id === p.parentId) : undefined;
+      const initialDraft = store.scene(p.sceneId).electron_initial_draft as { targets?: Weights } | undefined;
+      const importTargets = creatureScene ? artworkDraft?.targets || (p.parentId
+        ? { ...config.creatureWeights, ...creatureFeatureValues(store.revision(p.parentId).targets) }
+        : initialDraft?.targets || config.creatureWeights) : config.weights;
       const job = p.jobId
         ? store.find("jobs", p.jobId)
         : studio.prepare({
             sceneId: p.sceneId,
             parentId: p.parentId,
-            targets: isCreature(store.scene(p.sceneId)) ? config.creatureWeights : config.weights,
+            targets: importTargets,
             note: "Imported PNG",
             annotationIds: [],
           });
