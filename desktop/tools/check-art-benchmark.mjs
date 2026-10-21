@@ -13,8 +13,8 @@ const app = await electron.launch({ executablePath: electronPath, args: [entry],
 try {
   const page = await app.firstWindow(), errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.waitForFunction(() => [...document.querySelectorAll('.canvas img')].length === 12 && [...document.querySelectorAll('.canvas img')].every((img) => img.complete && img.naturalWidth === 1536));
-  assert.equal(await page.locator("section").count(), 6);
+  await page.waitForFunction((expected) => [...document.querySelectorAll('.canvas img')].length === expected && [...document.querySelectorAll('.canvas img')].every((img) => img.complete && img.naturalWidth === 1536), run.config.maximum_paid_images);
+  assert.equal(await page.locator("section").count(), run.config.cases.length * run.config.repetitions);
   assert.equal(await page.locator('select').evaluateAll((fields) => fields.every((f) => f.value === "")), true);
   await page.getByRole("button", { name: "View native pixels" }).click();
   assert.equal(await page.locator('.canvas img').first().evaluate((img) => img.getBoundingClientRect().width), 1536);
@@ -32,6 +32,6 @@ try {
     await page.locator("section").nth(index).screenshot({ path: path.join(folder, `pair-${index + 1}-preview.png`) });
   assert.deepEqual(errors, []);
   fs.writeFileSync(path.join(folder, "gallery-verification.json"), JSON.stringify({ passed: true, synthetic_control_value_removed: true,
-    checks: ["12 full-resolution PNGs", "six blind pairs", "native pixel zoom", "blank human scores", "local draft persistence", "human confirmation required", "no page errors"] }, null, 2));
+    checks: [`${run.jobs.length} full-resolution PNGs`, `${run.config.cases.length * run.config.repetitions} blind pairs`, "native pixel zoom", "blank human scores", "local draft persistence", "human confirmation required", "no page errors"] }, null, 2));
   process.stdout.write("Benchmark gallery checks passed; no human ratings were recorded.\n");
 } finally { await app.close(); }

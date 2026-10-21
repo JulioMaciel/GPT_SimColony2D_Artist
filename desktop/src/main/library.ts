@@ -160,7 +160,9 @@ function verifyPayloadFiles(root: string, data: Library) {
         throw Error(`The library contains an unsupported frozen payload field (${field}).`);
       const ref = payloadReference(record, field);
       if (!ref) throw Error(`The saved ${field} payload reference is damaged.`);
-      readPayload(root, collection, record, field, ref);
+      const value = readPayload(root, collection, record, field, ref);
+      if (collection === "learn_sessions" && ["messages", "requests"].includes(field) && !Array.isArray(value))
+        throw Error(`The saved ${field} payload must contain an array.`);
     }
   }
 }
@@ -206,6 +208,11 @@ function hasStringPayloadOrInlineValue(record: Record<string, unknown>, field: s
   if (payloadReference(record, field)) return true;
   const descriptor = Object.getOwnPropertyDescriptor(record, field);
   return !!descriptor && (typeof descriptor.get === "function" || typeof descriptor.value === "string");
+}
+function hasArrayPayloadOrInlineValue(record: Record<string, unknown>, field: string) {
+  if (Object.getOwnPropertyDescriptor(record, field)) return Array.isArray(record[field]);
+  const ref = payloadReference(record, field);
+  return ref?.format === "json";
 }
 export interface ImageCodec {
   inspect(bytes: Buffer): { width: number; height: number; thumbnail: Buffer };
@@ -433,9 +440,9 @@ function validate(data: Library) {
       throw Error("A practice image has a missing session.");
   for (const session of data.learn_sessions)
     if (
-      !Array.isArray(session.messages) ||
+      !hasArrayPayloadOrInlineValue(session as unknown as Record<string, unknown>, "messages") ||
       typeof session.reference_path !== "string" ||
-      !Array.isArray(session.requests)
+      !hasArrayPayloadOrInlineValue(session as unknown as Record<string, unknown>, "requests")
     )
       throw Error("A reference-learning session is damaged.");
 }

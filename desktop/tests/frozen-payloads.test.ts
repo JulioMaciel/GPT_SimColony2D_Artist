@@ -46,6 +46,40 @@ function copyTree(source: string, target: string) {
   } });
 }
 
+test("large reference-learning conversations and requests reopen as verified arrays without backup recovery", (context) => {
+  const root = temp();
+  context.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const library = path.join(root, "library");
+  let store = makeStore(library);
+  const messages = [{ role: "user", text: basePrompt() }];
+  const requests = [{ id: "historical-request", prompt: basePrompt() }];
+  store.commit((data) => data.learn_sessions.push({ id: "large-learning", created_at: "2026-10-20T00:00:00Z",
+    reference_path: "reference.png", status: "ready", messages, requests } as never));
+  writeLegacyManifest(store, library);
+  store.close();
+  store = makeStore(library);
+  store.migrateFrozenPayloads();
+  store.close();
+  store = makeStore(library);
+  assert.equal(store.data.frozen_payload_storage_version, 1);
+  assert.deepEqual(store.data.learn_sessions[0].messages, messages);
+  assert.deepEqual(store.data.learn_sessions[0].requests, requests);
+  store.commit(() => undefined);
+  store.close();
+  assert.equal(fs.readdirSync(library).some((name) => name.includes(".damaged-")), false);
+
+  const manifestFile = path.join(library, "library.json");
+  const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+  const ref = manifest.learn_sessions[0]._frozen_payloads.messages;
+  const invalid = Buffer.from(JSON.stringify({ invalid: "not an array" }));
+  const digest = hash(invalid);
+  ref.path = ref.path.replace(ref.sha256, digest); ref.sha256 = digest; ref.bytes = invalid.length;
+  fs.writeFileSync(path.join(library, ref.path), invalid);
+  fs.writeFileSync(manifestFile, JSON.stringify(manifest));
+  fs.rmSync(manifestFile + ".bak");
+  assert.throws(() => makeStore(library), /messages payload must contain an array/);
+});
+
 test("external frozen payloads survive copy, retry, learning history and revision export", async (context) => {
   const root = temp();
   context.after(() => fs.rmSync(root, { recursive: true, force: true }));

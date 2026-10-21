@@ -61,6 +61,19 @@ test("direction summaries classify paired appearance separately from overall sty
   assert.equal(result.conditions.find((condition: any) => condition.condition === "deeper").mean, 5);
 });
 
+test("parent direction comparisons use the case-specific ordering and pending setup cannot complete human review", () => {
+  const run = controlRun();
+  Object.assign(run.config.cases[1], { direction: { lower_condition: "deeper", higher_condition: "flatter" } });
+  assert.deepEqual(summarizeControlMetric(run)!.results, { aligned: 2, tied: 1, unrated: 1 });
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-parent-summary-"));
+  try {
+    summarizeBenchmark(folder, { ...run, jobs: [], human_ratings: [], setup_parents: [{ state: "prepared" }] });
+    const result = JSON.parse(fs.readFileSync(path.join(folder, "summary.json"), "utf8"));
+    assert.equal(result.preference_evaluation_complete, false);
+    assert.equal(result.setup_parents.length, 1);
+  } finally { fs.rmSync(folder, { recursive: true, force: true }); }
+});
+
 test("paired gallery keeps direction and style ratings separate and writes separate report results", () => {
   const run = controlRun();
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-benchmark-report-"));

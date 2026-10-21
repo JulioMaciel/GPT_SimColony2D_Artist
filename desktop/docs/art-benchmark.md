@@ -30,6 +30,16 @@ The original library manifest hash is checked after each run. Frozen prompts, cl
 
 For a whole-sequence experiment, explicitly select the production automatic correction limit of three and budget all possible image/text requests. Each arm's frozen guide is restored before its sequence runs. A checker-policy experiment also needs a dedicated arm adapter; the guide/shading configuration does not validate conditional checks.
 
+## Parent-relative controls and historical prompt structure
+
+`tools/art-benchmark-parent-controls.config.json` prepares two genuine parent-generation jobs at shading 40 and 10. Offline preparation stops there. An authorized `--run-paid` run generates those parents, then freezes four pairs of children from their actual saved revisions: unchanged 40 versus 15, and unchanged 10 versus 15, with two repetitions each. Its cap is ten image calls (two parents plus eight children) and zero text calls. No historical parent metadata is relabeled. Direction summaries use the expected lower/higher condition for each case, and the gallery exposes each clean starting image.
+
+`tools/art-benchmark-prompt-structure.config.json` compares adjacent explicit Git revisions before and after Phase 3 (`eed2927` and `4a869a1`). The runner captures immutable source files and their hashes outside the working tree, verifies the numeric-control contract matches, and uses the historical preparers with the current isolated store and provider. Legacy developer instructions are explicitly frozen. Guides, targets, correction IDs and ordered reference roles/hashes must match within each pair. Current correction checks run in both conditions. This isolates that historical prompt treatment; it does not compare every later composer change. Its cap is twelve image calls and eight correction-check text calls, with no automatic follow-ups or optional blind-model reviews.
+
+Use `--config FILE --output FOLDER` as above. Reports retain per-condition canonical usage, actual cache fields, request elapsed times and frozen text-character/correction-occurrence audits. Character counts exclude image content, captions and wrappers and are not tokenizer estimates. Setup images count toward total billing evidence but are excluded from child-condition totals. All human ratings remain blank until exported from the gallery.
+
+On Windows, the isolated evaluation runtime copies only the encrypted `os_crypt` context needed to read the app's saved encrypted key. `--verify-key` checks that access without a provider request or displaying the key. Normal app sessions are not copied into the runtime.
+
 ## Highlight overview detail
 
 Prepare without paid calls:
@@ -41,6 +51,8 @@ node tools/run-art-benchmark.mjs --highlight --config tools/highlight-benchmark.
 Add `--run-paid` for the configured maximum of 24 interpretation calls and zero image calls. The shared production request builder freezes the complete guide and clean crop in both conditions; only overview/locator detail differs. A separate guide-context experiment can select `axis: "guide"` while retaining identical image detail. Configuration validation rejects mixed treatments. The supplied cases include small props, matching instances, wall sides, and explicitly labeled synthetic local/ambiguous/guide-reference instructions. Synthetic scenarios never become saved user preferences. Creature coverage remains untested by this live configuration.
 
 Normal app highlights use version 1 of the full-guide/high-detail policy. Reduced context and low-detail overviews require explicit isolated opt-in until validated. The analysis run records the chosen policy, guide, image hashes and fallback behavior; a missing or invalid crop always retains high-detail overviews.
+
+`tools/highlight-guide-context.config.json` holds every image and detail setting fixed at high while comparing full versus targeted guide context. It permits 24 text calls and zero image calls. Explicit guide references intentionally fall back to full context; the report records these as unchanged-context controls, not successful reductions. See [the second evaluation batch](art-evaluation-batch-2-2026-10-20.md) for the completed runs and representative storage profile.
 
 Open `FOLDER/gallery.html`, or serve it with `node tools/serve-art-benchmark.mjs FOLDER`. Human verdicts start blank; export requires confirmation. Import with the same preparation command plus `--ratings FILE`; imports validate run identity, frozen-input hashes, uniqueness and human confirmation. Run `node tools/check-highlight-benchmark.mjs FOLDER` for a gallery smoke check that clears its temporary control value and records no human judgments.
 

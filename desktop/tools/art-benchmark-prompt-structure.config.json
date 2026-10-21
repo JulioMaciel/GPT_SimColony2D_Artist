@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "name": "Controlled Phase 3 request-structure comparison",
+  "repetitions": 2,
+  "maximum_paid_images": 12,
+  "maximum_paid_image_calls": 12,
+  "maximum_paid_text_calls": 8,
+  "automatic_corrections": 0,
+  "acceptance": "Compare the adjacent pre/post Phase 3 historical preparers under the same approved guide, numeric control compiler, scenes, corrections and reference roles. Inspect requirement retention, actual correction/style results, cache reads/writes and complete recorded request tokens. Human visual judgments remain separate. This isolates the historical Phase 3 treatment and does not establish superiority of every later composer change.",
+  "conditions": [
+    {
+      "id": "legacy",
+      "guide_source": "active",
+      "composer_ref": "eed2927"
+    },
+    {
+      "id": "structured",
+      "guide_source": "active",
+      "composer_ref": "4a869a1"
+    }
+  ],
+  "cases": [
+    {
+      "id": "marsh",
+      "title": "Marsh request preservation",
+      "brief": "A small roofless medieval stone tollhouse beside a timber crossing over a contained marsh channel, with reeds and two short straight boundary walls. Preserve clear connected walking space. No people or creatures.",
+      "aspect": "1536x1024"
+    },
+    {
+      "id": "tundra",
+      "title": "Tundra request preservation",
+      "brief": "Two roofless stone-and-timber storehouses around a compact paved tundra courtyard, a straight low boundary wall, patches of snow and natural rocks. Keep cardinal footprints and door access clear. No people or creatures.",
+      "aspect": "1536x1024"
+    },
+    {
+      "id": "rock-correction",
+      "title": "Crisp rock texture correction",
+      "scene_id": "fa93b119580a48f3aaa6d2f940384b0f",
+      "parent_id": "85bb57b3aba04ff9b3194f9526c50f43",
+      "focus_annotation_id": "3cfc06415310478588f834621cb5c347"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "name": "Parent-relative shading and unchanged treatment",
+  "repetitions": 2,
+  "maximum_paid_images": 8,
+  "maximum_paid_image_calls": 10,
+  "maximum_paid_text_calls": 0,
+  "automatic_corrections": 0,
+  "acceptance": "Parents are generated from recorded shading targets, never relabeled. Rate visible depth and style separately. Relative to its own unchanged sibling and clean parent, the 40-to-15 condition should be flatter and the 10-to-15 condition deeper. Unchanged requests must omit cumulative shading directions. Any clear reversal or blocking regression prevents rollout; ties and missing human ratings are inconclusive. Requested parent values are intent, not measured pixel shading.",
+  "control_metric": { "key": "shading", "label": "Visible shading depth", "lower_condition": "adjusted", "higher_condition": "unchanged", "lower_label": "Flatter", "higher_label": "Deeper" },
+  "conditions": [ { "id": "unchanged", "guide_source": "active" }, { "id": "adjusted", "guide_source": "active" } ],
+  "cases": [
+    { "id": "parent-40", "title": "Refinement from baseline parent", "brief": "A compact roofless stone storehouse beside a paved medieval courtyard, with a low straight masonry boundary wall, a timber doorway, a barrel and a few broad natural rocks. Keep construction cardinal and footprints readable. No people or creatures.", "aspect": "1536x1024", "setup_parent": { "targets": { "shading": 40 } }, "condition_targets": { "unchanged": { "shading": 40 }, "adjusted": { "shading": 15 } }, "direction": { "lower_condition": "adjusted", "higher_condition": "unchanged" } },
+    { "id": "parent-10", "title": "Refinement from flatter parent", "brief": "A compact roofless stone storehouse beside a paved medieval courtyard, with a low straight masonry boundary wall, a timber doorway, a barrel and a few broad natural rocks. Keep construction cardinal and footprints readable. No people or creatures.", "aspect": "1536x1024", "setup_parent": { "targets": { "shading": 10 } }, "condition_targets": { "unchanged": { "shading": 10 }, "adjusted": { "shading": 15 } }, "direction": { "lower_condition": "unchanged", "higher_condition": "adjusted" } }
+  ]
+}

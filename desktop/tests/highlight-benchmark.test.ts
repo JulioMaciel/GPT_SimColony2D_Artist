@@ -12,6 +12,10 @@ test("highlight pilots reject mixed treatments and require an exact bounded text
   mixed.conditions[1].policy.guide = "targeted";
   assert.throws(() => validateHighlightConfiguration(mixed), /exactly one policy axis/);
   assert.throws(() => validateHighlightConfiguration({ ...config, limits: { images: 0, text: 25 } }));
+  const context = JSON.parse(fs.readFileSync("tools/highlight-guide-context.config.json", "utf8"));
+  validateHighlightConfiguration(context);
+  assert.ok(context.conditions.every((condition: any) => condition.policy.overview === "high"));
+  assert.deepEqual(context.conditions.map((condition: any) => condition.policy.guide), ["full", "targeted"]);
 });
 test("highlight galleries keep human judgments blank and validate their source and input hashes", () => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-highlight-gallery-"));

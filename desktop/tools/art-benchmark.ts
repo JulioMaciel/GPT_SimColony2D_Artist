@@ -8,6 +8,8 @@ import { correctionRequests } from "../src/main/prompts";
 import { DEFAULT_WEIGHTS, MAIN_MODEL, IMAGE_MODEL, learnedSection } from "../src/shared/art";
 import { renderBenchmark, validateRatings, summarizeBenchmark } from "./benchmark-report";
 import { EvaluationProvider, EVALUATION_RUNTIME, summarizeEvaluationCalls, assertEvaluationOutput, snapshotEvaluationLibrary } from "./evaluation-provider";
+import { validateArtConfiguration, conditionTargets, auditPreparedPrompt } from "./benchmark-preparation";
+import { loadHistoricalComposer } from "./historical-composer";
 
 const emit = (data: unknown) => process.stdout.write(JSON.stringify(data) + "\n");
 export async function main({ app, safeStorage, nativeImage }: any) {
@@ -16,21 +18,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
   const configFile = path.resolve(configIndex >= 0 ? args[configIndex + 1] : "tools/art-benchmark.config.json");
   const folder = path.resolve(outputIndex >= 0 ? args[outputIndex + 1] : "output/art-benchmark-2026-10-20");
   const configBytes = fs.readFileSync(configFile), config = JSON.parse(configBytes.toString());
-  assert.equal(config.conditions.length, 2, "Use exactly two guide conditions");
-  assert.ok(Number.isInteger(config.repetitions) && config.repetitions >= 2);
-  assert.equal(config.cases.length * config.conditions.length * config.repetitions, config.maximum_paid_images);
-  assert.ok(config.maximum_paid_images <= 12, "This runner caps each benchmark at 12 paid images");
-  if (config.control_metric) {
-    assert.ok(config.conditions.some((condition: any) => condition.id === config.control_metric.lower_condition));
-    assert.ok(config.conditions.some((condition: any) => condition.id === config.control_metric.higher_condition));
-    assert.notEqual(config.control_metric.lower_condition, config.control_metric.higher_condition);
-    for (const condition of config.conditions) {
-      assert.ok(condition.targets && Number.isFinite(condition.targets[config.control_metric.key]),
-        `Each condition needs an explicit ${config.control_metric.key} target`);
-      for (const [key, value] of Object.entries(condition.targets))
-        assert.ok(key in DEFAULT_WEIGHTS && Number.isFinite(value), `Invalid condition target ${key}`);
-    }
-  }
+  validateArtConfiguration(config);
   const profile = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
   const settings = JSON.parse(fs.readFileSync(path.join(profile, "settings.json"), "utf8"));
   const sourceFile = path.join(settings.libraryPath, "library.json"), sourceBytes = fs.readFileSync(sourceFile);
@@ -63,15 +51,83 @@ export async function main({ app, safeStorage, nativeImage }: any) {
   const store = new LibraryStore(root, path.resolve("resources"), codec);
   const save = () => {
     const calls = path.join(folder, "calls", "paid-calls.json");
-    if (fs.existsSync(calls)) run.request_accounting = summarizeEvaluationCalls(JSON.parse(fs.readFileSync(calls, "utf8")));
+    if (fs.existsSync(calls)) {
+      const journal = JSON.parse(fs.readFileSync(calls, "utf8"));
+      run.request_accounting = summarizeEvaluationCalls(journal);
+      run.condition_measurements = config.conditions.map((condition: any) => {
+        const scopes = new Set(run.jobs.filter((j: any) => j.condition === condition.id).map((j: any) => `generation:${j.id}`));
+        const attempts = journal.attempts.filter((a: any) => scopes.has(a.scope));
+        const complete = attempts.filter((a: any) => a.status === "completed");
+        return { condition: condition.id, accounting: summarizeEvaluationCalls({ ...journal, attempts }),
+          mean_request_seconds: complete.length ? complete.reduce((sum: number, a: any) => sum + (Date.parse(a.completed_at) - Date.parse(a.created_at)) / 1000, 0) / complete.length : null };
+      });
+    }
+    for (const item of run.jobs) item.prompt_audit = auditPreparedPrompt(store.find("jobs", item.job_id));
     atomicJson(manifest, run); renderBenchmark(folder, run); summarizeBenchmark(folder, run);
   };
+  const needsKey = args.includes("--run-paid") || args.includes("--review-paid") || args.includes("--growth-paid");
+  const key = needsKey ? process.env.OPENAI_API_KEY?.trim() || safeStorage.decryptString(fs.readFileSync(path.join(profile, "api-key.encrypted"))) : "";
+  const evaluation = run.evaluation_version === 1 ? new EvaluationProvider(new OpenAIProvider(() => key || ""), path.join(folder, "calls"), run.limits) : undefined;
+  const provider = (scope: string) => {
+    if (!evaluation) throw Error("Prepare a new bounded evaluation before paid execution");
+    return evaluation.scoped(scope);
+  };
+  const generate = async (item: any, setup = false) => {
+    const job = store.find("jobs", item.job_id), generated = path.join(root, "jobs", job.id, "generated.png");
+    if (!job.result_revision_id) {
+      if (item.attempted_at && !fs.existsSync(generated)) throw Error(`Ambiguous previous paid attempt for ${item.id}; inspect before explicitly retrying in a new run`);
+      item.attempted_at ||= now(); save(); emit({ event: "image_started", case: item.case_id, repetition: item.repetition, condition: item.condition });
+      // Automatic children, when explicitly enabled, keep their arm's guide.
+      for (const guide of (job.guide_snapshots || []) as any[]) store.saveGuide(guide.text, guide.scope, guide.scene_id || "", { benchmark_frozen_guide: guide.id });
+      const studio = new Studio(store, provider(`${setup ? "setup-parent" : "generation"}:${item.id}`), () => {}, () => {}); studio.runJob(job.id); await studio.pending;
+      if (!job.result_revision_id) throw Error(job.generation_error || "No saved image");
+    }
+    const revision = store.revision(job.result_revision_id), file = setup ? `${item.case_id}-parent.png` : `${item.id}.png`;
+    if (!fs.existsSync(path.join(folder, file))) store.exportRevision(revision.id, path.join(folder, file));
+    Object.assign(item, { state: "complete", image_file: file, image_sha256: revision.sha256, revision_id: revision.id,
+      usage: job.usage, image_usage: job.image_usage, response_id: job.response_id,
+      correction_review: job.correction_review,
+      parent_file: job.parent_id ? `${item.case_id}-parent.png` : undefined });
+    if (item.parent_file && !fs.existsSync(path.join(folder, item.parent_file))) fs.copyFileSync(job.references.find((r) => r.role === "Parent image")!.image_path, path.join(folder, item.parent_file));
+    save(); emit({ event: "image_saved", case: item.case_id, repetition: item.repetition, condition: item.condition, correction_status: job.correction_review?.status });
+  };
+
   try {
+    const unavailable: any = { async request() { throw Error("Preparation cannot call the provider"); } };
+    const currentPreparer = new Studio(store, unavailable, () => {}, () => {});
+    const historical = new Map<string, ReturnType<typeof loadHistoricalComposer>>();
+    for (const condition of config.conditions) if (condition.composer_ref)
+      historical.set(condition.id, loadHistoricalComposer(condition.composer_ref, path.join(folder, "composers")));
+    if (historical.size) {
+      assert.equal(historical.size, 2, "Compare two explicit composer versions");
+      assert.equal(new Set([...historical.values()].map((h) => h.provenance.control_contract_sha256)).size, 1,
+        "A prompt-structure comparison must keep the numeric control compiler identical");
+      run.composer_provenance = Object.fromEntries([...historical].map(([key, value]) => [key, value.provenance]));
+    }
+    const setupCases = config.cases.filter((c: any) => c.setup_parent);
+    if (setupCases.length && !run.parents_prepared) {
+      assert.ok(!run.setup_parents?.length, "Interrupted parent preparation requires inspection");
+      run.setup_parents = [];
+      store.saveGuide(run.source_guide.text, "global", "", { benchmark_setup: true });
+      for (const c of setupCases) {
+        const scene = store.createScene({ title: c.title, brief: c.brief, tags: ["benchmark", c.id], aspect: c.aspect });
+        const job = currentPreparer.prepare({ sceneId: scene.id, parentId: "", targets: { ...DEFAULT_WEIGHTS, ...c.setup_parent.targets }, note: "", annotationIds: [] });
+        run.setup_parents.push({ id: hash(`${run.id}:parent:${c.id}`).slice(0, 14), case_id: c.id, title: c.title,
+          condition: "recorded_parent_setup", repetition: 0, job_id: job.id, scene_id: scene.id,
+          targets: job.targets, prompt_sha256: hash(job.prompt), state: "prepared" });
+      }
+      run.parents_prepared = true; save();
+    }
+    if (args.includes("--run-paid")) for (const parent of run.setup_parents || []) await generate(parent, true);
+    if ((run.setup_parents || []).some((parent: any) => !parent.image_file)) {
+      emit({ event: "parents_prepared", setup_images: run.setup_parents.length, child_images: config.maximum_paid_images });
+      save(); return;
+    }
     if (!run.prepared) {
       assert.equal(run.jobs.length, 0, "Interrupted preparation requires inspection before rerunning");
-      const studio = new Studio(store, { async request() { throw Error("Preparation cannot call the provider"); } }, () => {}, () => {});
       for (const [caseIndex, c] of config.cases.entries()) {
-        const scene = c.scene_id ? store.scene(c.scene_id) : store.createScene({ title: c.title, brief: c.brief, tags: ["benchmark", c.id], aspect: c.aspect });
+        const setup = run.setup_parents?.find((parent: any) => parent.case_id === c.id);
+        const scene = setup ? store.scene(setup.scene_id) : c.scene_id ? store.scene(c.scene_id) : store.createScene({ title: c.title, brief: c.brief, tags: ["benchmark", c.id], aspect: c.aspect });
         for (let repetition = 1; repetition <= config.repetitions; repetition++) {
           const order = (caseIndex + repetition) % 2 ? [...config.conditions] : [...config.conditions].reverse();
           for (const condition of order) {
@@ -79,22 +135,32 @@ export async function main({ app, safeStorage, nativeImage }: any) {
               : fs.readFileSync(path.resolve(condition.guide_file), "utf8");
             assert.equal(typeof guideText, "string", "An applied source guide is required");
             store.saveGuide(guideText, "global", "", { benchmark_condition: condition.id });
-            const parent = c.parent_id ? store.revision(c.parent_id) : undefined;
-            const targets = { ...(parent?.targets || DEFAULT_WEIGHTS), ...(condition.targets || {}) };
-            const job = studio.prepare({ sceneId: scene.id, parentId: parent?.id || "", targets,
+            const parent = setup ? store.revision(setup.revision_id) : c.parent_id ? store.revision(c.parent_id) : undefined;
+            const targets = conditionTargets(c, condition, parent);
+            const captured = historical.get(condition.id);
+            const preparer: Studio = captured ? new captured.Studio(store, unavailable, () => {}, () => {}) : currentPreparer;
+            const job = preparer.prepare({ sceneId: scene.id, parentId: parent?.id || "", targets,
               note: "", annotationIds: [], focusAnnotationId: c.focus_annotation_id });
+            if (captured && !job.prompt_structure && !job.generation_instructions)
+              store.commit(() => { job.generation_instructions = captured.generationInstructions; });
             assert.ok(config.automatic_corrections === undefined || [0, 3].includes(config.automatic_corrections), "Choose zero or the production correction limit");
             if (config.automatic_corrections === 0 && job.automatic_correction)
               store.commit(() => { job.automatic_correction!.limit = 0; });
             const opaque = hash(`${run.id}:${c.id}:${repetition}:${condition.id}`).slice(0, 14);
             run.jobs.push({ id: opaque, case_id: c.id, title: c.title, repetition, condition: condition.id, job_id: job.id,
               guide_sha256: hash(guideText), prompt_sha256: hash(job.prompt),
+              composer_commit: captured?.provenance.commit || null,
+              parent_targets: parent?.targets || null, effective_targets: job.targets,
               reference_hashes: job.references.map((r) => ({ role: r.role, sha256: r.sha256 })),
               correction_ids: job.annotation_snapshots?.map((a) => a.id), state: "prepared", human_rating: null });
           }
           const pair = run.jobs.filter((j: any) => j.case_id === c.id && j.repetition === repetition);
           assert.deepEqual(pair[0].reference_hashes, pair[1].reference_hashes);
           assert.deepEqual(pair[0].correction_ids, pair[1].correction_ids);
+          if (historical.size) {
+            assert.equal(pair[0].guide_sha256, pair[1].guide_sha256);
+            assert.deepEqual(pair[0].effective_targets, pair[1].effective_targets, "Composer conditions must use identical targets");
+          }
           if (config.control_metric) {
             assert.equal(pair[0].guide_sha256, pair[1].guide_sha256, "Control conditions must share the same guide");
             const left = store.find("jobs", pair[0].job_id), right = store.find("jobs", pair[1].job_id);
@@ -106,33 +172,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
       run.prepared = true; save();
     }
     emit({ event: "prepared", images: run.jobs.length, completed: run.jobs.filter((j: any) => j.image_file).length });
-    const needsKey = args.includes("--run-paid") || args.includes("--review-paid") || args.includes("--growth-paid");
-    const key = needsKey ? process.env.OPENAI_API_KEY?.trim() || safeStorage.decryptString(fs.readFileSync(path.join(profile, "api-key.encrypted"))) : "";
-    const evaluation = run.evaluation_version === 1 ? new EvaluationProvider(new OpenAIProvider(() => key || ""), path.join(folder, "calls"), run.limits) : undefined;
-    const provider = (scope: string) => {
-      if (!evaluation) throw Error("Prepare a new bounded evaluation before paid execution");
-      return evaluation.scoped(scope);
-    };
     if (args.includes("--run-paid")) {
-      const generate = async (item: any) => {
-        const job = store.find("jobs", item.job_id), generated = path.join(root, "jobs", job.id, "generated.png");
-        if (!job.result_revision_id) {
-          if (item.attempted_at && !fs.existsSync(generated)) throw Error(`Ambiguous previous paid attempt for ${item.id}; inspect before explicitly retrying in a new run`);
-          item.attempted_at ||= now(); save(); emit({ event: "image_started", case: item.case_id, repetition: item.repetition, condition: item.condition });
-          // Automatic children, when explicitly enabled, keep their arm's guide.
-          for (const guide of (job.guide_snapshots || []) as any[]) store.saveGuide(guide.text, guide.scope, guide.scene_id || "", { benchmark_frozen_guide: guide.id });
-          const studio = new Studio(store, provider(`generation:${item.id}`), () => {}, () => {}); studio.runJob(job.id); await studio.pending;
-          if (!job.result_revision_id) throw Error(job.generation_error || "No saved image");
-        }
-        const revision = store.revision(job.result_revision_id), file = `${item.id}.png`;
-        if (!fs.existsSync(path.join(folder, file))) store.exportRevision(revision.id, path.join(folder, file));
-        Object.assign(item, { state: "complete", image_file: file, image_sha256: revision.sha256, revision_id: revision.id,
-          usage: job.usage, image_usage: job.image_usage, response_id: job.response_id,
-          correction_review: job.correction_review,
-          parent_file: job.parent_id ? `${item.case_id}-parent.png` : undefined });
-        if (item.parent_file && !fs.existsSync(path.join(folder, item.parent_file))) fs.copyFileSync(job.references.find((r) => r.role === "Parent image")!.image_path, path.join(folder, item.parent_file));
-        save(); emit({ event: "image_saved", case: item.case_id, repetition: item.repetition, condition: item.condition, correction_status: job.correction_review?.status });
-      };
       for (const item of run.jobs) await generate(item);
     }
     if (args.includes("--review-paid")) {

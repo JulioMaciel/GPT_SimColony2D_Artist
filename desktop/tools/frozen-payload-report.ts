@@ -166,6 +166,10 @@ export function writeFrozenPayloadProfile(sourceRoot: string, outputRoot: string
   } finally { store?.close(); }
 
   const reopened = timed(() => new LibraryStore(copiedLibrary, resourcesRoot, codec));
+  if (reopened.result.data.frozen_payload_storage_version !== 1) {
+    reopened.result.close();
+    throw Error("The copied library did not retain the migrated format on reopen; inspect recovery files before trusting this profile.");
+  }
   const afterMemory = memorySnapshot();
   const after = measurement(reopened.result);
   reopened.result.close();

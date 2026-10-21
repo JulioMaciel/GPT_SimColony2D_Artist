@@ -287,13 +287,13 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 | --- | --- | --- |
 | 1 | Implemented | Shared canonical ledger and read-only report; 386 attempts, 377 recorded response scopes, 9 unknown; 104 tests and UI checks pass. See the dated completion record and report. |
 | 2 | Implemented | Sanitized per-attempt provider evidence, image-tool usage, retry accounting and scoped usage display; 110 tests and UI checks pass. See the dated completion record. |
-| 3 | Implemented | Stable prompt structure and authority; live cache-read/write evaluation remains pending. |
+| 3 | Implemented / human visual review pending | Adjacent historical prompt versions completed 12 images and 8 checks with actual usage/cache evidence; no art-quality win established. See batch 2. |
 | 4 | Implemented | Explicit score learning; live art-quality evaluation remains unperformed. See the dated completion record. |
-| 5 | Implemented / human visual review pending | A bounded 12-image shading pilot completed; direction/style ratings remain blank, and parent-relative behavior remains unverified. See the evaluation follow-up. |
-| 6 | Implemented / rollout pending | Normal highlights now retain full guide/high-detail overviews. Explicit low-detail pilot completed 24 calls; human coverage review, reduced-context and creature evaluation remain pending. See the evaluation follow-up. |
+| 5 | Implemented / human visual review pending | Initial 12-image shading pilot and 10-image parent/control pilot completed; direction/style ratings remain blank. See both evaluation batches. |
+| 6 | Implemented / rollout pending | Full guide/high detail remain normal. Independent overview-detail and guide-context pilots completed 24 calls each; human coverage and creature evaluation remain pending. See both batches. |
 | 7 | Implemented / rollout pending | Complete scoped protected-rule citations and source-aware consolidated learned preferences; no semantic rewrite or live-guide migration. See the dated completion record. |
-| 8 | Implemented / rollout pending | Read-only replay: 5 of 28 complete pairs qualify; 52,226 detail tokens recorded; 4 overview-unmet/detail-satisfied cases remain potential false failures; 5 wall-target reviews excluded. Paid pilot and default rollout remain pending. |
-| 9 | Implemented / live migration pending | Isolated profiling and reversible frozen-payload migration; production-library migration remains separately selected and pending authorization. |
+| 8 | Implemented / rollout pending | Read-only replay and dispute packet prepared; dedicated whole-sequence pilot remains pending after human dispute review. Current paid batches use dual checks and zero redraws. |
+| 9 | Implemented / live migration pending | Representative copied-library profile reduced manifest 50.4% and exposed/fixed learning-array reopen recovery. Live migration remains a separate selection. See batch 2. |
 
 ### Phase 1 — completed 20 October 2026
 
@@ -389,6 +389,15 @@ For each completed phase, replace Planned with Implemented or Implemented / roll
 - See [the full evaluation report and artifact links](art-evaluation-rollout-2026-10-20.md) for budgets, frozen hashes, measurements, acceptance criteria, qualitative agent observations and pending decisions. Tests and gallery checks do not turn pending human judgments into passed art validation.
 - Validation: `npm.cmd test` passed (151 tests); focused budget/highlight/benchmark checks and `test:ui`, `test:creatures`, `test:terrain`, `test:paths`, `test:walls` passed. Both live galleries passed UI/image loading, blank-rating, draft persistence and human-confirmation checks without recording human ratings.
 - Final package validation after the follow-up's final workspace edit: `npm.cmd run package` succeeded and produced `desktop/release/Stronghold-Art-Studio-Next.exe`.
+
+### Second evaluation batch — 20 October 2026
+
+- Continued under the user's authorization with a declared cap of 22 image and 32 text calls. Completed exactly that count with zero failed paid attempts: two genuine shading parents plus eight matched unchanged/adjusted children; twelve adjacent pre/post Phase 3 images plus eight correction checks; and 24 full/targeted guide interpretations with identical high-detail images. No automatic redraws, optional model comparisons or learning calls were enabled. Frozen inputs, historical source hashes, correction IDs and ordered reference roles were retained; the production manifest hash remains unchanged.
+- Extended the bounded runner with real setup-parent jobs, case-specific direction ordering, immutable Git composer capture, numeric-contract matching, explicit legacy instruction freezing, per-condition usage/cache/elapsed measurements and frozen text audits. Restored saved encrypted-key access for isolated Windows runtimes by copying only their required encrypted crypto context; the no-network access check displays no key.
+- Targeted guide context used 7.20% fewer input tokens; two explicit guide references fell back to full context. Interpretation differences still need human review. Structured historical requests used 2.82% fewer input and 4.12% fewer total response tokens in this sample, but fresh-scene text grew and both versions received needs-changes on both full-scope rock corrections. These measurements do not establish a style or correctness win. All human ratings remain blank; normal full-guide/high-detail and dual-check defaults remain.
+- Profiled a copy of the actual 23,330,341-byte library. The first diagnostic exposed validation incorrectly rejecting externalized learning arrays and recovering the inline backup. Fixed verified-array validation and added migration/reopen/save/wrong-shape regression coverage; the profiler now rejects fallback to the old format. The verified rerun externalized 381 fields and reduced the copied manifest to 11,571,856 bytes (50.4%). Memory snapshots increased; no memory or opening-speed claim is made. The production library was never migrated.
+- See [batch 2's report, measurements, galleries and pending decisions](art-evaluation-batch-2-2026-10-20.md). Remaining work includes actual human direction/style/intent judgments, creature and broader control coverage, semantic-guide style review and a separately bounded whole-sequence conditional-check experiment. These are separate rollout gates, not passed implementation tests.
+- Validation: `npm.cmd test` passed (155 tests); focused evaluation/storage checks and `test:ui`, `test:creatures`, `test:terrain`, `test:paths`, `test:walls` passed. All three galleries passed their UI/image checks without recording human judgments. Required final packaging runs after this final record update, producing `desktop/release/Stronghold-Art-Studio-Next.exe`; completion requires successful packaging and its actual result is reported in the task.
 
 ## Copyable assignment for a future coding agent
 
