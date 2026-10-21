@@ -55,7 +55,7 @@ test("highlight analysis uses targeted guide context, a bounded close-up and a f
           global_rule: "Use quiet stone facets with crisp edges.", slider_targets: {} }, `response-${calls.length}`);
     } };
     const studio = new Studio(f.store, provider, () => {}, () => {});
-    studio.analyzeAnnotation(f.annotation.id);
+    studio.analyzeAnnotation(f.annotation.id, "", { version: 1, overview: "low", guide: "targeted" });
     await studio.pending;
 
     assert.equal(calls.length, 2, "interpretation completes before the separate full-guide rule review");
@@ -92,6 +92,30 @@ test("an explicit guide reference selects the complete guide context", () => {
   assert.equal(selected.mode, "full-guide");
   assert.equal(selected.text, guide);
   assert.equal(selected.omittedGuideCharacters, 0);
+});
+
+test("normal highlights use high-detail overviews and the complete guide; opt-in policy is frozen", async () => {
+  const f = fixture();
+  try {
+    const inputs: any[] = [];
+    const studio = new Studio(f.store, { async request(input) {
+      inputs.push(input);
+      return response({ status: "ready", instruction: "Reduce mottling across matching stone surfaces.", global_rule: "", slider_targets: {} });
+    } }, () => {}, () => {});
+    studio.analyzeAnnotation(f.annotation.id);
+    await studio.pending;
+    assert.deepEqual(inputs[0][0].content.filter((p: any) => p.type === "input_image").map((p: any) => p.detail), ["high", "high", "high"]);
+    assert.match(inputs[0][0].content[0].text, /Keep oak grain visible/);
+    assert.deepEqual((f.annotation.analysis_runs as any[])[0].analysis_context.policy, { version: 1, overview: "high", guide: "full" });
+    const policy = { version: 1 as const, overview: "low" as const, guide: "full" as const };
+    studio.analyzeAnnotation(f.annotation.id, "", policy);
+    Object.assign(policy, { overview: "high" });
+    await studio.pending;
+    assert.equal((f.annotation.analysis_runs as any[])[1].analysis_context.policy.overview, "low");
+    assert.deepEqual(inputs[1][0].content.filter((p: any) => p.type === "input_image").map((p: any) => p.detail), ["low", "low", "high"]);
+    assert.throws(() => studio.analyzeAnnotation(f.annotation.id, "", { version: 2 } as any), /supported highlight/);
+    assert.equal((f.annotation.analysis_runs as any[]).length, 2);
+  } finally { f.close(); }
 });
 
 test("local feedback stays local while scene-wide checks still search matching instances", () => {

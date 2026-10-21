@@ -88,6 +88,10 @@ test("prepared shading benchmark varies only shading under one shared guide", ()
   assert.equal(config.control_metric.key, "shading");
   assert.equal(config.maximum_paid_images, config.cases.length * config.conditions.length * config.repetitions);
   assert.equal(config.conditions[0].guide_file, config.conditions[1].guide_file);
+  assert.ok(config.conditions.every((condition: any) => condition.guide_source === "active"));
+  assert.equal(config.maximum_paid_image_calls, 12);
+  assert.equal(config.maximum_paid_text_calls, 0);
+  assert.equal(config.automatic_corrections, 0);
   assert.deepEqual(config.conditions.map((condition: any) => condition.targets.shading), [15, 60]);
   assert.ok(config.conditions.every((condition: any) => Object.keys(condition.targets).length === 1));
 });

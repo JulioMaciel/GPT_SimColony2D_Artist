@@ -28,6 +28,8 @@ try {
   await page.evaluate(() => { localStorage.clear(); }); await page.reload();
   assert.equal(await page.locator('select').evaluateAll((fields) => fields.every((f) => f.value === "")), true);
   await page.screenshot({ path: path.join(folder, "gallery-preview.png"), fullPage: true });
+  for (let index = 0; index < await page.locator("section").count(); index++)
+    await page.locator("section").nth(index).screenshot({ path: path.join(folder, `pair-${index + 1}-preview.png`) });
   assert.deepEqual(errors, []);
   fs.writeFileSync(path.join(folder, "gallery-verification.json"), JSON.stringify({ passed: true, synthetic_control_value_removed: true,
     checks: ["12 full-resolution PNGs", "six blind pairs", "native pixel zoom", "blank human scores", "local draft persistence", "human confirmation required", "no page errors"] }, null, 2));

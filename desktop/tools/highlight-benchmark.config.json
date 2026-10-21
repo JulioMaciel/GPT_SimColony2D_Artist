@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Highlight overview detail pilot",
+  "axis": "overview",
+  "repetitions": 2,
+  "limits": { "images": 0, "text": 24 },
+  "conditions": [
+    { "id": "high", "policy": { "version": 1, "overview": "high", "guide": "full" } },
+    { "id": "low", "policy": { "version": 1, "overview": "low", "guide": "full" } }
+  ],
+  "acceptance": "Human review must find no clear loss of required intent, locality, or matching-instance scope in either repetition. Any clear loss blocks rollout. Ambiguous or unrated results remain pending. A model response that says to inspect the full scene does not establish that it located every instance. This pilot alone cannot establish broad visual reliability.",
+  "cases": [
+    { "id": "small-props", "title": "Small props remain readable", "annotation_id": "a845d70dd7d041d3966f928500409923" },
+    { "id": "matching", "title": "Matching instances outside the crop", "annotation_id": "6168bd59e3f350525bc55e1e40e683cd" },
+    { "id": "local", "title": "Explicitly local edit (synthetic test instruction)", "annotation_id": "a845d70dd7d041d3966f928500409923", "scenario_comment": "Only make this highlighted prop's silhouette crisper. Do not change any other props or the surrounding ground." },
+    { "id": "ambiguous", "title": "Ambiguous feedback (synthetic test instruction)", "annotation_id": "2ed4382866293ed8f0f700a5000cc4fb", "scenario_comment": "Fix this." },
+    { "id": "guide-reference", "title": "Explicit guide reference (synthetic test instruction)", "annotation_id": "3cfc06415310478588f834621cb5c347", "scenario_comment": "Following the existing guide's rock-texture rule, reduce fine stone texture without blurring edges across matching rocks." },
+    { "id": "wall-scope", "title": "Wall sides and scene-wide matching", "annotation_id": "0fc846d9e2934ea19902abda96376625" }
+  ]
+}

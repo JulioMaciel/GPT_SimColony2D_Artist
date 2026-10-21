@@ -1,8 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Guide growth and focused correction benchmark",
   "repetitions": 2,
   "maximum_paid_images": 12,
+  "maximum_paid_image_calls": 12,
+  "maximum_paid_text_calls": 14,
+  "automatic_corrections": 0,
   "conditions": [
     { "id": "original", "guide_file": "docs/art-review-2026-10-18/guide-before.md" },
     { "id": "consolidated", "guide_file": "resources/ART_DIRECTION.md" }

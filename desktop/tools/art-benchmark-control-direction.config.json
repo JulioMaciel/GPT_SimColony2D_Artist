@@ -1,8 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Shading direction and style separation",
   "repetitions": 2,
   "maximum_paid_images": 12,
+  "maximum_paid_image_calls": 12,
+  "maximum_paid_text_calls": 0,
+  "automatic_corrections": 0,
+  "acceptance": "Human direction and style ratings are separate. Any clear reversal or blocking geometry/style regression prevents promotion. Ties and incomplete ratings are inconclusive. This pilot does not validate parent-relative changes or superiority over old wording.",
   "control_metric": {
     "key": "shading",
     "label": "Visible shading depth",
@@ -12,8 +16,8 @@
     "higher_label": "Deeper"
   },
   "conditions": [
-    { "id": "flatter", "guide_file": "resources/ART_DIRECTION.md", "targets": { "shading": 15 } },
-    { "id": "deeper", "guide_file": "resources/ART_DIRECTION.md", "targets": { "shading": 60 } }
+    { "id": "flatter", "guide_source": "active", "targets": { "shading": 15 } },
+    { "id": "deeper", "guide_source": "active", "targets": { "shading": 60 } }
   ],
   "cases": [
     {

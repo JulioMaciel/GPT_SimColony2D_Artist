@@ -7,13 +7,14 @@ import { OpenAIProvider, inputText, inputImage, jsonObject } from "../src/main/p
 import { correctionRequests } from "../src/main/prompts";
 import { DEFAULT_WEIGHTS, MAIN_MODEL, IMAGE_MODEL, learnedSection } from "../src/shared/art";
 import { renderBenchmark, validateRatings, summarizeBenchmark } from "./benchmark-report";
+import { EvaluationProvider, EVALUATION_RUNTIME, summarizeEvaluationCalls, assertEvaluationOutput, snapshotEvaluationLibrary } from "./evaluation-provider";
 
 const emit = (data: unknown) => process.stdout.write(JSON.stringify(data) + "\n");
 export async function main({ app, safeStorage, nativeImage }: any) {
   const args = process.argv.slice(2);
   const configIndex = args.indexOf("--config"), outputIndex = args.indexOf("--output");
   const configFile = path.resolve(configIndex >= 0 ? args[configIndex + 1] : "tools/art-benchmark.config.json");
-  const folder = path.resolve(outputIndex >= 0 ? args[outputIndex + 1] : "output/art-benchmark-2026-10-18");
+  const folder = path.resolve(outputIndex >= 0 ? args[outputIndex + 1] : "output/art-benchmark-2026-10-20");
   const configBytes = fs.readFileSync(configFile), config = JSON.parse(configBytes.toString());
   assert.equal(config.conditions.length, 2, "Use exactly two guide conditions");
   assert.ok(Number.isInteger(config.repetitions) && config.repetitions >= 2);
@@ -33,24 +34,38 @@ export async function main({ app, safeStorage, nativeImage }: any) {
   const profile = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
   const settings = JSON.parse(fs.readFileSync(path.join(profile, "settings.json"), "utf8"));
   const sourceFile = path.join(settings.libraryPath, "library.json"), sourceBytes = fs.readFileSync(sourceFile);
+  assertEvaluationOutput(settings.libraryPath, folder);
   const sourceHash = hash(sourceBytes), manifest = path.join(folder, "benchmark.json");
   const root = path.join(folder, "library"); fs.mkdirSync(root, { recursive: true });
   if (!fs.existsSync(manifest)) {
-    atomicJson(path.join(root, "library.json"), migrate(JSON.parse(sourceBytes.toString())));
+    snapshotEvaluationLibrary(sourceBytes, settings.libraryPath, root);
     atomicJson(manifest, { id: hash(configBytes + now()).slice(0, 20), created_at: now(), config,
       config_sha256: hash(configBytes), source_manifest_sha256: sourceHash, main_model: MAIN_MODEL, image_model: IMAGE_MODEL,
+      evaluation_version: 1, runtime: EVALUATION_RUNTIME,
+      limits: { images: config.maximum_paid_image_calls ?? config.maximum_paid_images, text: config.maximum_paid_text_calls ?? 0 },
+      source_guide: [...JSON.parse(sourceBytes.toString()).guides].reverse().find((g: any) => g.status === "applied" && g.scope === "global" && !g.scene_id),
       jobs: [], blind_reviews: [], human_ratings: [],
       design: "Prepare paired conditions using only the inputs declared by the configuration. Alternating execution and blind-label order. No seed control. Same production composer/provider/medium image settings. Model assessments and actual human ratings are separate. No scores or Keep choices are written to the source library." });
   }
   const run = JSON.parse(fs.readFileSync(manifest, "utf8"));
-  assert.equal(run.config_sha256, hash(configBytes), "Configuration changed; use a new output folder");
+  const paid = args.some((arg) => ["--run-paid", "--review-paid", "--growth-paid"].includes(arg));
+  if (run.evaluation_version === 1) assert.equal(run.config_sha256, hash(configBytes), "Configuration changed; use a new output folder");
+  else assert.ok(run.prepared && !paid, "Legacy runs support rating import and reporting only; prepare a new folder for paid execution");
+  if (paid) {
+    assert.equal(run.evaluation_version, 1, "Legacy runs are read-only for paid execution; prepare a new output folder");
+    assert.deepEqual(run.runtime, EVALUATION_RUNTIME, "Runtime changed; prepare a new run");
+  }
   const codec = {
     inspect(bytes: Buffer) { const image = nativeImage.createFromBuffer(bytes); if (image.isEmpty()) throw Error("Invalid PNG");
       return { ...image.getSize(), thumbnail: image.resize({ width: 480 }).toPNG() }; },
     crop(bytes: Buffer, rect: any) { return nativeImage.createFromBuffer(bytes).crop(rect).toPNG(); },
   };
   const store = new LibraryStore(root, path.resolve("resources"), codec);
-  const save = () => { atomicJson(manifest, run); renderBenchmark(folder, run); summarizeBenchmark(folder, run); };
+  const save = () => {
+    const calls = path.join(folder, "calls", "paid-calls.json");
+    if (fs.existsSync(calls)) run.request_accounting = summarizeEvaluationCalls(JSON.parse(fs.readFileSync(calls, "utf8")));
+    atomicJson(manifest, run); renderBenchmark(folder, run); summarizeBenchmark(folder, run);
+  };
   try {
     if (!run.prepared) {
       assert.equal(run.jobs.length, 0, "Interrupted preparation requires inspection before rerunning");
@@ -60,12 +75,17 @@ export async function main({ app, safeStorage, nativeImage }: any) {
         for (let repetition = 1; repetition <= config.repetitions; repetition++) {
           const order = (caseIndex + repetition) % 2 ? [...config.conditions] : [...config.conditions].reverse();
           for (const condition of order) {
-            const guideText = fs.readFileSync(path.resolve(condition.guide_file), "utf8");
+            const guideText = condition.guide_source === "active" ? run.source_guide?.text
+              : fs.readFileSync(path.resolve(condition.guide_file), "utf8");
+            assert.equal(typeof guideText, "string", "An applied source guide is required");
             store.saveGuide(guideText, "global", "", { benchmark_condition: condition.id });
             const parent = c.parent_id ? store.revision(c.parent_id) : undefined;
             const targets = { ...(parent?.targets || DEFAULT_WEIGHTS), ...(condition.targets || {}) };
             const job = studio.prepare({ sceneId: scene.id, parentId: parent?.id || "", targets,
               note: "", annotationIds: [], focusAnnotationId: c.focus_annotation_id });
+            assert.ok(config.automatic_corrections === undefined || [0, 3].includes(config.automatic_corrections), "Choose zero or the production correction limit");
+            if (config.automatic_corrections === 0 && job.automatic_correction)
+              store.commit(() => { job.automatic_correction!.limit = 0; });
             const opaque = hash(`${run.id}:${c.id}:${repetition}:${condition.id}`).slice(0, 14);
             run.jobs.push({ id: opaque, case_id: c.id, title: c.title, repetition, condition: condition.id, job_id: job.id,
               guide_sha256: hash(guideText), prompt_sha256: hash(job.prompt),
@@ -88,14 +108,20 @@ export async function main({ app, safeStorage, nativeImage }: any) {
     emit({ event: "prepared", images: run.jobs.length, completed: run.jobs.filter((j: any) => j.image_file).length });
     const needsKey = args.includes("--run-paid") || args.includes("--review-paid") || args.includes("--growth-paid");
     const key = needsKey ? process.env.OPENAI_API_KEY?.trim() || safeStorage.decryptString(fs.readFileSync(path.join(profile, "api-key.encrypted"))) : "";
-    const provider = new OpenAIProvider(() => key || "");
+    const evaluation = run.evaluation_version === 1 ? new EvaluationProvider(new OpenAIProvider(() => key || ""), path.join(folder, "calls"), run.limits) : undefined;
+    const provider = (scope: string) => {
+      if (!evaluation) throw Error("Prepare a new bounded evaluation before paid execution");
+      return evaluation.scoped(scope);
+    };
     if (args.includes("--run-paid")) {
       const generate = async (item: any) => {
         const job = store.find("jobs", item.job_id), generated = path.join(root, "jobs", job.id, "generated.png");
         if (!job.result_revision_id) {
           if (item.attempted_at && !fs.existsSync(generated)) throw Error(`Ambiguous previous paid attempt for ${item.id}; inspect before explicitly retrying in a new run`);
           item.attempted_at ||= now(); save(); emit({ event: "image_started", case: item.case_id, repetition: item.repetition, condition: item.condition });
-          const studio = new Studio(store, provider, () => {}, () => {}); studio.runJob(job.id); await studio.pending;
+          // Automatic children, when explicitly enabled, keep their arm's guide.
+          for (const guide of (job.guide_snapshots || []) as any[]) store.saveGuide(guide.text, guide.scope, guide.scene_id || "", { benchmark_frozen_guide: guide.id });
+          const studio = new Studio(store, provider(`generation:${item.id}`), () => {}, () => {}); studio.runJob(job.id); await studio.pending;
           if (!job.result_revision_id) throw Error(job.generation_error || "No saved image");
         }
         const revision = store.revision(job.result_revision_id), file = `${item.id}.png`;
@@ -107,11 +133,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
         if (item.parent_file && !fs.existsSync(path.join(folder, item.parent_file))) fs.copyFileSync(job.references.find((r) => r.role === "Parent image")!.image_path, path.join(folder, item.parent_file));
         save(); emit({ event: "image_saved", case: item.case_id, repetition: item.repetition, condition: item.condition, correction_status: job.correction_review?.status });
       };
-      for (let i = 0; i < run.jobs.length; i += 2) {
-        const results = await Promise.allSettled(run.jobs.slice(i, i + 2).map(generate));
-        const failure = results.find((r) => r.status === "rejected");
-        if (failure?.status === "rejected") throw failure.reason;
-      }
+      for (const item of run.jobs) await generate(item);
     }
     if (args.includes("--review-paid")) {
       for (const c of config.cases) for (let repetition = 1; repetition <= config.repetitions; repetition++) {
@@ -127,7 +149,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
         const attempt = (run.review_attempts ||= {})[pairId];
         if (attempt && !fs.existsSync(rawFile)) throw Error(`An earlier blind review attempt for ${pairId} has no saved response. Inspect it before another paid call.`);
         run.review_attempts[pairId] ||= now(); save();
-        const result = fs.existsSync(rawFile) ? JSON.parse(fs.readFileSync(rawFile, "utf8")) : await provider.request([{ role: "user", content: [inputText(prompt), ...refs.flatMap((r) => [inputText(`${r.role}: ${r.title}`), inputImage(store.image(r.image_path))]),
+        const result = fs.existsSync(rawFile) ? JSON.parse(fs.readFileSync(rawFile, "utf8")) : await provider(`blind:${pairId}`).request([{ role: "user", content: [inputText(prompt), ...refs.flatMap((r) => [inputText(`${r.role}: ${r.title}`), inputImage(store.image(r.image_path))]),
           ...ordered.flatMap((item: any, i: number) => [inputText(`Candidate ${i ? "B" : "A"}`), inputImage(fs.readFileSync(path.join(folder, item.image_file)))]) ] }], { json: true, signal: new AbortController().signal });
         // Persist raw paid output before validating its structure.
         atomicJson(rawFile, { text: result.text, responseId: result.responseId, usage: result.usage });
@@ -147,7 +169,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
       const withheld = full.replace("restrained blue-green depth variation and a few subtle ripples. ", "");
       assert.notEqual(full, withheld);
       store.saveGuide(withheld, "global", "", { benchmark_control: "withheld previously confirmed water preference" });
-      const studio = new Studio(store, provider, () => {}, () => {});
+      const studio = new Studio(store, provider("growth"), () => {}, () => {});
       const before = store.data.guides.length;
       studio.applyLearning(sessionId); await studio.pending;
       if (session.last_error) throw Error(session.last_error);
