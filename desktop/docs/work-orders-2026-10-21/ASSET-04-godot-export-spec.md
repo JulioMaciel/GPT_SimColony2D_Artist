@@ -1,6 +1,12 @@
-# ASSET-04 — Specify one Godot TileSet export target
+# Retired — ASSET-04 Godot TileSet export
 
-Priority: P3 · Type: Specification only · Planning status: not started.
+Discarded at the user's request on 2026-10-22. No Godot integration is wanted for now. This historical brief is not active work and must not be selected or implemented unless the user later reopens it.
+
+---
+
+# ASSET-04 — Specify one Godot TileSet export target (retired)
+
+Priority: P3 · Type: Specification only · Planning status: retired.
 
 Read the [single-task execution contract](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/README.md) first. This file is one assignment; linked prerequisites are read-only context, not additional assignments.
 

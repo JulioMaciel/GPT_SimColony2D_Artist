@@ -6,7 +6,7 @@ Date: 21 October 2026, America/Sao_Paulo.
 
 **Assign exactly one work-order ID per agent/chat.** The ten priorities below are strategic context, not ten tasks for one coding agent. Use the [single-task contract and ordered index](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/README.md), then give the next agent only the selected card plus that contract. You can also say **Continue the next work order**: the [saved-progress workflow](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/NEXT.md) resumes unfinished work or selects one ready card. Without an ID or delegated continuation request, clarify the assignment before edits.
 
-Each of the 25 work orders defines one deliverable, prerequisites, allowed scope, exclusions, checks, a paid-call ceiling and a stop point. A prerequisite is an artifact to consume, not permission to implement it. After the selected work and required desktop/portable packaging, the agent reports results and stops. It must not take another item automatically.
+The original 25 work orders each defined one deliverable, prerequisites, allowed scope, exclusions, checks, a paid-call ceiling and a stop point. ASSET-04 was later discarded at the user's request; no Godot integration is wanted for now. A prerequisite is an artifact to consume, not permission to implement it. After the selected work and required desktop/portable packaging, the agent reports results and stops. It must not take another item automatically.
 
 | Roadmap priority | Separately assignable work orders | Boundary |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Each of the 25 work orders defines one deliverable, prerequisites, allowed scope
 | 7 · Stable cache prefix | [CACHE-01](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/CACHE-01-stable-prefix-experiment.md), [CACHE-02](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/CACHE-02-varied-prefix-measurement.md) | Opt-in payload implementation stops before varied-request measurement. |
 | 8 · Controls | [CTRL-01](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/CTRL-01-optional-coarse-strength.md), [CTRL-02](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/CTRL-02-common-advanced-presentation.md) | Coarse adjustment and common/advanced presentation are separate UI tasks. |
 | 9 · Storage | [STORE-01](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/STORE-01-copied-library-recovery-proof.md), [STORE-02](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/STORE-02-selected-library-migration.md) | Fresh-copy recovery proof stops before one explicitly selected library migration. |
-| 10 · Assets | [ASSET-01](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-01-explicit-tile-alternative.md), [ASSET-02](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-02-style-anchor-spec.md), [ASSET-03](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-03-prop-sprite-spec.md), [ASSET-04](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-04-godot-export-spec.md) | One existing-workflow action, or one specification. Specification cards do not authorize implementation. |
+| 10 · Assets | [ASSET-01](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-01-explicit-tile-alternative.md), [ASSET-02](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-02-style-anchor-spec.md), [ASSET-03](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-03-prop-sprite-spec.md) | One existing-workflow action, or one specification. Specification cards do not authorize implementation. Godot integration is deferred. |
 
 Start with [RUN-01](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/RUN-01-paid-launcher.md) alone. Human review can proceed alongside the backend work in separate assignments. Rollout, guide application and migration cards remain gated by their own evidence and exact artifact/library selection. Unassigned future changes, such as conditional checking or control merging, must receive a new bounded card before implementation.
 
@@ -193,9 +193,9 @@ Acceptance: no lost evidence or images, no backup fallback mistaken for successf
 - Offer tiled walls/paths as an explicit alternative when they match the user's desired deliverable. A seamless texture, a tile sheet and a corrected whole scene must retain their distinct provenance and export behavior.
 - Evaluate style-anchor references separately; adding reference images can also add context and cost.
 - Define prop-sprite scope and acceptance criteria before implementing it.
-- Specify the target Godot version and terrain mode before TileSet export. Use cardinal connection masks as input, then verify corners, junctions, terrain transitions and reimport in the engine; the masks alone do not establish a correct engine resource.
+- Godot TileSet export was removed from the active roadmap at the user's request on 2026-10-22. No Godot integration is wanted for now.
 
-Acceptance: exported assets work in the intended project, preserve material/style and connections, and do not replace a requested scene correction without the user's choice. This remains a separate product milestone, not a prerequisite for reliable feedback learning.
+Acceptance: selected asset workflows preserve material/style and do not replace a requested scene correction without the user's choice. These workflows remain separate product milestones, not prerequisites for reliable feedback learning.
 
 ## Roadmap sequence, not a batch assignment
 

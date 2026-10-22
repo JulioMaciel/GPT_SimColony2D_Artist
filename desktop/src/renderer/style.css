@@ -3143,6 +3143,38 @@ nav button.selected,
   font-size: 10px;
   line-height: 1.4;
 }
+.slider-control-group > h3,
+.advanced-control-group > summary {
+  color: #cfbc8c;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.common-control-group > h3 { margin: 7px 0 3px; }
+.advanced-control-group {
+  margin-top: 7px;
+  border-top: 1px solid #393e32;
+}
+.advanced-control-group > summary {
+  display: flex;
+  align-items: center;
+  min-height: 31px;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+.advanced-control-group > summary::-webkit-details-marker { display: none; }
+.advanced-control-group > summary::before {
+  content: "›";
+  color: #a2ab92;
+  font-size: 15px;
+  line-height: 1;
+  transform: rotate(0deg);
+}
+.advanced-control-group[open] > summary::before { transform: rotate(90deg); }
+.advanced-control-group > summary > span { margin-right: auto; }
+.advanced-control-group > summary > small { color: #a2ab92; font-size: 9px; font-weight: 400; letter-spacing: 0; }
+.advanced-control-group > summary:focus-visible { outline: 2px solid #d4bc81; outline-offset: 1px; }
 .sliders-panel .sliders {
   display: flex;
   flex-direction: column;

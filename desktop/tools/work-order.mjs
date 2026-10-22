@@ -34,7 +34,7 @@ export function createController(options = {}) {
     if (state.schema_version !== 1 || !Array.isArray(state.tasks)) throw Error("Unsupported progress schema.");
     const ids = new Set(state.tasks.map((task) => task.id));
     if (ids.size !== state.tasks.length) throw Error("Duplicate work-order IDs.");
-    const allowed = new Set(["pending", "in_progress", "paused", "blocked", "awaiting_package"]);
+    const allowed = new Set(["pending", "in_progress", "paused", "blocked", "awaiting_package", "discarded"]);
     for (const task of state.tasks) {
       if (!allowed.has(task.status) || !Array.isArray(task.depends_on)) throw Error("Invalid task: " + task.id);
       for (const id of task.depends_on) if (!ids.has(id)) throw Error("Missing dependency: " + id);
@@ -231,6 +231,28 @@ export function createController(options = {}) {
         return snapshot(state).tasks.find((item) => item.id === id);
       });
     },
+    discard({ id, summary }) {
+      return mutate((state) => {
+        if (state.current) throw Error("Finish the current claim before discarding another card.");
+        const task = state.tasks.find((item) => item.id === id);
+        if (!task) throw Error("Unknown work order: " + id);
+        const taskStatus = status(task);
+        if (!["pending", "paused", "blocked"].includes(taskStatus)) {
+          throw Error("Only unclaimed unfinished work can be discarded: " + id);
+        }
+        const dependents = state.tasks.filter((item) => item.depends_on.includes(id));
+        if (dependents.length) throw Error("Cannot discard a work order with dependents: " + dependents.map((item) => item.id).join(", "));
+        const reason = requireText(summary, "Discard reason");
+        task.discarded = { reason, previous_hold: task.hold, at: new Date().toISOString() };
+        task.status = "discarded";
+        task.owner = null;
+        task.hold = null;
+        task.checkpoint = { summary: reason, next_steps: [], updated_at: task.discarded.at };
+        task.updated_at = task.discarded.at;
+        save(state);
+        return snapshot(state).tasks.find((item) => item.id === id);
+      });
+    },
     unlock() {
       if (!fs.existsSync(lockPath)) return { unlocked: false };
       const lock = readJson(lockPath);
@@ -266,7 +288,7 @@ function parseArguments(args) {
 function main() {
   const [command = "next", ...args] = process.argv.slice(2);
   if (command === "help" || command === "--help") {
-    console.log("work-order commands:\nnext | status\nstart --owner TOKEN [--id ID] [--takeover]\ncheckpoint --owner TOKEN --summary TEXT --next STEP [--next STEP]\nfinish --owner TOKEN --result complete|paused|blocked --summary TEXT --check OUTCOME [--next STEP] [--file PATH] [--text-calls N] [--image-calls N]\npackage\nunblock --id ID --evidence FILE --summary TEXT\nunlock\n\nfinish writes the handoff, then runs the required desktop/portable package. Paid counts are cumulative for the card, including earlier sessions. next/status are read-only. --takeover requires user confirmation that the previous agent stopped. unlock only clears a dead operation's external lock.");
+    console.log("work-order commands:\nnext | status\nstart --owner TOKEN [--id ID] [--takeover]\ncheckpoint --owner TOKEN --summary TEXT --next STEP [--next STEP]\nfinish --owner TOKEN --result complete|paused|blocked --summary TEXT --check OUTCOME [--next STEP] [--file PATH] [--text-calls N] [--image-calls N]\ndiscard --id ID --summary REASON\npackage\nunblock --id ID --evidence FILE --summary TEXT\nunlock\n\nfinish writes the handoff, then runs the required desktop/portable package. Paid counts are cumulative for the card, including earlier sessions. next/status are read-only. --takeover requires user confirmation that the previous agent stopped. Discard only unclaimed work with no dependents. unlock only clears a dead operation's external lock.");
     return;
   }
   const flags = parseArguments(args);
@@ -275,13 +297,14 @@ function main() {
   if (command === "next") {
     const view = controller.snapshot();
     output = { action: view.action, current: view.current, last_handoff: view.last_handoff, selected: view.selected,
-      blockers: view.selected ? undefined : view.tasks.filter((task) => task.effective_status !== "complete")
+      blockers: view.selected ? undefined : view.tasks.filter((task) => !["complete", "discarded"].includes(task.effective_status))
         .map((task) => ({ id: task.id, status: task.effective_status, hold: task.hold, missing_dependencies: task.missing_dependencies, checkpoint: task.checkpoint })) };
   } else if (command === "status") output = controller.snapshot();
   else if (command === "start") output = controller.start(flags);
   else if (command === "checkpoint") output = controller.checkpoint(flags);
   else if (command === "finish") output = controller.finish({ ...flags, checks: flags.check || [], files: flags.file || [],
     textCalls: Number(flags["text-calls"] || 0), imageCalls: Number(flags["image-calls"] || 0) });
+  else if (command === "discard") output = controller.discard(flags);
   else if (command === "package") output = controller.package();
   else if (command === "unblock") output = controller.unblock(flags);
   else if (command === "unlock") output = controller.unlock();

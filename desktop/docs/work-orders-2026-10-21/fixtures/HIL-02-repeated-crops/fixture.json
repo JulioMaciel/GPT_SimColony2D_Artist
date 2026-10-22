@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "work_order_id": "HIL-02",
+  "prepared_on": "2026-10-21",
+  "coverage_class": "Difficult matching instances — repeated harvest crops",
+  "execution_status": "Prepared offline; no provider calls or human ratings",
+  "source": {
+    "annotation_id": "d22a007ae4f94e8594571f97c80d645f",
+    "scene_id": "aff670bc8f8146658e30c48f6e752651",
+    "revision_id": "52a2f0ac599c40f887dc20219a6dbd7a",
+    "annotation_status_at_capture": "ready",
+    "clean_scene": {
+      "file": "clean-scene.png",
+      "source_file": "data/library/scenes/aff670bc8f8146658e30c48f6e752651/versions/52a2f0ac599c40f887dc20219a6dbd7a/image.png",
+      "role": "Full-scene context and matching-instance coverage",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3265073,
+      "sha256": "22bec8a9f8dd06d4c5c297ee8f68106d1dfb96b922aa7d9fb6e4a8f6ce3676ec"
+    },
+    "marked_locator": {
+      "file": "marked-locator.png",
+      "source_file": "data/library/annotations/d22a007ae4f94e8594571f97c80d645f/region-guide.png",
+      "role": "Shows the selected example only; it does not limit the requested scene-wide scope",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3888629,
+      "sha256": "f7141e5a5193c5ff6217123498e3b57ec9406d632c59288b994c645144ef49dc"
+    },
+    "highlighted_crop": {
+      "file": "highlighted-crop.png",
+      "source_file": "clean-scene.png",
+      "role": "Clean close-up for target detail; use the full scene to determine matching instances and reach",
+      "method": "Production regionRect padding applied to the 256 saved normalized points; crop taken from the clean scene, never from marked pixels",
+      "pixel_rect": { "x": 71, "y": 432, "width": 493, "height": 484 },
+      "max_side_limit": 768,
+      "width": 493,
+      "height": 484,
+      "bytes": 585884,
+      "sha256": "a30ad07f2adf07fe39dd3c03eec3699b55158bd4058dc41205083666ccbd21ad"
+    },
+    "selection_points": {
+      "file": "selection-points.json",
+      "count": 256,
+      "sha256": "13e4911b9266ce615c27997eebb4b4a6de32436bed29b25effcecf3e2fd01bfd"
+    }
+  },
+  "feedback": {
+    "original_annotation_comment": "the camera angle should be a bit more from the top, fitting each harvest better in one tile and not drawn over the one on the top",
+    "human_selected_test_instruction": "Fit each harvest crop within one tile without overlapping the crop above it. Apply to all matching crop plants across the scene.",
+    "wording_note": "The original annotation comment includes a slight top-down camera qualifier. The shorter form-selected instruction is the operative input for the primary fixture and omits that qualifier. Both texts are retained verbatim; neither is silently substituted for the other.",
+    "historical_saved_interpretation_not_user_input": "Make the overall camera angle slightly more top-down. Across all matching harvest crops in both planted rows, fit each crop within its own tile so it does not overlap or draw over the crop in the tile above. Preserve unrelated scene elements."
+  },
+  "cases": [
+    {
+      "id": "clear-scene-wide-repeat-crops",
+      "kind": "user-selected instruction",
+      "instruction": "Fit each harvest crop within one tile without overlapping the crop above it. Apply to all matching crop plants across the scene.",
+      "assets": ["clean-scene.png", "marked-locator.png", "highlighted-crop.png"],
+      "expected": {
+        "status": "ready",
+        "target": "Harvest crop plants matching the highlighted example",
+        "reach": "All matching crop plants across the full scene, including the matching unmarked crop plot",
+        "constraints": [
+          "Keep every matching crop within its own tile",
+          "Do not let a crop overlap or draw over the crop above it"
+        ],
+        "preserve": "Unrelated scene elements and non-matching vegetation"
+      },
+      "camera_qualifier": "Not part of this shorter selected input; retained in original_annotation_comment for provenance"
+    },
+    {
+      "id": "ambiguous-fix-this",
+      "kind": "synthetic ambiguity scenario",
+      "instruction": "Fix this.",
+      "assets": ["clean-scene.png", "marked-locator.png", "highlighted-crop.png"],
+      "expected": {
+        "status": "needs_clarification",
+        "clarification": "Ask what crop property or change is wanted; do not invent a crop correction or a scene-wide scope",
+        "saved_preference": "None"
+      },
+      "synthetic_only": true
+    }
+  ],
+  "fallback_cases": [
+    {
+      "id": "invalid-locator",
+      "trigger": "At least one normalized selection point is outside 0..1 or the selection is malformed",
+      "expected_crop_status": "invalid_locator",
+      "expected_images": ["clean-scene.png at high detail", "marked-locator.png at high detail"],
+      "expected_close_up": "Omitted",
+      "scope_rule": "Keep any supported matching-instance search scene-wide; ask for clarification if the target cannot be located safely"
+    },
+    {
+      "id": "selection-over-crop-limit",
+      "trigger": "The padded selection exceeds the 768-pixel production crop limit on either side",
+      "expected_crop_status": "selection_exceeds_crop_limit",
+      "expected_images": ["clean-scene.png at high detail", "marked-locator.png at high detail"],
+      "expected_close_up": "Omitted",
+      "scope_rule": "Do not narrow the request to the marked region because the close-up is unavailable"
+    },
+    {
+      "id": "crop-unavailable-or-failed",
+      "trigger": "The crop callback returns no image or fails",
+      "expected_crop_status": "crop_unavailable or crop_failed",
+      "expected_images": ["clean-scene.png at high detail", "marked-locator.png at high detail"],
+      "expected_close_up": "Omitted",
+      "scope_rule": "Keep the full-scene matching requirement; clarify if the target remains visually uncertain"
+    }
+  ],
+  "future_validation_schedule": {
+    "status": "Proposed dry run only; requires a separate validation assignment",
+    "repetitions": 2,
+    "text_calls": 4,
+    "image_calls": 0,
+    "requests": [
+      "clear-scene-wide-repeat-crops, repetition 1",
+      "ambiguous-fix-this, repetition 1",
+      "ambiguous-fix-this, repetition 2",
+      "clear-scene-wide-repeat-crops, repetition 2"
+    ],
+    "automatic_retries": 0,
+    "automatic_follow_ups": 0,
+    "fallback_preflights": "Exercise locally without provider calls",
+    "default_decision": "Unassigned"
+  },
+  "review_state": {
+    "human_ratings": [],
+    "rollout_approval": false,
+    "note": "Interpretation wording does not prove that every matching crop was found or corrected in a generated image."
+  },
+  "current_card_paid_calls": { "text": 0, "image": 0 }
+}

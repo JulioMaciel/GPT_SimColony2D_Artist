@@ -50,6 +50,14 @@ async function launch() {
   }), true);
   return page;
 }
+async function openAdvancedControls(page) {
+  const advanced = page.locator(".advanced-control-group");
+  if (await advanced.getAttribute("open") === null) {
+    const summary = page.locator(".advanced-control-group > summary");
+    await summary.focus();
+    await page.keyboard.press("Enter");
+  }
+}
 async function installMock() {
   await app.evaluate(
     ({ dialog, clipboard, ClipboardItem, nativeImage }, { fixture, exports, base64 }) => {
@@ -264,6 +272,16 @@ try {
   await page.getByLabel("Preview grid origin Y", { exact: true }).fill("-9");
   await saveScreenshot(page, "test-results/preview-calibration.png");
   await page.getByTitle("Toggle preview grid", { exact: true }).click();
+  assert.deepEqual((await page.locator('[data-control-group="common"] .slider-control').evaluateAll((rows) =>
+    rows.map((row) => row.querySelector(".weight-sample-trigger span").textContent))).sort(),
+  ["Outline emphasis", "Structural detail", "Surface texture"]);
+  const advancedDetails = page.locator(".advanced-control-group");
+  const advancedSummary = page.locator(".advanced-control-group > summary");
+  assert.equal(await advancedDetails.getAttribute("open"), null);
+  assert.equal(await page.locator('[data-control="wear"]').isVisible(), false);
+  await advancedSummary.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await advancedDetails.getAttribute("open"), "");
   assert.equal(await page.locator('.sliders-panel .weight-control').count(), 38);
   assert.equal(await page.locator('[data-control="outline_hierarchy"] .weight-value').textContent(), "Current / inherit");
   assert.equal(await page.locator('.sliders-panel input[type="range"]').count(), 0);
@@ -310,20 +328,42 @@ try {
   await page.getByRole("button", { name: "Reset weights to their starting values" }).click();
   assert.deepEqual(await page.locator('.slider-control').evaluateAll((rows) =>
     Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), startingValues);
+  const startingWear = Number(startingValues.wear);
+  const wearValue = page.locator('[data-control="wear"] .weight-value');
+  const decreaseWear = page.getByRole("button", { name: "Decrease Wear & damage by 1 weight unit", exact: true });
+  await decreaseWear.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await wearValue.textContent(), String(startingWear - 1));
+  await page.getByRole("button", { name: "Increase Wear & damage by 1 weight unit", exact: true }).click();
+  assert.equal(await wearValue.textContent(), String(startingWear));
+  await decreaseWear.click();
+  assert.equal(await wearValue.textContent(), String(startingWear - 1));
+  await advancedSummary.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await advancedDetails.getAttribute("open"), null);
+  assert.equal(await page.locator('[data-control="wear"]').isVisible(), false);
+  await page.getByRole("button", { name: "Reset weights to their starting values" }).click();
+  await openAdvancedControls(page);
+  assert.equal(await wearValue.textContent(), String(startingWear), "Reset also restores values in the closed Advanced group");
   if (process.env.STUDIO_CONTROL_STRENGTH_ONLY === "1") {
     await page.getByRole("button", { name: "Increase Surface texture by 1 weight unit", exact: true }).click();
+    await page.getByRole("button", { name: "Decrease Wear & damage by 1 weight unit", exact: true }).click();
+    await advancedSummary.focus();
+    await page.keyboard.press("Enter");
     await page.getByLabel("Edit instruction", { exact: true }).fill("Keep this saved draft while checking strength shortcuts.");
-    await page.waitForFunction(async (revisionId) => {
+    await page.waitForFunction(async ({ revisionId, expectedWear }) => {
       const snapshot = await window.studio.invoke("snapshot", undefined);
       return snapshot.library.refinement_drafts.some((draft) => draft.revision_id === revisionId &&
-        draft.targets.texture === 21 && draft.note === "Keep this saved draft while checking strength shortcuts.");
-    }, original.id);
+        draft.targets.texture === 21 && draft.targets.wear === expectedWear &&
+        draft.note === "Keep this saved draft while checking strength shortcuts.");
+    }, { revisionId: original.id, expectedWear: startingWear - 1 });
     await app.close(); app = null;
     const reopened = await launch();
     await reopened.getByRole("button", { name: /The old abbey/ }).click();
     await reopened.waitForFunction(() => !document.querySelector(".viewer-empty"));
     await reopened.waitForFunction(() => document.querySelector("textarea")?.value ===
       "Keep this saved draft while checking strength shortcuts.");
+    assert.equal(await reopened.locator(".advanced-control-group").getAttribute("open"), null);
     const valuesBeforeReopenCheck = await reopened.locator('.slider-control').evaluateAll((rows) =>
       Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent])));
     const draftTargetsBeforeShortcut = await reopened.evaluate(async (revisionId) => {
@@ -332,6 +372,9 @@ try {
     }, original.id);
     assert.ok(draftTargetsBeforeShortcut);
     assert.equal(draftTargetsBeforeShortcut.texture, 21);
+    assert.equal(draftTargetsBeforeShortcut.wear, startingWear - 1);
+    await openAdvancedControls(reopened);
+    assert.equal(await reopened.locator('[data-control="wear"] .weight-value').textContent(), String(startingWear - 1));
     assert.equal(await reopened.locator('[data-control="texture"] .weight-value').textContent(), "21");
     const reopenedStrengthShortcuts = reopened.locator('[data-control="structure"] .weight-strength-shortcuts');
     await reopenedStrengthShortcuts.locator("summary").focus();
@@ -348,13 +391,13 @@ try {
     throw controlStrengthOnlyComplete;
   }
   await page.getByRole("button", { name: "Reorder Palette saturation", exact: true }).dragTo(
-    page.locator('[data-control="structure"]'), { targetPosition: { x: 90, y: 31 } });
-  await page.waitForFunction(() => document.querySelector(".slider-control")?.dataset.control === "structure");
+    page.locator('[data-control="regularity"]'), { targetPosition: { x: 90, y: 31 } });
+  await page.waitForFunction(() => document.querySelector('[data-control-group="advanced"] .slider-control')?.dataset.control === "regularity");
   await page.getByRole("button", { name: "Reorder Palette saturation", exact: true }).focus();
   await page.keyboard.press("Alt+ArrowUp");
-  assert.equal(await page.locator(".slider-control").first().getAttribute("data-control"), "saturation");
+  assert.equal(await page.locator('[data-control-group="advanced"] .slider-control').first().getAttribute("data-control"), "saturation");
   await page.keyboard.press("Alt+ArrowDown");
-  assert.equal(await page.locator(".slider-control").first().getAttribute("data-control"), "structure");
+  assert.equal(await page.locator('[data-control-group="advanced"] .slider-control').first().getAttribute("data-control"), "regularity");
   assert.deepEqual(await page.locator('.slider-control').evaluateAll((rows) =>
     Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), startingValues);
   const controls = await page.locator(".slider-control").evaluateAll((rows) => rows.map((row) => row.dataset.control));
@@ -844,6 +887,7 @@ try {
       document.querySelector("textarea")?.value ===
       "A draft saved immediately before closing.",
   );
+  await openAdvancedControls(reopened);
   const savedDraftValuesBeforeShortcuts = await reopened.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts);
   const reopenedValuesBeforeShortcuts = await reopened.locator('.slider-control').evaluateAll((rows) =>
     Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent])));

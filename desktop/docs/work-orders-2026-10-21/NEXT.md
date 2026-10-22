@@ -12,6 +12,12 @@ The agent reads saved progress, resumes unfinished work first, or claims the fir
 
 ## Shared records
 
+### Latest human decisions — 22 October, round 2
+
+Read [the latest submitted choices](human-input-2026-10-22-133200Z.md) and [their exact snapshot](human-input-2026-10-22-133200Z.json) before asking for inputs again. The chest reference crop, darker-lid correction, first-sprite layout and current project library as guide destination are selected. The proposed catacombs chest is explicitly rejected for its incorrect camera angle; a replacement parent/target is still needed. Guide comparison judgments and a successful storage recovery proof remain missing. These choices do not fully release a pending gate or assign a new card.
+
+### Queue records
+
 - [progress.json](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/progress.json): authoritative task status, current owner, dependencies, explicit gates and latest checkpoint.
 - [Initial handoff](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/handoffs/setup-2026-10-21.md): where this planning session stopped.
 - The handoffs folder contains later Markdown records. The command reports the latest paths; do not rely on filenames or chat recency.
@@ -61,7 +67,7 @@ Build logs/receipts are stored in `~/.codex/work-order-receipts/<checkout-id>/`,
 
 ## Initialization and limits
 
-All 25 task records start pending; setup does not claim or implement RUN-01. Tasks requiring unprovided human review, a selected library, a control list or an asset specification have an explicit hold. Dependency completion does not clear those holds.
+The original queue contained 25 task records; ASSET-04 was later discarded at the user's request and is excluded from active selection. The remaining cards were pending at setup; progress.json is authoritative for their current status. Tasks requiring unprovided human review, a selected library, a control list or an asset specification have an explicit hold. Dependency completion does not clear those holds.
 
 Completion means the selected card's deliverable and checks passed, including a recorded final build. A validation card may complete with an honest failed experiment report; that report does not approve the tested feature for rollout.
 

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-21T23:34:22.283Z",
+  "updated_at": "2026-10-22T12:55:55.987Z",
   "current": null,
-  "last_handoff": "desktop/docs/work-orders-2026-10-21/handoffs/CTRL-01-83c92ca3-fb6a-4306-b67b-e493d26f840b.md",
+  "last_handoff": "desktop/docs/work-orders-2026-10-21/handoffs/ASSET-03-e2aba062-674b-4105-8948-38252c2bf148.md",
   "tasks": [
     {
       "id": "RUN-01",
@@ -534,16 +534,46 @@
       "id": "HIL-02",
       "card": "desktop/docs/work-orders-2026-10-21/HIL-02-coverage-gap-fixtures.md",
       "depends_on": [],
-      "status": "pending",
-      "owner": null,
-      "hold": "Needs one selected uncovered class and suitable examples.",
+      "status": "awaiting_package",
+      "owner": "codex-hil02-20261021-01a1616f-c59e-7313-917f-64196e04cdb6",
+      "hold": null,
       "call_caps": {
         "text": 0,
         "image": 0
       },
-      "checkpoint": null,
-      "handoff": null,
-      "completion": null
+      "checkpoint": {
+        "summary": "Prepared and checked one offline fixture packet for difficult scene-wide matching of repeated harvest crops, including the exact selected instruction, preserved original comment, synthetic ambiguity case, crop fallback expectations, blank human rubric, and an unrun schedule for a separate validation assignment.",
+        "next_steps": [],
+        "updated_at": "2026-10-22T02:32:49.389Z"
+      },
+      "handoff": "desktop/docs/work-orders-2026-10-21/handoffs/HIL-02-781c0059-2faf-4692-beb9-54cd3761095a.md",
+      "completion": {
+        "outcome": "complete",
+        "attempt": "781c0059-2faf-4692-beb9-54cd3761095a",
+        "receipt": "C:\\Users\\User\\.codex\\work-order-receipts\\580c57cfd2d6\\781c0059-2faf-4692-beb9-54cd3761095a.json"
+      },
+      "gate_evidence": {
+        "artifact": "desktop/docs/work-orders-2026-10-21/human-input-2026-10-22-021850Z.md",
+        "summary": "User selected difficult matching instances using the repeated-crop annotation, verified clean source image, and scene-wide correction scope."
+      },
+      "updated_at": "2026-10-22T02:28:39.217Z",
+      "checks": [
+        "Offline fixture validation passed: source identities and selected wording verified; clean PNG dimensions and production crop geometry verified; ambiguity/fallback scenarios present; ratings blank; current-card paid calls 0 text and 0 image. Future 4 text / 0 image schedule not executed."
+      ],
+      "changed_files": [
+        "desktop/docs/work-orders-2026-10-21/fixtures/HIL-02-repeated-crops/README.md",
+        "desktop/docs/work-orders-2026-10-21/fixtures/HIL-02-repeated-crops/fixture.json",
+        "desktop/docs/work-orders-2026-10-21/fixtures/HIL-02-repeated-crops/review-rubric.md",
+        "desktop/docs/work-orders-2026-10-21/fixtures/HIL-02-repeated-crops/clean-scene.png",
+        "desktop/docs/work-orders-2026-10-21/fixtures/HIL-02-repeated-crops/marked-locator.png",
+        "desktop/docs/work-orders-2026-10-21/fixtures/HIL-02-repeated-crops/highlighted-crop.png",
+        "desktop/docs/work-orders-2026-10-21/fixtures/HIL-02-repeated-crops/selection-points.json"
+      ],
+      "paid_calls": {
+        "text": 0,
+        "image": 0
+      },
+      "budget_exceeded": false
     },
     {
       "id": "CACHE-01",
@@ -683,31 +713,87 @@
       "id": "CTRL-02",
       "card": "desktop/docs/work-orders-2026-10-21/CTRL-02-common-advanced-presentation.md",
       "depends_on": [],
-      "status": "pending",
-      "owner": null,
-      "hold": "Needs a selected common-control list.",
+      "status": "awaiting_package",
+      "owner": "codex-ctrl02-20261022-01a16178-de81-7372-bc5c-c442c87adbac",
+      "hold": null,
       "call_caps": {
         "text": 0,
         "image": 0
       },
-      "checkpoint": null,
-      "handoff": null,
-      "completion": null
+      "checkpoint": {
+        "summary": "Grouped the user-selected Surface texture, Outline emphasis, and Structural detail controls under Common controls, with every other existing direction control available in a keyboard-accessible Advanced disclosure. All labels, control handlers, saved values, inherited resets, parent-relative actions, global reset, and within-group ordering are retained. Focused interface checks passed; full UI run later timed out in the previously documented unrelated style-learning workflow.",
+        "next_steps": [],
+        "updated_at": "2026-10-22T02:44:30.535Z"
+      },
+      "handoff": "desktop/docs/work-orders-2026-10-21/handoffs/CTRL-02-07ff30be-f3df-4e28-aead-cee3519fd87e.md",
+      "completion": {
+        "outcome": "complete",
+        "attempt": "07ff30be-f3df-4e28-aead-cee3519fd87e",
+        "receipt": "C:\\Users\\User\\.codex\\work-order-receipts\\580c57cfd2d6\\07ff30be-f3df-4e28-aead-cee3519fd87e.json"
+      },
+      "gate_evidence": {
+        "artifact": "desktop/docs/work-orders-2026-10-21/human-input-2026-10-22-021850Z.md",
+        "summary": "User selected Surface texture, Outline emphasis and Structural detail as the main/common controls."
+      },
+      "updated_at": "2026-10-22T02:38:23.776Z",
+      "checks": [
+        "TypeScript: npm.cmd exec -- tsc --noEmit passed; renderer build: npm.cmd run build passed.",
+        "Focused Electron interface: STUDIO_CONTROL_STRENGTH_ONLY=1 npm.cmd run test:ui passed exact common labels, 38-control access, keyboard-opened Advanced, keyboard and mouse changes, reset of a hidden value, and Advanced value persistence across draft reopen.",
+        "Full Electron interface: npm.cmd run test:ui passed control ordering, keyboard reorder, samples, and multiple refinement/correction flows, then timed out at desktop/tools/smoke.mjs:743 waiting for 'A style lesson, saved.' The same unrelated style-learning mock mismatch is recorded in the CTRL-01 handoff.",
+        "node --check tools/smoke.mjs and git diff --check on the three changed implementation/smoke files passed."
+      ],
+      "changed_files": [
+        "desktop/src/renderer/DirectionSliders.tsx",
+        "desktop/src/renderer/style.css",
+        "desktop/tools/smoke.mjs"
+      ],
+      "paid_calls": {
+        "text": 0,
+        "image": 0
+      },
+      "budget_exceeded": false
     },
     {
       "id": "STORE-01",
       "card": "desktop/docs/work-orders-2026-10-21/STORE-01-copied-library-recovery-proof.md",
       "depends_on": [],
-      "status": "pending",
-      "owner": null,
-      "hold": "Needs an explicitly selected source library and isolated copy destination.",
+      "status": "awaiting_package",
+      "owner": "codex-store01-20261022-6db78895-782f-4826-9fb9-28d3fa811a72",
+      "hold": null,
       "call_caps": {
         "text": 0,
         "image": 0
       },
-      "checkpoint": null,
-      "handoff": null,
-      "completion": null
+      "checkpoint": {
+        "summary": "Completed the STORE-01 copied-library compatibility/recovery report. The selected source stayed unchanged and the migrated copy preserved all source data files; all 381 payload hashes, 93 learning histories, a mocked frozen retry, and a copied-image export verified. Manifest backup fallback worked; missing/corrupt sidecar fallback failed after a no-op save, while explicit preimage rollback succeeded on a disposable copy. This failed experiment is recorded and does not clear STORE-02. No production library migration or source code change.",
+        "next_steps": [],
+        "updated_at": "2026-10-22T12:22:42.940Z"
+      },
+      "handoff": "desktop/docs/work-orders-2026-10-21/handoffs/STORE-01-9db0e8b6-b853-4219-a095-c901f842047e.md",
+      "completion": {
+        "outcome": "complete",
+        "attempt": "9db0e8b6-b853-4219-a095-c901f842047e",
+        "receipt": "C:\\Users\\User\\.codex\\work-order-receipts\\580c57cfd2d6\\9db0e8b6-b853-4219-a095-c901f842047e.json"
+      },
+      "gate_evidence": {
+        "artifact": "desktop/docs/work-orders-2026-10-21/human-input-2026-10-22-021850Z.md",
+        "summary": "User selected the current project library, the explicit isolated copy destination, and read-only source handling."
+      },
+      "updated_at": "2026-10-22T12:12:38.257Z",
+      "checks": [
+        "npm.cmd run frozen:report -- --source C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library --out C:\\Users\\User\\Documents\\SimColony-Library-Safety-2026-10-21 passed; source manifest SHA-256 unchanged.",
+        "Copy audit passed: all 1,594 non-manifest source files size/SHA-256 matched; all 381/381 payloads hash-verified; 93 learning-history chains matched; mocked retry prompt and revision export verified; source tree unchanged.",
+        "Recovery probe: damaged manifest recovered from .bak; missing/corrupt payload failed ordinary .bak recovery; explicit preimage rollback and reopen passed on disposable copies.",
+        "npm.cmd exec -- tsx --test tests/frozen-payloads.test.ts passed: 5 tests, 0 failures."
+      ],
+      "changed_files": [
+        "desktop/docs/work-orders-2026-10-21/STORE-01-validation-report.md"
+      ],
+      "paid_calls": {
+        "text": 0,
+        "image": 0
+      },
+      "budget_exceeded": false
     },
     {
       "id": "STORE-02",
@@ -745,46 +831,104 @@
       "id": "ASSET-02",
       "card": "desktop/docs/work-orders-2026-10-21/ASSET-02-style-anchor-spec.md",
       "depends_on": [],
-      "status": "pending",
-      "owner": null,
-      "hold": "Needs one selected style-anchor use case.",
+      "status": "awaiting_package",
+      "owner": "codex-asset02-20261022-92ac-f4b3-70c749ef9cd8",
+      "hold": null,
       "call_caps": {
         "text": 0,
         "image": 0
       },
-      "checkpoint": null,
-      "handoff": null,
-      "completion": null
+      "checkpoint": {
+        "summary": "Specified one bounded storage-chest style-anchor experiment and a separate small opt-in implementation follow-on. No calls or ratings were made.",
+        "next_steps": [],
+        "updated_at": "2026-10-22T12:32:43.800Z"
+      },
+      "handoff": "desktop/docs/work-orders-2026-10-21/handoffs/ASSET-02-303bf351-6e15-4ac9-a138-5ad3b79f3958.md",
+      "completion": {
+        "outcome": "complete",
+        "attempt": "303bf351-6e15-4ac9-a138-5ad3b79f3958",
+        "receipt": "C:\\Users\\User\\.codex\\work-order-receipts\\580c57cfd2d6\\303bf351-6e15-4ac9-a138-5ad3b79f3958.json"
+      },
+      "gate_evidence": {
+        "artifact": "desktop/docs/work-orders-2026-10-21/human-input-2026-10-22-021850Z.md",
+        "summary": "User selected one storage-chest style-anchor experiment use case and the shown existing chest reference; specification only."
+      },
+      "updated_at": "2026-10-22T12:29:22.515Z",
+      "checks": [
+        "Manual spec review passed: selected source/hash, proposed crop, baseline/treatment boundary, authority, independent style and correction criteria, context/cost recording, fallback, and future 4-image/0-text cap are explicit; no experiment or implementation was performed."
+      ],
+      "changed_files": [
+        "desktop/docs/work-orders-2026-10-21/ASSET-02-style-anchor-experiment.md"
+      ],
+      "paid_calls": {
+        "text": 0,
+        "image": 0
+      },
+      "budget_exceeded": false
     },
     {
       "id": "ASSET-03",
       "card": "desktop/docs/work-orders-2026-10-21/ASSET-03-prop-sprite-spec.md",
       "depends_on": [],
-      "status": "pending",
-      "owner": null,
-      "hold": "Needs one selected prop category/use case.",
+      "status": "awaiting_package",
+      "owner": "codex-asset03-20261022-0d7c3035-032b-4f62-a18a-2be5c5c6dfe3",
+      "hold": null,
       "call_caps": {
         "text": 0,
         "image": 0
       },
-      "checkpoint": null,
-      "handoff": null,
-      "completion": null
+      "checkpoint": {
+        "summary": "Specified one isolated closed storage-chest sprite with deterministic export geometry, reference roles, acceptance checks, and a separately scoped implementation slice. No image generation, implementation or guide/default changes.",
+        "next_steps": [],
+        "updated_at": "2026-10-22T12:47:47.598Z"
+      },
+      "handoff": "desktop/docs/work-orders-2026-10-21/handoffs/ASSET-03-e2aba062-674b-4105-8948-38252c2bf148.md",
+      "completion": {
+        "outcome": "complete",
+        "attempt": "e2aba062-674b-4105-8948-38252c2bf148",
+        "receipt": "C:\\Users\\User\\.codex\\work-order-receipts\\580c57cfd2d6\\e2aba062-674b-4105-8948-38252c2bf148.json"
+      },
+      "gate_evidence": {
+        "artifact": "desktop/docs/work-orders-2026-10-21/human-input-2026-10-22-021850Z.md",
+        "summary": "User selected storage chests as one prop category and identified the shown existing chest reference; specification only."
+      },
+      "updated_at": "2026-10-22T12:46:06.350Z",
+      "checks": [
+        "Manual spec review passed: user-selected category and source/hash verified; proposed projection, one allowed state/view, 256x256 RGBA8 sRGB canvas, body bounds, transparent padding, pivot, material roles, observable export rubric, first implementation slice and unresolved runtime choices are explicit. No test suite applies to this documentation-only deliverable."
+      ],
+      "changed_files": [
+        "desktop/docs/work-orders-2026-10-21/ASSET-03-prop-sprite-specification.md"
+      ],
+      "paid_calls": {
+        "text": 0,
+        "image": 0
+      },
+      "budget_exceeded": false
     },
     {
       "id": "ASSET-04",
       "card": "desktop/docs/work-orders-2026-10-21/ASSET-04-godot-export-spec.md",
       "depends_on": [],
-      "status": "pending",
+      "status": "discarded",
       "owner": null,
-      "hold": "Needs target Godot version, terrain mode and one selected tile family.",
+      "hold": null,
       "call_caps": {
         "text": 0,
         "image": 0
       },
-      "checkpoint": null,
+      "checkpoint": {
+        "summary": "Discarded at user request: no Godot integration is wanted for now.",
+        "next_steps": [],
+        "updated_at": "2026-10-22T12:55:55.987Z"
+      },
       "handoff": null,
-      "completion": null
+      "completion": null,
+      "discarded": {
+        "reason": "Discarded at user request: no Godot integration is wanted for now.",
+        "previous_hold": "Needs target Godot version, terrain mode and one selected tile family.",
+        "at": "2026-10-22T12:55:55.987Z"
+      },
+      "updated_at": "2026-10-22T12:55:55.987Z"
     }
   ]
 }

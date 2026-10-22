@@ -1,6 +1,8 @@
 # Single-task work orders — 21 October 2026
 
-These 25 briefs split the [prioritized plan](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/final-improvement-plan-2026-10-21.md) into separately assignable pieces. They are a backlog, not a request to execute the backlog. Every card was **not started** when published; use [saved progress and continuation commands](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/NEXT.md) for current status. The analysis and earlier test results do not count as completion of future implementation.
+These 24 active briefs split the [prioritized plan](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/final-improvement-plan-2026-10-21.md) into separately assignable pieces. They are a backlog, not a request to execute the backlog. Every active card was **not started** when published; use [saved progress and continuation commands](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/NEXT.md) for current status. The analysis and earlier test results do not count as completion of future implementation.
+
+ASSET-04 has been discarded at the user's request: no Godot integration is wanted for now. Its historical brief remains in the folder and is marked retired; it is excluded from the active index and queue.
 
 ## Assignment contract
 
@@ -56,11 +58,12 @@ Priority order is preserved within the roadmap. Independent investigations and h
 | 22 | [ASSET-01](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-01-explicit-tile-alternative.md) | P3 | Implementation | Offer the existing tile workflow as an explicit alternative | None |
 | 23 | [ASSET-02](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-02-style-anchor-spec.md) | P3 | Specification only | Specify one style-anchor experiment | None |
 | 24 | [ASSET-03](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-03-prop-sprite-spec.md) | P3 | Specification only | Specify one prop-sprite deliverable | None |
-| 25 | [ASSET-04](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/ASSET-04-godot-export-spec.md) | P3 | Specification only | Specify one Godot TileSet export target | None |
 
 ## Human review and selection gates
 
 Human review is separate from coding and can start while RUN/RULE/LEARN work proceeds. Agents may prepare evidence and record judgments explicitly supplied by the human; they must keep their own observations separate.
+
+**Latest supplied decisions:** [illustrated form, round 2 — 22 October](human-input-2026-10-22-133200Z.md), with [the exact submission](human-input-2026-10-22-133200Z.json), supplements [the first form](human-input-2026-10-22-021850Z.md). The single-chest reference crop, darker-lid correction, first-sprite layout and current project library as guide destination are confirmed. The proposed catacombs chest is rejected as a valid sample because of its camera angle; a replacement parent/target is missing. No comparison ratings or safety waiver were supplied, so GUIDE-02/HIL-01/STORE-02 remain held. Do not re-ask the confirmed selections or infer approval of the rejected image.
 
 | Gate | Evidence or decision needed | What it unlocks |
 | --- | --- | --- |
