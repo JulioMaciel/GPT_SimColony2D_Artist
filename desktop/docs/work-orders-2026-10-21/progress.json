@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-22T12:55:55.987Z",
+  "updated_at": "2026-10-22T15:21:28.468Z",
   "current": null,
-  "last_handoff": "desktop/docs/work-orders-2026-10-21/handoffs/ASSET-03-e2aba062-674b-4105-8948-38252c2bf148.md",
+  "last_handoff": "desktop/docs/work-orders-2026-10-21/handoffs/REVIEW-01-9a329768-c454-4d4f-885f-5b4e5323cb76.md",
   "tasks": [
     {
       "id": "RUN-01",
@@ -929,6 +929,59 @@
         "at": "2026-10-22T12:55:55.987Z"
       },
       "updated_at": "2026-10-22T12:55:55.987Z"
+    },
+    {
+      "id": "REVIEW-01",
+      "card": "desktop/docs/work-orders-2026-10-21/REVIEW-01-in-app-human-reviews.md",
+      "depends_on": [],
+      "status": "awaiting_package",
+      "owner": "codex-review01-20261022-local-human-reviews",
+      "hold": null,
+      "call_caps": {
+        "text": 0,
+        "image": 0
+      },
+      "checkpoint": {
+        "summary": "Implemented in-app human art Reviews with the existing comparison viewer, original requests, image/interpretation pairs and detail evidence, explicit verdicts and optional notes, saved progress/draft resume/history, local version comparison creation, verified self-contained import/export, stale-evidence rejection and per-library records separate from library.json. Interpretation verdicts explicitly identify which options preserve the whole request. No paid calls or rollout gate changes.",
+        "next_steps": [],
+        "updated_at": "2026-10-22T15:21:28.468Z"
+      },
+      "handoff": "desktop/docs/work-orders-2026-10-21/handoffs/REVIEW-01-9a329768-c454-4d4f-885f-5b4e5323cb76.md",
+      "completion": {
+        "outcome": "complete",
+        "attempt": "9a329768-c454-4d4f-885f-5b4e5323cb76",
+        "receipt": "C:\\Users\\User\\.codex\\work-order-receipts\\580c57cfd2d6\\9a329768-c454-4d4f-885f-5b4e5323cb76.json"
+      },
+      "updated_at": "2026-10-22T15:03:51.580Z",
+      "checks": [
+        "npm.cmd run test:reviews passed: TypeScript/production build, seven focused review persistence/import/evidence/export tests, and isolated Electron workflow covering image/interpretation comparisons, default viewer mode, import/export, answer persistence, unsure status, reopen, draft resume and unchanged library manifest; no provider calls.",
+        "Screenshots inspected: desktop/test-results/reviews/image-comparison.png and interpretation-review.png. Original requests, actual source images, A/B labels and review navigation are visible; source/detail enlargement was exercised.",
+        "git diff --check passed. Existing GUIDE-02/HIL-01/STORE-02 holds remain; no historical reviews or human ratings were fabricated or imported automatically."
+      ],
+      "changed_files": [
+        "desktop/docs/in-app-art-reviews.md",
+        "desktop/docs/work-orders-2026-10-21/REVIEW-01-in-app-human-reviews.md",
+        "desktop/docs/work-orders-2026-10-21/README.md",
+        "desktop/docs/work-orders-2026-10-21/NEXT.md",
+        "desktop/docs/work-orders-2026-10-21/progress.json",
+        "desktop/package.json",
+        "desktop/src/main/art-reviews.ts",
+        "desktop/src/main/main.ts",
+        "desktop/src/main/preload.ts",
+        "desktop/src/renderer/ArtReviewWorkspace.tsx",
+        "desktop/src/renderer/art-reviews.css",
+        "desktop/src/renderer/App.tsx",
+        "desktop/src/renderer/Viewer.tsx",
+        "desktop/src/shared/art-reviews.ts",
+        "desktop/src/shared/types.ts",
+        "desktop/tests/art-reviews.test.ts",
+        "desktop/tools/review-smoke.mjs"
+      ],
+      "paid_calls": {
+        "text": 0,
+        "image": 0
+      },
+      "budget_exceeded": false
     }
   ]
 }

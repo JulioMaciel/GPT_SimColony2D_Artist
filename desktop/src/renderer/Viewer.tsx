@@ -32,6 +32,8 @@ interface Props {
   pathSheet?: boolean;
   wallSheet?: boolean;
   onHighlight?: (points: Point[], guide: string) => void;
+  initialMode?: "single" | "side";
+  comparisonLabels?: { a: string; b: string };
 }
 export function Viewer({
   revision,
@@ -42,6 +44,8 @@ export function Viewer({
   pathSheet,
   wallSheet,
   onHighlight,
+  initialMode = "single",
+  comparisonLabels,
 }: Props) {
   const connectedSheet = pathSheet || wallSheet;
   const canvas = useRef<HTMLCanvasElement>(null),
@@ -65,7 +69,7 @@ export function Viewer({
     } | null>(null),
     points = useRef<Point[]>([]),
     space = useRef(false);
-  const [mode, setMode] = useState<Mode>("single"),
+  const [mode, setMode] = useState<Mode>(initialMode),
     [grid, setGrid] = useState(false),
     [gridConfig, setGridConfig] = useState<PreviewGrid>(() => savedGrid(revision?.id, connectedSheet ? 64 : 32)),
     [sampling, setSampling] = useState<PreviewSampling>(savedSampling),
@@ -98,8 +102,8 @@ export function Viewer({
       img = image.current;
     if (!img) return;
     const width = mode === "side" ? (v.width - 12) / 2 : v.width;
-    const imageWidth = mode === "connections" ? PATH_PREVIEW_MAP[0].length * 64 : img.naturalWidth;
-    const imageHeight = mode === "connections" ? PATH_PREVIEW_MAP.length * 64 : img.naturalHeight;
+    const imageWidth = mode === "connections" ? PATH_PREVIEW_MAP[0].length * 64 : Math.max(img.naturalWidth, mode === "side" ? previous.current?.naturalWidth || 0 : 0);
+    const imageHeight = mode === "connections" ? PATH_PREVIEW_MAP.length * 64 : Math.max(img.naturalHeight, mode === "side" ? previous.current?.naturalHeight || 0 : 0);
     v.zoom = Math.max(
       0.005,
       Math.min(
@@ -164,9 +168,10 @@ export function Viewer({
       before.onload = () => {
         if (alive) {
           previous.current = before;
-          redraw.current();
+          if (view.current.fit) fitLatest.current(); else redraw.current();
         }
       };
+      before.onerror = () => { if (alive) { setLoadError("The comparison image could not be opened. Its record was preserved."); redraw.current(); } };
       before.src = window.studio.imageUrl(parent.image_path);
     }
     return () => {
@@ -569,13 +574,13 @@ export function Viewer({
         )}
         {mode === "side" && (
           <>
-            <span className="pane-label left">PARENT</span>
-            <span className="pane-label right">SELECTED VERSION</span>
+            <span className="pane-label left">{comparisonLabels?.a || "PARENT"}</span>
+            <span className="pane-label right">{comparisonLabels?.b || "SELECTED VERSION"}</span>
           </>
         )}
         {mode === "wipe" && (
           <span className="canvas-hint">
-            Drag to reveal the parent or selected version
+            {comparisonLabels ? "Drag to reveal A or B" : "Drag to reveal the parent or selected version"}
           </span>
         )}
         {mode === "repeat" && <span className="canvas-hint">3 × 3 repeat · inspect the horizontal and vertical joins</span>}

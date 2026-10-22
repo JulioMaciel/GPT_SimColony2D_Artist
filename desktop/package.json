@@ -12,6 +12,7 @@
     "start": "npm run build && electron .",
     "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
     "test:ui": "node tools/smoke.mjs",
+    "test:reviews": "npm run build && tsx --test tests/art-reviews.test.ts && node tools/review-smoke.mjs",
     "test:creatures": "node tools/creature-smoke.mjs",
     "test:terrain": "node tools/terrain-smoke.mjs",
     "test:paths": "node tools/paths-smoke.mjs",

@@ -16,6 +16,7 @@ import {
   Check,
   ChevronRight,
   Copy,
+  Columns2,
   Download,
   FolderOpen,
   ImagePlus,
@@ -63,6 +64,8 @@ import { CreatureControls } from "./CreatureControls";
 import { creatureFeatureValues } from "../shared/creature-features";
 import { isCreature, normalizeCreatureWeights, type CreatureInput, type StudioModule } from "../shared/creatures";
 import { Viewer } from "./Viewer";
+import { ArtReviewWorkspace, CreateArtReviewDialog } from "./ArtReviewWorkspace";
+import type { CreateArtReviewInput } from "../shared/art-reviews";
 import { AssetLayoutPreview } from "./AssetLayoutPreview";
 import { TERRAIN_CONTROL_KEYS } from "../shared/terrain";
 import { WALL_CONTROL_KEYS } from "../shared/walls";
@@ -151,6 +154,8 @@ export function App() {
     [screen, setScreen] = useState("library"),
     [sceneId, setSceneId] = useState(""),
     [learningId, setLearningId] = useState(""),
+    [reviewSetId, setReviewSetId] = useState(""),
+    [reviewDraft, setReviewDraft] = useState<CreateArtReviewInput | null>(null),
     [newScene, setNewScene] = useState(false),
     [module, setModule] = useState<StudioModule>("scenes"),
     [creaturePreset, setCreaturePreset] = useState<CreatureInput | undefined>();
@@ -213,6 +218,8 @@ export function App() {
       previousRoot.current = root;
       setSceneId("");
       setLearningId("");
+      setReviewSetId("");
+      setReviewDraft(null);
       setScreen("library");
     }
   }, [snapshot?.settings.libraryPath]);
@@ -315,6 +322,10 @@ export function App() {
               <BookOpen size={18} />
               Art guide
             </button>
+            <button className={screen === "reviews" ? "selected" : ""} onClick={() => setScreen("reviews")}>
+              <Columns2 size={18} />Reviews
+              <span className="count">{(snapshot.artReviews || []).reduce((total, set) => total + set.cases.filter(item => !item.judgments.length).length, 0)}</span>
+            </button>
             <button
               className={screen === "usage" ? "selected" : ""}
               onClick={() => setScreen("usage")}
@@ -365,6 +376,8 @@ export function App() {
                         ? "Learn from selected scores"
                     : screen === "guide"
                       ? "Art guide"
+                      : screen === "reviews"
+                        ? "Reviews"
                       : screen === "usage"
                         ? "Usage"
                         : screen === "settings"
@@ -421,6 +434,7 @@ export function App() {
               scene={scene}
               onBack={() => setScreen("library")}
               onOpen={(id) => { setSceneId(id); setScreen("workspace"); }}
+              onReview={setReviewDraft}
             />
           )}
           {screen === "learn" && (
@@ -438,10 +452,14 @@ export function App() {
           />}
           <BatchScoreLearningScreen active={screen === "batch-learning" && module === "scenes"} />
           {screen === "guide" && <GuideScreen key={module} module={module} sceneId={scene?.id || ""} />}
+          {screen === "reviews" && <ArtReviewWorkspace snapshot={snapshot} run={run} notify={notify} initialSetId={reviewSetId}
+            onSelectSet={setReviewSetId} onCreate={() => setReviewDraft({ revisionA: "", revisionB: "", title: "", request: "" })} />}
           {screen === "usage" && <UsageScreen />}
           {screen === "settings" && <SettingsScreen />}
         </main>
       </div>
+      {reviewDraft && <CreateArtReviewDialog library={snapshot.library} initial={reviewDraft} run={run}
+        onClose={() => setReviewDraft(null)} onCreated={id => { setReviewDraft(null); setReviewSetId(id); setScreen("reviews"); }} />}
       {toast && (
         <div className="toast" role="status">
           <span>{toast}</span>
@@ -910,7 +928,7 @@ function NewScene({
     </Modal>
   );
 }
-function Workspace({ scene, onBack, onOpen }: { scene: Scene; onBack: () => void; onOpen: (id: string) => void }) {
+function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: () => void; onOpen: (id: string) => void; onReview: (input: CreateArtReviewInput) => void }) {
   const { snapshot, run, notify } = useStudio(),
     { library, busy } = snapshot;
   const revisions = library.revisions.filter((x) => x.scene_id === scene.id),
@@ -1202,6 +1220,10 @@ function Workspace({ scene, onBack, onOpen }: { scene: Scene; onBack: () => void
             </small>}
           </span>
           <div className="row">
+            {parent && <button onClick={() => onReview({ revisionA: parent.id, revisionB: revision.id,
+              title: `Review · ${scene.title}`, request: [selectedJob?.note, ...(selectedJob?.annotation_snapshots || []).map(item => item.comment)].filter(Boolean).join("\n\n") || scene.brief })}>
+              <Columns2 size={16} />Review comparison
+            </button>}
             <button
               disabled={!!busy || revision.status === "rejected"}
               onClick={() =>

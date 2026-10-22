@@ -12,6 +12,10 @@ The agent reads saved progress, resumes unfinished work first, or claims the fir
 
 ## Shared records
 
+### Art-review workflow
+
+The user selected [REVIEW-01](REVIEW-01-in-app-human-reviews.md) to review images and interpretation pairs inside the desktop app. Read [the workspace/import guide](../in-app-art-reviews.md). Use the app's **Reviews** entry and saved explicit judgments for art review; preserve the user's earlier decisions and rejected camera sample. Historical comparisons still need their actual evidence imported and reviewed. A completed tool implementation does not pass the separate rollout gates.
+
 ### Latest human decisions — 22 October, round 2
 
 Read [the latest submitted choices](human-input-2026-10-22-133200Z.md) and [their exact snapshot](human-input-2026-10-22-133200Z.json) before asking for inputs again. The chest reference crop, darker-lid correction, first-sprite layout and current project library as guide destination are selected. The proposed catacombs chest is explicitly rejected for its incorrect camera angle; a replacement parent/target is still needed. Guide comparison judgments and a successful storage recovery proof remain missing. These choices do not fully release a pending gate or assign a new card.

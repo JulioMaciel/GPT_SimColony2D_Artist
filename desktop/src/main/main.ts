@@ -22,6 +22,7 @@ import {
   type ImageCodec,
 } from "./library";
 import { Studio } from "./studio";
+import { ArtReviewStore } from "./art-reviews";
 import { creatureFeatureValues, persistentCreatureWeights } from "../shared/creature-features";
 import { OpenAIProvider } from "./provider";
 import { repaintBitmap, clearRepaintPixels } from "./repaint";
@@ -77,6 +78,11 @@ let config: { libraryPath: string; rememberKey: boolean; weights: Weights; creat
   creatureWeights: { ...CREATURE_WEIGHTS },
 };
 let startupError = "";
+let artReviews: ArtReviewStore | undefined, artReviewError = "";
+function reviewStore() {
+  if (!artReviews) throw Error(artReviewError || "The review workspace is unavailable.");
+  return artReviews;
+}
 try {
   if (fs.existsSync(configPath)) {
     const loaded = JSON.parse(fs.readFileSync(configPath, "utf8"));
@@ -162,6 +168,8 @@ function openStore(root: string) {
   const next = new LibraryStore(root, resources, codec),
     previous = store;
   store = next;
+  try { artReviews = new ArtReviewStore(store.root, codec); artReviewError = ""; }
+  catch { artReviews = undefined; artReviewError = "The review folder could not be opened. Its files were preserved; choose another library or repair the folder before reviewing."; }
   studio = new Studio(
     store,
     new OpenAIProvider(() => key),
@@ -244,7 +252,34 @@ async function command<K extends Command>(
         settings: settings(),
         busy: studio.busy,
         error: studio.lastError || startupError,
+        artReviews: artReviews?.list() || [],
+        artReviewWarnings: artReviewError ? [artReviewError] : artReviews?.warnings || [],
       };
+    case "createArtReview": {
+      const result = reviewStore().create(input as CommandMap["createArtReview"]["input"], store.data);
+      changed(); return result;
+    }
+    case "saveArtReview": {
+      const result = reviewStore().save(input as CommandMap["saveArtReview"]["input"]);
+      changed(); return result;
+    }
+    case "importArtReviews": {
+      const reviews = reviewStore();
+      const selected = await dialog.showOpenDialog(window!, { title: "Import art review set", properties: ["openFile"], filters: [{ name: "Art review JSON", extensions: ["json"] }] });
+      if (selected.canceled) return undefined;
+      if (reviews !== artReviews) throw Error("The library changed. Import the review set again in the intended library.");
+      const file = selected.filePaths[0];
+      if (fs.statSync(file).size > 120 * 1024 * 1024) throw Error("The review file exceeds 120 MB. Split it into smaller sets.");
+      const result = reviews.importBytes(fs.readFileSync(file));
+      changed(); return result;
+    }
+    case "exportArtReviews": {
+      const reviews = reviewStore(), setId = (input as CommandMap["exportArtReviews"]["input"]).setId;
+      const selected = await dialog.showSaveDialog(window!, { title: "Export review evidence and answers", defaultPath: "art-review-results.json", filters: [{ name: "Art review JSON", extensions: ["json"] }] });
+      if (selected.canceled || !selected.filePath) return false;
+      reviews.exportTo(setId, selected.filePath);
+      return true;
+    }
     case "createScene": {
       studio.ensureIdle();
       const scene = store.createScene(value);
@@ -648,6 +683,10 @@ else {
           if (url.hostname !== "image")
             return new Response(null, { status: 404 });
           const file = path.resolve(decodeURIComponent(url.pathname.slice(1)));
+          const reviewImage = artReviews?.imageBytes(file);
+          if (reviewImage) return new Response(new Uint8Array(reviewImage), { headers: {
+            "Content-Type": "image/png", "Cache-Control": "private, max-age=86400", "Access-Control-Allow-Origin": "*",
+          } });
           const allowed = new Set<string>();
           for (const record of [
             ...store.data.revisions,

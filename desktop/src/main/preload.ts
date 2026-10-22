@@ -2,6 +2,10 @@ import { contextBridge, ipcRenderer } from "electron";
 import type { Command, CommandMap, StudioBridge } from "../shared/types";
 const commands = new Set([
   "snapshot",
+  "createArtReview",
+  "importArtReviews",
+  "saveArtReview",
+  "exportArtReviews",
   "createScene",
   "createCreature",
   "deriveCreature",

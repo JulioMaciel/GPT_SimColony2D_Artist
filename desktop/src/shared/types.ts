@@ -433,6 +433,8 @@ export interface Snapshot {
   library: Library;
   settings: Settings;
   busy: { id: string; label: string } | null;
+  artReviews?: import("./art-reviews").ArtReviewSet[];
+  artReviewWarnings?: string[];
 }
 export interface GenerateInput {
   sceneId: string;
@@ -450,6 +452,10 @@ export interface GenerateInput {
   promptExperiment?: "stable-prefix/v1";
 }
 export interface CommandMap {
+  createArtReview: { input: import("./art-reviews").CreateArtReviewInput; output: string };
+  importArtReviews: { input: void; output: string | undefined };
+  saveArtReview: { input: import("./art-reviews").SaveArtReviewInput; output: import("./art-reviews").ArtReviewJudgment };
+  exportArtReviews: { input: { setId: string }; output: boolean };
   deriveWalls: {
     input: { revisionId: string; points: Point[]; guideData: string; description: string };
     output: string;
