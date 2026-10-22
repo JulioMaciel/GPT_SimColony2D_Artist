@@ -25,6 +25,8 @@ To bring in an older Godot library, open **Settings → Copy a Godot library** a
 
 The active image library defaults to the repository's `data/library` folder, so artwork stays beside the app project and remains available to development and portable builds. The app's settings and encrypted API key remain under `%APPDATA%/Stronghold Art Studio Next`, separately from Godot. A key is never returned to the React interface or stored in artwork records. An `OPENAI_API_KEY` environment variable can supply a session key. Settings can remember a key with Electron's OS-backed encryption, or keep it only for the current session.
 
+`data/library/` is local runtime data excluded from Git, including generated images, manifests, recovery backups, request history and lock files. Back up the folder separately. A fresh checkout creates a new library on first launch; use **Open or create library** to select an existing library. Bundled art resources in `desktop/resources/` remain versioned with the app.
+
 **Open or create library** can also open a schema 1–4 Godot library directly. Use one application at a time for that folder. An exclusive Electron lock and an on-disk fingerprint prevent competing writes; Godot itself does not honor the Electron lock. Copies are the recommended transition workflow.
 
 ## Creature atelier

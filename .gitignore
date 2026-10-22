@@ -1,6 +1,8 @@
 .DS_Store
 *.tmp
 *.log
+# Active artwork, generation history, recovery files, and library locks.
+/data/library/
 desktop/node_modules/
 desktop/dist/
 desktop/release/

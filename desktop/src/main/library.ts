@@ -457,6 +457,25 @@ export function writeNew(file: string, value: Buffer | string) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, value, { flag: "wx" });
 }
+const replaceFileWait = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT));
+function replaceFile(temp: string, file: string) {
+  const retryDelays = [25, 50, 100, 200, 400];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      fs.renameSync(temp, file);
+      return;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      const retryable = process.platform === "win32" && ["EPERM", "EACCES", "EBUSY"].includes(code || "");
+      if (!retryable || attempt >= retryDelays.length) {
+        if (retryable)
+          throw Error(`Windows could not replace ${file} after several attempts. Close any app or sync process that may be using the file, then retry. The target file was not changed.`);
+        throw error;
+      }
+      Atomics.wait(replaceFileWait, 0, 0, retryDelays[attempt]);
+    }
+  }
+}
 export function atomicJson(file: string, value: unknown, beforeReplace?: () => void) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temp = `${file}.${id()}.tmp`;
@@ -467,7 +486,7 @@ export function atomicJson(file: string, value: unknown, beforeReplace?: () => v
       fs.fsyncSync(handle);
     } finally { fs.closeSync(handle); }
     beforeReplace?.();
-    fs.renameSync(temp, file);
+    replaceFile(temp, file);
   } catch (error) {
     fs.rmSync(temp, { force: true });
     throw error;
@@ -481,7 +500,7 @@ function atomicBytes(file: string, value: Buffer, beforeReplace?: () => void) {
     try { fs.writeFileSync(handle, value); fs.fsyncSync(handle); }
     finally { fs.closeSync(handle); }
     beforeReplace?.();
-    fs.renameSync(temp, file);
+    replaceFile(temp, file);
   } catch (error) {
     fs.rmSync(temp, { force: true });
     throw error;
@@ -535,7 +554,7 @@ function writePayload(root: string, relative: string, bytes: Buffer, ref: Frozen
       if (current.length !== ref.bytes || hash(current) !== ref.sha256)
         throw Error("A competing writer created a different frozen payload.");
       fs.rmSync(temp, { force: true });
-    } else fs.renameSync(temp, file);
+    } else replaceFile(temp, file);
   } catch (error) {
     fs.rmSync(temp, { force: true });
     throw error;
