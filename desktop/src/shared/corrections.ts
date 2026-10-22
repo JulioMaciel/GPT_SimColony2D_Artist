@@ -4,6 +4,19 @@ import { usesWallSideTarget } from "./wall-target";
 
 export const MAX_AUTOMATIC_CORRECTIONS = 3;
 
+export function reviewRequests(job: Pick<Job, "annotation_snapshots" | "control_requests">): AnnotationSnapshot[] {
+  return [...(job.annotation_snapshots || []), ...(job.control_requests || [])];
+}
+
+export function automaticRepairNeedsReview(review: CorrectionReview) {
+  return review.status === "uncertain" || !!review.disagreements?.length || review.corrections.some((item) =>
+    item.status === "uncertain" || item.status === "unmet" &&
+    !(review.assessments?.length && review.assessments.every((pass) => {
+      const observation = pass.corrections.find((candidate) => candidate.annotation_id === item.annotation_id);
+      return observation?.status === "unmet" && observation.remaining_regions?.length;
+    })));
+}
+
 /** A detail pass may be omitted only after a complete parsed overview found every
  * requested correction unmet and the request has no required visual feature target. */
 export function shouldSkipCorrectionDetail(
@@ -52,10 +65,11 @@ export function unresolvedCorrections(review?: Pick<CorrectionReview, "correctio
 }
 
 export function currentUnresolvedCorrections(
-  job: Pick<Job, "correction_review" | "annotation_snapshots">,
+  job: Pick<Job, "correction_review" | "annotation_snapshots" | "control_requests">,
   annotations: Annotation[],
 ) {
   return unresolvedCorrections(job.correction_review).filter((correction) => {
+    if (job.control_requests?.some((request) => request.id === correction.annotation_id)) return true;
     const current = annotations.find((annotation) => annotation.id === correction.annotation_id && includesAnnotation(annotation));
     const frozen = job.annotation_snapshots?.find((annotation) => annotation.id === correction.annotation_id);
     return current && frozen && sameCorrection(current, frozen);
@@ -68,7 +82,7 @@ export function refinementStrategy(parentJob: Job | undefined, annotations: Anno
   if (!parentJob || parentJob.correction_review?.error || parentJob.correction_review?.status === "failed") return "edit";
   const pending = currentUnresolvedCorrections(parentJob, annotations).filter((item) => item.status === "unmet");
   if (!pending.length) return "edit";
-  if ((parentJob.automatic_correction?.stop_reason === "stalled" || parentJob.generation_strategy === "masked_edit") && annotations.some((annotation) =>
+  if ((parentJob.automatic_correction?.stop_reason === "stalled" || parentJob.generation_strategy === "masked_edit") && [...annotations, ...(parentJob.control_requests || [])].some((annotation) =>
     usesWallSideTarget(annotation, note) && pending.some((item) => item.annotation_id === annotation.id))) return "masked_edit";
   return "redraw";
 }

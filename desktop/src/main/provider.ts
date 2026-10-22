@@ -20,21 +20,20 @@ export interface ProviderResult {
   revisedPrompt: string;
   evidence?: ProviderEvidence;
 }
+export interface ProviderRequestOptions {
+  image?: boolean;
+  transparent?: boolean;
+  edit?: boolean;
+  aspect?: string;
+  json?: boolean;
+  promptCache?: { mode: "explicit"; ttl: "30m" };
+  mask?: Buffer;
+  signal: AbortSignal;
+  onResponseEvidence?: (evidence: ProviderEvidence) => void;
+  onProgress?: (message: string) => void;
+}
 export interface Provider {
-  request(
-    input: unknown[],
-    options: {
-      image?: boolean;
-      transparent?: boolean;
-      edit?: boolean;
-      aspect?: string;
-      json?: boolean;
-      promptCache?: { mode: "explicit"; ttl: "30m" };
-      mask?: Buffer;
-      signal: AbortSignal;
-      onResponseEvidence?: (evidence: ProviderEvidence) => void;
-    },
-  ): Promise<ProviderResult>;
+  request(input: unknown[], options: ProviderRequestOptions): Promise<ProviderResult>;
 }
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value);
@@ -77,7 +76,8 @@ export function sanitizeProviderResponse(body: unknown, httpStatus?: number, sec
   const envelope = (sanitizeValue(response, "", secrets) || {}) as Record<string, unknown>;
   const safeOutput = Array.isArray(envelope.output) ? envelope.output.filter(isRecord) : [];
   const safeImageTools = safeOutput.filter((item) => item.type === "image_generation_call");
-  const firstUsage = safeImageTools.find((item) => isRecord(item.usage))?.usage;
+  const aggregateToolUsage = isRecord(envelope.tool_usage) ? envelope.tool_usage.image_gen : undefined;
+  const firstUsage = safeImageTools.find((item) => isRecord(item.usage) && Object.keys(item.usage).length)?.usage || aggregateToolUsage;
   const imageToolCalls = safeImageTools;
   return {
     responseId: typeof response.id === "string" ? safeString(response.id, secrets) : "",
@@ -133,7 +133,7 @@ export function parseResponse(body: unknown, httpStatus?: number, secrets: strin
     image: image?.result ? Buffer.from(image.result, "base64") : undefined,
     usage: response.usage || {},
     // A tool can report usage even when it did not return a usable image.
-    imageUsage: imageTools.find((tool) => tool.usage)?.usage || {},
+    imageUsage: evidence.imageUsage,
     revisedPrompt: imageTools.find((tool) => tool.revised_prompt)?.revised_prompt || "",
     evidence,
   };
@@ -156,20 +156,13 @@ export function jsonObject(text: string): Record<string, unknown> {
   return value as Record<string, unknown>;
 }
 export class OpenAIProvider implements Provider {
-  constructor(private key: () => string) {}
+  constructor(
+    private key: () => string,
+    private timeouts = { image: 60_000, text: 180_000 },
+  ) {}
   async request(
     input: unknown[],
-    options: {
-      image?: boolean;
-      transparent?: boolean;
-      edit?: boolean;
-      aspect?: string;
-      json?: boolean;
-      promptCache?: { mode: "explicit"; ttl: "30m" };
-      mask?: Buffer;
-      signal: AbortSignal;
-      onResponseEvidence?: (evidence: ProviderEvidence) => void;
-    },
+    options: ProviderRequestOptions,
   ) {
     const apiKey = this.key();
     if (!apiKey) throw Error("Add your OpenAI API key in Settings first.");
@@ -186,6 +179,7 @@ export class OpenAIProvider implements Provider {
     const payload = {
       model: MAIN_MODEL,
       store: false,
+      ...(options.image ? { stream: true } : {}),
       input,
       ...(options.image
         ? {
@@ -207,68 +201,152 @@ export class OpenAIProvider implements Provider {
       ...(options.json ? { text: { format: { type: "json_object" } } } : {}),
       ...(options.promptCache ? { prompt_cache_options: options.promptCache } : {}),
     };
-    const response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.any([
-        options.signal,
-        AbortSignal.timeout(options.image ? 300_000 : 180_000),
-      ]),
+    const controller = new AbortController();
+    const signal = AbortSignal.any([options.signal, controller.signal]);
+    const timeout = options.image ? this.timeouts.image : this.timeouts.text;
+    const timeoutMessage = `OpenAI did not finish this ${options.image ? "image " : ""}request within ${Math.ceil(timeout / 1000)} seconds. Your request is saved. Retry explicitly when ready; the earlier request may have been processed and billed.`;
+    let httpStatus: number | undefined;
+    let envelope: Record<string, unknown> = {};
+    let reported = false;
+    const report = (body: unknown) => {
+      const evidence = sanitizeProviderResponse(body, httpStatus, [apiKey]);
+      options.onResponseEvidence?.(evidence);
+      reported = true;
+      return evidence;
+    };
+    const progress = (message: string) => {
+      signal.throwIfAborted();
+      options.onProgress?.(message);
+    };
+    let abortListener: () => void = () => {};
+    const stopped = new Promise<never>((_resolve, reject) => {
+      abortListener = () => reject(signal.reason);
+      signal.addEventListener("abort", abortListener, { once: true });
+      if (signal.aborted) abortListener();
     });
-    const reportUnreadable = (message: string) => options.onResponseEvidence?.(
-      sanitizeProviderResponse({ status: "unreadable", error: { message } }, response.status, [apiKey]),
-    );
-    const length = Number(response.headers.get("content-length"));
-    if (length > 256 * 1024 * 1024) {
-      reportUnreadable("The provider response exceeded the size limit.");
-      throw Error("The provider response exceeded the size limit.");
-    }
-    if (!response.body) {
-      reportUnreadable("The provider returned an empty response.");
-      throw Error("The provider returned an empty response.");
-    }
-    const chunks: Uint8Array[] = [];
-    let count = 0;
-    for await (const chunk of response.body) {
-      count += chunk.length;
-      if (count > 256 * 1024 * 1024) {
-        await response.body.cancel().catch(() => {});
+    // Race the entire operation as well as aborting its transport: a stalled
+    // fetch/body reader must not keep the Studio busy after the deadline.
+    const timer = setTimeout(() => controller.abort(Error(timeoutMessage)), timeout);
+    const work = async () => {
+      progress("Connecting to OpenAI…");
+      const response = await fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify(payload),
+        signal,
+      });
+      signal.throwIfAborted();
+      httpStatus = response.status;
+      const reportUnreadable = (message: string) => report({ ...envelope, status: "unreadable", error: { message } });
+      const length = Number(response.headers.get("content-length"));
+      if (length > 256 * 1024 * 1024) {
+        void response.body?.cancel().catch(() => {});
         reportUnreadable("The provider response exceeded the size limit.");
         throw Error("The provider response exceeded the size limit.");
       }
-      chunks.push(chunk);
-    }
-    let body: unknown;
+      if (!response.body) {
+        reportUnreadable("The provider returned an empty response.");
+        throw Error("The provider returned an empty response.");
+      }
+      progress(options.image ? "OpenAI is preparing the drawing…" : "OpenAI is processing the request…");
+      const streaming = response.headers.get("content-type")?.includes("text/event-stream");
+      const chunks: Uint8Array[] = [];
+      let count = 0;
+      let buffer = "";
+      const decoder = new TextDecoder();
+      const eventBody = (frame: string): Record<string, unknown> | undefined => {
+        const data = frame.split(/\r?\n/).filter((line) => line.startsWith("data:"))
+          .map((line) => line.slice(5).trimStart()).join("\n");
+        if (!data || data === "[DONE]") return;
+        let event: unknown;
+        try { event = JSON.parse(data); }
+        catch { throw Error("OpenAI returned an unreadable progress event."); }
+        if (!isRecord(event)) throw Error("OpenAI returned an invalid progress event.");
+        if (isRecord(event.response)) envelope = event.response;
+        if (event.type === "response.image_generation_call.in_progress") progress("OpenAI has started the image generator…");
+        if (event.type === "response.image_generation_call.generating") progress("OpenAI is drawing your image…");
+        if (event.type === "response.image_generation_call.completed") progress("Receiving the finished image…");
+        if (event.type === "error") return { ...envelope, status: "failed", error: { message: event.message } };
+        if (["response.completed", "response.failed", "response.incomplete"].includes(String(event.type))) {
+          if (!isRecord(event.response)) throw Error("OpenAI returned an invalid completion event.");
+          return event.response;
+        }
+      };
+      let body: unknown;
+      const reader = response.body.getReader();
+      const cancelReader = () => { void reader.cancel().catch(() => {}); };
+      signal.addEventListener("abort", cancelReader, { once: true });
+      try {
+        while (true) {
+          const { done, value: chunk } = await reader.read();
+          signal.throwIfAborted();
+          if (done) break;
+          count += chunk.length;
+          if (count > 256 * 1024 * 1024) {
+            reportUnreadable("The provider response exceeded the size limit.");
+            throw Error("The provider response exceeded the size limit.");
+          }
+          if (!streaming) { chunks.push(chunk); continue; }
+          buffer += decoder.decode(chunk, { stream: true });
+          let boundary: RegExpExecArray | null;
+          while ((boundary = /\r?\n\r?\n/.exec(buffer))) {
+            const frame = buffer.slice(0, boundary.index);
+            buffer = buffer.slice(boundary.index + boundary[0].length);
+            body = eventBody(frame);
+            if (body) break;
+          }
+          if (body) break;
+        }
+      } finally {
+        signal.removeEventListener("abort", cancelReader);
+        cancelReader();
+        reader.releaseLock();
+      }
+      signal.throwIfAborted();
+      try {
+        if (!streaming) body = JSON.parse(Buffer.concat(chunks).toString());
+        else if (!body) body = eventBody(buffer + decoder.decode());
+      } catch {
+        reportUnreadable(`The provider returned an unreadable response (${response.status}).`);
+        throw Error(
+          `The provider returned an unreadable response (${response.status}).`,
+        );
+      }
+      if (!body) throw Error("The connection to OpenAI ended before the request finished. Your request is saved; retry explicitly when ready.");
+      const evidence = report(body);
+      if (!response.ok) {
+        const message =
+          (body as { error?: { message?: string } }).error?.message ||
+          `Request failed (${response.status}).`;
+        throw Error(
+          message
+            .replaceAll(apiKey, "[redacted]")
+            .replace(/sk-[A-Za-z0-9_-]+/g, "[redacted]"),
+        );
+      }
+      const result = parseResponse(body, response.status, [apiKey]);
+      if (options.image && !result.image)
+        throw Error(
+          "The provider returned no PNG. The request was saved and can be retried.",
+        );
+      return result;
+    };
     try {
-      body = JSON.parse(Buffer.concat(chunks).toString());
-    } catch {
-      reportUnreadable(`The provider returned an unreadable response (${response.status}).`);
-      throw Error(
-        `The provider returned an unreadable response (${response.status}).`,
-      );
+      return await Promise.race([work(), stopped]);
+    } catch (error) {
+      const message = controller.signal.aborted ? timeoutMessage
+        : options.signal.aborted ? "Request cancelled. The provider may have processed and billed it already. Retry explicitly when ready."
+        : safeString(error instanceof Error ? error.message : String(error), [apiKey]);
+      if (!reported) report({ ...envelope, status: "failed", error: { message,
+        code: controller.signal.aborted ? "local_timeout" : options.signal.aborted ? "local_cancelled" : "connection_error" } });
+      throw Error(message);
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", abortListener);
     }
-    const evidence = sanitizeProviderResponse(body, response.status, [apiKey]);
-    options.onResponseEvidence?.(evidence);
-    if (!response.ok) {
-      const message =
-        (body as { error?: { message?: string } }).error?.message ||
-        `Request failed (${response.status}).`;
-      throw Error(
-        message
-          .replaceAll(apiKey, "[redacted]")
-          .replace(/sk-[A-Za-z0-9_-]+/g, "[redacted]"),
-      );
-    }
-    const result = parseResponse(body, response.status, [apiKey]);
-    if (options.image && !result.image)
-      throw Error(
-        "The provider returned no PNG. The request was saved and can be retried.",
-      );
-    return result;
   }
 }
 export const inputText = (text: string, cacheBreakpoint = false) => ({

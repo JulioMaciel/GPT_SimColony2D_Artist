@@ -73,6 +73,7 @@ export function learningHistory(data: Library, revisions: Revision[], finalId: s
       edit_request: job?.note || "",
       frozen_request: frozenRequest,
       requested_corrections: correctionRequests(job?.annotation_snapshots || []),
+      requested_controls: job?.control_requests || [],
       // Comments made on this result are observations, not proof that an edit ran.
       image_feedback: correctionRequests(data.annotations.filter((item) =>
         item.revision_id === revision.id && item.status !== "dismissed")),

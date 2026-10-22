@@ -51,12 +51,7 @@ async function launch() {
   return page;
 }
 async function openAdvancedControls(page) {
-  const advanced = page.locator(".advanced-control-group");
-  if (await advanced.getAttribute("open") === null) {
-    const summary = page.locator(".advanced-control-group > summary");
-    await summary.focus();
-    await page.keyboard.press("Enter");
-  }
+  await page.locator(".sliders-panel .slider-control").first().waitFor();
 }
 async function installMock() {
   await app.evaluate(
@@ -80,6 +75,10 @@ async function installMock() {
           throw Error("Unexpected network request in UI test");
         const body = JSON.parse(options.body),
           text = JSON.stringify(body.input);
+        const requestTexts = body.input.flatMap((message) => message.content || [])
+          .filter((item) => item.type === "input_text").map((item) => item.text || "");
+        const scorePrompt = requestTexts.find((prompt) => prompt.startsWith("SCORE LEARNING DELTA REVIEW\n"));
+        const preferencePrompt = requestTexts.find((prompt) => prompt.startsWith("REVIEW REUSABLE GUIDE PREFERENCE"));
         let value = {
           message:
             "The reference uses selective outlines. Which line treatment should we preserve?",
@@ -93,7 +92,7 @@ async function installMock() {
           instruction_proposals: "- Preserve selective outer contours.",
           explore_another_detail: false,
         };
-        if (text.includes("Interpret the user"))
+        if (!scorePrompt && text.includes("Interpret the user"))
           value = {
             status: "ready",
             instruction:
@@ -102,33 +101,39 @@ async function installMock() {
             slider_targets: { outlines: 66 },
             reasoning: "The recurring contours are weak.",
           };
-        if (text.includes("Visually compare EVERY")) {
-          const prompt = body.input[0].content[0].text;
-          const parsedHistory = JSON.parse(prompt.split("HISTORY\n")[1].split("\nFinal score:")[0]);
-          const history = Array.isArray(parsedHistory) ? parsedHistory : parsedHistory.revisions || [];
+        if (scorePrompt) {
+          const prompt = scorePrompt;
+          const request = JSON.parse(prompt.split("REQUEST IDENTITY AND REVISION CHAIN\n")[1].split("\n\nEXPLICIT GUIDE CONTEXT")[0]);
           value = {
-            no_change: false,
+            contract_version: request.contract_version,
+            base_catalog_id: request.base_catalog_id,
+            selected_revision_id: request.selected_revision_id,
             summary: "Preserve the clearer contours.",
-            learned_preferences:
-              "- Use selective dark contours and quiet surface texture.",
-            evidence: [{ preference: "- Use selective dark contours and quiet surface texture.",
-              revision_ids: [history.find((entry) => entry.is_final_choice).revision_id],
-              observation: "The final scored image shows clearer outer contours and quieter surfaces." }],
+            operations: [{ kind: "add", text: "Use selective dark contours and quiet surface texture.",
+              applies_to: "Scene contours and material surfaces",
+              evidence: [{ revision_id: request.selected_revision_id,
+                visual_observation: "The final scored image shows clearer outer contours and quieter surfaces." }] }],
           };
         }
-        if (text.includes("CHECK HIGHLIGHTED CORRECTIONS")) {
+        if (!scorePrompt && text.includes("CHECK HIGHLIGHTED CORRECTIONS")) {
           if (globalThis.failCorrectionCheck) throw Error("Mock correction check unavailable");
           const prompt = body.input.flatMap((message) => message.content || [])
             .find((item) => item.type === "input_text" && item.text?.includes("CHECK HIGHLIGHTED CORRECTIONS")).text;
-          const requests = prompt.split("FROZEN USER CORRECTIONS\n")[1].split("\n").map((line) => JSON.parse(line));
+          const requests = prompt.split("FROZEN USER CORRECTIONS\n")[1].split("\n").filter((line) => line.startsWith("{")).map((line) => JSON.parse(line));
           const targets = prompt.includes("\nREQUIRED VISUAL FEATURES\n") ? JSON.parse(prompt.split("\nREQUIRED VISUAL FEATURES\n")[1].split("\n")[0]) : [];
-          value = { corrections: requests.map((request) => ({
+          value = { corrections: requests.map((request) => request.annotation_id.startsWith("control-") ? {
+            annotation_id: request.annotation_id, status: "satisfied", evidence: "The selected control treatment is visible.", repair_instruction: "", visible_change: "changed", remaining_regions: [],
+            ...(targets.some((target) => target.annotation_id === request.annotation_id) ? {
+              features: targets.find((target) => target.annotation_id === request.annotation_id).required_features.map((name) => ({ name, status: "satisfied", evidence: "The requested construction plane is visible." })),
+            } : {}),
+          } : ({
             annotation_id: request.annotation_id,
             status: globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK") ? "satisfied" : "unmet",
             evidence: globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK")
               ? "The highlighted object has clearer contours." : "The requested contours remain unchanged in the result.",
             repair_instruction: globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK")
               ? "" : "Strengthen the contours on the highlighted and matching objects.",
+            remaining_regions: globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK") ? [] : [{ x: .1, y: .1, width: .2, height: .2 }],
             ...(globalThis.stallCorrectionCheck ? { visible_change: "unchanged" } : {}),
             ...(targets.some((target) => target.annotation_id === request.annotation_id) ? {
               features: targets.find((target) => target.annotation_id === request.annotation_id).required_features.map((name) => ({ name,
@@ -136,12 +141,16 @@ async function installMock() {
             } : {}),
           })) };
         }
-        if (text.includes("LOCATE WALLS FOR TARGETED REPAINT")) {
+        if (!scorePrompt && text.includes("LOCATE WALLS FOR TARGETED REPAINT")) {
           const annotations = JSON.parse(body.input[0].content[0].text.split("\nWALL CORRECTIONS\n")[1]);
           value = { regions: [{ annotation_ids: annotations.map((annotation) => annotation.id), rect: { x: 100, y: 100, width: 30, height: 200 } }] };
         }
-        if (text.includes("REVIEW REUSABLE GUIDE PREFERENCE"))
-          value = { decision: "add", reason: "This feedback supports a reusable contour preference.", existing_rule: "" };
+        if (preferencePrompt) {
+          const request = JSON.parse(preferencePrompt.split("FROZEN REQUEST\n")[1]);
+          value = { contract_version: request.contract_version, catalog_id: request.catalog_id, module: request.module,
+            decision: "add", reason: "This feedback supports a reusable contour preference.", citation_id: "",
+            applies_to: "Scene contours and material surfaces", replacement_quote: "" };
+        }
         const output = [
           {
             type: "message",
@@ -272,16 +281,8 @@ try {
   await page.getByLabel("Preview grid origin Y", { exact: true }).fill("-9");
   await saveScreenshot(page, "test-results/preview-calibration.png");
   await page.getByTitle("Toggle preview grid", { exact: true }).click();
-  assert.deepEqual((await page.locator('[data-control-group="common"] .slider-control').evaluateAll((rows) =>
-    rows.map((row) => row.querySelector(".weight-sample-trigger span").textContent))).sort(),
-  ["Outline emphasis", "Structural detail", "Surface texture"]);
-  const advancedDetails = page.locator(".advanced-control-group");
-  const advancedSummary = page.locator(".advanced-control-group > summary");
-  assert.equal(await advancedDetails.getAttribute("open"), null);
-  assert.equal(await page.locator('[data-control="wear"]').isVisible(), false);
-  await advancedSummary.focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await advancedDetails.getAttribute("open"), "");
+  assert.equal(await page.locator('.advanced-control-group').count(), 0);
+  assert.equal(await page.locator('[data-control="wear"]').isVisible(), true);
   assert.equal(await page.locator('.sliders-panel .weight-control').count(), 38);
   assert.equal(await page.locator('[data-control="outline_hierarchy"] .weight-value').textContent(), "Current / inherit");
   assert.equal(await page.locator('.sliders-panel input[type="range"]').count(), 0);
@@ -295,31 +296,20 @@ try {
   assert.ok(layout.row.height <= 55, `Weight rows should be compact: ${layout.row.height}`);
   const startingValues = await page.locator('.slider-control').evaluateAll((rows) =>
     Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent])));
-  const savedDraftsBeforeShortcuts = await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts);
   const parentStructure = await page.evaluate(async (revisionId) => {
     const snapshot = await window.studio.invoke("snapshot", undefined);
     return snapshot.library.revisions.find((revision) => revision.id === revisionId).targets.structure;
   }, original.id);
-  const structureShortcuts = page.locator('[data-control="structure"] .weight-strength-shortcuts');
-  await structureShortcuts.locator("summary").focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await structureShortcuts.getAttribute("open"), "");
-  assert.equal(await structureShortcuts.getByText("Provisional instruction bands, not measured image percentages.", { exact: false }).count(), 1);
-  assert.deepEqual(await page.locator('.slider-control').evaluateAll((rows) =>
-    Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), startingValues);
-  assert.deepEqual(await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts), savedDraftsBeforeShortcuts);
-  await page.getByRole("button", { name: "Set Structural detail to a clear increase from the Parent or documented base style", exact: true }).focus();
-  await page.keyboard.press("Enter");
+  assert.equal(await page.locator('.weight-strength-shortcuts').count(), 0);
   const structureValue = page.locator('[data-control="structure"] .weight-value');
-  assert.equal(await structureValue.textContent(), String(parentStructure + 18));
+  assert.equal(await structureValue.textContent(), String(parentStructure));
   await page.getByRole("button", { name: "Increase Structural detail by 1 weight unit", exact: true }).focus();
   await page.keyboard.press("Enter");
-  assert.equal(await structureValue.textContent(), String(parentStructure + 19));
+  assert.equal(await structureValue.textContent(), String(parentStructure + 1));
   await page.getByRole("button", { name: "Decrease Structural detail by 1 weight unit", exact: true }).click();
-  assert.equal(await structureValue.textContent(), String(parentStructure + 18));
-  const hierarchyShortcuts = page.locator('[data-control="outline_hierarchy"] .weight-strength-shortcuts');
-  await hierarchyShortcuts.locator("summary").click();
-  await page.getByRole("button", { name: "Set Outline hierarchy to a slight decrease from the Parent or documented base style", exact: true }).click();
+  assert.equal(await structureValue.textContent(), String(parentStructure));
+  await page.getByRole("button", { name: "Decrease Outline hierarchy by 1 weight unit", exact: true }).click();
+  await page.getByRole("button", { name: "Decrease Outline hierarchy by 1 weight unit", exact: true }).click();
   assert.equal(await page.locator('[data-control="outline_hierarchy"] .weight-value').textContent(), "-2");
   await page.getByRole("button", { name: "Increase Outline hierarchy by 1 weight unit", exact: true }).click();
   assert.equal(await page.locator('[data-control="outline_hierarchy"] .weight-value').textContent(), "-1");
@@ -338,18 +328,12 @@ try {
   assert.equal(await wearValue.textContent(), String(startingWear));
   await decreaseWear.click();
   assert.equal(await wearValue.textContent(), String(startingWear - 1));
-  await advancedSummary.focus();
-  await page.keyboard.press("Enter");
-  assert.equal(await advancedDetails.getAttribute("open"), null);
-  assert.equal(await page.locator('[data-control="wear"]').isVisible(), false);
   await page.getByRole("button", { name: "Reset weights to their starting values" }).click();
   await openAdvancedControls(page);
-  assert.equal(await wearValue.textContent(), String(startingWear), "Reset also restores values in the closed Advanced group");
+  assert.equal(await wearValue.textContent(), String(startingWear), "Reset restores every control in the flat list");
   if (process.env.STUDIO_CONTROL_STRENGTH_ONLY === "1") {
     await page.getByRole("button", { name: "Increase Surface texture by 1 weight unit", exact: true }).click();
     await page.getByRole("button", { name: "Decrease Wear & damage by 1 weight unit", exact: true }).click();
-    await advancedSummary.focus();
-    await page.keyboard.press("Enter");
     await page.getByLabel("Edit instruction", { exact: true }).fill("Keep this saved draft while checking strength shortcuts.");
     await page.waitForFunction(async ({ revisionId, expectedWear }) => {
       const snapshot = await window.studio.invoke("snapshot", undefined);
@@ -363,7 +347,7 @@ try {
     await reopened.waitForFunction(() => !document.querySelector(".viewer-empty"));
     await reopened.waitForFunction(() => document.querySelector("textarea")?.value ===
       "Keep this saved draft while checking strength shortcuts.");
-    assert.equal(await reopened.locator(".advanced-control-group").getAttribute("open"), null);
+    assert.equal(await reopened.locator(".advanced-control-group").count(), 0);
     const valuesBeforeReopenCheck = await reopened.locator('.slider-control').evaluateAll((rows) =>
       Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent])));
     const draftTargetsBeforeShortcut = await reopened.evaluate(async (revisionId) => {
@@ -376,9 +360,6 @@ try {
     await openAdvancedControls(reopened);
     assert.equal(await reopened.locator('[data-control="wear"] .weight-value').textContent(), String(startingWear - 1));
     assert.equal(await reopened.locator('[data-control="texture"] .weight-value').textContent(), "21");
-    const reopenedStrengthShortcuts = reopened.locator('[data-control="structure"] .weight-strength-shortcuts');
-    await reopenedStrengthShortcuts.locator("summary").focus();
-    await reopened.keyboard.press("Enter");
     assert.deepEqual(await reopened.locator('.slider-control').evaluateAll((rows) =>
       Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), valuesBeforeReopenCheck);
     const draftTargetsAfterShortcut = await reopened.evaluate(async (revisionId) => {
@@ -386,18 +367,20 @@ try {
       return snapshot.library.refinement_drafts.find((draft) => draft.revision_id === revisionId)?.targets;
     }, original.id);
     assert.deepEqual(draftTargetsAfterShortcut, draftTargetsBeforeShortcut);
-    await reopenedStrengthShortcuts.locator("summary").click();
     assert.equal(errors.length, 0, errors.join("\n"));
     throw controlStrengthOnlyComplete;
   }
   await page.getByRole("button", { name: "Reorder Palette saturation", exact: true }).dragTo(
     page.locator('[data-control="regularity"]'), { targetPosition: { x: 90, y: 31 } });
-  await page.waitForFunction(() => document.querySelector('[data-control-group="advanced"] .slider-control')?.dataset.control === "regularity");
+  await page.waitForFunction(() => {
+    const order = [...document.querySelectorAll('.sliders-panel .slider-control')].map(row => row.dataset.control);
+    return order.indexOf('saturation') > order.indexOf('regularity');
+  });
   await page.getByRole("button", { name: "Reorder Palette saturation", exact: true }).focus();
   await page.keyboard.press("Alt+ArrowUp");
-  assert.equal(await page.locator('[data-control-group="advanced"] .slider-control').first().getAttribute("data-control"), "saturation");
+  assert.equal(await page.locator('[data-control="saturation"]').evaluate(row => row.nextElementSibling?.dataset.control), "regularity");
   await page.keyboard.press("Alt+ArrowDown");
-  assert.equal(await page.locator('[data-control-group="advanced"] .slider-control').first().getAttribute("data-control"), "regularity");
+  assert.equal(await page.locator('[data-control="regularity"]').evaluate(row => row.nextElementSibling?.dataset.control), "saturation");
   assert.deepEqual(await page.locator('.slider-control').evaluateAll((rows) =>
     Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), startingValues);
   const controls = await page.locator(".slider-control").evaluateAll((rows) => rows.map((row) => row.dataset.control));
@@ -565,40 +548,32 @@ try {
   assert.equal(highlightJob.correction_review.assessments.length, 2);
   assert.equal(highlightJob.references.filter((ref) => ref.role === "Target region guide").length, 1);
   assert.ok(highlightJob.prompt.includes("REQUIRED HIGHLIGHTED CORRECTIONS"));
-  assert.equal(highlightJob.correction_review.status, "uncertain");
+  assert.equal(highlightJob.correction_review.status, "uncertain", highlightJob.correction_review.error);
   assert.equal(highlightJob.correction_review.corrections[0].repair_instruction, "Strengthen the contours on the highlighted and matching objects.");
   const firstSequence = await page.evaluate(async () => {
     const jobs = (await window.studio.invoke("snapshot", undefined)).library.jobs;
     return jobs.filter((job) => job.automatic_correction?.root_job_id === jobs.find((job) => job.annotation_snapshots?.length).id);
   });
-  assert.equal(firstSequence.length, 4);
-  for (let index = 1; index < firstSequence.length; index++) {
-    const previous = firstSequence[index - 1], current = firstSequence[index];
-    assert.equal(current.parent_id, previous.result_revision_id);
-    assert.equal(previous.automatic_correction.next_job_id, current.id);
-    assert.equal(current.automatic_correction.attempt, index);
-    assert.equal(current.automatic_correction.limit, 3);
-    assert.equal(current.note, "Keep the broad stone shapes.");
-    assert.deepEqual(current.targets, highlightJob.targets);
-    assert.equal(current.focus_annotation_id, focusId);
-    assert.ok(current.prompt.includes("Strengthen the contours on the highlighted and matching objects."));
-    assert.ok(current.prompt.includes("uncertain suggestions are unconfirmed"));
-  }
-  assert.equal(firstSequence.at(-1).automatic_correction.stop_reason, "limit");
-  assert.equal(await page.locator(".revision-card").count(), 6);
-  assert.equal(await page.locator(".revision-card.selected img").getAttribute("alt"), "Version 6");
-  await page.getByText("Automatic correction 3 of 3.", { exact: true }).waitFor();
+  assert.equal(firstSequence.length, 1);
+  assert.equal(firstSequence[0].note, "Keep the broad stone shapes.");
+  assert.equal(firstSequence[0].focus_annotation_id, focusId);
+  assert.deepEqual(firstSequence[0].targets, highlightJob.targets);
+  assert.equal(firstSequence.at(-1).automatic_correction.stop_reason, "review_required");
+  assert.equal(await page.locator(".revision-card").count(), 3);
+  assert.equal(await page.locator(".revision-card.selected img").getAttribute("alt"), "Version 3");
+  await page.getByText(/Automatic images stopped for review/).waitFor();
   assert.equal(await page.getByRole("dialog").count(), 0);
   assert.equal(await page.getByRole("button", { name: "Generate from feedback", exact: true }).count(), 0);
   await page.getByText("Visual check could not confirm every correction", { exact: true }).waitFor();
-  await page.getByText("Review 1 highlighted correction", { exact: true }).click();
+  await page.getByText(`Review ${highlightJob.correction_review.corrections.length} requested changes`, { exact: true }).click();
   await page.getByText(/The requested contours remain unchanged in the result/).waitFor();
-  await page.getByText("Whole image: unmet", { exact: true }).waitFor();
-  await page.getByText("Close-up and whole image: satisfied", { exact: true }).waitFor();
+  const highlightedCheck = page.locator('.correction-item').filter({ hasText: "Your request: Make these outlines clear, including matching objects elsewhere." });
+  await highlightedCheck.getByText("Whole image: unmet", { exact: true }).waitFor();
+  await highlightedCheck.getByText("Close-up and whole image: satisfied", { exact: true }).waitFor();
   await page.getByText("Suggested next edit (unconfirmed):", { exact: true }).waitFor();
   await page.getByText("Your request: Make these outlines clear, including matching objects elsewhere.", { exact: true }).waitFor();
   await saveScreenshot(page, "test-results/disputed-corrections.png");
-  console.log("UI: uncertain feedback automatically generated three sequential correction images");
+  console.log("UI: disputed feedback stops for review without generating another image");
   await page.getByRole("button", { name: "Highlights 1", exact: true }).click();
   await page.getByText(/Carried from an earlier version on this branch/).waitFor();
   await page.getByRole("button", { name: "Exclude from next drawing", exact: true }).click();
@@ -619,11 +594,11 @@ try {
   await page.getByRole("button", { name: "Retry correction check", exact: true }).click();
   await idle(page);
   await page.getByText("Visual check: highlighted corrections still need changes", { exact: true }).waitFor();
-  assert.equal(await page.locator(".revision-card").count(), countBeforeCheck + 3);
+  assert.equal(await page.locator(".revision-card").count(), countBeforeCheck);
   const followup = await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.jobs.at(-1));
   assert.equal(followup.automatic_correction.root_job_id, inheritedJob.id);
-  assert.equal(followup.automatic_correction.attempt, 3);
-  assert.equal(followup.automatic_correction.stop_reason, "limit");
+  assert.equal(followup.automatic_correction.attempt, 0);
+  assert.equal(followup.automatic_correction.stop_reason, "review_required");
   assert.equal(followup.note, inheritedJob.note);
   assert.deepEqual(followup.targets, inheritedJob.targets);
   assert.equal(followup.focus_annotation_id, "");
@@ -631,9 +606,9 @@ try {
   assert.equal(followup.correction_review.status, "needs_changes");
   assert.equal(followup.correction_review.assessments.length, 2);
   assert.equal(await page.getByRole("dialog").count(), 0);
-  assert.equal(await page.locator(".revision-card.selected img").getAttribute("alt"), `Version ${countBeforeCheck + 3}`);
+  assert.equal(await page.locator(".revision-card.selected img").getAttribute("alt"), `Version ${countBeforeCheck}`);
   await saveScreenshot(page, "test-results/automatic-corrections.png");
-  console.log("UI: missed edits automatically generated three follow-ups after the check recovered");
+  console.log("UI: explicit correction rechecks use text requests only");
   await page.getByText(/The last check found a missed correction/).waitFor();
   await app.evaluate(() => { globalThis.stallCorrectionCheck = true; });
   const beforeStalled = await page.locator(".revision-card").count();
@@ -666,7 +641,7 @@ try {
   assert.equal(wallJob.automatic_correction.stop_reason, "stalled");
   assert.equal(wallJob.references.filter((ref) => ref.generation_use === false).length, 2);
   assert.equal(wallJob.correction_review.corrections[0].features.find((feature) => feature.name === "right_lateral_face").status, "unmet");
-  await page.getByText("Review 1 highlighted correction", { exact: true }).click();
+  await page.getByText("Review 1 requested change", { exact: true }).click();
   await page.getByText("right lateral face: unmet", { exact: true }).waitFor();
   await saveScreenshot(page, "test-results/wall-target.png");
   await app.evaluate(() => { globalThis.stallCorrectionCheck = false; globalThis.verifyWallTarget = false; });
@@ -857,6 +832,7 @@ try {
   );
   await page.getByRole("button", { name: /The old abbey/ }).click();
   await page.waitForFunction(() => !document.querySelector(".viewer-empty"));
+  await openAdvancedControls(page);
   const inheritHierarchy = page.getByRole("button", { name: "Use Current / inherit for Outline hierarchy", exact: true });
   if (await inheritHierarchy.count()) await inheritHierarchy.click();
   await page.getByRole("button", { name: "Decrease Outline hierarchy by 1 weight unit", exact: true }).click();
@@ -891,13 +867,10 @@ try {
   const savedDraftValuesBeforeShortcuts = await reopened.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts);
   const reopenedValuesBeforeShortcuts = await reopened.locator('.slider-control').evaluateAll((rows) =>
     Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent])));
-  const reopenedShortcuts = reopened.locator('[data-control="structure"] .weight-strength-shortcuts');
-  await reopenedShortcuts.locator("summary").focus();
-  await reopened.keyboard.press("Enter");
+  assert.equal(await reopened.locator('.weight-strength-shortcuts').count(), 0);
   assert.deepEqual(await reopened.locator('.slider-control').evaluateAll((rows) =>
     Object.fromEntries(rows.map((row) => [row.dataset.control, row.querySelector('.weight-value').textContent]))), reopenedValuesBeforeShortcuts);
   assert.deepEqual(await reopened.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.refinement_drafts), savedDraftValuesBeforeShortcuts);
-  await reopenedShortcuts.locator("summary").click();
   assert.equal(await reopened.locator(".slider-control").first().getAttribute("data-control"), "structure");
   assert.equal(await reopened.locator('.sliders-panel .weight-control').count(), 38);
   assert.equal(await reopened.getByLabel("Form-shading light direction", { exact: true }).inputValue(), "4");

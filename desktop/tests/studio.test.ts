@@ -12,8 +12,10 @@ import {
   type ImageCodec,
 } from "../src/main/library";
 import { Studio } from "../src/main/studio";
+import { pendingControlRequests } from "../src/main/control-outcomes";
 import {
   sanitizeProviderResponse,
+  OpenAIProvider,
   parseResponse,
   jsonObject,
   type Provider,
@@ -92,6 +94,177 @@ function highlight(store: LibraryStore, sceneId: string, revisionId: string,
   store.commit(() => Object.assign(annotation, { status, instruction }));
   return annotation;
 }
+
+test("equivalent highlight submissions are idempotent and legacy duplicate copies enter the request only once", async () => {
+  const f = setup();
+  try {
+    const s = scene(f.store), parent = imported(f.store, s.id);
+    const mark = highlight(f.store, s.id, parent.id, "Remove the terrain grid.", "queued", "");
+    const repeated = f.store.createAnnotation(s.id, parent.id, mark.points, mark.comment, png, DEFAULT_WEIGHTS);
+    assert.equal(mark.id, repeated.id);
+    assert.equal(f.store.data.annotations.length, 1);
+    const analyzed = { ...structuredClone(mark), id: "legacy-duplicate", status: "ready", instruction: mark.comment };
+    f.store.commit((data) => { data.annotations.push(analyzed); });
+    const studio = new Studio(f.store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
+    const job = studio.prepare({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [], focusAnnotationId: mark.id });
+    assert.deepEqual(job.annotation_ids, [analyzed.id]);
+    assert.equal(job.focus_annotation_id, analyzed.id);
+    assert.equal(job.references.filter((reference) => reference.role === "Target region guide").length, 1);
+    assert.equal(f.store.data.annotations.length, 2);
+    f.store.commit(() => { mark.excluded_from_refinement = true; analyzed.excluded_from_refinement = true; });
+    assert.notEqual(f.store.createAnnotation(s.id, parent.id, mark.points, mark.comment, png, DEFAULT_WEIGHTS).id, mark.id);
+  } finally { f.close(); }
+});
+
+test("clean evidence checks stop a disputed verdict without another image and exclude historical locator pixels", async () => {
+  const full = fs.readFileSync(path.resolve("tests/fixtures/stronghold-ruins.png"));
+  const locator = Buffer.concat([full, Buffer.from("historical grid locator")]);
+  const f = setup();
+  try {
+    const s = scene(f.store), parent = f.store.importResult(f.store.prepare(s.id, "", DEFAULT_WEIGHTS, "", "initial", []).id, full);
+    const mark = highlight(f.store, s.id, parent.id, "Remove the terrain grid.", "ready", "Remove it.", locator);
+    let images = 0, checks = 0;
+    const studio = new Studio(f.store, { async request(input, options) {
+      if (options.image) { images++; return result({ image: full }); }
+      checks++;
+      const sent = JSON.stringify(input), detail = sent.includes("INDEPENDENT DETAIL CHECK");
+      assert.doesNotMatch(sent, /Target region guide —/);
+      assert.ok(!sent.includes(locator.toString("base64")));
+      assert.match(sent, /REQUEST LOCATIONS IN CLEAN IMAGES/);
+      assert.match(sent, /remaining_regions/);
+      return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id, status: detail ? "unmet" : "satisfied",
+        evidence: detail ? "A square patch appears beside the right path." : "The lawn has no visible square cell lines.",
+        repair_instruction: detail ? "Remove that patch." : "", visible_change: "unchanged",
+        remaining_regions: detail ? [{ x: .7, y: .6, width: .1, height: .1 }] : [] }] }) });
+    } }, () => {}, () => {});
+    const id = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] });
+    await studio.pending;
+    const job = f.store.find("jobs", id);
+    assert.equal(images, 1); assert.equal(checks, 2);
+    assert.equal(job.correction_review?.status, "uncertain");
+    assert.equal(job.automatic_correction?.stop_reason, "review_required");
+    assert.equal(job.automatic_correction?.next_job_id, undefined);
+    assert.equal(f.store.data.revisions.length, 2);
+    studio.checkCorrections(id); await studio.pending;
+    assert.equal(images, 1); assert.equal(checks, 4);
+  } finally { f.close(); }
+});
+
+test("unverified control-only requests carry forward until checked and wall controls receive positive geometry targets", async () => {
+  const f = setup();
+  try {
+    const s = scene(f.store), parent = imported(f.store, s.id);
+    let images = 0;
+    const studio = new Studio(f.store, { async request(input, options) {
+      if (options.image) {
+        images++;
+        if (images > 1) assert.match(JSON.stringify(input), /CONTROL OUTCOMES STILL TO VERIFY/);
+        return result({ image: png });
+      }
+      return result({ text: JSON.stringify({ corrections: [{ annotation_id: "control-texture", status: images === 1 ? "unmet" : "satisfied",
+        evidence: images === 1 ? "The grass still has dense fine marks." : "The requested sparse surface marks are visible.",
+        repair_instruction: images === 1 ? "Remove excess surface marks." : "", visible_change: images === 1 ? "unchanged" : "changed",
+        remaining_regions: images === 1 ? [{ x: .1, y: .1, width: .2, height: .2 }] : [] }] }) });
+    } }, () => {}, () => {});
+    const targets = { ...DEFAULT_WEIGHTS, texture: 12 };
+    const id = studio.generate({ sceneId: s.id, parentId: parent.id, targets, note: "", annotationIds: [] });
+    await studio.pending;
+    const root = f.store.find("jobs", id), child = f.store.find("jobs", root.automatic_correction!.next_job_id!);
+    assert.equal(images, 2);
+    assert.deepEqual(root.annotation_ids, []);
+    assert.deepEqual(child.control_requests, root.control_requests);
+    assert.equal(child.automatic_correction?.stop_reason, "passed");
+    assert.equal(studio.prepare({ sceneId: s.id, parentId: child.result_revision_id, targets, note: "", annotationIds: [] }).control_requests, undefined);
+    const wall = studio.prepare({ sceneId: s.id, parentId: child.result_revision_id,
+      targets: { ...targets, wall_faces: 8 }, note: "", annotationIds: [] });
+    assert.ok(wall.references.some((reference) => reference.role === "Wall construction target" && reference.target_annotation_ids?.includes("control-wall_faces")));
+    assert.match(wall.prompt_structure!.checks!.overview_content, /control-wall_faces/);
+    assert.match(wall.prompt_structure!.checks!.overview_content, /left_lateral_face/);
+  } finally { f.close(); }
+});
+
+test("saved completed image recovery is offline, idempotent and leaves the candidate unchecked", () => {
+  const f = setup();
+  let reopened: LibraryStore | undefined;
+  try {
+    const s = scene(f.store), parent = imported(f.store, s.id), job = f.store.prepare(s.id, parent.id, DEFAULT_WEIGHTS, "", "request", []);
+    const folder = path.join(f.root, "jobs", job.id);
+    fs.writeFileSync(path.join(folder, "generated.png"), png);
+    fs.writeFileSync(path.join(folder, "response.json"), JSON.stringify({ response_id: "saved-response", provider_status: "completed", provider_http_status: 200,
+      scene_id: "untrusted-metadata-scene", state: "accepted", usage: { input_tokens: 12 } }));
+    f.store.commit(() => { job.state = "generating"; job.response_id = "saved-response"; });
+    f.store.close(); reopened = new LibraryStore(f.root, resources, codec);
+    assert.equal(reopened.find("jobs", job.id).saved_result_available, true);
+    const revision = reopened.recoverSavedResult(job.id);
+    assert.equal(revision.status, "candidate");
+    assert.equal(revision.scene_id, s.id);
+    assert.equal(reopened.scene(s.id).accepted_revision_id, "");
+    assert.equal(reopened.find("jobs", job.id).recovered_result?.review_pending, true);
+    assert.equal(reopened.find("jobs", job.id).automatic_correction?.stop_reason, "review_required");
+    assert.equal(reopened.recoverSavedResult(job.id).id, revision.id);
+    assert.equal(reopened.data.revisions.length, 2);
+    assert.equal(hash(fs.readFileSync(revision.image_path)), hash(png));
+  } finally { reopened?.close(); f.close(); }
+});
+
+test("legacy unverified controls survive automatic ancestors and stop carrying after a confirmed outcome", () => {
+  const f = setup();
+  try {
+    const s = scene(f.store), parent = imported(f.store, s.id);
+    const targets = { ...DEFAULT_WEIGHTS, texture: 12 };
+    const changed = f.store.prepare(s.id, parent.id, targets, "", "legacy control request", []);
+    const first = f.store.importResult(changed.id, png);
+    const redraw = f.store.prepare(s.id, first.id, targets, "", "legacy redraw", []);
+    const second = f.store.importResult(redraw.id, png);
+    const controls = pendingControlRequests("scenes", targets, second, redraw, f.store.data.jobs);
+    assert.deepEqual(controls.map((request) => request.control_key), ["texture"]);
+    assert.equal(controls[0].from_value, DEFAULT_WEIGHTS.texture);
+    assert.equal(controls[0].revision_id, parent.id);
+    f.store.commit(() => { changed.correction_review = { id: "control-check", created_at: "now", status: "passed", corrections: [{
+      annotation_id: "control-texture", status: "satisfied", evidence: "The selected surface treatment is visible.", repair_instruction: "" }] }; });
+    assert.deepEqual(pendingControlRequests("scenes", targets, second, redraw, f.store.data.jobs), []);
+  } finally { f.close(); }
+});
+
+test("image usage is recovered from the provider aggregate without counting it twice", () => {
+  const aggregate = { input_tokens: 6032, output_tokens: 343, total_tokens: 6375,
+    input_tokens_details: { image_tokens: 5664, text_tokens: 368 } };
+  const response = { id: "saved-aggregate", status: "completed", output: [{ type: "image_generation_call", result: png.toString("base64") }],
+    tool_usage: { image_gen: aggregate } };
+  assert.deepEqual(sanitizeProviderResponse(response).imageUsage, aggregate);
+  assert.deepEqual(parseResponse(response).imageUsage, aggregate);
+  response.output[0] = { ...response.output[0], usage: { output_tokens: 7 } } as typeof response.output[number];
+  assert.deepEqual(parseResponse(response).imageUsage, { output_tokens: 7 });
+});
+
+test("startup finalizes a valid saved covered-rule response and refuses recovery when its source changed", async () => {
+  for (const changed of [false, true]) {
+    const f = setup(); let reopened: LibraryStore | undefined;
+    try {
+      const s = scene(f.store), parent = imported(f.store, s.id);
+      const rule = f.store.guide()!.rules![0].text;
+      const mark = highlight(f.store, s.id, parent.id, "Use the existing drawing language.");
+      let calls = 0;
+      const studio = new Studio(f.store, { async request(input) {
+        calls++;
+        return result({ text: JSON.stringify(calls === 1 ? { status: "ready", instruction: mark.comment, global_rule: rule, slider_targets: {} }
+          : preferenceReviewResponse(input, { decision: "covered", reason: "The existing rule already covers this request.", citationText: rule })) });
+      } }, () => {}, () => {});
+      studio.analyzeAnnotation(mark.id); await studio.pending;
+      assert.equal(mark.global_guide_learning_status, "completed_no_change");
+      const guideCount = f.store.data.guides.length;
+      f.store.commit(() => {
+        mark.global_guide_learning_status = "updating";
+        (mark.guide_rule_reviews as Record<string, unknown>[])[0].status = "reviewing";
+        if (changed) mark.comment = "Change the requested preference.";
+      });
+      f.store.close(); reopened = new LibraryStore(f.root, resources, codec);
+      assert.equal(reopened.find("annotations", mark.id).global_guide_learning_status, changed ? "failed" : "completed_no_change");
+      assert.equal(reopened.data.guides.length, guideCount);
+      assert.equal(calls, 2);
+    } finally { reopened?.close(); f.close(); }
+  }
+});
 
 test("new random scenes use saved drawing history immediately and after reopening the library", (context) => {
   const f = setup();
@@ -488,9 +661,9 @@ test("Catacombs corrections are visually checked individually and missing geomet
           annotation_id: annotation.id, status: "satisfied", evidence: "The requested change is now visible.", repair_instruction: "",
         })) }) });
         return result({ text: JSON.stringify({ corrections: [
-          { annotation_id: chests.id, status: "unmet", evidence: "Both chest angles remain unchanged.", repair_instruction: "Redraw both chests with cardinal-aligned geometry." },
+          { annotation_id: chests.id, status: "unmet", evidence: "Both chest angles remain unchanged.", repair_instruction: "Redraw both chests with cardinal-aligned geometry.", remaining_regions: [{ x: .1, y: .1, width: .2, height: .2 }] },
           { annotation_id: moss.id, status: "satisfied", evidence: "The constructed floor is clear of moss smears.", repair_instruction: "" },
-          { annotation_id: wall.id, status: "unmet", evidence: "The left wall still lacks a side face.", repair_instruction: "Add the missing left lateral wall face." },
+          { annotation_id: wall.id, status: "unmet", evidence: "The left wall still lacks a side face.", repair_instruction: "Add the missing left lateral wall face.", remaining_regions: [{ x: .1, y: .1, width: .2, height: .2 }] },
         ] }) });
       },
     }, () => {}, () => {});
@@ -572,7 +745,7 @@ test("disputed camera corrections carry evidence and repairs into the next edit,
   } finally { f.close(); }
 });
 
-test("failed checks preserve the PNG; a successful recheck starts at most three automatic corrections", async () => {
+test("failed checks preserve the PNG; an uncertain recheck never starts another image", async () => {
   const fixture = setup();
   let reopened: LibraryStore | undefined;
   try {
@@ -602,17 +775,17 @@ test("failed checks preserve the PNG; a successful recheck starts at most three 
     assert.equal(restoredJob.correction_review?.status, "uncertain");
     assert.equal(restoredJob.correction_review_runs?.length, 2);
     assert.equal(restoredJob.result_revision_id, revisionId);
-    assert.equal(reopened.data.revisions.length, 5);
-    assert.equal(images, 4);
-    assert.equal(checks, 10);
+    assert.equal(reopened.data.revisions.length, 2);
+    assert.equal(images, 1);
+    assert.equal(checks, 4);
     const last = reopened.data.jobs.at(-1)!;
-    assert.equal(last.automatic_correction?.attempt, 3);
-    assert.equal(last.automatic_correction?.stop_reason, "limit");
+    assert.equal(last.automatic_correction?.attempt, 0);
+    assert.equal(last.automatic_correction?.stop_reason, "review_required");
     const count = reopened.data.jobs.length;
     restored.checkCorrections(jobId);
     await restored.pending;
     assert.equal(reopened.data.jobs.length, count);
-    assert.equal(images, 4);
+    assert.equal(images, 1);
     assert.ok(fs.existsSync(reopened.revision(revisionId).image_path));
   } finally { reopened?.close(); fixture.close(); }
 });
@@ -636,7 +809,10 @@ test("automatic corrections use each preceding result, preserve focus and user i
       checks++;
       return result({ text: JSON.stringify({ corrections: [{ annotation_id: wall.id,
         status: images === 3 ? "satisfied" : "unmet", evidence: "Visible wall side-face comparison.",
-        repair_instruction: images === 3 ? "" : `Repair from check ${images}` }] }) });
+        repair_instruction: images === 3 ? "" : `Repair from check ${images}`,
+        remaining_regions: images === 3 ? [] : [{ x: .1, y: .1, width: .2, height: .2 }] },
+        ...(images === 1 ? [{ annotation_id: "control-texture", status: "satisfied", evidence: "Surface marks are quieter.", repair_instruction: "" }] : []),
+      ] }) });
     } }, () => {}, () => {});
     const targets = { ...DEFAULT_WEIGHTS, texture: 12 };
     const jobId = studio.generate({ sceneId: s.id, parentId: parent.id, targets,
@@ -699,6 +875,7 @@ test("Feudal Village wall misses switch to a fresh redraw, keep current detail c
         annotation_id: a.id, status: a.id === doors.id ? "satisfied" : "unmet", visible_change: "unchanged",
         evidence: a.id === doors.id ? "Door panels remain visible." : "The vertical walls remain columns of block tops without a separate lateral wall plane.",
         repair_instruction: a.id === doors.id ? "" : "Rebuild every vertical stone wall with distinct top and lateral planes.",
+        remaining_regions: a.id === doors.id ? [] : [{ x: .1, y: .1, width: .2, height: .2 }],
         ...(a.id !== doors.id ? { features: WALL_FEATURES.map((name) => ({ name, status: "unmet", evidence: "The wall still consists of full-width cap blocks without separate side planes." })) } : {}),
       })) }) });
     } }, () => {}, () => {});
@@ -946,7 +1123,7 @@ test("cancelling an automatic correction stops the sequence and keeps completed 
         });
       }
       return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id,
-        status: "unmet", evidence: "Chest still has the wrong angle.", repair_instruction: "Redraw the chest angle." }] }) });
+        status: "unmet", evidence: "Chest still has the wrong angle.", repair_instruction: "Redraw the chest angle.", remaining_regions: [{ x: .1, y: .1, width: .2, height: .2 }] }] }) });
     } }, () => {}, () => {});
     const rootId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] });
     await automaticStarted;
@@ -978,7 +1155,7 @@ test("an automatic generation failure is saved on its own request and waits for 
       }
       return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id,
         status: images === 1 ? "unmet" : "satisfied", evidence: "Chest angle comparison.",
-        repair_instruction: images === 1 ? "Redraw the chest angle." : "" }] }) });
+        repair_instruction: images === 1 ? "Redraw the chest angle." : "", remaining_regions: images === 1 ? [{ x: .1, y: .1, width: .2, height: .2 }] : [] }] }) });
     } }, () => {}, () => {});
     const rootId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] });
     await studio.pending;
@@ -1084,7 +1261,7 @@ test("conditional checks persist their skip, freeze the policy into follow-ups a
     }
     checks++;
     return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.mark.id, status: "unmet",
-      evidence: "The chest still points diagonally to the camera.", repair_instruction: "Rebuild the chest with camera-aligned edges." }] }) });
+      evidence: "The chest still points diagonally to the camera.", repair_instruction: "Rebuild the chest with camera-aligned edges.", remaining_regions: [{ x: .1, y: .1, width: .2, height: .2 }] }] }) });
   } };
   try {
     const studio = new Studio(fixture.store, provider, () => {}, () => {});
@@ -1294,7 +1471,8 @@ test("explicit outline hierarchy survives drafts and frozen requests without cha
     assert.equal(frozen.prompt, job.prompt);
     const activeParent = f.store.importResult(job.id, png);
     const unchanged = studio.prepare({ sceneId: s.id, parentId: activeParent.id, targets, note: "", annotationIds: [] });
-    assert.doesNotMatch(unchanged.prompt, /Outline hierarchy:/);
+    assert.match(unchanged.prompt, /CONTROL OUTCOMES STILL TO VERIFY/);
+    assert.deepEqual(unchanged.control_requests, job.control_requests);
     const less = studio.prepare({ sceneId: s.id, parentId: activeParent.id,
       targets: { ...targets, outline_hierarchy: -3 }, note: "", annotationIds: [] });
     assert.match(less.prompt, /Outline hierarchy: make a pronounced decrease relative to the Parent/);
@@ -1608,6 +1786,42 @@ test("failed and interrupted generation remain retryable without losing the froz
     fixture.close();
   }
 });
+test("a transport deadline releases the studio, saves the failure and permits only an explicit retry", async (context) => {
+  const fixture = setup();
+  let calls = 0;
+  let retry = false;
+  context.mock.method(globalThis, "fetch", async () => {
+    calls++;
+    if (!retry) return new Promise<Response>(() => {});
+    return new Response(JSON.stringify({ id: "response-retry", status: "completed", output: [
+      { type: "image_generation_call", result: png.toString("base64") },
+    ] }));
+  });
+  try {
+    const s = scene(fixture.store);
+    const studio = new Studio(fixture.store, new OpenAIProvider(() => "test", { image: 50, text: 50 }), () => {}, () => {});
+    const jobId = studio.generate({ sceneId: s.id, parentId: "", targets: DEFAULT_WEIGHTS, note: "Keep this saved request", annotationIds: [] });
+    const prompt = fixture.store.find("jobs", jobId).prompt;
+    await studio.pending;
+    const job = fixture.store.find("jobs", jobId);
+    assert.equal(studio.busy, null);
+    assert.equal(job.state, "generation_failed");
+    assert.match(job.generation_error!, /did not finish/);
+    assert.equal(calls, 1);
+    assert.equal(fixture.store.data.revisions.length, 0);
+    assert.equal(job.provider_response_runs?.at(-1)?.status, "failed");
+    assert.ok(fs.existsSync(job.provider_response_file!));
+    retry = true;
+    studio.runJob(jobId);
+    await studio.pending;
+    assert.equal(calls, 2);
+    assert.equal(job.state, "imported");
+    assert.equal(job.prompt, prompt);
+    assert.equal(fixture.store.data.jobs.length, 1);
+    assert.equal(fixture.store.data.revisions.length, 1);
+  } finally { fixture.close(); }
+});
+
 test("cancel records failure and never starts a second request while busy", async () => {
   const fixture = setup();
   try {

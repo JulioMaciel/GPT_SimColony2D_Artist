@@ -70,9 +70,9 @@ import { AssetLayoutPreview } from "./AssetLayoutPreview";
 import { TERRAIN_CONTROL_KEYS } from "../shared/terrain";
 import { WALL_CONTROL_KEYS } from "../shared/walls";
 import { DirectionSliders } from "./DirectionSliders";
-import { branchAnnotations, includesAnnotation } from "../shared/annotations";
+import { branchAnnotations, includesAnnotation, uniqueAnnotations } from "../shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../shared/guides";
-import { MAX_AUTOMATIC_CORRECTIONS, refinementStrategy, unresolvedCorrections } from "../shared/corrections";
+import { MAX_AUTOMATIC_CORRECTIONS, refinementStrategy, reviewRequests, unresolvedCorrections } from "../shared/corrections";
 import { usesWallSideTarget, wallTargetSpec } from "../shared/wall-target";
 import {
   collectUsageLedger,
@@ -928,6 +928,20 @@ function NewScene({
     </Modal>
   );
 }
+function GenerationProgress({ job, progress }: { job: Job; progress?: string }) {
+  const [clock, setClock] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setClock(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const started = Date.parse(job.generation_started_at || job.created_at);
+  const elapsed = Number.isFinite(started) ? Math.max(0, Math.floor((clock - started) / 1000)) : 0;
+  return <>
+    {progress || "Waiting for OpenAI…"} · {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")} elapsed.
+    {elapsed >= 30 && " Image requests stop waiting after 60 seconds. You can also cancel now."}
+  </>;
+}
+
 function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: () => void; onOpen: (id: string) => void; onReview: (input: CreateArtReviewInput) => void }) {
   const { snapshot, run, notify } = useStudio(),
     { library, busy } = snapshot;
@@ -950,10 +964,12 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
     [pathDescription, setPathDescription] = useState(""),
     [wallDescription, setWallDescription] = useState(""),
     [extractingTerrain, setExtractingTerrain] = useState(false),
+    [savingHighlight, setSavingHighlight] = useState(false),
     [showPrompt, setShowPrompt] = useState(false),
     [scoreModal, setScoreModal] = useState(false),
     [score, setScore] = useState(0),
     [details, setDetails] = useState(false);
+  const highlightSubmitting = useRef(false);
   const revision = revisions.find((x) => x.id === selected),
     parent = library.revisions.find((x) => x.id === revision?.parent_id),
     scoreFeedback = revision?.status === "accepted"
@@ -1069,7 +1085,7 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
                   }
             }
           />
-          {selectedJob?.annotation_snapshots?.length ? <CorrectionCheck key={selectedJob.id} job={selectedJob} /> : null}
+          {selectedJob && reviewRequests(selectedJob).length ? <CorrectionCheck key={selectedJob.id} job={selectedJob} /> : null}
           {jobs.map((job) => (
             <div
               className={
@@ -1093,13 +1109,24 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
                         : "Saved request"}
                   </strong>
                   <small>
-                    {job.generation_error ||
-                      "The request and references are saved in your library."}
+                    {job.state === "generating"
+                      ? <GenerationProgress job={job} progress={busy?.id === job.id ? busy.progress : undefined} />
+                      : job.generation_error || "The request and references are saved in your library."}
                   </small>
                 </span>
               </div>
+              {job.state === "generating" && busy?.id === job.id && (
+                <button onClick={() => void run("cancel", undefined)}>
+                  <X size={14} /> Cancel request
+                </button>
+              )}
               {job.state !== "generating" && (
                 <div className="row">
+                  {job.saved_result_available && <button disabled={!!busy} onClick={async () => {
+                    const recoveredId = await run("recoverResult", job.id); if (recoveredId) setSelected(recoveredId);
+                  }}>
+                    Recover saved image
+                  </button>}
                   <button
                     disabled={!!busy}
                     onClick={() =>
@@ -1304,6 +1331,10 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
                 } finally { setExtractingTerrain(false); }
                 return;
               }
+              if (highlightSubmitting.current) return;
+              highlightSubmitting.current = true;
+              setSavingHighlight(true);
+              try {
               const draft = library.refinement_drafts.find(
                 (x) => x.revision_id === revision.id,
               );
@@ -1316,6 +1347,7 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
                 targets: draft?.targets || (isCreature(scene) ? { ...snapshot.settings.creatureWeights, ...creatureFeatureValues(revision.targets) } : snapshot.settings.weights),
               });
               if (result) setHighlight(null);
+              } finally { highlightSubmitting.current = false; setSavingHighlight(false); }
             }}
           >
             <label>
@@ -1334,7 +1366,7 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
               <button type="button" onClick={() => setHighlight(null)}>
                 Cancel
               </button>
-              <button className="primary" disabled={!!busy || extractingTerrain || (highlightAction === "correction" && !comment.trim())}>
+              <button className="primary" disabled={!!busy || savingHighlight || extractingTerrain || (highlightAction === "correction" && !comment.trim())}>
                 <Sparkles size={16} />
                 {highlightAction === "walls" ? "Generate 64 × 64 wall tiles" : highlightAction === "paths" ? "Generate 64 × 64 path tiles" : highlightAction === "terrain" ? "Generate 1024 × 1024 texture" : "Review with Luna"}
               </button>
@@ -1734,7 +1766,7 @@ function RefinementPanel({
       (x) => x.active !== false && (x.scene_id === scene.id || (!x.scene_id && (!creature && !scene.terrain && !scene.paths && !scene.walls || /master/i.test(x.role)))),
     ),
     annotations = branchAnnotations(library, scene.id, revision?.id || ""),
-    includedHighlights = annotations.filter(includesAnnotation).length,
+    includedHighlights = uniqueAnnotations(annotations.filter(includesAnnotation)).length,
     strategy = refinementStrategy(library.jobs.find((job) => job.id === revision?.job_id),
       annotations.filter((a) => includesAnnotation(a) && (!focus || a.id === focus)), note),
     wallTarget = annotations.some((a) => includesAnnotation(a) && (!focus || a.id === focus) && usesWallSideTarget(a, note));
@@ -1770,7 +1802,7 @@ function RefinementPanel({
   }
   return (
     <>
-      {creature ? <CreatureControls baseline={baseline.current} targets={targets} parentTargets={revision?.targets} busy={!!busy}
+      {creature ? <CreatureControls baseline={baseline.current} targets={targets} busy={!!busy}
         onPromote={async () => {
           try {
             await window.studio.invoke("promoteCreatureFeatures", { sceneId: scene.id, targets });
@@ -1782,7 +1814,6 @@ function RefinementPanel({
         surfaceLabel={scene.walls ? "WALL SURFACE" : scene.paths ? "PATH SURFACE" : undefined}
         baseline={baseline.current}
         targets={targets}
-        parentTargets={revision?.targets}
         onChange={(values) => {
           dirty.current = true;
           setTargets(values);
@@ -2010,16 +2041,17 @@ function PreferenceReviewNotice({ owner }: { owner: { [key: string]: unknown } }
 function CorrectionCheck({ job }: { job: Job }) {
   const { snapshot, run } = useStudio();
   const review = job.correction_review;
-  const labels = new Map(job.annotation_snapshots?.map((annotation, index) =>
+  const checklist = reviewRequests(job);
+  const labels = new Map(checklist.map((annotation, index) =>
     [annotation.id, annotation.label || annotation.region_label || `Region ${index + 1}`]));
-  const requests = new Map(job.annotation_snapshots?.map((annotation) => [annotation.id, annotation.comment]));
+  const requests = new Map(checklist.map((annotation) => [annotation.id, annotation.comment]));
   const pending = unresolvedCorrections(review);
   const automatic = job.automatic_correction;
   const repaintParent = snapshot.library.revisions.find((revision) => revision.id === job.parent_id);
   return (
     <section className={`job-notice correction-check ${review && review.status !== "passed" ? "failed" : ""}`} aria-label="Highlighted correction check">
-      <strong>{!review ? "Highlighted corrections have not been checked" :
-        review.status === "passed" ? "Visual check: highlighted corrections appear satisfied" :
+      <strong>{!review ? "Requested changes have not been checked" :
+        review.status === "passed" ? "Visual check: requested changes appear satisfied" :
         review.status === "needs_changes" ? "Visual check: highlighted corrections still need changes" :
         review.status === "uncertain" ? "Visual check could not confirm every correction" : "Highlighted correction check could not finish"}</strong>
       {review?.error && <p>{review.error}</p>}
@@ -2042,12 +2074,16 @@ function CorrectionCheck({ job }: { job: Job }) {
       {automatic?.next_job_id && <p role="status">Visual feedback triggered an automatic follow-up image. Its version is saved in the history.</p>}
       {automatic?.stop_reason === "limit" && <p role="status">Stopped after {automatic.limit} automatic correction images. Some corrections remain unresolved.</p>}
       {automatic?.stop_reason === "stalled" && <p role="status">Automatic corrections stopped: both visual checks found no confirmed progress on the required corrections. Review the highlighted feedback before trying again.</p>}
+      {automatic?.stop_reason === "review_required" && <p role="status">Automatic images stopped for review. A disputed or unlocated defect needs a clearer check before another image is generated.</p>}
+      {job.recovered_result && <p role="status">Recovered the saved image without another generation. {job.recovered_result.review_pending ? "Its requested changes still need review." : "Its saved checks are available."}</p>}
+      {!!job.recovered_result?.pending_control_keys?.length && <p>{job.recovered_result.pending_control_keys.length} earlier slider changes are unverified and will carry into the next refinement.</p>}
+      {!!job.control_requests?.length && <p>Selected control changes are included in this check. Their saved settings describe your request; they are not proof that the image achieved it.</p>}
       {automatic?.stop_reason === "cancelled" && <p role="status">Automatic corrections cancelled. Saved images remain in the history.</p>}
       {automatic?.stop_reason === "feedback_changed" && <p role="status">Automatic corrections stopped because the unresolved highlights were changed or excluded.</p>}
       {automatic?.stop_reason === "preparation_failed" && <p role="status">Automatic correction could not start: {automatic.error}</p>}
       {!!review?.disagreements?.length && <p>The whole-image and detail checks did not reach a shared verdict on {review.disagreements.length} {review.disagreements.length === 1 ? "correction" : "corrections"}. Those requests remain unresolved. Their observations and suggested repairs carry into the next refinement.</p>}
       {!!review?.corrections.length && <details>
-        <summary>Review {review.corrections.length} highlighted {review.corrections.length === 1 ? "correction" : "corrections"}</summary>
+        <summary>Review {review.corrections.length} requested {review.corrections.length === 1 ? "change" : "changes"}</summary>
         {review.corrections.map((correction) => {
           const repair = pending.find((item) => item.annotation_id === correction.annotation_id)?.repair_instruction;
           const observations = review.assessments?.flatMap((assessment) => {
@@ -2065,17 +2101,26 @@ function CorrectionCheck({ job }: { job: Job }) {
               <br />{item?.evidence || error}
             </p>) : <p className="correction-evidence">{correction.evidence}</p>}
             {repair && <p className="correction-repair"><b>{correction.status === "uncertain" ? "Suggested next edit (unconfirmed)" : "Next edit"}:</b> {repair}</p>}
+            {!!correction.remaining_regions?.length && job.result_revision_id && <details>
+              <summary>Show locations cited by the checks</summary>
+              <div style={{ position: "relative" }}>
+                <img src={imageUrl(snapshot.library.revisions.find((revision) => revision.id === job.result_revision_id)!.image_path)} alt="Result with the remaining defect locations cited by the checks" style={{ display: "block", width: "100%" }} />
+                {correction.remaining_regions.map((rect, index) => <span key={index} style={{ position: "absolute", pointerEvents: "none",
+                  left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%`,
+                  outline: "2px solid #ffb43c", background: "rgba(255,180,60,.12)" }} />)}
+              </div>
+            </details>}
           </article>;
         })}
         {["needs_changes", "uncertain", "failed"].includes(review.status) && <small>Missed corrections switch the next image to a fresh redraw. Automatic follow-ups stop on confirmed lack of progress or after {MAX_AUTOMATIC_CORRECTIONS} correction images. Review the image before keeping it.</small>}
       </details>}
       {(!review || ["failed", "uncertain"].includes(review.status)) && <button disabled={!!snapshot.busy}
         onClick={() => void run("checkCorrections", job.id)}>
-        {review ? "Retry correction check" : "Check highlighted corrections"}
+        {review ? "Retry correction check" : "Check requested changes"}
       </button>}
       <small>{review?.skipped_passes?.some((item) => item.pass === "detail")
         ? "The experimental conditional policy may skip the detail pass only when every required correction is marked unmet in a complete overview. This single assessment is not independent confirmation."
-        : "Two independent visual checks compare the whole images and clean details. These are model assessments. API usage is billed separately."}</small>
+        : "Two independent visual checks compare the whole images and clean details. Checking uses paid text requests and does not generate another image."}</small>
     </section>
   );
 }

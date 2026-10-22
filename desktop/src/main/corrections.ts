@@ -19,6 +19,14 @@ export function parseCorrectionReview(text: string, annotations: AnnotationSnaps
       (item.visible_change !== undefined && !["changed", "unchanged", "uncertain"].includes(item.visible_change as string)))
       throw Error("The correction check returned an invalid or duplicate item.");
     seen.add(item.annotation_id);
+    const remaining = item.remaining_regions;
+    if (remaining !== undefined && (!Array.isArray(remaining) || remaining.length > 16 || remaining.some((raw: unknown) => {
+      if (!raw || typeof raw !== "object") return true;
+      const rect = raw as Record<string, number>;
+      return ![rect.x, rect.y, rect.width, rect.height].every(Number.isFinite) ||
+        rect.x < 0 || rect.y < 0 || rect.width <= 0 || rect.height <= 0 ||
+        rect.x + rect.width > 1.000001 || rect.y + rect.height > 1.000001;
+    }))) throw Error("The correction check returned invalid remaining-defect locations.");
     let status = item.status as CorrectionReview["corrections"][number]["status"];
     let features: CorrectionReview["corrections"][number]["features"];
     const target = targets.find((target) => target.annotation_id === item.annotation_id);
@@ -44,6 +52,7 @@ export function parseCorrectionReview(text: string, annotations: AnnotationSnaps
       evidence: item.evidence.trim(),
       repair_instruction: status === "unmet" ? item.repair_instruction.trim() || `Rebuild the wall planes to make these missing structural features visible: ${missing.map((feature) => `${feature.name.replaceAll("_", " ")} (${feature.evidence})`).join("; ")}.` : "",
       ...(item.visible_change !== undefined ? { visible_change: item.visible_change as "changed" | "unchanged" | "uncertain" } : {}),
+      ...(Array.isArray(remaining) ? { remaining_regions: remaining.map((rect) => ({ x: rect.x, y: rect.y, width: rect.width, height: rect.height })) } : {}),
       ...(features ? { features } : {}),
     };
   });
@@ -77,6 +86,7 @@ export function reconcileCorrections(
       visible_change: assessments.length === 2 && agree && observations[0]!.visible_change && observations[0]!.visible_change === observations[1]!.visible_change
         ? observations[0]!.visible_change : "uncertain",
       ...(features.length ? { features } : {}),
+      remaining_regions: observations.flatMap((observation) => observation?.remaining_regions || []),
       repair_instruction: agree && observations[0]!.status === "unmet" ? observations[0]!.repair_instruction : "" };
   });
   const pending = unresolvedCorrections({ corrections: observationsByCorrection, assessments });

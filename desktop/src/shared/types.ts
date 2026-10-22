@@ -227,6 +227,10 @@ export interface Job extends RecordBase {
   provider_response_files?: string[];
   provider_response_runs?: ProviderResponseAttempt[];
   annotation_snapshots?: AnnotationSnapshot[];
+  /** Requested control changes remain pending until a visual check confirms them. */
+  control_requests?: ControlRequest[];
+  saved_result_available?: boolean;
+  recovered_result?: { recovered_at: string; review_pending: boolean; pending_control_keys?: string[] };
   /** Frozen for this job. Missing on legacy jobs means the original dual-check policy. */
   correction_check_policy?: CorrectionCheckPolicy;
   correction_review?: CorrectionReview;
@@ -259,13 +263,18 @@ export interface Job extends RecordBase {
     attempt: number;
     limit: number;
     next_job_id?: string;
-    stop_reason?: "passed" | "limit" | "stalled" | "cancelled" | "check_failed" | "feedback_changed" | "generation_failed" | "preparation_failed";
+    stop_reason?: "passed" | "limit" | "stalled" | "cancelled" | "check_failed" | "feedback_changed" | "generation_failed" | "preparation_failed" | "review_required";
     error?: string;
   };
 }
 export type AnnotationSnapshot = Pick<Annotation,
   "id" | "revision_id" | "comment" | "instruction" | "turns" | "status"
 > & { label?: string; region_label?: string; points?: Point[]; image_hash?: string };
+export interface ControlRequest extends AnnotationSnapshot {
+  control_key: string;
+  from_value: number;
+  to_value: number;
+}
 export interface PixelRect { x: number; y: number; width: number; height: number }
 export interface CorrectionAssessment {
   id?: string;
@@ -316,6 +325,8 @@ export interface CorrectionReview {
     evidence: string;
     repair_instruction: string;
     visible_change?: "changed" | "unchanged" | "uncertain";
+    /** Remaining defect locations in the clean result, normalized to 0–1. */
+    remaining_regions?: PixelRect[];
     features?: { name: string; status: "satisfied" | "unmet" | "uncertain"; evidence: string }[];
   }[];
   error?: string;
@@ -432,7 +443,7 @@ export interface Settings {
 export interface Snapshot {
   library: Library;
   settings: Settings;
-  busy: { id: string; label: string } | null;
+  busy: { id: string; label: string; progress?: string } | null;
   artReviews?: import("./art-reviews").ArtReviewSet[];
   artReviewWarnings?: string[];
 }
@@ -505,6 +516,7 @@ export interface CommandMap {
   redrawLatest: { input: string; output: string };
   retryJob: { input: string; output: void };
   checkCorrections: { input: string; output: void };
+  recoverResult: { input: string; output: string };
   cancel: { input: void; output: void };
   importPng: {
     input: { sceneId: string; parentId: string; jobId?: string };

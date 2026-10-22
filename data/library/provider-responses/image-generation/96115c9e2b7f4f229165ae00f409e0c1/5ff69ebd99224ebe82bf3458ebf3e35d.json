@@ -1,0 +1,171 @@
+{
+  "responseId": "resp_06e740ecd91e1130016ada48fd67d887d2bc43e9cb4d55f7d7",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 13807,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1097
+    },
+    "output_tokens": 746,
+    "output_tokens_details": {
+      "reasoning_tokens": 167
+    },
+    "total_tokens": 14553
+  },
+  "imageUsage": {},
+  "revisedPrompt": "Refine the supplied Parent image, Graveyard Vale · 29, as the exact starting canvas. Create one 1536×1024 PNG. Keep the same graveyard vale scene, central roofless stone chapel/mausoleum, tombstones, paths, trees, rocks, well, chest, overall placement, gameplay objects, restrained dark medieval palette, orthographic top-down camera, square grid alignment, cardinal orientations, footprints and connected paths. Do not add characters, creatures, UI, text or markers.\n\nPRIMARY REQUIRED CORRECTIONS: Remove the visible faint square/cell grid lines and repeated square ground patches from ALL natural grass and soil throughout the full image, including the indicated area beside the right-hand vertical path and all matching areas elsewhere. The world grid must remain invisible and serve only as an alignment reference. Redraw natural ground as continuous, quiet, irregular muted olive-brown terrain with subtle material variation, without square boundaries, checkerboard texture, footprint boxes, or cell seams. Preserve real seams between the constructed tan paving stones and the masonry blocks; do not erase paving or masonry joints.\n\nWall treatment: visibly repartition every matching stone wall to have a narrower top cap and clearly wider visible masonry side faces on BOTH opposite sides of each wall run, including vertical and horizontal runs. Actual distinct side planes must be visible; shading, a dark edge, seams or shadows alone are not sufficient. Keep wall width, run length, corners, intersections, doors, footprints and camera fixed, with one shared, slightly lower low-profile wall height across all orientations. Do not stretch just one orientation.\n\nSubtle control refinements relative to Parent: slightly reduce prominence of existing fine interior seams/lines while retaining their construction and count; slightly simplify natural-rock facets into fewer, larger crisp planes, without changing rock silhouettes or footprints; slightly increase variety of suitable non-crop plant types only by changing the mix within already occupied vegetation clusters/cells, keeping the existing total plant count, density, gaps and footprints and adding no vegetation; slightly increase bold shape abstraction within existing assets without merging objects or altering their identities, gameplay functions or topology; slightly reduce small natural-ground surface marks, independent of paving and object texture. Structural joints, tomb details, architecture, foliage leaf layering and crisp silhouettes remain legible.\n\nPreserve unrelated composition and details. Maintain muted earthy charcoal stone, weathered wood and subdued olive/forest greens; clean dark contours, restrained matte cel shading, quiet texture and clear gameplay-scale forms. Fixed mostly top-down orthographic colony-simulator camera, north–south vertical/east–west horizontal, square cells, no isometric tilt, horizon or perspective. Buildings remain roofless cutaways. Keep the art crisp, cohesive, dark and readable.",
+  "imageToolCallIds": [
+    "ig_06e740ecd91e1130016ada4900af1087d2bab572854ddb9003"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_06e740ecd91e1130016ada4900af1087d2bab572854ddb9003",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Refine the supplied Parent image, Graveyard Vale · 29, as the exact starting canvas. Create one 1536×1024 PNG. Keep the same graveyard vale scene, central roofless stone chapel/mausoleum, tombstones, paths, trees, rocks, well, chest, overall placement, gameplay objects, restrained dark medieval palette, orthographic top-down camera, square grid alignment, cardinal orientations, footprints and connected paths. Do not add characters, creatures, UI, text or markers.\n\nPRIMARY REQUIRED CORRECTIONS: Remove the visible faint square/cell grid lines and repeated square ground patches from ALL natural grass and soil throughout the full image, including the indicated area beside the right-hand vertical path and all matching areas elsewhere. The world grid must remain invisible and serve only as an alignment reference. Redraw natural ground as continuous, quiet, irregular muted olive-brown terrain with subtle material variation, without square boundaries, checkerboard texture, footprint boxes, or cell seams. Preserve real seams between the constructed tan paving stones and the masonry blocks; do not erase paving or masonry joints.\n\nWall treatment: visibly repartition every matching stone wall to have a narrower top cap and clearly wider visible masonry side faces on BOTH opposite sides of each wall run, including vertical and horizontal runs. Actual distinct side planes must be visible; shading, a dark edge, seams or shadows alone are not sufficient. Keep wall width, run length, corners, intersections, doors, footprints and camera fixed, with one shared, slightly lower low-profile wall height across all orientations. Do not stretch just one orientation.\n\nSubtle control refinements relative to Parent: slightly reduce prominence of existing fine interior seams/lines while retaining their construction and count; slightly simplify natural-rock facets into fewer, larger crisp planes, without changing rock silhouettes or footprints; slightly increase variety of suitable non-crop plant types only by changing the mix within already occupied vegetation clusters/cells, keeping the existing total plant count, density, gaps and footprints and adding no vegetation; slightly increase bold shape abstraction within existing assets without merging objects or altering their identities, gameplay functions or topology; slightly reduce small natural-ground surface marks, independent of paving and object texture. Structural joints, tomb details, architecture, foliage leaf layering and crisp silhouettes remain legible.\n\nPreserve unrelated composition and details. Maintain muted earthy charcoal stone, weathered wood and subdued olive/forest greens; clean dark contours, restrained matte cel shading, quiet texture and clear gameplay-scale forms. Fixed mostly top-down orthographic colony-simulator camera, north–south vertical/east–west horizontal, square cells, no isometric tilt, horizon or perspective. Buildings remain roofless cutaways. Keep the art crisp, cohesive, dark and readable.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_06e740ecd91e1130016ada48fd67d887d2bc43e9cb4d55f7d7",
+    "object": "response",
+    "created_at": 1792690429,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792690464,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_06e740ecd91e1130016ada48ff487c87d28a7c54cb42c37a5b",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2kkgXMTNB8vV5KXeQxqKTGZjNmz-DcSO7s-Q4bdwoqaHBSN71D_G6LsG28rdGYjJV6EPBOYc7WGMJUse4L_8yKnGBH9sqm7cA9qwlhFzUk75gU9e20Ej8Jn2yHItY8J5Xw4OUfMj8XNoAecTdH44EoSpfHfQGi0aNtjujqNV892NO_Cd0WPuox6Ev6Gxv4CluTdLdJtYRYtUabPHuQ5dkDV8vreI8UzAvSn8xN6KIH1CPftNdXc6_FZkNcK5mBFFCMh5q5hz_MSzLj4McONA6YTvnvog4cBRmc1zIG1LAxWB4DNOzxd5wEI0ZYvZOpzEC0uE4zPXMb5HsWj1Xblua43Jex-M3hw4D8pJxAOQQrjRHR1Wl8CV7RNLlDhIvWR1-pGcjAzAAYkfUv_IpPvl_AmenLj82HrjeeuqvraTIRBDn6J90OCy6Kqq-h9Mpl36ZzI-g5OBC6GnJNprB4dleMtyXIdvazzo2Cs4NOfnL2p5_KqJaxqPzkJIhSt5he6ATBorB_J1Ljf7TS_EA6WBnJPNtLLVVW0qmFiljk97k8D2TFNhnAgBtYF8Sbjgip4GBuGbJ4nGOEnDjBXfgp50beW6RZZmPKxE6-lh28pDHbWeJin94zyT2e_eRSNEsCzLeERiOWDKKnMfZ_U1uZKWR3EK5ZEMLh8V8kMup0ykZwTShwMtMy61UqiTCX6veM064Fw3KIykiFkQY3ozCCB6A-QewNaZaRIxtBtBzO-KHaiSGtrRz31tsJgroLStgAVysGA-EwEidnbA7cQT-K2xQ0hTJCiH2JcH4YgB0pHKOYI7KRITLPHyllSYYH9uYTrVE75Nvsp3E_cEgHeaikSh4cdHmGZUHdvkmD2vtJu6d5Q2nCtbwzEPB_R6ReRTa1GsNyLDp2e1fn_1yok4njao5Rfgsz1SQ4AIzSDpS-rde9Ys4pS3jGnu6nQZHgi5ShI74VxOCIwp53NaMxerP73_2ZeHWgsCMsEMcwClEEgq_Repa5ucVg1d5GqhYP-dpYeqhJNC8yAmDVbQUQ7MDqx8WkQPraEAO-yu0Scbjqs45V_x37DM4LSn9bnYYA5IsVL7Yuom8l76YJ1H4W5jKOux2OxeZOS07QKmrOrP9r-2LD_LFxMPrvDNkMe2OdF9AJwZHbAMXrB5RfsKSQagBrdjxh7VSHhGU-FWZeNwcuudJ1sj6G2v0m2aqouy11wSKpYNa1qFtT33e67KK1EvV7kRBjwDK8re3EW-avZOeAxWz_6B3iTzfWxPYu9-HaYqytfOAOkSHej0IawB-C0c5PlWSu1HixOyNUxrA4PjDdEmWOL0dOtdw7RJmVpXy5zZFZlH3vsNB0KfxvVtMjkkFMwiryxpRjlomy8weZPtfHyr4MLqeXTTLJEJ-QGrBGK3F_XOXRWO6rIuial46yT2g_raKD0TeU7Zs7WW4FukIR1jUrT1ICJynMzneA5DVXXPhQQQuKaeLinnIc7mTSI6QGhwk2nopWCPdQRpnlQ6roUco7DZnmQH40cslCQ5Soe51uoNohE0pDyR6y9ovPG3OTCTmwY9oEqloAZ0JoQaR1xpSFGdNAp_vLmvT7AGMffazKkkIc13ZnV8Q1k1PfkpzYM3VclADQuIcgaFLCumZagI8VaSj5p7hCBuxBN2YzGbeB8hsRk_zs7ZqA1F6fmi_pViSLwKia1QZ8jSvlPIqQloKzlBg-tPdRrmg1D6BY0PV5IQjprd6CjSVhZM8dlyz_RoW6JcEHHQaY7TrfbNPqdt40BolUUNWt8kviNjLOqmI3KqfKgZdWFV1SNlVcvLWexWYhTmHlNW2hOf-y_Lg2z2YrsoJdtL6iyIo0CAaY8_c2yLQyfnhhjHmVUeXNiaegN9zgZn_hCZpevqF9W2MI4SYSiZRB9XwY5zx0Xyj5PqN9Dm4twfqkg0rjEQ2NHxQUgmJ8e1IgyITnnWamsiUT7bGzE4Mo1l4SmT6yMz94AB45oZQALKTTWhsKO2IeplI1CYdmsa6TWCeyFYfbI-LpdNwHEe-S8txECx4uWWta5DyovrK1Ok0q73KJpavpqv5loTtEvzslvs8YUF3L1c2up__GtQTfxyOBYNCDNswAthxGBbwfWeCOfbv4bwt_H-FTJgb5a-FdzZRYvOT2HZOXGg0arAUJO0JLbNmXfZLNyggH5BWLAKQqcP9fR4q9GbJ42GXoMc7Q9Q4FYobS36UIQE7uku4RcyKChu-zhWRtpgsnmAHQc45ilOL56dWapN74Pa_a8Qlk-lb9jL1BybgK3KeBXowv2jh8lUM4L1TOFw1kHT0gsgCEfHx3pYOFGMdwujv79WXR_Zm-ImCRmLorAZeifCUIWKjQTaygoF7wDGNoJSvKuD1yaQQuNJi5eVY36vXQ8KR_IkpK9MVY259xbXcr8rqCQVj3AlfFUARebs0AJqiFx6GDFoEm7vkL3jYLcm02um4gQiuVppqMIkCQNissBCcFpoiFDxAmK362YaZTPbZY5xFZ-ZLCsnkrvo2w7yS1TDnP-iBCrmdM7tNE1HAP1BtzwIYcxGUsgJcHtvqYl2tRuGvJcisoghikdZlaNJwdF1khg7O2ICF7Co4In2MMcueoXHUGhM3J83wBo2EHp3R3Yx0oBMBH621o5fjHTKQg5hGoqe4Z1OAytHCFw9RKivMcZ9dqgwEQDp5eu-natxjPuHiASYBz_IaxN6gz1t2QHxDYmVZkOJW9PzB42DfFdop6zvy0Y3pPhmgyaWIqmLnVNiCMUdyH6j0_x4hWHO-WeaWpGjJZT0IOhWTZ4cKYos8MERBmFZ1MUjiHyUDJYctrqXzWFQ47lvm2nwQ9tiJ0uQzvUjFzjKLo4F7AaZycrEK4ZEhBSO7IlrYCimFGc0Di4UOXfOkIgqPqefXpb3Dqx5IVsXU3mlbnJfieGqYvmFCPLBrRy41rO43g5hj2KJQ5Q2XWUMW-sqQZJUVx0J2PxXtQIVUE5JQEI52RwIKyXiXtYJ9VnxbpMYEUQPsfmmWlDn8xoHSmLwXYq2afkFM3mOmNQ3F_0OMrS2dmcl-d2uXuCPziJG0ShHNclIr0ZmjrUNbxfIBFTVPRrWmKDhdBlPSArMyiZchzEzrYiXRo5ecp_ut8_num633MA-badM9KOeqrfl1nIOHAoPf_ZVZyUIcJ2nkodP_on0tY3u6ltMVbm_-3RiK_d7v6J2F9Z3WLoH4Hijqev8IZgPg5dHm9wCUJb8bNpxKv5eMmANLTT1iLY1CFlIl45719gkYFs_agSBEpGGEihTzUW1-oIMHwcc0gbOi_p3Wt7pqy1ptdKQlF_utOZE8BsT9-r9xibMd39f6me6aObLcVlWBHyuwcWwsjUQCFBiWshofx5RrLnQ8ICLvn17MDZluSDnqU5SyFiIPNRV2xQg-OFbbkPTSF3L4MnIELoZJiR3Q8jq3lxIQDoakFlMDgCM_bD_fd2TSfu8Qmn5NviOCna-VcjMNIz9l-XtB2DJhyQa7amO0S6TqZ9G_fsr2dUj8e94TQsfHifL46cp6crnmzrCcDz7uoHTxvjEv12b16JNqVOOF_rsOhCTt3eumAqMOFADh1t6AyQRs8-5I8nxpp33zLqjx8N-v2Igw-oRMbij3KSdQNL0dKEMoVLy1mRa4xG84qwUS38rspFBjDOWAeSj4xiab_NyWIKMDY2El2HgBgisJdjrtCyQwJTq968xZNxBWzSWa6N5",
+        "summary": []
+      },
+      {
+        "id": "ig_06e740ecd91e1130016ada4900af1087d2bab572854ddb9003",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Refine the supplied Parent image, Graveyard Vale · 29, as the exact starting canvas. Create one 1536×1024 PNG. Keep the same graveyard vale scene, central roofless stone chapel/mausoleum, tombstones, paths, trees, rocks, well, chest, overall placement, gameplay objects, restrained dark medieval palette, orthographic top-down camera, square grid alignment, cardinal orientations, footprints and connected paths. Do not add characters, creatures, UI, text or markers.\n\nPRIMARY REQUIRED CORRECTIONS: Remove the visible faint square/cell grid lines and repeated square ground patches from ALL natural grass and soil throughout the full image, including the indicated area beside the right-hand vertical path and all matching areas elsewhere. The world grid must remain invisible and serve only as an alignment reference. Redraw natural ground as continuous, quiet, irregular muted olive-brown terrain with subtle material variation, without square boundaries, checkerboard texture, footprint boxes, or cell seams. Preserve real seams between the constructed tan paving stones and the masonry blocks; do not erase paving or masonry joints.\n\nWall treatment: visibly repartition every matching stone wall to have a narrower top cap and clearly wider visible masonry side faces on BOTH opposite sides of each wall run, including vertical and horizontal runs. Actual distinct side planes must be visible; shading, a dark edge, seams or shadows alone are not sufficient. Keep wall width, run length, corners, intersections, doors, footprints and camera fixed, with one shared, slightly lower low-profile wall height across all orientations. Do not stretch just one orientation.\n\nSubtle control refinements relative to Parent: slightly reduce prominence of existing fine interior seams/lines while retaining their construction and count; slightly simplify natural-rock facets into fewer, larger crisp planes, without changing rock silhouettes or footprints; slightly increase variety of suitable non-crop plant types only by changing the mix within already occupied vegetation clusters/cells, keeping the existing total plant count, density, gaps and footprints and adding no vegetation; slightly increase bold shape abstraction within existing assets without merging objects or altering their identities, gameplay functions or topology; slightly reduce small natural-ground surface marks, independent of paving and object texture. Structural joints, tomb details, architecture, foliage leaf layering and crisp silhouettes remain legible.\n\nPreserve unrelated composition and details. Maintain muted earthy charcoal stone, weathered wood and subdued olive/forest greens; clean dark contours, restrained matte cel shading, quiet texture and clear gameplay-scale forms. Fixed mostly top-down orthographic colony-simulator camera, north–south vertical/east–west horizontal, square cells, no isometric tilt, horizon or perspective. Buildings remain roofless cutaways. Keep the art crisp, cohesive, dark and readable.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "msg_06e740ecd91e1130016ada4920412087d29f63a4761bb9cd87",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 6280,
+        "input_tokens_details": {
+          "image_tokens": 5664,
+          "text_tokens": 616
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 6623
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 13807,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1097
+      },
+      "output_tokens": 746,
+      "output_tokens_details": {
+        "reasoning_tokens": 167
+      },
+      "total_tokens": 14553
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

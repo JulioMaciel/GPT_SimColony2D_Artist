@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseCorrectionReview, reconcileCorrections } from "../src/main/corrections";
-import { correctionsStalled, currentUnresolvedCorrections, shouldSkipCorrectionDetail, unresolvedCorrections } from "../src/shared/corrections";
+import { automaticRepairNeedsReview, correctionsStalled, currentUnresolvedCorrections, shouldSkipCorrectionDetail, unresolvedCorrections } from "../src/shared/corrections";
 import type { Annotation, CorrectionAssessment, CorrectionReview, Job } from "../src/shared/types";
 import type { AnnotationSnapshot } from "../src/shared/types";
 import { usesWallSideTarget, WALL_FEATURES } from "../src/shared/wall-target";
@@ -91,15 +91,29 @@ test("automatic follow-ups use only unchanged, included unresolved corrections",
   assert.deepEqual(currentUnresolvedCorrections({}, current), []);
 });
 
-test("uncertain feedback without a repair remains eligible for automatic correction", () => {
+test("uncertain feedback remains visible but requires review before another automatic image", () => {
   const annotation = { ...annotations[0], region_label: "Chest" } as Annotation;
   const job = { annotation_snapshots: [annotations[0]], correction_review: {
     id: "review", created_at: "now", status: "uncertain" as const,
     corrections: [{ ...entries[0], status: "uncertain" as const, repair_instruction: "" }],
   } };
   assert.equal(currentUnresolvedCorrections(job, [annotation]).length, 1);
+  assert.equal(automaticRepairNeedsReview(job.correction_review), true);
   job.correction_review.corrections = [];
   assert.deepEqual(currentUnresolvedCorrections(job, [annotation]), []);
+});
+
+test("automatic repair requires agreed outcomes and valid locatable defect evidence", () => {
+  const passes: CorrectionAssessment[] = ["overview", "detail"].map((pass) => ({ pass: pass as CorrectionAssessment["pass"],
+    prompt: "check", status: "needs_changes", corrections: [{ ...entries[0], status: "unmet", repair_instruction: "Straighten chest edges.",
+      remaining_regions: [{ x: .2, y: .3, width: .1, height: .1 }] }] }));
+  const review = { id: "review", created_at: "now", assessments: passes, ...reconcileCorrections(passes, [annotations[0]]) };
+  assert.equal(automaticRepairNeedsReview(review), false);
+  delete passes[0].corrections[0].remaining_regions;
+  assert.equal(automaticRepairNeedsReview(review), true);
+  for (const remaining_regions of [[{ x: .95, y: .2, width: .1, height: .2 }], [{ x: 0, y: 0, width: -1, height: .2 }], [{ x: 0, y: 0, width: "wide", height: .2 }]]) {
+    assert.throws(() => parseCorrectionReview(JSON.stringify({ corrections: [{ ...entries[0], remaining_regions }] }), [annotations[0]]), /invalid remaining/);
+  }
 });
 
 test("lack of progress requires two unchanged unmet observations after a redraw; uncertainty and partial progress continue", () => {

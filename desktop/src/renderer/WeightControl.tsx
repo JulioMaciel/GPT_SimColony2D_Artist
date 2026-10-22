@@ -1,9 +1,8 @@
 import { useId } from "react";
 import { Info, Minus, Plus, RotateCcw } from "lucide-react";
 import { adjustWeight, WEIGHT_STEP } from "../shared/art";
-import { CONTROL_STRENGTH_LEVELS, type ControlStrengthLevel } from "../shared/control-semantics";
 
-export function WeightControl({ label, value, description, valueLabel, minimum, resetLabel, onReset, onChange, onSample, onSetStrength }: {
+export function WeightControl({ label, value, description, valueLabel, minimum, resetLabel, onReset, onChange, onSample }: {
   label: string;
   value: number;
   description?: string;
@@ -13,7 +12,6 @@ export function WeightControl({ label, value, description, valueLabel, minimum, 
   onReset?: () => void;
   onChange: (value: number) => void;
   onSample: (element: HTMLElement) => void;
-  onSetStrength?: (direction: -1 | 1, strength: ControlStrengthLevel) => void;
 }) {
   const id = useId();
   const change = (direction: -1 | 1) => onChange(Math.max(minimum ?? -Infinity, adjustWeight(value, direction)));
@@ -36,22 +34,5 @@ export function WeightControl({ label, value, description, valueLabel, minimum, 
       aria-describedby={description} onClick={() => change(1)}>
       <Plus size={13} />
     </button>
-    {onSetStrength && <details className="weight-strength-shortcuts">
-      <summary aria-label={`Open ${label} strength shortcuts`}>Strength</summary>
-      <div className="weight-strength-menu">
-        <small>Provisional instruction bands, not measured image percentages. Relative to the Parent or documented base style.</small>
-        {([-1, 1] as const).map((direction) => <div key={direction} className="weight-strength-side" role="group"
-          aria-label={`${label} ${direction < 0 ? "less" : "more"} strength shortcuts`}>
-          <span>{direction < 0 ? "Less" : "More"}</span>
-          {CONTROL_STRENGTH_LEVELS.map((strength) => <button type="button" key={strength}
-            aria-label={`Set ${label} to a ${strength} ${direction < 0 ? "decrease" : "increase"} from the Parent or documented base style`}
-            onClick={(event) => {
-              onSetStrength(direction, strength);
-              const details = event.currentTarget.closest("details");
-              if (details) details.open = false;
-            }}>{strength}</button>)}
-        </div>)}
-      </div>
-    </details>}
   </div>;
 }

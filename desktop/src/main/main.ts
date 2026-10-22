@@ -387,6 +387,12 @@ async function command<K extends Command>(
     case "checkCorrections":
       studio.checkCorrections(String(input));
       break;
+    case "recoverResult": {
+      studio.ensureIdle();
+      const recovered = store.recoverSavedResult(String(input));
+      changed();
+      return recovered.id;
+    }
     case "cancel":
       studio.cancel();
       break;
@@ -582,7 +588,7 @@ async function command<K extends Command>(
         Buffer.from(p.guideData.slice(22), "base64"),
         p.targets,
       );
-      studio.analyzeAnnotation(annotation.id);
+      if (!["ready", "applied"].includes(annotation.status)) studio.analyzeAnnotation(annotation.id);
       return annotation.id;
     }
     case "analyzeAnnotation": {

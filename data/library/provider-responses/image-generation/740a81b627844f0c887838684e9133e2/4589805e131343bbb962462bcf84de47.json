@@ -1,0 +1,171 @@
+{
+  "responseId": "resp_027aa3656064c922016ada49bfb17087d2ad2dba7865f85937",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 13046,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1097
+    },
+    "output_tokens": 417,
+    "output_tokens_details": {
+      "reasoning_tokens": 94
+    },
+    "total_tokens": 13463
+  },
+  "imageUsage": {},
+  "revisedPrompt": "Edit the supplied Parent image, Graveyard Vale · 29, as the sole starting canvas. REQUIRED VISIBLE CORRECTION: Remove every faint square or grid-like cell line, square ground patch, checkerboard effect, or cell-boundary seam from all natural grass and soil throughout the entire image, including grass beside the right-hand path and grave and all matching lawn areas elsewhere. The world grid must remain completely invisible and serve only as an alignment reference. Keep actual constructed seams only in stone masonry and the paved paths; do not erase real individual paving-stone or wall-block joints. If any natural ground line is ambiguous, render the natural terrain as continuous quiet grass/soil with subtle irregular tonal variation, not a regular square pattern. Preserve the scene subject and unrelated composition: orthographic mostly top-down graveyard vale with central roofless stone chapel, graves, connected tan paths, well, chest, rocks, restrained trees and plants. Keep architecture and objects aligned to a shared invisible square grid, square tiles, cardinal axes, no isometric perspective. Environment only; no characters, creatures, UI, text or marks. Match the master style: restrained dark medieval fantasy colony-simulator illustration, crisp dark silhouettes, muted olive/earth palette, legible midtones, matte stepped shading, quiet natural terrain, sparse surface detail, clear constructed masonry and paving seams. Do not add visible grid lines, footprint boxes, or regular square patches to natural ground. Return exactly one PNG at 1536x1024.",
+  "imageToolCallIds": [
+    "ig_027aa3656064c922016ada49c2a32887d280752c1629d3aa71"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_027aa3656064c922016ada49c2a32887d280752c1629d3aa71",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Edit the supplied Parent image, Graveyard Vale · 29, as the sole starting canvas. REQUIRED VISIBLE CORRECTION: Remove every faint square or grid-like cell line, square ground patch, checkerboard effect, or cell-boundary seam from all natural grass and soil throughout the entire image, including grass beside the right-hand path and grave and all matching lawn areas elsewhere. The world grid must remain completely invisible and serve only as an alignment reference. Keep actual constructed seams only in stone masonry and the paved paths; do not erase real individual paving-stone or wall-block joints. If any natural ground line is ambiguous, render the natural terrain as continuous quiet grass/soil with subtle irregular tonal variation, not a regular square pattern. Preserve the scene subject and unrelated composition: orthographic mostly top-down graveyard vale with central roofless stone chapel, graves, connected tan paths, well, chest, rocks, restrained trees and plants. Keep architecture and objects aligned to a shared invisible square grid, square tiles, cardinal axes, no isometric perspective. Environment only; no characters, creatures, UI, text or marks. Match the master style: restrained dark medieval fantasy colony-simulator illustration, crisp dark silhouettes, muted olive/earth palette, legible midtones, matte stepped shading, quiet natural terrain, sparse surface detail, clear constructed masonry and paving seams. Do not add visible grid lines, footprint boxes, or regular square patches to natural ground. Return exactly one PNG at 1536x1024.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_027aa3656064c922016ada49bfb17087d2ad2dba7865f85937",
+    "object": "response",
+    "created_at": 1792690623,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792690654,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_027aa3656064c922016ada49c1a71887d2a6ae9bd09fe46bf8",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2kneQoA-dRBrv3hPf5FyPiSnk8QLFxUvJ4b4KSvMBeTErJISlIESrJqDAXYfsLO_64NLh_6wx_LbYiD_-BhG9wgy3C5oFPQIgoU1dalKwEeC_Z7J4FCVAgP9-Ns42l8Ru9dMa04aTnoM1gwNV8o1m-ZZamzKRXByoRzPRNrmZFrunXUz-VFKHg3fd3n2umpfTtvjvgcJkfGJkjELbISe23aKFmmYn_2zlDlyEUdcfQiAf6r1iNmU4EsbuPHXxjc38P_Qhv-wucm1PsshjGqsgTwe4C1tQcJ0n-IFN9eOn8Wa0CJvHUwE1PDc3ZMFEZqQVgG_jDMn3f_LU-ZPnjA7cVkIdXjMYrMH8v7wj9VK7gyvOPW8T0t5EsiWU1ilvsjm39Hew4iZWt4dTEBje4kp6qFXAOnCPrxr2tOvJ76_XgbMjioFy2S1fpFzsEqSCFVVE1fOVRqloIWd3CAkFhsxK4Wa466UU6oE-m8y-n_yU_6NoPflgEKTToU6biTAjZC4R8slUX0wlkMTQEcPkD-CwyuuBn5Si49WQLdZ8gvFUwoZqXOdNPsth0l71wc-AyVbAuRphhysqjJA5tDlOlKO6nfe8i_BRA2MdiPl4QBd3WKDTcDknuwIUuCV8YZC-oMrhWQICTQvXBO4c-vJoQEQyk8FuHTjk_pk4oGRdsnc2lL9hILoqEZTyPdOnxjKSzCjhsJC7mN_K1MD0RzonUkDBIPNySoqYu823unT3kyS9iLhcU5QY1mIlXaN4Tih9XP1PpZgHWyd7ORHzLneLSJmeOJK9Fl8iq9rj-IhrDTDJ_5z3no3JNesu1_HVeuHoIh8LnYSOO3bi7u2Z1KeGza7A7LLEcprFCr83h_9uG4RszaYWLSTumWZaPrkO7OTG9LVSX_jJOHsjjCpw9E12Cou25BfzvyRQ7tetkzrBgZwC4jEN5DvmhHBUXV-6j8Y5tkP-tli5gTPiivE0fzYGN5DlJKDxN6y1h4Jn_VpTnB6Co6Db2xQDDI2UAuNMXGhcKn1apczB-R7lkJUYFzBk1EyCcY9Ni_nTd3zAhlrKEggHFW1VXvApoP6mmi94b7Q0lqwzpUolGdME09_8TZQqAcSRX9ldEPuVesBTRW6pmcD1ufzKKthNW_o6mzLRMtwr1IckKy23-IeBr6QMTsOdjJLdmnTs8QOZkSMbXoxTqudY0PA_-jowynOJb7P4cmz8PdZfjU676pzeVVjiGyuvfoLJbAwkPwoJceROO9Zx-EELtFscMv5mfxHA5B3SRqEK9oABZo6-gne2TMB5Z62Po0DygDWCpbsBXyjVVGytq87JCT5VAtDrFceogoQFz18ATJ1cJDqt5MR5Og5rX6Z1_NOa-EyDhUFTVvbvpqlTRorczG44zcV702essgOjM-52NdyBDNQM2c2QckqbQ_2X6irc73b3Tnqaq-f92Jfd06mM0ZtFN41aHCwOoWBRsqfMZ9w-FxtoubGgazbdAMvJiNTpGGV51I-qfeBqeQKv3n2g5JdMXH3vzNetvd4LrNDDbeCAr6k6YxS0yxD_MUdteI1dhNm50BTtOBOdezEWYl_ZzHOKhAdTBJCe8GWUMlzsHp3htQos_xk-EVW2Yo7e3iP6NErI6AKBfJ5hsMH3LcO18_sGGitfLwYQY39II4BBkVsPo4AljdZ8sThFCrjKhKpE0oMMmDrPKRwbW93kSN5WuhL2_IQvDoBfeiYgVpyw17J4Z6Vp9O5jH4l_hfIhk3-q5nyyEw-bWmkhx0HnM0dvvGVqR3iTUnfAxnlOTDS5iRXp331YScal5KAg5xIBSHnl0fyGnY_4VSOh2QdzGfKh-HcHDyqU0HGU6POyWYYqDngwAs50zk37PPgXuSwcvNkkmHxjA9H98SINMQVQ_f4PrNyPCmD4_aMY0yPXX2GfqlEbt4Pt39h4SZwcphYSOJUiUlUMBIZKFMX_u00GT10sB_rkOpgKC0iLB4DHjx6w9GcmXozHrU0c8vF0LTSzorSKrW_7u4Ns8QPCs_Mytuwmx1Qy1RQWtjvHwDfEGQ09d57kGPyuGkGd7mzPT_f4C3XwBAcA-TJuyquTgKinsxo_fD-gI7Eqk2IS1jDLqicox7RkQIvSrkbh_9uK1lGkiRr-UMrUQTZOgqy8ybGXsGQD_INhJnZGpVd1mfhDAzb1kjL3UO1GpJiF8rRP7SHE07dP7k31k8TS4BpcgIdiQ0sV6DGnW3aV0DQgzyEw5602JaM0mqo-TvFTFlztrt6KAtaW0T3buNF2_uEpHst0QDJFHs0-lIxPs95mkA8yt1QVy1u3W8B0ZDvZTr9zJPqxnHaAQB5C37ilEw6FzxJ7hdbJee5MkMi2OFZSa84u-0ruV4gYYnwykfdxR-0qFqC6OZkVr2ePU4N4i6itJdF8eCtWXfylMfF9GVVDZlleNCWpZ5gIsl2CPBawwSz2hq-iM6bZBbOKYrt3Y-BI1u2ISmOxTQWxs9l7J-XHpeNQ64TSXaL_0WZ3u8DiBi9smkp_m17qU6xP4BLiItD5Aa_8PbveWwi75a1KaVVS5a8ia8e9BgCsGVxq1SotfcfkNgDf4WbltLRpkIS5JDB8i8Ga0Lsxq_oYeRKNJ0SbXTrIrE6OtZg7Z81ok8wkUNnGEyS7CzzJ_P36LxQfe0K8zUiNokVqhnd_FPIaFE9ouUIlgtOhgO48-xnXcSMzHNNcncgB-85hizMLoIZJAxdYi0CLW0l8BmQeG4KrBSexbh2PrN0sZ7Nv7D-",
+        "summary": []
+      },
+      {
+        "id": "ig_027aa3656064c922016ada49c2a32887d280752c1629d3aa71",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Edit the supplied Parent image, Graveyard Vale · 29, as the sole starting canvas. REQUIRED VISIBLE CORRECTION: Remove every faint square or grid-like cell line, square ground patch, checkerboard effect, or cell-boundary seam from all natural grass and soil throughout the entire image, including grass beside the right-hand path and grave and all matching lawn areas elsewhere. The world grid must remain completely invisible and serve only as an alignment reference. Keep actual constructed seams only in stone masonry and the paved paths; do not erase real individual paving-stone or wall-block joints. If any natural ground line is ambiguous, render the natural terrain as continuous quiet grass/soil with subtle irregular tonal variation, not a regular square pattern. Preserve the scene subject and unrelated composition: orthographic mostly top-down graveyard vale with central roofless stone chapel, graves, connected tan paths, well, chest, rocks, restrained trees and plants. Keep architecture and objects aligned to a shared invisible square grid, square tiles, cardinal axes, no isometric perspective. Environment only; no characters, creatures, UI, text or marks. Match the master style: restrained dark medieval fantasy colony-simulator illustration, crisp dark silhouettes, muted olive/earth palette, legible midtones, matte stepped shading, quiet natural terrain, sparse surface detail, clear constructed masonry and paving seams. Do not add visible grid lines, footprint boxes, or regular square patches to natural ground. Return exactly one PNG at 1536x1024.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "msg_027aa3656064c922016ada49de1c9087d2a8f95561b7b0e60c",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 6032,
+        "input_tokens_details": {
+          "image_tokens": 5664,
+          "text_tokens": 368
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 6375
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 13046,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1097
+      },
+      "output_tokens": 417,
+      "output_tokens_details": {
+        "reasoning_tokens": 94
+      },
+      "total_tokens": 13463
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

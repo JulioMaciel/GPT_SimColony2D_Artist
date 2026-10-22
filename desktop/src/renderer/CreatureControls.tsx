@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { CREATURE_CHOICE_CONTROLS, CREATURE_CONTROLS, CREATURE_WEIGHTS, isCreatureChoice } from "../shared/creatures";
 import type { Weights } from "../shared/types";
 import { WeightControl } from "./WeightControl";
-import { controlDescription, controlStrengthOffset } from "../shared/control-semantics";
+import { controlDescription } from "../shared/control-semantics";
 import { inheritedValueLabel, isDirectionParameter } from "../shared/direction-parameters";
 import { ParameterSample } from "./ParameterSample";
 import { fitSamplePair } from "./sample-layout";
@@ -29,10 +29,9 @@ function Sample({ property, more }: { property: ControlKey; more: boolean }) {
   </div>;
 }
 
-export function CreatureControls({ baseline, targets, onChange, onPromote, busy, parentTargets }: {
+export function CreatureControls({ baseline, targets, onChange, onPromote, busy }: {
   baseline: Weights;
   targets: Weights;
-  parentTargets?: Weights;
   onChange: (weights: Weights) => void;
   onPromote: () => Promise<void>;
   busy: boolean;
@@ -127,12 +126,6 @@ export function CreatureControls({ baseline, targets, onChange, onPromote, busy,
           minimum={feature ? 0 : undefined}
           resetLabel={feature ? `Set ${label} to None` : undefined}
           onReset={(feature || isDirectionParameter(key)) && (targets[key] ?? base) !== 0 ? () => onChange({ ...targets, [key]: 0 }) : undefined}
-          onSetStrength={!feature && controlStrengthOffset(key, "slight") !== undefined ? (direction, strength) => {
-            const offset = controlStrengthOffset(key, strength);
-            if (offset === undefined) return;
-            const reference = parentTargets?.[key] ?? (isDirectionParameter(key) ? 0 : CREATURE_WEIGHTS[key]);
-            onChange({ ...targets, [key]: reference + direction * offset });
-          } : undefined}
           description={description}
           onSample={(element) => showSample(key, element.closest<HTMLElement>(".creature-slider")!, 0)}
           onChange={(value) => onChange({ ...targets, [key]: value })} />}

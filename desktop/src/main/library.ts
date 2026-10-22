@@ -2,9 +2,10 @@ import fs from "node:fs";
 import { MAX_AUTOMATIC_CORRECTIONS } from "../shared/corrections";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
-import { branchAnnotations, includesAnnotation } from "../shared/annotations";
+import { annotationIdentity, branchAnnotations, includesAnnotation, uniqueAnnotations } from "../shared/annotations";
 import { WALL_TARGET_ID, WALL_FEATURES } from "../shared/wall-target";
-import { catalogRules } from "./rules";
+import { catalogRules, parsePreferenceReviewV2, type FrozenRuleCatalog } from "./rules";
+import { pendingControlRequests } from "./control-outcomes";
 import { chooseRandomSceneSetting } from "./random-scenes";
 import { terrainRect, TERRAIN_SIZE } from "./terrain";
 import { validPathSourceSize } from "./paths";
@@ -14,6 +15,7 @@ import { CREATURE_FORMATS, CREATURE_RULES, MONSTER_CONCEPT_SAMPLES, creatureBrie
 import { creatureFeatureValues, withGlobalCreatureFeatures } from "../shared/creature-features";
 import type {
   Annotation,
+  ControlRequest,
   Draft,
   Feedback,
   FrozenPayloadReference,
@@ -786,8 +788,10 @@ export class LibraryStore {
       for (const job of data.jobs)
         if (job.state === "generating") {
           job.state = "generation_failed";
+          job.saved_result_available = fs.existsSync(path.join(this.root, "jobs", job.id, "generated.png"));
           job.generation_error =
-            "The app closed before the request completed. Retry explicitly; the earlier request may have been billed.";
+            job.saved_result_available ? "A generated image was saved before the app closed. Recover it without another image request."
+              : "The app closed before the request completed. Retry explicitly; the earlier request may have been billed.";
         }
       for (const annotation of data.annotations)
         if (annotation.status === "analyzing") {
@@ -797,6 +801,23 @@ export class LibraryStore {
         }
       for (const annotation of data.annotations)
         if (annotation.global_guide_learning_status === "updating") {
+          const review = [...((annotation.guide_rule_reviews || []) as Record<string, unknown>[])].reverse().find((item) => item.response_text);
+          try {
+            const payload = review?.frozen_payload as { catalog?: FrozenRuleCatalog } | undefined;
+            const current = this.guide(review?.rule_scope === "creature" ? "creature" : "global");
+            const fingerprint = hash(JSON.stringify(current ? { id: current.id, text: current.text, rules: current.rules || [] } : { id: "", text: "", rules: [] }));
+            const feedback = { comment: annotation.comment, clarifications: annotation.turns.filter((turn) => turn.role === "user").map((turn) => turn.text) };
+            if (review && payload?.catalog && review.base_guide_sha256 === fingerprint &&
+              review.source_sha256 === hash(JSON.stringify({ kind: "highlight", sourceId: annotation.id, feedback, proposal: review.proposal }))) {
+              const checked = parsePreferenceReviewV2(String(review.response_text), payload.catalog, String(review.proposal), { kind: "highlight", feedback });
+              if (["covered", "local"].includes(checked.decision)) {
+                Object.assign(review, checked, { status: "completed", recovered_at: now() });
+                Object.assign(annotation, { global_rule: "", global_rule_review_decision: checked.decision,
+                  global_rule_review_reason: checked.reason, global_guide_learning_status: "completed_no_change", global_guide_learning_error: "" });
+                continue;
+              }
+            }
+          } catch { /* An invalid or stale response remains an explicit retry, never a guide change. */ }
           annotation.global_guide_learning_status = "failed";
           annotation.global_guide_learning_error = "The reusable preference check was interrupted. The image correction remains available.";
           for (const review of (annotation.guide_rule_reviews || []) as Record<string, unknown>[])
@@ -1328,6 +1349,7 @@ export class LibraryStore {
     promptStructure?: Job["prompt_structure"],
     correctionCheckPolicy: Job["correction_check_policy"] = { version: 1, mode: "dual" },
     imageTreatmentExperiment?: Job["image_treatment_experiment"],
+    controlRequests: ControlRequest[] = [],
   ) {
     const scene = this.scene(sceneId),
       parent = parentId ? this.revision(parentId) : undefined;
@@ -1409,11 +1431,12 @@ export class LibraryStore {
       parent_snapshot: structuredClone(parent || {}),
       annotation_ids: annotationIds,
       annotation_snapshots: annotations,
+      ...(controlRequests.length ? { control_requests: structuredClone(controlRequests) } : {}),
       focus_annotation_id: focusAnnotationId,
       deferred_annotation_ids: deferredAnnotationIds,
       generation_strategy: generationStrategy,
       ...(generationInstructions ? { generation_instructions: generationInstructions } : {}),
-      automatic_correction: annotations.length && !session ? automaticCorrection || {
+      automatic_correction: (annotations.length || controlRequests.length) && !session ? automaticCorrection || {
         root_job_id: jobId, attempt: 0, limit: MAX_AUTOMATIC_CORRECTIONS,
       } : undefined,
       model_hint: MAIN_MODEL,
@@ -1634,6 +1657,10 @@ export class LibraryStore {
     const image = this.codec.inspect(guide);
     if (image.width !== revision.width || image.height !== revision.height)
       throw Error("The region guide must match the original image dimensions.");
+    const equivalent = uniqueAnnotations(this.data.annotations.filter((annotation) => annotation.scene_id === sceneId && includesAnnotation(annotation)))
+      .find((annotation) => annotationIdentity(annotation) === annotationIdentity({ revision_id: revisionId,
+        image_hash: revision.sha256, points, comment: comment.trim(), turns: [] }));
+    if (equivalent) return equivalent;
     const annotationId = id(),
       label = `Region ${String(this.data.annotations.filter((x) => x.revision_id === revisionId).length + 1).padStart(2, "0")}`;
     const record: Annotation = {
@@ -1673,6 +1700,33 @@ export class LibraryStore {
     writeNew(record.guide_path, guide);
     this.commit((data) => data.annotations.push(record));
     return record;
+  }
+  /** Import an already completed local image as an unchecked candidate; never calls a provider. */
+  recoverSavedResult(jobId: string) {
+    const job = this.find("jobs", jobId);
+    if (job.result_revision_id) return this.revision(job.result_revision_id);
+    const folder = path.join(this.root, "jobs", job.id);
+    const metadata = JSON.parse(fs.readFileSync(path.join(folder, "response.json"), "utf8"));
+    if (metadata.provider_status !== "completed" || typeof metadata.response_id !== "string" || !metadata.response_id ||
+      metadata.provider_http_status >= 400 || job.response_id && job.response_id !== metadata.response_id)
+      throw Error("The saved response does not confirm a completed image. Its files were preserved.");
+    const bytes = this.image(path.join(folder, "generated.png"));
+    this.commit(() => {
+      for (const field of ["response_id", "provider_status", "provider_http_status", "usage", "image_usage", "revised_prompt", "generated_at"])
+        if (metadata[field] !== undefined) job[field] = structuredClone(metadata[field]);
+    });
+    const revision = this.importResult(job.id, bytes, true);
+    const pendingControls = pendingControlRequests(isCreature(job.scene_snapshot) ? "creatures" : "scenes", job.targets, revision, job, this.data.jobs);
+    this.commit(() => {
+      job.saved_result_available = false;
+      job.generation_error = "";
+      job.recovered_result = { recovered_at: now(), review_pending: !job.correction_review || job.correction_review.status !== "passed" || !!pendingControls.length,
+        pending_control_keys: pendingControls.map((request) => request.control_key) };
+      job.automatic_correction = { root_job_id: job.automatic_correction?.root_job_id || job.id,
+        attempt: job.automatic_correction?.attempt || 0, limit: job.automatic_correction?.limit || MAX_AUTOMATIC_CORRECTIONS,
+        ...job.automatic_correction, stop_reason: "review_required" };
+    });
+    return revision;
   }
   exportRevision(revisionId: string, destination: string) {
     const revision = this.revision(revisionId),

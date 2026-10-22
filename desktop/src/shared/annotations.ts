@@ -25,3 +25,19 @@ export function branchAnnotations(
 
 export const includesAnnotation = (annotation: Annotation) =>
   annotation.status !== "dismissed" && annotation.excluded_from_refinement !== true;
+
+export function annotationIdentity(annotation: Pick<Annotation, "revision_id" | "image_hash" | "points" | "comment"> & Partial<Pick<Annotation, "turns">>) {
+  return JSON.stringify([annotation.revision_id, annotation.image_hash, annotation.points,
+    annotation.comment.trim(), (annotation.turns || []).filter((turn) => turn.role === "user").map((turn) => turn.text)]);
+}
+
+/** Keep history intact; prefer the analyzed copy of an equivalent included request. */
+export function uniqueAnnotations(annotations: Annotation[]) {
+  const unique = new Map<string, Annotation>();
+  for (const annotation of annotations) {
+    const identity = annotationIdentity(annotation), previous = unique.get(identity);
+    if (!previous || !["ready", "applied"].includes(previous.status) && ["ready", "applied"].includes(annotation.status))
+      unique.set(identity, annotation);
+  }
+  return [...unique.values()];
+}

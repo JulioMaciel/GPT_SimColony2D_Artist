@@ -24,10 +24,11 @@ import {
 import { learningHistory, learningRevisionChain, parseScoreLearningDelta, scoreDeltaRevisionEvidence } from "./learning";
 import { availableScoreContributions, type ScoreDeltaInput } from "./learning-score-delta";
 import { LibraryStore, atomicJson, hash, id, loadFrozenPayload, now, pngHeader, writeNew } from "./library";
-import { branchAnnotations, includesAnnotation } from "../shared/annotations";
+import { annotationIdentity, branchAnnotations, includesAnnotation, uniqueAnnotations } from "../shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../shared/guides";
 import { parseCorrectionReview, reconcileCorrections, sameCorrection } from "./corrections";
-import { correctionsStalled, currentUnresolvedCorrections, refinementStrategy, shouldSkipCorrectionDetail, MAX_AUTOMATIC_CORRECTIONS } from "../shared/corrections";
+import { automaticRepairNeedsReview, reviewRequests, correctionsStalled, currentUnresolvedCorrections, refinementStrategy, shouldSkipCorrectionDetail, MAX_AUTOMATIC_CORRECTIONS } from "../shared/corrections";
+import { pendingControlRequests } from "./control-outcomes";
 import { regionRect } from "./regions";
 import { prepareHighlightAnalysis, validateHighlightPolicy, DEFAULT_HIGHLIGHT_POLICY, type HighlightAnalysisPolicy } from "./highlight-analysis";
 import { usesWallSideTarget, visualTargetRequirements, WALL_FEATURES, wallTargetInstruction, wallTargetSpec } from "../shared/wall-target";
@@ -88,7 +89,7 @@ function sameRect(a: unknown, b: unknown) {
   return left.x === right.x && left.y === right.y && left.width === right.width && left.height === right.height;
 }
 export class Studio {
-  busy: { id: string; label: string } | null = null;
+  busy: { id: string; label: string; progress?: string } | null = null;
   private controller: AbortController | null = null;
   pending: Promise<void> = Promise.resolve();
   constructor(
@@ -112,7 +113,20 @@ export class Studio {
       onEvidence(evidence, file);
       persisted = true;
     };
-    const result = await this.provider.request(input, { ...options, onResponseEvidence: persist });
+    let result: ProviderResult;
+    try {
+      result = await this.provider.request(input, { ...options, onResponseEvidence: persist,
+        onProgress: (message) => {
+          options.onProgress?.(message);
+          if (this.busy && this.busy.progress !== message) {
+            this.busy.progress = message;
+            this.changed();
+          }
+        },
+      });
+    } finally {
+      if (this.busy) delete this.busy.progress;
+    }
     // Test doubles and compatible providers may return evidence without using the callback.
     if (!persisted && result.evidence) persist(result.evidence);
     return result;
@@ -487,21 +501,28 @@ export class Studio {
       if (!available.some((annotation) => annotation.id === annotationId && includesAnnotation(annotation)))
         throw Error("A highlight does not belong to the selected branch or was excluded.");
     }
-    const included = session ? [] : available.filter(includesAnnotation);
+    const included = session ? [] : uniqueAnnotations(available.filter(includesAnnotation));
+    const focused = input.focusAnnotationId ? available.find((item) => item.id === input.focusAnnotationId) : undefined;
+    if (focused) input = { ...input, focusAnnotationId: included.find((item) =>
+      annotationIdentity(item) === annotationIdentity(focused))?.id || input.focusAnnotationId };
     if (input.focusAnnotationId && !included.some((a) => a.id === input.focusAnnotationId))
       throw Error("Choose an included highlight from this branch to focus on.");
     const annotations = input.focusAnnotationId ? included.filter((a) => a.id === input.focusAnnotationId) : included;
     const parentJob = parent ? this.store.find("jobs", parent.job_id) : undefined;
+    const controls = session ? [] : pendingControlRequests(isCreature(scene) ? "creatures" : "scenes", input.targets, parent, parentJob, this.store.data.jobs);
+    const requests = [...annotations, ...controls];
     const correctionCheckMode = input.correctionCheckPolicy ?? "dual";
     if (correctionCheckMode !== "dual" && correctionCheckMode !== "conditional")
       throw Error("Choose a supported correction-check policy.");
-    const strategy = session ? "edit" : refinementStrategy(parentJob, annotations, input.note);
+    const strategyParent = parentJob ? { ...parentJob, control_requests: parentJob.control_requests?.filter((previous) =>
+      controls.some((request) => request.control_key === previous.control_key && request.to_value === previous.to_value)) } : undefined;
+    const strategy = session ? "edit" : refinementStrategy(strategyParent, annotations, input.note);
     const previousReview = parentJob?.correction_review;
     const relevantReview = previousReview ? {
       ...previousReview,
       corrections: previousReview.corrections.filter((correction) => {
-        const current = annotations.find((annotation) => annotation.id === correction.annotation_id);
-        const frozen = parentJob?.annotation_snapshots?.find((annotation) => annotation.id === correction.annotation_id);
+        const current = requests.find((annotation) => annotation.id === correction.annotation_id);
+        const frozen = parentJob && reviewRequests(parentJob).find((annotation) => annotation.id === correction.annotation_id);
         return current && frozen && sameCorrection(current, frozen);
       }),
     } : undefined;
@@ -524,9 +545,9 @@ export class Studio {
     if (isCreature(scene) && sourceIndex > 0) refs.unshift(...refs.splice(sourceIndex, 1));
     if (parent)
       refs.unshift({ ...parent, role: "Parent image", title: scene.title });
-    const wallTargetIds = isCreature(scene) || scene.terrain || scene.paths || scene.walls ? [] : annotations.filter((annotation) => usesWallSideTarget(annotation, input.note)).map((annotation) => annotation.id);
+    const wallTargetIds = isCreature(scene) || scene.terrain || scene.paths || scene.walls ? [] : requests.filter((annotation) => usesWallSideTarget(annotation, input.note)).map((annotation) => annotation.id);
     if (wallTargetIds.length) {
-      const specifications = annotations.flatMap((annotation) => { const spec = wallTargetSpec(annotation, input.note); return spec ? [spec] : []; });
+      const specifications = requests.flatMap((annotation) => { const spec = wallTargetSpec(annotation, input.note); return spec ? [spec] : []; });
       const legacy = specifications.filter((spec) => spec.axes.length === 1 && spec.axes[0] === "ns" && spec.required_features.length === WALL_FEATURES.length);
       const cardinal = specifications.filter((spec) => !legacy.includes(spec));
       const targets = [
@@ -562,12 +583,14 @@ export class Studio {
         refs[refs.length - 1].generation_use = !archiveLocator;
       }
     }
-    const unique = refs.filter(
-      (ref, index) =>
-        refs.findIndex(
-          (x) => x.image_path === ref.image_path && x.role === ref.role,
-        ) === index,
-    );
+    const referenceKeys = new Set<string>();
+    const unique = refs.filter((ref) => {
+      const key = JSON.stringify([ref.role, hash(this.store.image(ref.image_path)), ref.annotation_id,
+        ref.role === "Wall construction target" ? ref.target_annotation_ids : undefined]);
+      if (referenceKeys.has(key)) return false;
+      referenceKeys.add(key);
+      return true;
+    });
     const imageTreatmentExperiment = this.prepareImageTreatment(input, unique, annotations, parent, strategy);
     if (imageTreatmentExperiment?.mode === "clean_crop_bounds") {
       const locator = unique.find((ref) => ref.id === imageTreatmentExperiment.locator_reference_id);
@@ -600,11 +623,14 @@ export class Studio {
     if (imageTreatmentExperiment?.mode === "clean_crop_bounds")
       userPrompt += `\n\nCLEAN CROP BOUNDS EXPERIMENT\nThe clean crop and normalized bounds follow the full-scene references. Use the crop for local detail only. The full Parent remains the starting canvas and supplies scene composition. Preserve the correction's stated matching-instance scope.`;
     if (input.focusAnnotationId) userPrompt += `\n\nFOCUSED REFINEMENT\nMake correction ${input.focusAnnotationId} the primary task. Use its current clean close-up to resolve the geometry. Preserve unrelated features and already achieved corrections. Other included correction IDs are deferred to a later refinement, not removed. The clean full Parent supplies the scene composition. Do not expand the close-up into a new composition.`;
+    const carriedControls = controls.filter((request) => parent?.targets[request.control_key] === request.to_value);
+    if (carriedControls.length) userPrompt += `\n\nCONTROL OUTCOMES STILL TO VERIFY\nSaved targets record requested settings, not confirmed image changes. Inspect the current Parent and apply these original directions if their outcomes are still missing. Preserve outcomes already visible. Directions use the original request's baseline, not an additional step beyond the current target.\n${carriedControls.map((request) => request.instruction).join("\n")}`;
     const workflowPolicy = scene.walls ? WALL_INSTRUCTIONS : scene.paths ? PATH_INSTRUCTIONS : scene.terrain ? TERRAIN_INSTRUCTIONS : isCreature(scene) ? CREATURE_GENERATION_INSTRUCTIONS : `${GENERATION_INSTRUCTIONS}\n\n${LOCKED}\n\n${SAFETY}`;
     const legacyGenerationInstructions = scene.walls ? WALL_INSTRUCTIONS : scene.paths ? PATH_INSTRUCTIONS : scene.terrain ? TERRAIN_INSTRUCTIONS : undefined;
     const developerPolicy = `${GENERATION_AUTHORITY_POLICY}\n\n${workflowPolicy}`;
-    const checkContent = annotations.length && !session
-      ? (isCreature(scene) ? creatureCorrectionPrompt(annotations, input.note) : correctionReviewPrompt(annotations, input.note, visualTargetRequirements(unique)))
+    const checkContent = requests.length && !session
+      ? (isCreature(scene) ? creatureCorrectionPrompt(requests, input.note) : correctionReviewPrompt(requests, input.note, visualTargetRequirements(unique))) +
+        "\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success."
       : undefined;
     const frozenChecks = checkContent ? {
       developer_policy: CORRECTION_CHECK_POLICY,
@@ -664,6 +690,7 @@ export class Studio {
       promptStructure,
       { version: 1, mode: correctionCheckMode },
       imageTreatmentExperiment,
+      controls,
     );
   }
   generate(input: GenerateInput) {
@@ -766,7 +793,7 @@ export class Studio {
     }
   }
   private nextAutomaticCorrection(job: Job, signal: AbortSignal) {
-    if (!job.result_revision_id || !job.annotation_snapshots?.length || job.style_session_id) return;
+    if (!job.result_revision_id || !reviewRequests(job).length || job.style_session_id) return;
     const automatic = job.automatic_correction || {
       root_job_id: job.id, attempt: 0, limit: MAX_AUTOMATIC_CORRECTIONS,
     };
@@ -778,6 +805,7 @@ export class Studio {
       : !review || review.status === "failed" || review.error ? "check_failed"
       : review.status === "passed" ? "passed"
       : !currentUnresolvedCorrections(job, annotations).length ? "feedback_changed"
+      : automaticRepairNeedsReview(review) ? "review_required"
       : correctionsStalled(job, annotations) ? "stalled"
       : automatic.attempt >= automatic.limit ? "limit" : undefined;
     if (stop) {
@@ -938,7 +966,7 @@ export class Studio {
       const ids = targets.map((target) => target.annotation_id);
       const cardinal = job.references.some((ref) => ref.role === "Wall construction target" && ref.wall_targets?.length);
       const scope = cardinal ? "requested north–south and/or east–west wall run, restricted to the orientations and wall materials in each original request" : "north–south STONE wall run";
-      const prompt = `LOCATE WALLS FOR TARGETED REPAINT\nThis is text-only localization, not an image request. The current full Parent is ${parent.width} by ${parent.height} pixels. Locate EVERY ${scope} matching the supplied correction requests, including matching building walls and freestanding wall segments across the whole scene. Do not select unrelated walls, fences, paths or furniture. Return JSON {regions: [{annotation_ids: [correction IDs], rect: {x,y,width,height}}]}. Use integer pixel coordinates of the CURRENT Parent, never the construction diagram. Enclose each uninterrupted wall run and its required opposite faces, with a small margin inside its wall footprint. Split regions at door openings; keep open door gaps out of masks. Handle corners and intersections with separate compact regions for their exposed planes. Keep rectangles narrow and separate rather than selecting whole buildings. Include short matching wall segments too. Overlapping correction requests can share a region: list every applicable annotation ID. Maximum 48 rectangles; all IDs must be covered.\nThe positive construction target shows the intended geometry only. ${wallTargetInstruction(job.references)}\nREQUIRED PER-CORRECTION FEATURES\n${JSON.stringify(targets)}\nUSER NOTE\n${job.note}\nWALL CORRECTIONS\n${JSON.stringify(job.annotation_snapshots?.filter((annotation) => ids.includes(annotation.id)))}`;
+      const prompt = `LOCATE WALLS FOR TARGETED REPAINT\nThis is text-only localization, not an image request. The current full Parent is ${parent.width} by ${parent.height} pixels. Locate EVERY ${scope} matching the supplied correction requests, including matching building walls and freestanding wall segments across the whole scene. Do not select unrelated walls, fences, paths or furniture. Return JSON {regions: [{annotation_ids: [correction IDs], rect: {x,y,width,height}}]}. Use integer pixel coordinates of the CURRENT Parent, never the construction diagram. Enclose each uninterrupted wall run and its required opposite faces, with a small margin inside its wall footprint. Split regions at door openings; keep open door gaps out of masks. Handle corners and intersections with separate compact regions for their exposed planes. Keep rectangles narrow and separate rather than selecting whole buildings. Include short matching wall segments too. Overlapping correction requests can share a region: list every applicable annotation ID. Maximum 48 rectangles; all IDs must be covered.\nThe positive construction target shows the intended geometry only. ${wallTargetInstruction(job.references)}\nREQUIRED PER-CORRECTION FEATURES\n${JSON.stringify(targets)}\nUSER NOTE\n${job.note}\nWALL CORRECTIONS\n${JSON.stringify(reviewRequests(job).filter((annotation) => ids.includes(annotation.id)))}`;
       const plan: NonNullable<Job["repaint_plan"]> = { id: id(), created_at: now(), status: "failed", prompt, regions: [] };
       this.store.commit(() => {
         job.repaint_plan = plan;
@@ -986,7 +1014,7 @@ export class Studio {
     return mask;
   }
   private async checkGeneratedCorrections(job: Job, bytes: Buffer, signal: AbortSignal, force = false) {
-    const annotations = job.annotation_snapshots || [];
+    const annotations = reviewRequests(job);
     if (!job.parent_id || !annotations.length || job.style_session_id) return;
     const reviewFile = path.join(this.store.root, "jobs", job.id, "correction-review.json");
     if (!force && job.correction_review) {
@@ -1008,7 +1036,8 @@ export class Studio {
       if (!parent) throw Error("The saved request has no clean Parent image for comparison.");
       const parentBytes = this.store.image(parent.image_path);
       const overviewImages = [inputText("Clean Parent image"), inputImage(parentBytes), inputText("Generated result — clean image"), inputImage(bytes),
-        ...this.images(job.references.filter((ref) => ["Wall construction target", "Target region guide"].includes(ref.role)))];
+        inputText(`REQUEST LOCATIONS IN CLEAN IMAGES\n${JSON.stringify(annotations.map((annotation) => ({ id: annotation.id, label: annotation.label, bounds: normalizedBounds(annotation.points) || "image-wide control" })))}`),
+        ...this.images(job.references.filter((ref) => ref.role === "Wall construction target"))];
       const savedPrompt = loadFrozenPayload<Job["prompt_structure"]>(job, "prompt_structure");
       const frozenChecks = savedPrompt?.checks;
       const resultSize = this.store.revision(job.parent_id);
@@ -1116,7 +1145,7 @@ export class Studio {
   checkCorrections(jobId: string) {
     this.ensureIdle();
     const job = this.store.find("jobs", jobId);
-    if (!job.result_revision_id || !job.annotation_snapshots?.length || job.style_session_id)
+    if (!job.result_revision_id || !reviewRequests(job).length || job.style_session_id)
       throw Error("Select a saved refinement with highlighted corrections to check.");
     const revision = this.store.revision(job.result_revision_id);
     let activeJob = job;
@@ -1124,7 +1153,11 @@ export class Studio {
       const bytes = this.store.image(revision.image_path);
       if (hash(bytes) !== revision.sha256) throw Error("The saved result image changed outside the library.");
       await this.checkGeneratedCorrections(job, bytes, signal, true);
-      await this.runCorrectionSequence(job, signal, (current) => { activeJob = current; });
+      this.store.commit(() => {
+        if (job.recovered_result) job.recovered_result.review_pending = job.correction_review?.status !== "passed" || !!job.recovered_result.pending_control_keys?.length;
+        if (job.automatic_correction && !job.automatic_correction.next_job_id)
+          job.automatic_correction.stop_reason = job.correction_review?.status === "passed" ? "passed" : "review_required";
+      });
     }, (message) => {
       this.lastError = message;
       if (!activeJob.result_revision_id) this.store.commit(() => {
