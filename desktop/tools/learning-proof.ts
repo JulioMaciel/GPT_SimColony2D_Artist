@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { studioProfilePath } from "../src/main/app-paths";
 import path from "node:path";
 import { LibraryStore, hash, migrate, pngHeader } from "../src/main/library";
 import { Studio } from "../src/main/studio";
@@ -328,7 +329,7 @@ async function runOfflineCases(sourceBytes: Buffer, sourceRoot: string, outputRo
 }
 
 function loadProfileSettings(app: any) {
-  const profile = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
+  const profile = studioProfilePath(app);
   const settings = JSON.parse(fs.readFileSync(path.join(profile, "settings.json"), "utf8"));
   if (typeof settings.libraryPath !== "string" || !settings.libraryPath) throw Error("The saved library location is unavailable.");
   return { profile, libraryRoot: path.resolve(settings.libraryPath), sourceFile: path.join(settings.libraryPath, "library.json") };

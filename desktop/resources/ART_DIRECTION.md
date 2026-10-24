@@ -20,7 +20,9 @@ The construction grid is a placement rule, never a surface pattern. Do not draw 
 
 ## Materials and gameplay readability
 
-- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear. Show restrained left and right lateral faces on north–south wall runs. Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.
+- Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear.
+- Walls: keep masonry walls low-profile. Every wall run, vertical or horizontal, shows a narrow continuous cap and two short, readable lateral faces (left and right on vertical runs, north and south on horizontal runs) with visible block courses. Faces stay thin and never grow tall enough to overpower the cap or hide the cell above. Walls follow whole cells and straight cardinal axes, with no diagonal runs.
+- Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.
 - Natural rocks: distinct silhouettes and a few broad, crisp facets; quiet interior mottling. Where a rocky boundary is needed, favor a formation of individual rocks over a broad exposed cliff face. Keep loose rubble in compact, intentional clusters.
 - Wood: warm plank faces, dark frames, readable joints and modest hardware. Keep repeated built props consistent in proportions and perspective.
 - Plants: distinct silhouettes for each plant type, layered leaf groups and restrained species-specific variation. Keep individual plants and their occupied cells legible. Subdue background foliage; give interactive plants slightly stronger silhouettes. Use muted blossoms or fruit sparingly.
@@ -38,4 +40,4 @@ Use even ambient illumination, modest matte stepped shading and small contact sh
 
 ## Output check
 
-Environment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, wall faces, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.
+Environment only: no characters, creatures, interface, text, labels or selection markers. Before finishing the single requested PNG, check the camera, cardinal prop orientation, shared grid anchors including perimeter objects, quiet natural terrain, crisp texture simplification and readability at reduced gameplay scale. Check each explicit requested correction against the visible result. This check does not request another generation.

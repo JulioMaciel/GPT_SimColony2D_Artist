@@ -35,6 +35,36 @@ test("budgets reserve every provider call, reuse saved results and keep repetiti
     assert.throws(() => new EvaluationProvider(provider, f.folder, { images: 2, text: 2 }), /budgets or runtime changed/);
   } finally { f.close(); }
 });
+
+test("parallel correction checks can reserve independently and retain both call receipts", async () => {
+  const f = fixture();
+  let active = 0, maximumActive = 0, started = 0;
+  let release!: () => void;
+  const barrier = new Promise<void>((resolve) => { release = resolve; });
+  const provider: Provider = { async request() {
+    active++; started++; maximumActive = Math.max(maximumActive, active);
+    if (started === 2) release();
+    await barrier;
+    active--;
+    return result(`parallel-${started}`);
+  } };
+  try {
+    const evaluation = new EvaluationProvider(provider, f.folder, { images: 0, text: 2 });
+    await Promise.all([
+      evaluation.scoped("overview-check").request(["overview"], options()),
+      evaluation.scoped("detail-check").request(["detail"], options()),
+    ]);
+    assert.equal(maximumActive, 2);
+    const journal = evaluation.snapshot();
+    assert.equal(journal.attempts.length, 2);
+    assert.ok(journal.attempts.every((attempt: any) => attempt.status === "completed"));
+    assert.deepEqual(new Set(journal.attempts.map((attempt: any) => attempt.scope)), new Set(["overview-check", "detail-check"]));
+    assert.equal(summarizeEvaluationCalls(journal).text_calls, 2);
+    const restarted = new EvaluationProvider(provider, f.folder, { images: 0, text: 2 });
+    assert.equal(restarted.snapshot().attempts.length, 2);
+  } finally { f.close(); }
+});
+
 test("a failed billed response preserves evidence and stops new spending after restart", async () => {
   const f = fixture(); let calls = 0;
   const provider: Provider = { async request(_input, opt) {

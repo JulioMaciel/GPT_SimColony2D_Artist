@@ -1,17 +1,19 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Dna, Layers, Plus, Search, Shuffle, Sparkles, UserRound } from "lucide-react";
-import { CREATURE_FORMATS, EQUIPMENT_SLOTS, MONSTERS, PAWN_RACES, PROFESSIONS, WILD_CREATURES, creatureName, creatureRoster, isCreature, resolveCreature, type CreatureInput, type CreatureKind } from "../shared/creatures";
+import { CREATURE_FORMATS, EQUIPMENT_SLOTS, creatureName, isCreature, type CreatureInput, type CreatureKind } from "../shared/creatures";
 import type { Revision, Scene } from "../shared/types";
+import { defaultRandomOptions, resolveRandomCreature } from "../shared/random-options";
 import { Modal, useStudio } from "./App";
 import referenceUrl from "../../resources/references/character-style-sheet.png";
 import monsterReferenceUrl from "../../resources/references/monsters/monster-undead-woodland.png";
 
 export function NewCreature({ onClose, onCreated, preset }: { onClose: () => void; onCreated: (id: string) => void; preset?: CreatureInput }) {
-  const { run, snapshot } = useStudio();
+  const { run, snapshot, notify } = useStudio();
   const [form, setForm] = useState<CreatureInput>({ kind: "pawn", aspect: CREATURE_FORMATS[0], ...preset });
   const [saving, setSaving] = useState(false);
   const set = (patch: Partial<CreatureInput>) => setForm((old) => ({ ...old, ...patch }));
-  const roster = creatureRoster(form.kind), monster = form.kind === "monster";
+  const options = (snapshot.settings.randomOptions || defaultRandomOptions()).creatures;
+  const roster = options[form.kind || "pawn"], monster = form.kind === "monster";
   const speciesLabel = monster ? "archetype" : form.kind === "wild" ? "species" : "race";
   return <Modal title={monster ? "Create a monster" : "Create a creature"} wide onClose={onClose}>
     <form onSubmit={async (event) => {
@@ -28,11 +30,11 @@ export function NewCreature({ onClose, onCreated, preset }: { onClose: () => voi
           <option value="">Random male / female</option><option value="male">Male</option><option value="female">Female</option>
         </select></label>
         <label>{monster ? "Monster archetype" : form.kind === "wild" ? "Species" : "Race"}<select aria-label="Creature species" disabled={!form.kind} value={form.species || ""} onChange={(e) => set({ species: e.target.value || undefined })}>
-          <option value="">Random {speciesLabel}</option>{roster.map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+          <option value="">Random {speciesLabel}</option>{roster.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
         </select></label>
         <label>Profession / class<select aria-label="Creature profession" disabled={form.kind !== "pawn"} value={form.profession || ""} onChange={(e) => set({ profession: e.target.value || undefined })}>
           <option value="">{monster ? "Archetype clothing / natural features" : form.kind === "wild" ? "Natural wild creature" : "Random profession"}</option>
-          {["Combat", "Village"].map((group) => <optgroup label={group} key={group}>{PROFESSIONS.filter((p) => p[2] === group).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</optgroup>)}
+          {options.professions.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
         </select></label>
       </div>
       <label>Creature name (optional)<input aria-label="Creature name" maxLength={200} value={form.title || ""} onChange={(e) => set({ title: e.target.value })} placeholder="Name automatically from your combination" /></label>
@@ -42,13 +44,16 @@ export function NewCreature({ onClose, onCreated, preset }: { onClose: () => voi
         <option value="768x512">Compact · 768 × 512 (256 px per view)</option><option value="1536x1024">Large · 1536 × 1024 (512 px per view)</option>
       </select></label><p className="field-help">Initial sizes for evaluation. Generation uses the provider's landscape canvas; compact sheets are resized when saved. One drawing request.</p></div>
       <p className="field-help">Empty choices are randomized. No biome selection. Clothing and body variants become separate assets after you choose a drawing.</p>
-      <div className="modal-actions"><button type="button" onClick={() => { const d = resolveCreature(form); set({ kind: d.kind, species: d.species, gender: d.gender, profession: d.profession || undefined }); }}><Shuffle size={15} />Fill random choices</button><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={saving || !!snapshot.busy}><Sparkles size={15} />{monster ? "Draw this monster" : "Draw this creature"}</button></div>
+      <div className="modal-actions"><button type="button" onClick={() => { try { const d = resolveRandomCreature(form, options); set({ kind: d.kind, species: d.species, gender: d.gender, profession: d.profession || undefined }); } catch (error) { notify((error as Error).message); } }}><Shuffle size={15} />Fill random choices</button><button type="button" onClick={onClose}>Cancel</button><button className="primary" disabled={saving || !!snapshot.busy}><Sparkles size={15} />{monster ? "Draw this monster" : "Draw this creature"}</button></div>
     </form>
   </Modal>;
 }
 
 export function CreatureGallery({ onOpen, onNew, onRandom }: { onOpen: (id: string) => void; onNew: (preset?: CreatureInput) => void; onRandom: (preset?: CreatureInput) => void }) {
   const { snapshot } = useStudio();
+  const catalog = (snapshot.settings.randomOptions || defaultRandomOptions()).creatures;
+  const roster = (kind: CreatureKind) => catalog[kind].map((row) => [row.id, row.name, row.description] as const);
+  const PAWN_RACES = roster("pawn"), WILD_CREATURES = roster("wild"), MONSTERS = roster("monster"), PROFESSIONS = catalog.professions;
   const [query, setQuery] = useState(""), [tab, setTab] = useState("library"), [filter, setFilter] = useState("all");
   const all = snapshot.library.scenes.filter(isCreature);
   const monster = filter === "monster", family = ["pawn", "wild", "monster"].includes(filter) ? filter as CreatureKind : undefined;

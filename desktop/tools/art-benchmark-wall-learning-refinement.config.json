@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "name": "Wall learning V1-parent refinement measurement",
+  "comparison_type": "wall_learning_refinement",
+  "repetitions": 1,
+  "maximum_paid_images": 1,
+  "maximum_paid_image_calls": 1,
+  "maximum_paid_text_calls": 2,
+  "automatic_corrections": 0,
+  "acceptance": "Record the one image, two parallel checks, checklist scope, elapsed time, response usage and cache tokens. Human review decides whether the resulting wall looks better; model checks do not decide success.",
+  "paid_call_schedule": {
+    "image_calls": 1,
+    "correction_check_text_calls": 2,
+    "text_calls_planned": 2,
+    "text_call_cap": 2,
+    "automatic_image_follow_ups": 0,
+    "additional_localization_calls": 0
+  },
+  "conditions": [
+    {
+      "id": "v2-parallel",
+      "guide_source": "active",
+      "style_anchor_mode": "active",
+      "correction_check_policy": "parallel",
+      "image_treatment_experiment": "clean-crop-bounds/v2"
+    }
+  ],
+  "cases": [
+    {
+      "id": "cathedral-v1-refinement",
+      "title": "Desecrated Cathedral Close · 30",
+      "scene_id": "ded1ec6f455f469ebcc653a3c52e33cf",
+      "parent_id": "0e05f1bb1ee24f6fa7bb08ba637114fb",
+      "annotation_ids": [
+        "30af0c3da8444be18547094a9dc8c654",
+        "6e1d16fd42fc4cf4ba22f08aa262d8bf",
+        "e3e51dea410249a981272efe8500f0e0"
+      ],
+      "targets": {
+        "saturation": 35,
+        "structure": 59,
+        "texture": 6,
+        "regularity": 55,
+        "density": 40,
+        "brightness": 47,
+        "variation": 35,
+        "outlines": 60,
+        "outline_hierarchy": 1,
+        "shading": 15,
+        "warmth": 52,
+        "material_contrast": 67,
+        "wear": 16,
+        "hardware": 40,
+        "ornament": 25,
+        "foliage": 45,
+        "tile_pattern": 40,
+        "prop_variation": 35,
+        "shadow_softness": 35,
+        "svg_style": 102,
+        "gradient_colors": 6,
+        "interior_lines": -1,
+        "accent_colors": 1,
+        "contact_shadows": -1,
+        "ground_variation": 1,
+        "rock_facets": -2,
+        "water_detail": -1,
+        "foliage_variety": 2,
+        "shape_abstraction": 1,
+        "wall_height": -8,
+        "natural_boundaries": -1,
+        "ground_detail": -1,
+        "water_depth": -1,
+        "terrain_overlays": 1,
+        "wall_faces": 20,
+        "prop_isolation": 1,
+        "tree_crown": 1,
+        "lighting_directionality": -1,
+        "lighting_direction": 0
+      }
+    }
+  ]
+}

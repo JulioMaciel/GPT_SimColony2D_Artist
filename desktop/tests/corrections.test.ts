@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseCorrectionReview, reconcileCorrections } from "../src/main/corrections";
-import { automaticRepairNeedsReview, correctionsStalled, currentUnresolvedCorrections, shouldSkipCorrectionDetail, unresolvedCorrections } from "../src/shared/corrections";
+import { automaticRepairNeedsReview, correctionProgressStopReason, correctionResultsForJob, correctionsStalled, currentUnresolvedCorrections, shouldSkipCorrectionDetail, unresolvedCorrections } from "../src/shared/corrections";
 import type { Annotation, CorrectionAssessment, CorrectionReview, Job } from "../src/shared/types";
 import type { AnnotationSnapshot } from "../src/shared/types";
 import { usesWallSideTarget, WALL_FEATURES } from "../src/shared/wall-target";
@@ -24,6 +24,16 @@ test("a correction check can pass only with a complete, valid checklist", () => 
   assert.throws(() => parse([{ ...entries[0], status: "done" }, ...entries.slice(1)]), /invalid/);
   assert.throws(() => parse([{ ...entries[0], status: ["unmet"] }, ...entries.slice(1)]), /invalid/);
   assert.throws(() => parse(null), /no checklist/);
+});
+
+test("new progress evidence is versioned, specific, and required only for the new contract", () => {
+  const progress = { version: 1, outcome: "improved", evidence: "The torso and arm boundary is softer in the result." };
+  const parse = (entry: unknown, requireProgress = false) => parseCorrectionReview(JSON.stringify({ corrections: [entry] }), [annotations[0]], [], { requireProgress });
+  assert.equal(parse({ ...entries[0], progress }).corrections[0].progress?.outcome, "improved");
+  assert.equal(parse(entries[0]).corrections[0].progress, undefined, "legacy reviews remain readable without fabricated progress");
+  assert.throws(() => parse(entries[0], true), /missing or invalid progress/);
+  for (const invalid of [null, { ...progress, version: 2 }, { ...progress, outcome: "better" }, { ...progress, evidence: " " }])
+    assert.throws(() => parse({ ...entries[0], progress: invalid }), /missing or invalid progress/);
 });
 
 test("a model's overall success claim cannot hide unmet or uncertain edits", () => {
@@ -103,10 +113,39 @@ test("uncertain feedback remains visible but requires review before another auto
   assert.deepEqual(currentUnresolvedCorrections(job, [annotation]), []);
 });
 
+test("correction stops count only results from the submitted contract", () => {
+  const review: CorrectionReview = {
+    id: "review", created_at: "now", status: "uncertain",
+    corrections: [
+      { ...entries[0], status: "satisfied" },
+      { annotation_id: "control-deferred", status: "uncertain", evidence: "Deferred setting was mentioned.", repair_instruction: "" },
+    ],
+    disagreements: ["control-deferred"],
+  };
+  const job = { annotation_snapshots: [annotations[0]], deferred_controls: [{ control_key: "deferred" }], correction_review: review } as Job;
+  const visible = correctionResultsForJob(job);
+  assert.deepEqual(visible.corrections.map((item) => item.annotation_id), [annotations[0].id]);
+  assert.deepEqual(visible.disagreements, []);
+  assert.equal(automaticRepairNeedsReview(review, new Set([annotations[0].id])), false);
+
+  review.corrections[0].status = "satisfied";
+  review.disagreements = [annotations[0].id, "control-deferred"];
+  const disputed = correctionResultsForJob(job);
+  assert.deepEqual(disputed.disagreements, [annotations[0].id]);
+  assert.equal(disputed.corrections[0].status, "uncertain", "a disputed item cannot be displayed as satisfied");
+  const current = { ...annotations[0], scene_id: "scene", created_at: "now", image_path: "parent.png", image_hash: "",
+    points: [], region_label: "Chest", guide_path: "guide.png", slider_targets: {}, clarifying_question: "",
+    analysis_error: "", base_targets: {} } as Annotation;
+  assert.equal(currentUnresolvedCorrections(job, [current])[0]?.status, "uncertain",
+    "a submitted disagreement remains unresolved for the automatic stop decision");
+  assert.equal(automaticRepairNeedsReview(review, new Set([annotations[0].id])), true);
+});
+
 test("automatic repair requires agreed outcomes and valid locatable defect evidence", () => {
   const passes: CorrectionAssessment[] = ["overview", "detail"].map((pass) => ({ pass: pass as CorrectionAssessment["pass"],
     prompt: "check", status: "needs_changes", corrections: [{ ...entries[0], status: "unmet", repair_instruction: "Straighten chest edges.",
-      remaining_regions: [{ x: .2, y: .3, width: .1, height: .1 }] }] }));
+      remaining_regions: [{ x: .2, y: .3, width: .1, height: .1 }],
+      progress: { version: 1, outcome: "improved", evidence: "The chest angle is closer to the requested grid alignment." } }] }));
   const review = { id: "review", created_at: "now", assessments: passes, ...reconcileCorrections(passes, [annotations[0]]) };
   assert.equal(automaticRepairNeedsReview(review), false);
   delete passes[0].corrections[0].remaining_regions;
@@ -116,48 +155,66 @@ test("automatic repair requires agreed outcomes and valid locatable defect evide
   }
 });
 
-test("lack of progress requires two unchanged unmet observations after a redraw; uncertainty and partial progress continue", () => {
+test("progress stops only on agreed non-improvement or regression and never infers from legacy visual change", () => {
   const annotation = { ...annotations[0], region_label: "Chest" } as Annotation;
-  const passes: CorrectionAssessment[] = ["overview", "detail"].map((pass) => ({
-    pass: pass as CorrectionAssessment["pass"], status: "needs_changes", prompt: "check", corrections: [{
-      annotation_id: annotation.id, status: "unmet", visible_change: "unchanged",
-      evidence: "The original diagonal chest geometry is still visible.", repair_instruction: "Redraw the chest facing north.",
-    }],
+  const make = (outcomes: [string, string], completion: "unmet" | "satisfied" = "unmet") => {
+    const passes: CorrectionAssessment[] = ["overview", "detail"].map((pass, index) => ({
+      pass: pass as CorrectionAssessment["pass"], status: completion === "unmet" ? "needs_changes" : "passed", prompt: "check", corrections: [{
+        annotation_id: annotation.id, status: completion,
+        visible_change: "changed", // A changed image can still make no progress or regress.
+        evidence: `${pass} assessment.`, repair_instruction: completion === "unmet" ? "Soften the torso and arm boundary." : "",
+        remaining_regions: completion === "unmet" ? [{ x: .2, y: .3, width: .1, height: .1 }] : [],
+        progress: { version: 1, outcome: outcomes[index] as "improved" | "unchanged" | "regressed" | "uncertain", evidence: `${pass} compares the requested torso and arm boundary.` },
+      }],
+    }));
+    const review = { id: "review", created_at: "now", assessments: passes, ...reconcileCorrections(passes, [annotations[0]]) } as CorrectionReview;
+    return { generation_strategy: "edit", annotation_snapshots: structuredClone(annotations), correction_review: review } as Job;
+  };
+  const current = [annotation];
+  for (const outcome of ["unchanged", "regressed"] as const) {
+    const job = make([outcome, outcome]);
+    assert.equal(correctionProgressStopReason(job, current), outcome === "unchanged" ? "no_improvement" : "regressed");
+    assert.equal(correctionsStalled(job, current), true, "an initial edit needs no failed whole-sheet redraw before stopping");
+  }
+  const improved = make(["improved", "improved"]);
+  assert.equal(correctionProgressStopReason(improved, current), undefined, "an incomplete but improved correction may continue");
+  assert.equal(correctionsStalled(improved, current), false);
+  const alreadySatisfied = make(["unchanged", "unchanged"], "satisfied");
+  assert.equal(alreadySatisfied.correction_review?.status, "passed");
+  assert.equal(correctionProgressStopReason(alreadySatisfied, current), undefined);
+
+  const disagreement = make(["improved", "regressed"]);
+  assert.equal(automaticRepairNeedsReview(disagreement.correction_review!), true);
+  assert.equal(correctionProgressStopReason(disagreement, current), undefined);
+  const uncertain = make(["uncertain", "uncertain"]);
+  assert.equal(automaticRepairNeedsReview(uncertain.correction_review!), true);
+  assert.equal(correctionProgressStopReason(uncertain, current), undefined);
+
+  const second = { ...annotations[1], region_label: "Moss" } as Annotation;
+  const mixedPasses: CorrectionAssessment[] = ["overview", "detail"].map((pass) => ({
+    pass: pass as CorrectionAssessment["pass"], status: "needs_changes", prompt: "check",
+    corrections: [
+      { annotation_id: annotations[0].id, status: "unmet", evidence: "Chest still needs work.", repair_instruction: "Align chest.",
+        remaining_regions: [{ x: .2, y: .3, width: .1, height: .1 }], progress: { version: 1, outcome: "improved", evidence: "Chest angle moved toward the requested grid." } },
+      { annotation_id: annotations[1].id, status: "unmet", evidence: "Moss remains.", repair_instruction: "Remove moss.",
+        remaining_regions: [{ x: .4, y: .3, width: .1, height: .1 }], progress: { version: 1, outcome: "regressed", evidence: "Moss coverage increased." } },
+    ],
   }));
-  const job = { generation_strategy: "redraw", annotation_snapshots: [annotations[0]], correction_review: {
-    id: "review", created_at: "now", assessments: passes, ...reconcileCorrections(passes, [annotations[0]]),
-  } } as Job;
-  const refresh = () => Object.assign(job.correction_review!, reconcileCorrections(passes, [annotations[0]]));
-  assert.equal(correctionsStalled(job, [annotation]), true);
-  job.generation_strategy = "edit";
-  assert.equal(correctionsStalled(job, [annotation]), false);
-  job.generation_strategy = "redraw";
-  for (const change of ["changed", "uncertain", undefined] as const) {
-    passes[1].corrections[0].visible_change = change;
-    refresh();
-    assert.equal(correctionsStalled(job, [annotation]), false);
-  }
-  passes[1].corrections[0].visible_change = "unchanged";
-  passes[1].corrections[0].status = "satisfied";
-  refresh();
-  assert.equal(correctionsStalled(job, [annotation]), false);
-  passes[1].corrections[0].status = "unmet";
-  refresh();
-  assert.equal(correctionsStalled(job, [{ ...annotation, comment: "Keep the chest." }]), false);
-  assert.equal(correctionsStalled(job, [{ ...annotation, excluded_from_refinement: true }]), false);
-  passes[1].error = "Check interrupted";
-  assert.equal(correctionsStalled(job, [annotation]), false);
-  delete passes[1].error;
-  job.generation_strategy = "masked_edit";
-  for (const pass of passes) {
-    pass.corrections[0].visible_change = "changed";
-    pass.corrections[0].features = WALL_FEATURES.map((name) => ({ name, status: "unmet", evidence: "This required plane is still missing." }));
-  }
-  refresh();
-  assert.equal(correctionsStalled(job, [annotation]), true);
-  for (const pass of passes) pass.corrections[0].features![0].status = "satisfied";
-  refresh();
-  assert.equal(correctionsStalled(job, [annotation]), false);
+  const mixedReview = { id: "mixed", created_at: "now", assessments: mixedPasses,
+    ...reconcileCorrections(mixedPasses, annotations.slice(0, 2)) } as CorrectionReview;
+  const mixedJob = { annotation_snapshots: annotations.slice(0, 2), correction_review: mixedReview } as Job;
+  assert.equal(automaticRepairNeedsReview(mixedReview), true, "one regression cannot be hidden by another improvement");
+  assert.equal(correctionProgressStopReason(mixedJob, [annotation, second]), undefined);
+
+  const legacy = make(["improved", "improved"]);
+  for (const pass of legacy.correction_review!.assessments!) delete pass.corrections[0].progress;
+  for (const pass of legacy.correction_review!.assessments!) pass.corrections[0].visible_change = "unchanged";
+  Object.assign(legacy.correction_review!, reconcileCorrections(legacy.correction_review!.assessments!, [annotations[0]]));
+  assert.equal(automaticRepairNeedsReview(legacy.correction_review!), true, "legacy visible_change cannot authorize automatic continuation");
+  assert.equal(correctionProgressStopReason(legacy, current), undefined);
+
+  assert.equal(correctionsStalled(make(["unchanged", "unchanged"]), [{ ...annotation, comment: "Keep the chest." }]), false);
+  assert.equal(correctionsStalled(make(["unchanged", "unchanged"]), [{ ...annotation, excluded_from_refinement: true }]), false);
 });
 
 test("conditional detail skipping requires a complete all-unmet overview without feature targets", () => {
@@ -184,6 +241,8 @@ test("conditional detail skipping requires a complete all-unmet overview without
 test("one conditional all-unmet overview can request changes but cannot certify satisfaction or stall", () => {
   const overview: CorrectionAssessment = { pass: "overview", status: "needs_changes", prompt: "overview", corrections: [{
     annotation_id: annotations[0].id, status: "unmet", evidence: "The chest remains diagonal.", repair_instruction: "Align the chest to the grid.",
+    remaining_regions: [{ x: .2, y: .3, width: .1, height: .1 }],
+    progress: { version: 1, outcome: "improved", evidence: "The chest is closer to the requested grid alignment." },
   }] };
   const merged = reconcileCorrections([overview], [annotations[0]], { conditionalOverviewOnly: true });
   assert.equal(merged.status, "needs_changes");
@@ -199,6 +258,11 @@ test("one conditional all-unmet overview can request changes but cannot certify 
     assessments: [overview], skipped_passes: [{ pass: "detail" as const, reason: "conditional_all_required_corrections_unmet" as const, created_at: "now" }],
   } } as Job;
   assert.equal(correctionsStalled(job, [{ ...annotations[0], region_label: "Chest" } as Annotation]), false);
+  assert.equal(automaticRepairNeedsReview(job.correction_review!), false, "an explicit one-pass policy may continue only with observed improvement");
+  const unchanged = structuredClone(job.correction_review!);
+  unchanged.assessments![0].corrections[0].progress!.outcome = "unchanged";
+  unchanged.assessments![0].corrections[0].progress!.evidence = "The requested chest alignment did not change.";
+  assert.equal(automaticRepairNeedsReview(unchanged), true, "one conditional pass cannot independently confirm no progress");
 });
 
 test("visible-change metadata is validated and remains separate from correction completion", () => {

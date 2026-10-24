@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { studioProfilePath } from "../src/main/app-paths";
 import path from "node:path";
 import { LibraryStore, atomicJson, hash, now } from "../src/main/library";
 import { Studio } from "../src/main/studio";
@@ -12,7 +13,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
   const root = path.join(folder, "library");
   const resultFile = path.join(folder, "verification.json");
   if (fs.existsSync(path.join(root, "library.json"))) throw Error("This proof already has saved work. Inspect it before explicitly preparing another paid request.");
-  const dataRoot = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
+  const dataRoot = studioProfilePath(app);
   const settings = JSON.parse(fs.readFileSync(path.join(dataRoot, "settings.json"), "utf8"));
   const manifest = path.join(settings.libraryPath, "library.json");
   const original = fs.readFileSync(manifest);

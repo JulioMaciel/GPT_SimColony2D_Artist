@@ -1,6 +1,6 @@
 import { CONTROLS, DEFAULT_WEIGHTS, normalizeWeights } from "../shared/art";
 import { CREATURE_CHOICE_CONTROLS, CREATURE_CONTROLS, CREATURE_WEIGHTS, isCreatureChoice, normalizeCreatureWeights, type StudioModule } from "../shared/creatures";
-import { CONTROL_SEMANTICS, controlStrength } from "../shared/control-semantics";
+import { CONTROL_SEMANTICS, TWO_FACE_WALL_CONTROL_SEMANTICS, controlStrength } from "../shared/control-semantics";
 import { CREATURE_DIRECTION_PARAMETERS, isInheritedControl, LIGHTING_DIRECTIONS, SCENE_DIRECTION_PARAMETERS, SHARED_DIRECTION_PARAMETERS } from "../shared/direction-parameters";
 import type { Weights } from "../shared/types";
 import { CREATURE_FEATURES, isCreatureFeature } from "../shared/creature-features";
@@ -10,6 +10,7 @@ type ControlInstructionsOptions = {
   keys?: readonly string[];
   title?: string;
   scope?: string;
+  twoFaceWalls?: boolean;
 };
 
 function rowsFor(module: StudioModule): readonly ControlRow[] {
@@ -21,13 +22,14 @@ function defaultsFor(module: StudioModule) {
 function optionalParameters(module: StudioModule) {
   return module === "creatures" ? [...SHARED_DIRECTION_PARAMETERS, ...CREATURE_DIRECTION_PARAMETERS] : SCENE_DIRECTION_PARAMETERS;
 }
-function optionalInstruction(key: string, label: string, value: number, parent: number | undefined) {
+function optionalInstruction(key: string, label: string, value: number, parent: number | undefined, twoFaceWalls = false) {
+  const wallSemantic = twoFaceWalls ? TWO_FACE_WALL_CONTROL_SEMANTICS[key] : undefined;
   const parameter = optionalParametersForKey(key);
   const semantic = CONTROL_SEMANTICS[key];
-  const less = parameter?.less || semantic?.less || "less emphasis";
-  const more = parameter?.more || semantic?.more || "more emphasis";
-  const scope = parameter?.scope || semantic?.scope || "Apply only to this named drawing property.";
-  const replaces = parameter?.replaces;
+  const less = wallSemantic?.less || parameter?.less || semantic?.less || "less emphasis";
+  const more = wallSemantic?.more || parameter?.more || semantic?.more || "more emphasis";
+  const scope = wallSemantic?.scope || parameter?.scope || semantic?.scope || "Apply only to this named drawing property.";
+  const replaces = wallSemantic ? undefined : parameter?.replaces;
 
   if (value === 0) {
     if (parent === undefined || parent === 0) return "";
@@ -109,7 +111,7 @@ export function controlInstructions(
       return instruction ? [instruction] : [];
     }
     const instruction = isInheritedControl(key)
-      ? optionalInstruction(key, label, target, before ? prior : undefined)
+      ? optionalInstruction(key, label, target, before ? prior : undefined, options.twoFaceWalls)
       : standardInstruction(key, label, target, defaults[key], before ? prior : undefined);
     return instruction ? [instruction] : [];
   });

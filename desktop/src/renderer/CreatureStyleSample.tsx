@@ -1,3 +1,5 @@
+import { creatureEyeCropStyle, creatureSampleCropStyle } from "./sample-crops";
+
 export type CreatureStyleProperty = "head_body_ratio" | "expression_intensity" | "facial_angularity" | "covering_structure" | "natural_markings" | "creature_wear" | "line_cleanliness" | "matte_transitions" | "eye_treatment";
 type SampleKey = Exclude<CreatureStyleProperty, "eye_treatment">;
 
@@ -25,7 +27,7 @@ export function CreatureStyleSample({ property, more }: { property: SampleKey; m
   const direction = more ? "maximum" : "minimum";
   return <div className={`property-sample-image comparison creature-art-sample${more ? " more" : ""}`}
     role="img" aria-label={`${direction} ${property.replace(/_/g, " ")} creature sample`}>
-    <img src={src} alt="" draggable={false} />
+    <img src={src} alt="" draggable={false} style={creatureSampleCropStyle(property, more)} />
   </div>;
 }
 
@@ -37,7 +39,7 @@ export function CreatureEyeTreatmentSamples() {
       <div className="property-sample-image creature-art-sample creature-eye-cell" role="img"
         aria-label={treatmentDescriptions[index]}>
         <img src={src} alt="" draggable={false}
-          style={{ left: `${-(index % 3) * 100}%`, top: `${-Math.floor(index / 3) * 100}%` }} />
+          style={creatureEyeCropStyle(index)} />
       </div>
     </figure>)}
   </div>;

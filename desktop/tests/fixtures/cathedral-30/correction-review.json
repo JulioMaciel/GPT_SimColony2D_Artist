@@ -1,0 +1,61 @@
+{
+  "id": "3f4ceff455a44548af0dc239a89ba257",
+  "created_at": "2026-10-22T20:29:22Z",
+  "status": "needs_changes",
+  "assessments": [
+    {
+      "pass": "overview",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "30af0c3da8444be18547094a9dc8c654",
+          "status": "satisfied",
+          "evidence": "The chapel’s rear and side arched window openings visible in the Parent are filled with matching stone masonry in the Generated result. Doors and cemetery monuments remain visible."
+        },
+        {
+          "annotation_id": "6e1d16fd42fc4cf4ba22f08aa262d8bf",
+          "status": "unmet",
+          "evidence": "The chapel’s outer walls still show the same uneven, partly ruined treatment on the left and right, and the other constructed wall runs do not show a clear correction toward a consistent apparent height, thickness, and block style."
+        },
+        {
+          "annotation_id": "e3e51dea410249a981272efe8500f0e0",
+          "status": "unmet",
+          "evidence": "The highlighted left vertical boundary wall still reads mainly as a narrow row of top-facing cap blocks with one visible lateral face; there is no separate, course-detailed face on the opposite side. Comparable walls elsewhere have the same issue."
+        }
+      ]
+    },
+    {
+      "pass": "detail",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "30af0c3da8444be18547094a9dc8c654",
+          "status": "satisfied",
+          "evidence": "The rear chapel’s three arched window openings visible in the parent are filled with matching stone masonry in the result. The chapel’s side-wall openings are also closed; the altar remains."
+        },
+        {
+          "annotation_id": "6e1d16fd42fc4cf4ba22f08aa262d8bf",
+          "status": "satisfied",
+          "evidence": "The result regularizes the chapel’s outer masonry into more consistent block courses, and its left and right outer wall runs now read as a more similar treatment. The cemetery walls and entrances remain intact."
+        },
+        {
+          "annotation_id": "e3e51dea410249a981272efe8500f0e0",
+          "status": "unmet",
+          "evidence": "The highlighted left vertical wall still reads primarily as a narrow column of cap-facing blocks with dark edges; the result does not clearly expose both opposing masonry side planes. Comparable horizontal runs also show a cap and a visible side, but not both separate lateral faces throughout."
+        }
+      ]
+    }
+  ],
+  "disagreements": [
+    "6e1d16fd42fc4cf4ba22f08aa262d8bf",
+    "control-texture",
+    "control-outline_hierarchy",
+    "control-svg_style",
+    "control-gradient_colors",
+    "control-accent_colors",
+    "control-ground_variation",
+    "control-natural_boundaries",
+    "control-terrain_overlays"
+  ],
+  "automatic_correction": { "stop_reason": "review_required" }
+}

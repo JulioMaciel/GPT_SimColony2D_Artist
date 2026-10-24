@@ -230,7 +230,9 @@ test("creature highlight review and automatic refinement retain creature rules, 
     if (options.image) { images++; return response("", png); }
     if (text.includes("Interpret the user's image edit")) return response(JSON.stringify({ status: "ready", instruction: "Simplify all three muzzles.", global_rule: "", slider_targets: { face: 28 } }));
     const annotation = f.store.data.annotations[0];
-    return response(JSON.stringify({ corrections: [{ annotation_id: annotation.id, status: images < 3 ? "unmet" : "satisfied", evidence: "Compared muzzles across three views.", repair_instruction: images < 3 ? "Simplify all muzzles." : "", visible_change: "changed", features: [], remaining_regions: images < 3 ? [{ x: .1, y: .1, width: .2, height: .2 }] : [] }] }));
+    return response(JSON.stringify({ corrections: [{ annotation_id: annotation.id, status: images < 3 ? "unmet" : "satisfied", evidence: "Compared muzzles across three views.", repair_instruction: images < 3 ? "Simplify all muzzles." : "", visible_change: "changed",
+      progress: { version: 1, outcome: images < 3 ? "improved" : "unchanged", evidence: images < 3 ? "Muzzle forms moved toward the requested simplification across the views." : "The requested muzzle simplification is complete." },
+      features: [], remaining_regions: images < 3 ? [{ x: .1, y: .1, width: .2, height: .2 }] : [] }] }));
   } };
   try {
     const c = f.store.createCreature({ kind: "wild", species: "bear", gender: "female" });

@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "source": {
+    "scene_id": "8cae4532754c489a891b51dda9e87f4c",
+    "annotation_id": "9ecf191a089848dfa751ea8acb360ea0",
+    "annotation_revision_id": "d19ccdf2b1814e3fae93d118fbb607b8",
+    "record_paths": [
+      "data/library/library.json",
+      "data/library/jobs/<job-id>/request.json",
+      "data/library/jobs/<job-id>/correction-review.json"
+    ],
+    "artwork_copied": false
+  },
+  "creature": "Human blacksmith, female",
+  "original_comment": "make it less evident the separation between the torso and arm region",
+  "interpreted_instruction": "Soften the visible separation between the torso and adjacent arm-region garment panels, especially at the highlighted front-view side. Apply the same treatment to corresponding separations in the back and profile views: make the internal boundary less distinct without changing the garment construction, silhouette, or outer contours.",
+  "selected_control_changes": [
+    { "control_key": "texture", "from_value": 15, "selected_value": 5 },
+    { "control_key": "ornament", "from_value": 25, "selected_value": 20 },
+    { "control_key": "interior_lines", "from_value": -5, "selected_value": -10 },
+    { "control_key": "accent_colors", "from_value": 5, "selected_value": 10 }
+  ],
+  "effective_controls": {
+    "texture": 15,
+    "ornament": 25,
+    "interior_lines": -5,
+    "accent_colors": 5
+  },
+  "versions": [
+    {
+      "label": "V1",
+      "job_id": "b73e4f114ae04c1584da4ad39a68d587",
+      "revision_id": "d19ccdf2b1814e3fae93d118fbb607b8",
+      "parent_revision_id": null,
+      "created_at": "2026-10-24T13:00:12Z",
+      "imported_at": "2026-10-24T13:00:57Z",
+      "generation_strategy": "edit",
+      "effective_controls": { "texture": 15, "ornament": 25, "interior_lines": -5, "accent_colors": 5 },
+      "provider_png": {
+        "width": 1536,
+        "height": 1024,
+        "sha256": "0ca51833cc5ce348a8295e6adbb769749932d0ededc2eb706d6438376a88a306"
+      },
+      "saved_revision": {
+        "width": 768,
+        "height": 512,
+        "sha256": "c434ba93ddbae72bd1680dfee40be89d7535ab5e4394e3f69b72f65b2d5c366e"
+      }
+    },
+    {
+      "label": "V2",
+      "job_id": "d22e3c379bed4decb03d8ef443030854",
+      "revision_id": "378bfd6b14c1442a957529adab2d8bc6",
+      "parent_revision_id": "d19ccdf2b1814e3fae93d118fbb607b8",
+      "created_at": "2026-10-24T13:07:40Z",
+      "imported_at": "2026-10-24T13:09:04Z",
+      "generation_strategy": "edit",
+      "effective_controls": { "texture": 15, "ornament": 25, "interior_lines": -5, "accent_colors": 5 },
+      "automatic_attempt": 0,
+      "automatic_limit": 3,
+      "provider_png": {
+        "width": 1536,
+        "height": 1024,
+        "sha256": "9147647dc7735f9ec73c893fa378a9ac87807245278d7602410ac2e711c23cc4"
+      },
+      "saved_revision": {
+        "width": 768,
+        "height": 512,
+        "sha256": "7ce0685e98898e119f236e52d3721216e1fbba0ee88120c118e7d0b19aa99bca"
+      },
+      "generation_usage": { "mainline_total_tokens": 7673, "image_model_total_tokens": 3105 },
+      "review": {
+        "status": "needs_changes",
+        "correction_status": "unmet",
+        "visible_change": "changed",
+        "outcome_summary": "Both checks were unmet; the detail assessment described heavier outlines.",
+        "crops": 0,
+        "assessments": [
+          { "pass": "overview", "status": "needs_changes", "correction_status": "unmet", "visible_change": "changed", "total_tokens": 4549 },
+          { "pass": "detail", "status": "needs_changes", "correction_status": "unmet", "visible_change": "changed", "total_tokens": 5640 }
+        ]
+      },
+      "deferred_controls": [
+        { "control_key": "texture", "from_value": 15, "to_value": 5 },
+        { "control_key": "ornament", "from_value": 25, "to_value": 20 },
+        { "control_key": "interior_lines", "from_value": -5, "to_value": -10 },
+        { "control_key": "accent_colors", "from_value": 5, "to_value": 10 }
+      ]
+    },
+    {
+      "label": "V3",
+      "job_id": "14daab5c0db540c6a422faa57c61a5a5",
+      "revision_id": "798e57558c8a4c198f4bd800411322a9",
+      "parent_revision_id": "378bfd6b14c1442a957529adab2d8bc6",
+      "created_at": "2026-10-24T13:09:05Z",
+      "imported_at": "2026-10-24T13:10:28Z",
+      "generation_strategy": "redraw",
+      "effective_controls": { "texture": 15, "ornament": 25, "interior_lines": -5, "accent_colors": 5 },
+      "automatic_attempt": 1,
+      "automatic_limit": 3,
+      "provider_png": {
+        "width": 1536,
+        "height": 1024,
+        "sha256": "f84cf19953af5f2a8b653b5d76b41d2f08b0a27bd379c902e2537380c731df03"
+      },
+      "saved_revision": {
+        "width": 768,
+        "height": 512,
+        "sha256": "0992225e2c34de3fbc72b27c449e1652f3ada1f9cedc0dfa36770c6ba93c9ffe"
+      },
+      "generation_usage": { "mainline_total_tokens": 8618, "image_model_total_tokens": 3234 },
+      "review": {
+        "status": "needs_changes",
+        "correction_status": "unmet",
+        "visible_change": "changed",
+        "outcome_summary": "Both checks were unmet; a visible change was recorded without successful softening.",
+        "crops": 0,
+        "assessments": [
+          { "pass": "overview", "status": "needs_changes", "correction_status": "unmet", "visible_change": "changed", "total_tokens": 5120 },
+          { "pass": "detail", "status": "needs_changes", "correction_status": "unmet", "visible_change": "changed", "total_tokens": 5042 }
+        ]
+      },
+      "deferred_controls": [
+        { "control_key": "texture", "from_value": 15, "to_value": 5 },
+        { "control_key": "ornament", "from_value": 25, "to_value": 20 },
+        { "control_key": "interior_lines", "from_value": -5, "to_value": -10 },
+        { "control_key": "accent_colors", "from_value": 5, "to_value": 10 }
+      ]
+    },
+    {
+      "label": "V4",
+      "job_id": "7fe0471584aa44729cb46aa9bf01aeb4",
+      "revision_id": "7514650f94cc4f22888141a2fcadf88a",
+      "parent_revision_id": "798e57558c8a4c198f4bd800411322a9",
+      "created_at": "2026-10-24T13:10:31Z",
+      "imported_at": "2026-10-24T13:12:03Z",
+      "generation_strategy": "redraw",
+      "effective_controls": { "texture": 15, "ornament": 25, "interior_lines": -5, "accent_colors": 5 },
+      "automatic_attempt": 2,
+      "automatic_limit": 3,
+      "provider_png": {
+        "width": 1536,
+        "height": 1024,
+        "sha256": "69a02327caf8124deb61dd8a05c80f8e22e0bb1ca76cc4abede200db62b50b0d"
+      },
+      "saved_revision": {
+        "width": 768,
+        "height": 512,
+        "sha256": "9b12cf0ec893651cb8c50b749e27d187ed989220b4b5d7b8f1e4b2c110a3d85c"
+      },
+      "generation_usage": { "mainline_total_tokens": 9247, "image_model_total_tokens": 3263 },
+      "review": {
+        "status": "needs_changes",
+        "correction_status": "unmet",
+        "visible_change": "changed",
+        "outcome_summary": "Both checks were unmet; the overview described a more strongly outlined separation.",
+        "crops": 0,
+        "assessments": [
+          { "pass": "overview", "status": "needs_changes", "correction_status": "unmet", "visible_change": "changed", "total_tokens": 5187 },
+          { "pass": "detail", "status": "needs_changes", "correction_status": "unmet", "visible_change": "changed", "total_tokens": 5428 }
+        ]
+      },
+      "deferred_controls": [
+        { "control_key": "texture", "from_value": 15, "to_value": 5 },
+        { "control_key": "ornament", "from_value": 25, "to_value": 20 },
+        { "control_key": "interior_lines", "from_value": -5, "to_value": -10 },
+        { "control_key": "accent_colors", "from_value": 5, "to_value": 10 }
+      ]
+    },
+    {
+      "label": "V5",
+      "job_id": "9ec08bb9b30f4e70aa4e287abad1ef0e",
+      "revision_id": "a8eea6e76e504ed38ca80de651e4fae6",
+      "parent_revision_id": "7514650f94cc4f22888141a2fcadf88a",
+      "created_at": "2026-10-24T13:12:06Z",
+      "imported_at": "2026-10-24T13:13:24Z",
+      "generation_strategy": "redraw",
+      "effective_controls": { "texture": 15, "ornament": 25, "interior_lines": -5, "accent_colors": 5 },
+      "automatic_attempt": 3,
+      "automatic_limit": 3,
+      "automatic_stop_reason": "stalled",
+      "provider_png": {
+        "width": 1536,
+        "height": 1024,
+        "sha256": "688888376740750384282d3bf0eabbd800184de6a613880758d14c1b3b510b0c"
+      },
+      "saved_revision": {
+        "width": 768,
+        "height": 512,
+        "sha256": "5079c8181c859b8c1060f1b0e5cd0e362a37870d5ed3ae7d972a50bf6fb473b6"
+      },
+      "generation_usage": { "mainline_total_tokens": 9049, "image_model_total_tokens": 3216 },
+      "review": {
+        "status": "needs_changes",
+        "correction_status": "unmet",
+        "visible_change": "unchanged",
+        "outcome_summary": "Both checks were unmet and unchanged; stopped as stalled.",
+        "crops": 0,
+        "assessments": [
+          { "pass": "overview", "status": "needs_changes", "correction_status": "unmet", "visible_change": "unchanged", "total_tokens": 4930 },
+          { "pass": "detail", "status": "needs_changes", "correction_status": "unmet", "visible_change": "unchanged", "total_tokens": 5012 }
+        ]
+      },
+      "deferred_controls": [
+        { "control_key": "texture", "from_value": 15, "to_value": 5 },
+        { "control_key": "ornament", "from_value": 25, "to_value": 20 },
+        { "control_key": "interior_lines", "from_value": -5, "to_value": -10 },
+        { "control_key": "accent_colors", "from_value": 5, "to_value": 10 }
+      ]
+    }
+  ],
+  "recorded_totals": {
+    "refinement_jobs": 4,
+    "assessment_calls": 8,
+    "elapsed_seconds_from_v2_request_to_v5_import": 344,
+    "mainline_generation_tokens": 34587,
+    "image_model_tokens": 12818,
+    "assessment_tokens": 40908,
+    "estimated_cost_usd": null
+  }
+}

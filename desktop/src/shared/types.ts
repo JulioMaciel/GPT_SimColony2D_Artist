@@ -28,6 +28,7 @@ export interface Scene extends RecordBase {
   biome?: string;
   style_practice?: boolean;
   random_scene?: boolean;
+  random_setting_id?: string;
 }
 export interface TerrainDesign {
   source_scene_id: string;
@@ -55,16 +56,29 @@ export interface Revision extends RecordBase {
   height: number;
   style_session_id?: string;
 }
+export type StyleAnchorTopic = "wall" | "plant" | "terrain" | "prop";
+export interface NormalizedBounds { x: number; y: number; width: number; height: number }
 export interface Reference extends RecordBase {
   scene_id: string;
   role: string;
   title: string;
   image_path: string;
+  sha256?: string;
+  width?: number;
+  height?: number;
   active?: boolean;
   generation_use?: boolean;
   target_annotation_ids?: string[];
   required_features?: string[];
   wall_targets?: import("./wall-target").WallTargetSpec[];
+  wall_convention?: import("./wall-target").WallConvention;
+  anchor_topic?: StyleAnchorTopic;
+  anchor_note?: string;
+  source_scene_id?: string;
+  source_revision_id?: string;
+  source_learning_session_id?: string;
+  source_sha256?: string;
+  bounds?: NormalizedBounds;
 }
 export interface Guide extends RecordBase {
   text: string;
@@ -172,26 +186,45 @@ export interface PreferenceReviewResponseV2 {
   applies_to: string;
   replacement_quote: string;
 }
+export interface CorrectionCropTreatment {
+  mode: "clean_crop_bounds" | "locator_fallback";
+  fallback_reason?: string;
+  annotation_id?: string;
+  parent_revision_id?: string;
+  parent_sha256?: string;
+  locator_reference_id?: string;
+  crop_reference_id?: string;
+  crop_sha256?: string;
+  source_sha256?: string;
+  crop_rect?: PixelRect;
+  normalized_bounds?: { x: number; y: number; width: number; height: number };
+}
+export interface CropReferenceIdentityV2 extends PromptReferenceIdentityV4 {
+  title: string;
+  generation_use: boolean;
+  message: "stable" | "dynamic";
+  caption: string;
+  annotation_id?: string;
+  source_sha256?: string;
+  crop_rect?: PixelRect;
+  bounds?: NormalizedBounds;
+}
+export type ImageTreatment = (CorrectionCropTreatment & { experiment: "clean-crop-bounds/v1" }) |
+  (CorrectionCropTreatment & {
+    experiment: "clean-crop-bounds/v2";
+    payload_version: 2;
+    corrections: CorrectionCropTreatment[];
+    ordered_references: CropReferenceIdentityV2[];
+    payload_sha256: string;
+  });
 export interface Job extends RecordBase {
+  wall_convention?: import("./wall-target").WallConvention;
   scene_id: string;
   parent_id: string;
   targets: Weights;
   note: string;
   prompt: string;
-  image_treatment_experiment?: {
-    experiment: "clean-crop-bounds/v1";
-    mode: "clean_crop_bounds" | "locator_fallback";
-    fallback_reason?: string;
-    annotation_id?: string;
-    parent_revision_id?: string;
-    parent_sha256?: string;
-    locator_reference_id?: string;
-    crop_reference_id?: string;
-    crop_sha256?: string;
-    source_sha256?: string;
-    crop_rect?: PixelRect;
-    normalized_bounds?: { x: number; y: number; width: number; height: number };
-  };
+  image_treatment_experiment?: ImageTreatment;
   prompt_structure?: {
     version: 3;
     developer_policy: string;
@@ -206,6 +239,17 @@ export interface Job extends RecordBase {
     };
   } | FrozenPromptStructureV4;
   references: Reference[];
+  style_anchor_snapshot?: {
+    id: string;
+    sha256: string;
+    topic: StyleAnchorTopic;
+    source_scene_id: string;
+    source_revision_id: string;
+    source_learning_session_id?: string;
+    source_sha256: string;
+    bounds: NormalizedBounds;
+    anchor_note?: string;
+  }[];
   guide_ids: string[];
   reference_ids: string[];
   state: string;
@@ -229,6 +273,12 @@ export interface Job extends RecordBase {
   annotation_snapshots?: AnnotationSnapshot[];
   /** Requested control changes remain pending until a visual check confirms them. */
   control_requests?: ControlRequest[];
+  /** Slider changes withheld from this image request because they do not match its submitted notes. */
+  deferred_controls?: DeferredControl[];
+  /** The user's full selected slider values and per-control submit/defer decisions for this frozen request. */
+  control_intent?: ControlIntentV1;
+  /** Explicitly preserves the legacy behavior of combining all slider changes with notes. */
+  include_style_changes?: boolean;
   saved_result_available?: boolean;
   recovered_result?: { recovered_at: string; review_pending: boolean; pending_control_keys?: string[] };
   /** Frozen for this job. Missing on legacy jobs means the original dual-check policy. */
@@ -237,8 +287,11 @@ export interface Job extends RecordBase {
   correction_review_runs?: CorrectionReview[];
   focus_annotation_id?: string;
   deferred_annotation_ids?: string[];
-  generation_strategy?: "edit" | "redraw" | "masked_edit";
+  generation_strategy?: "edit" | "redraw" | "masked_edit" | "creature_masked_edit";
   generation_instructions?: string;
+  creature_repair_contract?: CreatureRepairContractV1;
+  creature_repair_plan?: CreatureRepairPlanV1;
+  creature_repair_plan_runs?: CreatureRepairPlanV1[];
   repaint_plan?: {
     id?: string;
     created_at: string;
@@ -263,17 +316,113 @@ export interface Job extends RecordBase {
     attempt: number;
     limit: number;
     next_job_id?: string;
-    stop_reason?: "passed" | "limit" | "stalled" | "cancelled" | "check_failed" | "feedback_changed" | "generation_failed" | "preparation_failed" | "review_required";
+    stop_reason?: "passed" | "limit" | "stalled" | "no_improvement" | "regressed" | "cancelled" | "check_failed" | "feedback_changed" | "generation_failed" | "preparation_failed" | "review_required" | "targeted_repair_review";
     error?: string;
   };
 }
 export type AnnotationSnapshot = Pick<Annotation,
-  "id" | "revision_id" | "comment" | "instruction" | "turns" | "status"
+  "id" | "revision_id" | "comment" | "instruction" | "instruction_source" | "turns" | "status"
 > & { label?: string; region_label?: string; points?: Point[]; image_hash?: string };
+export type CreatureView = "north" | "east" | "south";
+export interface CreatureRepairContractV1 {
+  version: 1;
+  correction_id: string;
+  source_revision_id: string;
+  source_image_sha256: string;
+  parent_revision_id: string;
+  parent_sha256: string;
+  original_comment: string;
+  interpreted_instruction: string;
+  user_note: string;
+  target_boundary: string;
+  intended_visible_change: string;
+  scope: "all_views" | "explicit_views";
+  requested_views: CreatureView[];
+  allowed_changes: string[];
+  preserved_features: string[];
+  preservation_exception: string;
+}
+export interface CreatureRepairCropV1 {
+  view: CreatureView;
+  rect: PixelRect;
+  image_path: string;
+  sha256: string;
+  result_image_path?: string;
+  result_sha256?: string;
+}
+export interface CreatureRepairPlanV1 {
+  id: string;
+  created_at: string;
+  status: "locating" | "completed" | "failed";
+  prompt: string;
+  parent_revision_id: string;
+  parent_sha256: string;
+  width: number;
+  height: number;
+  regions: { annotation_id: string; view: CreatureView; rect: PixelRect }[];
+  response_text?: string;
+  response_id?: string;
+  usage?: Usage;
+  image_usage?: Usage;
+  provider_status?: string;
+  provider_response_file?: string;
+  mask_path?: string;
+  mask_sha256?: string;
+  canvas_path?: string;
+  canvas_sha256?: string;
+  crops?: CreatureRepairCropV1[];
+  error?: string;
+  preservation_measurement?: {
+    status: "measured" | "unavailable";
+    reason?: string;
+    comparison_width?: number;
+    comparison_height?: number;
+    target_pixels?: number;
+    exterior_pixels?: number;
+    exterior_changed_pixels?: number;
+    exterior_changed_percent?: number;
+    boundary_pixels?: number;
+    boundary_changed_pixels?: number;
+    boundary_changed_percent?: number;
+    comparison_sha256?: string;
+    crop_error?: string;
+  };
+}
 export interface ControlRequest extends AnnotationSnapshot {
   control_key: string;
   from_value: number;
   to_value: number;
+}
+export interface DeferredControl {
+  control_key: string;
+  from_value: number;
+  to_value: number;
+  revision_id: string;
+}
+export type ControlChoice = "submit" | "defer";
+export type ControlAssociationKind = "direct" | "suggested" | "unrelated";
+export interface ControlAssociationSnapshot {
+  control_key: string;
+  relationship: ControlAssociationKind;
+  annotation_ids: string[];
+  reason: string;
+}
+export interface ControlIntentEntry extends ControlAssociationSnapshot {
+  label: string;
+  from_value: number;
+  selected_value: number;
+  disposition: "submitted" | "deferred";
+}
+export interface ControlIntentV1 {
+  version: 1;
+  /** All values selected before any deferred slider is reset to its effective target. */
+  selected_targets: Weights;
+  /** Frozen disposition for each selected change in this request. */
+  choices: Record<string, ControlChoice>;
+  /** User overrides only; useful if include-all is turned off in a later draft. */
+  overrides: Record<string, ControlChoice>;
+  include_all: boolean;
+  controls: ControlIntentEntry[];
 }
 export interface PixelRect { x: number; y: number; width: number; height: number }
 export interface CorrectionAssessment {
@@ -293,12 +442,34 @@ export interface CorrectionAssessment {
 }
 export interface CorrectionCheckPolicy {
   version: 1;
-  mode: "dual" | "conditional";
+  mode: "dual" | "conditional" | "parallel";
+}
+export interface CorrectionProgressV1 {
+  version: 1;
+  outcome: "improved" | "unchanged" | "regressed" | "uncertain";
+  evidence: string;
 }
 export interface CorrectionSkippedPass {
   pass: "detail";
   reason: "conditional_all_required_corrections_unmet";
   created_at: string;
+}
+export interface ComparisonImageTransform {
+  method: "identity" | "resize";
+  source_width: number;
+  source_height: number;
+  comparison_width: number;
+  comparison_height: number;
+  scale_x: number;
+  scale_y: number;
+}
+export interface CorrectionCropEvidence {
+  version: 1;
+  status: "available" | "partial" | "unavailable";
+  reason?: string;
+  canvas: { policy: "saved_parent_dimensions"; width: number; height: number };
+  parent: { sha256: string; width: number; height: number; transform: ComparisonImageTransform };
+  result: { sha256: string; width: number; height: number; comparison_sha256?: string; transform?: ComparisonImageTransform };
 }
 export interface ProviderResponseAttempt {
   id: string;
@@ -325,6 +496,8 @@ export interface CorrectionReview {
     evidence: string;
     repair_instruction: string;
     visible_change?: "changed" | "unchanged" | "uncertain";
+    /** Outcome-specific comparison with the Parent; absent on historical reviews. */
+    progress?: CorrectionProgressV1;
     /** Remaining defect locations in the clean result, normalized to 0–1. */
     remaining_regions?: PixelRect[];
     features?: { name: string; status: "satisfied" | "unmet" | "uncertain"; evidence: string }[];
@@ -336,7 +509,31 @@ export interface CorrectionReview {
   /** Explicitly records a policy decision; this is not a failed or missing assessment. */
   skipped_passes?: CorrectionSkippedPass[];
   disagreements?: string[];
-  crops?: { annotation_id: string; rect: PixelRect; parent_path: string; result_path: string; parent_sha256: string; result_sha256: string; inherited_locator?: boolean }[];
+  crop_evidence?: CorrectionCropEvidence;
+  crops?: {
+    annotation_id: string;
+    rect: PixelRect;
+    parent_path: string;
+    result_path: string;
+    /** Hashes of the saved crop files on the comparison canvas. */
+    parent_sha256: string;
+    result_sha256: string;
+    inherited_locator?: boolean;
+    view?: "north" | "east" | "south" | "sheet";
+    source_view?: "north" | "east" | "south";
+    localization?: "current_parent_bounds" | "inherited_locator_fallback" | "corresponding_view_fallback" | "inherited_corresponding_view_fallback" | "sheet_locator";
+    localization_note?: string;
+    parent_source_sha256?: string;
+    result_source_sha256?: string;
+    parent_comparison_sha256?: string;
+    result_comparison_sha256?: string;
+    parent_transform?: ComparisonImageTransform;
+    result_transform?: ComparisonImageTransform;
+    parent_original_width?: number;
+    parent_original_height?: number;
+    result_original_width?: number;
+    result_original_height?: number;
+  }[];
 }
 export interface Usage {
   input_tokens?: number;
@@ -368,11 +565,20 @@ export interface Annotation extends RecordBase {
   guide_path: string;
   turns: { role: string; text: string }[];
   instruction: string;
+  /** Missing on legacy annotations; treat it as generated. */
+  instruction_source?: "generated" | "user_edited";
   slider_targets: Weights;
   clarifying_question: string;
   analysis_error: string;
   base_targets: Weights;
   global_rule?: string;
+  global_rule_review_decision?: string;
+  global_rule_review_reason?: string;
+  global_rule_context_signature?: string;
+  global_guide_revision_id?: string;
+  global_guide_learning_status?: string;
+  global_guide_learning_error?: string;
+  guide_rule_reviews?: Record<string, unknown>[];
   excluded_from_refinement?: boolean;
 }
 export interface Draft extends RecordBase {
@@ -382,6 +588,8 @@ export interface Draft extends RecordBase {
   note: string;
   annotation_ids: string[];
   focus_annotation_id?: string;
+  control_choices?: Record<string, ControlChoice>;
+  include_style_changes?: boolean;
 }
 export interface StyleSession extends RecordBase {
   scene_id: string;
@@ -406,6 +614,7 @@ export interface LearningSession extends RecordBase {
   module?: StudioModule;
   reference_path: string;
   reference_name: string;
+  reference_sha256?: string;
   guide_id: string;
   guide_text: string;
   messages: { role: string; text: string; [key: string]: unknown }[];
@@ -431,6 +640,7 @@ export interface Library {
   [key: string]: unknown;
 }
 export interface Settings {
+  randomOptions?: import("./random-options").RandomOptions;
   libraryPath: string;
   hasKey: boolean;
   rememberKey: boolean;
@@ -440,10 +650,15 @@ export interface Settings {
   canImportGodot: boolean;
   secureStorage: boolean;
 }
+export interface RequestActivity {
+  kind: "image" | "text";
+  startedAt: number;
+  timeoutMs: number;
+}
 export interface Snapshot {
   library: Library;
   settings: Settings;
-  busy: { id: string; label: string; progress?: string } | null;
+  busy: { id: string; label: string; progress?: string; request?: RequestActivity } | null;
   artReviews?: import("./art-reviews").ArtReviewSet[];
   artReviewWarnings?: string[];
 }
@@ -453,12 +668,19 @@ export interface GenerateInput {
   targets: Weights;
   note: string;
   annotationIds: string[];
+  /** Opt in to including every changed slider alongside submitted notes. Defaults off when notes exist. */
+  includeStyleChanges?: boolean;
+  /** Per-control submit/defer overrides; unmatched controls follow the explicit correction association rule. */
+  controlChoices?: Record<string, ControlChoice>;
   sessionId?: string;
   focusAnnotationId?: string;
-  /** Opt in to the phase 8 experiment for this new job. Omission preserves dual checks. */
-  correctionCheckPolicy?: "dual" | "conditional";
+  /** Opt in to an alternate check policy for this new job. Omission preserves dual checks. */
+  correctionCheckPolicy?: "dual" | "conditional" | "parallel";
+  wallMode?: import("./wall-target").WallMode;
+  /** Opt in to a view-checked mask for one localized creature correction. */
+  targetedCreatureRepair?: boolean;
   /** Opt in to the clean-crop/bounds image request experiment for this new job. */
-  imageTreatmentExperiment?: "clean-crop-bounds/v1";
+  imageTreatmentExperiment?: "clean-crop-bounds/v1" | "clean-crop-bounds/v2";
   /** Opt in to the versioned stable guide/reference prefix for this new job. */
   promptExperiment?: "stable-prefix/v1";
 }
@@ -494,6 +716,7 @@ export interface CommandMap {
       aspect: string;
       random?: boolean;
       practice?: boolean;
+      settingId?: string;
     };
     output: string;
   };
@@ -509,6 +732,8 @@ export interface CommandMap {
       note: string;
       annotationIds: string[];
       focusAnnotationId?: string;
+      controlChoices?: Record<string, ControlChoice>;
+      includeStyleChanges?: boolean;
     };
     output: void;
   };
@@ -538,6 +763,10 @@ export interface CommandMap {
     input: { apiKey?: string; rememberKey: boolean; clearKey?: boolean };
     output: void;
   };
+  saveRandomOptions: {
+    input: import("./random-options").RandomOptions;
+    output: boolean;
+  };
   selectLibrary: { input: void; output: void };
   importGodot: { input: void; output: void };
   exportPng: { input: string; output: string | null };
@@ -545,6 +774,31 @@ export interface CommandMap {
     input: { sceneId: string; role: string; revisionId?: string };
     output: void;
   };
+  saveStyleAnchor: {
+    input: {
+      revisionId: string;
+      bounds: NormalizedBounds;
+      topic: StyleAnchorTopic;
+      name: string;
+      anchorNote?: string;
+    };
+    output: string;
+  };
+  saveLearningStyleAnchor: {
+    input: {
+      sessionId: string;
+      bounds: NormalizedBounds;
+      topic: StyleAnchorTopic;
+      name: string;
+      anchorNote?: string;
+    };
+    output: string;
+  };
+  updateStyleAnchor: {
+    input: { id: string; name?: string; active?: boolean };
+    output: void;
+  };
+  removeStyleAnchor: { input: string; output: void };
   removeReference: { input: string; output: void };
   saveGuide: {
     input: {
@@ -554,6 +808,14 @@ export interface CommandMap {
       restoreId?: string;
     };
     output: void;
+  };
+  requestGuideRuleMerge: {
+    input: { guideId: string; ruleIds: string[]; scope: Guide["scope"]; sceneId: string };
+    output: string;
+  };
+  saveGuideRuleMerge: {
+    input: { guideId: string; ruleIds: string[]; mergedRule: string; scope: Guide["scope"]; sceneId: string };
+    output: string;
   };
   annotate: {
     input: {
@@ -567,6 +829,8 @@ export interface CommandMap {
     output: string;
   };
   analyzeAnnotation: { input: { id: string; answer?: string }; output: void };
+  editAnnotationInstruction: { input: { id: string; instruction: string }; output: void };
+  rememberAnnotation: { input: { id: string }; output: void };
   applyAnnotation: {
     input: { id: string; undo?: boolean; dismiss?: boolean; includeOnly?: boolean };
     output: void;

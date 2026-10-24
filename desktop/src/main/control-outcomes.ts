@@ -1,6 +1,6 @@
 import { CONTROLS, normalizeWeights } from "../shared/art";
 import { CREATURE_CONTROLS, normalizeCreatureWeights, type StudioModule } from "../shared/creatures";
-import type { ControlRequest, Job, Revision, Weights } from "../shared/types";
+import type { ControlRequest, DeferredControl, Job, Revision, Weights } from "../shared/types";
 import { controlInstructions } from "./direction-parameters";
 
 /** Saved targets describe intent, not proof that the image implemented it. */
@@ -11,8 +11,10 @@ export function pendingControlRequests(module: StudioModule, targets: Weights, p
   const requests: ControlRequest[] = [];
   for (const [key, label] of module === "creatures" ? CREATURE_CONTROLS : CONTROLS) {
     const changed = selected[key] !== before[key];
-    let baseline = changed ? before : undefined, sourceRevision = parent.id;
-    if (!changed) {
+    const deferred = matchingDeferredControl(key, selected[key], before[key], parentJob, history, parent.scene_id);
+    let baseline = deferred ? { ...before, [key]: deferred.from_value } : changed ? before : undefined;
+    let sourceRevision = deferred?.revision_id || parent.id;
+    if (!changed && !deferred) {
       let owner = parentJob;
       const visited = new Set<string>();
       while (owner && !visited.has(owner.id) && owner.scene_id === parent.scene_id && normalize(owner.targets)[key] === selected[key]) {
@@ -39,4 +41,19 @@ export function pendingControlRequests(module: StudioModule, targets: Weights, p
       turns: [], status: "ready" });
   }
   return requests;
+}
+
+function matchingDeferredControl(key: string, selectedValue: number, parentValue: number,
+  parentJob: Job | undefined, history: Job[], sceneId: string): DeferredControl | undefined {
+  let owner = parentJob;
+  const visited = new Set<string>();
+  while (owner && !visited.has(owner.id) && owner.scene_id === sceneId) {
+    visited.add(owner.id);
+    const deferred = owner.deferred_controls?.find((item) => item.control_key === key && item.to_value === selectedValue &&
+      item.from_value === parentValue);
+    if (deferred) return deferred;
+    const parentId = owner.parent_id;
+    owner = parentId ? history.find((job) => job.result_revision_id === parentId) : undefined;
+  }
+  return undefined;
 }

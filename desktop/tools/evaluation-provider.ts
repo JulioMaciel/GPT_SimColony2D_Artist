@@ -68,9 +68,19 @@ export class EvaluationProvider {
     if (!scope.trim()) throw Error("A stable evaluation request scope is required.");
     return { request: (input, options) => this.request(scope, input, options) };
   }
-  snapshot() { return structuredClone(this.journal); }
+  snapshot() {
+    this.journal = JSON.parse(fs.readFileSync(this.file, "utf8"));
+    return structuredClone(this.journal);
+  }
+  private updateAttempt(key: string, update: (attempt: any) => void) {
+    this.journal = JSON.parse(fs.readFileSync(this.file, "utf8"));
+    const attempt = this.journal.attempts.find((item: any) => item.key === key);
+    if (!attempt) throw Error("Evaluation reservation disappeared before it could be saved.");
+    update(attempt);
+    atomicJson(this.file, this.journal);
+    return attempt;
+  }
   private async request(scope: string, input: unknown[], options: Parameters<Provider["request"]>[1]): Promise<ProviderResult> {
-    if (this.active.size) throw Error("Evaluation calls run serially to preserve budgets and evidence.");
     const { signal: _signal, onResponseEvidence: _callback, mask, ...settings } = options;
     const request = { scope, input: describeEvaluationInput(input), settings, mask_sha256: mask ? hash(mask) : null };
     const key = hash(JSON.stringify(request));
@@ -109,24 +119,23 @@ export class EvaluationProvider {
       const result = await this.provider.request(input, { ...options, onResponseEvidence: (evidence) => {
         atomicJson(path.join(this.folder, `${key}.evidence.json`), evidence);
         Object.assign(attempt, { evidence, response_id: evidence.responseId, usage: evidence.usage, image_usage: evidence.imageUsage });
-        atomicJson(this.file, this.journal);
+        this.updateAttempt(key, (saved) => Object.assign(saved, { evidence, response_id: evidence.responseId, usage: evidence.usage, image_usage: evidence.imageUsage }));
         options.onResponseEvidence?.(evidence);
       } });
       const { image, ...saved } = result;
       if (!attempt.evidence) {
         const evidence = result.evidence || sanitizeProviderResponse({ id: result.responseId, status: "completed", usage: result.usage });
         Object.assign(attempt, { evidence, response_id: result.responseId, usage: result.usage, image_usage: result.imageUsage });
+        this.updateAttempt(key, (reserved) => Object.assign(reserved, { evidence, response_id: result.responseId, usage: result.usage, image_usage: result.imageUsage }));
         atomicJson(path.join(this.folder, `${key}.evidence.json`), evidence);
       }
-      if (image) { fs.writeFileSync(path.join(this.folder, `${key}.png`), image); attempt.image_sha256 = hash(image); }
+      if (image) fs.writeFileSync(path.join(this.folder, `${key}.png`), image);
       const bytes = Buffer.from(JSON.stringify({ ...saved, evidence: attempt.evidence }));
       fs.writeFileSync(path.join(this.folder, `${key}.result.json`), bytes);
-      Object.assign(attempt, { result_sha256: hash(bytes), status: "completed", completed_at: now() });
-      atomicJson(this.file, this.journal);
+      this.updateAttempt(key, (reserved) => Object.assign(reserved, { ...(image ? { image_sha256: hash(image) } : {}), result_sha256: hash(bytes), status: "completed", completed_at: now() }));
       return result;
     } catch (error) {
-      Object.assign(attempt, { status: "failed", completed_at: now(), error: String((error as Error).message).replace(/sk-[A-Za-z0-9_-]+/g, "[redacted]") });
-      atomicJson(this.file, this.journal);
+      this.updateAttempt(key, (reserved) => Object.assign(reserved, { status: "failed", completed_at: now(), error: String((error as Error).message).replace(/sk-[A-Za-z0-9_-]+/g, "[redacted]") }));
       throw error;
     } finally { this.active.delete(key); }
   }

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { studioProfilePath } from "../src/main/app-paths";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { LibraryStore, atomicJson, hash, migrate, now, writeNew } from "../src/main/library";
@@ -19,7 +20,7 @@ const variants = [
 ];
 export async function main({ app, safeStorage, nativeImage }: any) {
   const args = process.argv.slice(2);
-  const dataRoot = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
+  const dataRoot = studioProfilePath(app);
   const settings = JSON.parse(fs.readFileSync(path.join(dataRoot, "settings.json"), "utf8"));
   const sourceFile = path.join(settings.libraryPath, "library.json");
   const sourceBytes = fs.readFileSync(sourceFile);

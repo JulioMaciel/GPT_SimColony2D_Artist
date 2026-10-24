@@ -30,6 +30,8 @@ import {
   describeWeightChange,
 } from "../src/shared/art";
 import { compose, GENERATION_INSTRUCTIONS, resolveMentions, validateStablePrefixPromptStructure } from "../src/main/prompts";
+import { comparisonCropRegions, comparisonTransform } from "../src/main/regions";
+import { CREATURE_WEIGHTS } from "../src/shared/creatures";
 import { branchAnnotations, includesAnnotation } from "../src/shared/annotations";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../src/shared/guides";
 import { WALL_FEATURES } from "../src/shared/wall-target";
@@ -70,6 +72,21 @@ function scene(store: LibraryStore) {
   });
 }
 function result(overrides: Partial<ProviderResult> = {}): ProviderResult {
+  let text = overrides.text;
+  if (text) {
+    try {
+      const value = JSON.parse(text);
+      if (Array.isArray(value.corrections)) {
+        // Current-prompt provider fixtures report explicit progress by default;
+        // legacy behavior is covered with saved records and parser tests.
+        value.corrections = value.corrections.map((item: Record<string, unknown>) => item && typeof item === "object" && item.progress === undefined
+          ? { ...item, progress: { version: 1, outcome: item.status === "unmet" ? "improved" : item.status === "uncertain" ? "uncertain" : "unchanged",
+            evidence: `Mock comparison of the requested outcome: ${String(item.evidence || "the requested visible feature")}` } }
+          : item);
+        text = JSON.stringify(value);
+      }
+    } catch { /* Non-JSON provider responses stay unchanged for failure-path tests. */ }
+  }
   return {
     responseId: "response-test",
     text: "",
@@ -77,6 +94,7 @@ function result(overrides: Partial<ProviderResult> = {}): ProviderResult {
     imageUsage: { input_tokens: 10, output_tokens: 5 },
     revisedPrompt: "",
     ...overrides,
+    ...(text !== undefined ? { text } : {}),
   };
 }
 function imported(store: LibraryStore, sceneId: string, parentId = "") {
@@ -94,6 +112,164 @@ function highlight(store: LibraryStore, sceneId: string, revisionId: string,
   store.commit(() => Object.assign(annotation, { status, instruction }));
   return annotation;
 }
+
+test("comparison canvases normalize proportional size changes and reject aspect changes", () => {
+  assert.deepEqual(comparisonTransform({ width: 1536, height: 1024 }, { width: 768, height: 512 }), {
+    method: "resize", source_width: 1536, source_height: 1024,
+    comparison_width: 768, comparison_height: 512, scale_x: .5, scale_y: .5,
+  });
+  assert.equal(comparisonTransform({ width: 768, height: 512 }, { width: 768, height: 512 })?.method, "identity");
+  assert.equal(comparisonTransform({ width: 1024, height: 1024 }, { width: 768, height: 512 }), undefined);
+
+  const edgeRegions = comparisonCropRegions([
+    { x: .005, y: .08 }, { x: .035, y: .08 }, { x: .035, y: .14 }, { x: .005, y: .14 },
+  ], 768, 512, true);
+  assert.deepEqual(edgeRegions.map((item) => item.view), ["north", "east", "south"]);
+  for (const [index, item] of edgeRegions.entries()) {
+    assert.ok(item.rect.x >= Math.floor(768 * index / 3));
+    assert.ok(item.rect.x + item.rect.width <= Math.ceil(768 * (index + 1) / 3));
+    assert.ok(item.rect.y >= 0 && item.rect.y + item.rect.height <= 512);
+  }
+});
+
+test("creature correction detail uses normalized N/E/S crops and records inherited localization fallbacks", async () => {
+  const cropCodec: ImageCodec = {
+    inspect: (bytes) => ({ ...pngHeader(bytes), thumbnail: bytes }),
+    resize: (_bytes, width, height) => pngWithDimensions(width, height),
+    crop: (_bytes, rect) => Buffer.concat([pngWithDimensions(rect.width, rect.height), Buffer.from(`crop-${rect.x}-${rect.y}`)]),
+  };
+  const f = setup(cropCodec);
+  try {
+    const creature = f.store.createCreature({ kind: "pawn", species: "human", gender: "female", profession: "blacksmith", aspect: "768x512" });
+    const parentBytes = Buffer.concat([pngWithDimensions(768, 512), Buffer.from("parent-canvas")]);
+    const initial = f.store.prepare(creature.id, "", CREATURE_WEIGHTS, "", "fixture parent", []);
+    const firstParent = f.store.importResult(initial.id, parentBytes);
+    const mark = highlight(f.store, creature.id, firstParent.id, "Make the torso and arm boundary less pronounced.", "ready",
+      "Soften the internal torso and arm separation.", parentBytes);
+    mark.points = [{ x: .405, y: .31 }, { x: .45, y: .31 }, { x: .45, y: .51 }, { x: .405, y: .51 }];
+    // A changed current Parent exercises the inherited-locator path without touching any library artwork.
+    const intervening = f.store.prepare(creature.id, firstParent.id, CREATURE_WEIGHTS, "", "moved-feature fixture", []);
+    const movedParent = f.store.importResult(intervening.id, Buffer.concat([pngWithDimensions(768, 512), Buffer.from("feature-moved") ]));
+    const providerPng = Buffer.concat([pngWithDimensions(1536, 1024), Buffer.from("transparent-alpha-fixture")]);
+    const detailBodies: unknown[][] = [];
+    const studio = new Studio(f.store, { async request(input, options) {
+      if (options.image) return result({ image: providerPng });
+      if (JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK")) detailBodies.push(input);
+      return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id, status: "unmet",
+        evidence: "The marked internal boundary is still prominent.", repair_instruction: "Soften the boundary.",
+        progress: { version: 1, outcome: "unchanged", evidence: "The requested boundary has not improved." },
+        remaining_regions: [{ x: .4, y: .3, width: .05, height: .2 }] }] }) });
+    } }, () => {}, () => {});
+    const jobId = studio.generate({ sceneId: creature.id, parentId: movedParent.id, targets: CREATURE_WEIGHTS,
+      note: "Make the separation less evident.", annotationIds: [mark.id] });
+    await studio.pending;
+
+    const job = f.store.find("jobs", jobId), review = job.correction_review!;
+    assert.equal(review.crop_evidence?.status, "available");
+    assert.deepEqual(review.crops?.map((crop) => crop.view), ["north", "east", "south"]);
+    assert.ok(review.crops?.every((crop) => crop.rect.width > 0 && crop.rect.height > 0 &&
+      crop.rect.x >= 0 && crop.rect.x + crop.rect.width <= 768 && crop.rect.y >= 0 && crop.rect.y + crop.rect.height <= 512));
+    assert.ok(review.crops?.every((crop) => crop.result_original_width === 1536 && crop.result_original_height === 1024));
+    assert.ok(review.crops?.every((crop) => crop.result_transform?.method === "resize" && crop.result_transform.scale_x === .5));
+    assert.ok(review.crops?.every((crop) => crop.inherited_locator && crop.localization?.includes("inherited")));
+    assert.ok(review.crops?.every((crop) => crop.localization_note?.includes("may have moved")));
+    assert.equal(review.crop_evidence?.result.sha256, hash(providerPng), "the provider PNG, including its alpha-bearing source bytes, remains the recorded original");
+    assert.equal(review.crop_evidence?.result.comparison_sha256, hash(pngWithDimensions(768, 512)));
+    assert.equal(detailBodies.length, 1);
+    const detailText = JSON.stringify(detailBodies[0]);
+    assert.match(detailText, /Resized crops are comparison-scale pixels, never native provider pixels/);
+    assert.match(detailText, /locate moved or uncertain features/i);
+    assert.match(detailText, /Parent comparison close-up/);
+    assert.match(detailText, /Result comparison close-up/);
+    const savedRevision = f.store.revision(job.result_revision_id!);
+    assert.equal(savedRevision.width, 768);
+    assert.equal(savedRevision.height, 512);
+    assert.equal(hash(f.store.image(savedRevision.image_path)), hash(pngWithDimensions(768, 512)));
+  } finally { f.close(); }
+});
+
+test("equal-size creature crops use identity transforms when resizing is unavailable", async () => {
+  const identityCodec: ImageCodec = {
+    inspect: (bytes) => ({ ...pngHeader(bytes), thumbnail: bytes }),
+    crop: (_bytes, rect) => pngWithDimensions(rect.width, rect.height),
+  };
+  const f = setup(identityCodec);
+  try {
+    const creature = f.store.createCreature({ kind: "pawn", species: "human", gender: "female", profession: "blacksmith", aspect: "768x512" });
+    const parent = f.store.importResult(f.store.prepare(creature.id, "", CREATURE_WEIGHTS, "", "fixture parent", []).id,
+      pngWithDimensions(768, 512));
+    const mark = highlight(f.store, creature.id, parent.id, "Soften a boundary.", "ready", "Soften it.", pngWithDimensions(768, 512));
+    mark.points = [{ x: .4, y: .3 }, { x: .45, y: .3 }, { x: .45, y: .5 }, { x: .4, y: .5 }];
+    const studio = new Studio(f.store, { async request(_input, options) {
+      if (options.image) return result({ image: pngWithDimensions(768, 512) });
+      return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id, status: "unmet",
+        evidence: "The boundary remains.", repair_instruction: "Soften it.",
+        progress: { version: 1, outcome: "unchanged", evidence: "The boundary has not improved." },
+        remaining_regions: [{ x: .4, y: .3, width: .05, height: .2 }] }] }) });
+    } }, () => {}, () => {});
+    const jobId = studio.generate({ sceneId: creature.id, parentId: parent.id, targets: CREATURE_WEIGHTS,
+      note: "Soften it.", annotationIds: [mark.id] });
+    await studio.pending;
+    const review = f.store.find("jobs", jobId).correction_review!;
+    assert.equal(review.crop_evidence?.status, "available");
+    assert.equal(review.crop_evidence?.result.transform?.method, "identity");
+    assert.equal(review.crop_evidence?.result.transform?.scale_x, 1);
+    assert.deepEqual(review.crops?.map((crop) => crop.view), ["north", "east", "south"]);
+    assert.ok(review.crops?.every((crop) => crop.result_transform?.method === "identity"));
+  } finally { f.close(); }
+});
+
+test("comparison detail records why crops are unavailable for missing crop support, bad aspect, and malformed results", async () => {
+  const cases = [
+    { name: "missing crop support", resultSize: [768, 512] as const, crop: false, malformed: false, expected: /crop extraction/ },
+    { name: "unsupported aspect", resultSize: [1024, 1024] as const, crop: true, malformed: false, expected: /aspect ratio/ },
+    { name: "malformed image", resultSize: [768, 512] as const, crop: true, malformed: true, expected: /could not be decoded/ },
+  ];
+  for (const scenario of cases) {
+    const testCodec: ImageCodec = {
+      inspect: (bytes) => {
+        if (bytes.includes(Buffer.from("malformed-result"))) throw Error("PNG decoder rejected the fixture.");
+        return { ...pngHeader(bytes), thumbnail: bytes };
+      },
+      resize: (_bytes, width, height) => pngWithDimensions(width, height),
+      ...(scenario.crop ? { crop: (_bytes: Buffer, rect: import("../src/shared/types").PixelRect) => pngWithDimensions(rect.width, rect.height) } : {}),
+    };
+    const f = setup(testCodec);
+    try {
+      const creature = f.store.createCreature({ kind: "pawn", species: "human", gender: "female", profession: "blacksmith", aspect: "768x512" });
+      const parent = f.store.importResult(f.store.prepare(creature.id, "", CREATURE_WEIGHTS, "", "fixture parent", []).id,
+        pngWithDimensions(768, 512));
+      const mark = highlight(f.store, creature.id, parent.id, "Soften one internal boundary.", "ready", "Soften it.", pngWithDimensions(768, 512));
+      mark.points = [{ x: .4, y: .3 }, { x: .45, y: .3 }, { x: .45, y: .5 }, { x: .4, y: .5 }];
+      const providerPng = Buffer.concat([pngWithDimensions(scenario.resultSize[0], scenario.resultSize[1]), ...(scenario.malformed ? [Buffer.from("malformed-result")] : [])]);
+      const detailBodies: unknown[][] = [];
+      const studio = new Studio(f.store, { async request(input, options) {
+        if (options.image) return result({ image: providerPng });
+        if (JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK")) detailBodies.push(input);
+        return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id, status: "unmet",
+          evidence: "The boundary remains visible.", repair_instruction: "Soften it.",
+          progress: { version: 1, outcome: "unchanged", evidence: "The boundary has not improved." },
+          remaining_regions: [{ x: .4, y: .3, width: .05, height: .2 }] }] }) });
+      } }, () => {}, () => {});
+      const jobId = studio.generate({ sceneId: creature.id, parentId: parent.id, targets: CREATURE_WEIGHTS,
+        note: "Soften the boundary.", annotationIds: [mark.id] });
+      await studio.pending;
+      const review = f.store.find("jobs", jobId).correction_review!;
+      assert.equal(review.crop_evidence?.status, "unavailable", scenario.name);
+      assert.match(review.crop_evidence?.reason || "", scenario.expected, scenario.name);
+      assert.equal(review.crops?.length, 0, scenario.name);
+      if (scenario.malformed) {
+        assert.equal(review.status, "failed", scenario.name);
+        assert.match(review.error || "", /could not be decoded/);
+        assert.equal(detailBodies.length, 0, "malformed output is not sent as whole-image evidence");
+      } else {
+        assert.equal(detailBodies.length, 1, scenario.name);
+        assert.match(JSON.stringify(detailBodies[0]), /No additional crop evidence is supplied/);
+        assert.match(JSON.stringify(detailBodies[0]), /whole-image evidence/);
+      }
+    } finally { f.close(); }
+  }
+});
 
 test("equivalent highlight submissions are idempotent and legacy duplicate copies enter the request only once", async () => {
   const f = setup();
@@ -488,7 +664,7 @@ test("version 3 prompts freeze authority, keep dynamic evidence once, and invali
     const studio = new Studio(f.store, { async request() { throw Error("No provider request expected"); } }, () => {}, () => {});
     const first = studio.prepare({ sceneId: s.id, parentId: parent.id,
       targets: { ...DEFAULT_WEIGHTS, svg_style: 33, shading: 15 },
-      note: "Keep the square camera and brighten the existing stone lines.", annotationIds: [] });
+      note: "Keep the square camera and brighten the existing stone lines.", annotationIds: [], includeStyleChanges: true });
     const structure = first.prompt_structure!;
     assert.equal(structure.version, 3);
     assert.ok(structure.stable_input_hash);
@@ -562,7 +738,7 @@ test("stable-prefix/v1 is opt-in, freezes guide and master references before dyn
 
     const annotation = highlight(f.store, s.id, parent.id, "Remove the duplicate western stair.");
     const input = { sceneId: s.id, parentId: parent.id, targets: { ...DEFAULT_WEIGHTS, svg_style: 33 },
-      note: "Latest edit note.", annotationIds: [annotation.id], promptExperiment: "stable-prefix/v1" as const };
+      note: "Latest edit note.", annotationIds: [annotation.id], includeStyleChanges: true, promptExperiment: "stable-prefix/v1" as const };
     const prepared = studio.prepare(input), structure = prepared.prompt_structure;
     assert.ok(structure && structure.version === 4);
     if (!structure || structure.version !== 4) throw Error("Expected a frozen v4 stable-prefix payload.");
@@ -816,7 +992,7 @@ test("automatic corrections use each preceding result, preserve focus and user i
     } }, () => {}, () => {});
     const targets = { ...DEFAULT_WEIGHTS, texture: 12 };
     const jobId = studio.generate({ sceneId: s.id, parentId: parent.id, targets,
-      note: "Keep the courtyard open.", annotationIds: [], focusAnnotationId: wall.id });
+      note: "Keep the courtyard open.", annotationIds: [], focusAnnotationId: wall.id, includeStyleChanges: true });
     await studio.pending;
     const sequence = f.store.data.jobs.filter((job) => job.automatic_correction?.root_job_id === jobId);
     assert.equal(sequence.length, 3);
@@ -840,9 +1016,61 @@ test("automatic corrections use each preceding result, preserve focus and user i
   } finally { f.close(); }
 });
 
+test("agreed no-progress or regression stops before any automatic redraw after the first edit", async () => {
+  for (const outcome of ["unchanged", "regressed"] as const) {
+    const f = setup();
+    try {
+      const s = scene(f.store), parent = imported(f.store, s.id);
+      const mark = highlight(f.store, s.id, parent.id, "Make the torso and arm boundary less evident.");
+      let images = 0;
+      const studio = new Studio(f.store, { async request(input, options) {
+        if (options.image) { images++; return result({ image: png }); }
+        const pass = JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK") ? "detail" : "overview";
+        return result({ text: JSON.stringify({ corrections: [{ annotation_id: mark.id, status: "unmet",
+          evidence: "The torso and arm boundary remains visible in the result.", repair_instruction: "Soften that boundary.",
+          visible_change: "changed", progress: { version: 1, outcome,
+            evidence: `${pass} confirms the torso and arm boundary ${outcome === "regressed" ? "became more prominent" : "did not become less prominent"}.` },
+          remaining_regions: [{ x: .2, y: .3, width: .1, height: .1 }] }] }) });
+      } }, () => {}, () => {});
+      const jobId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] });
+      await studio.pending;
+      const job = f.store.find("jobs", jobId);
+      assert.equal(images, 1);
+      assert.equal(job.prompt_structure?.checks?.developer_policy.includes("CORRECTION PROGRESS CONTRACT — VERSION 1"), true);
+      assert.equal(job.automatic_correction?.stop_reason, outcome === "regressed" ? "regressed" : "no_improvement");
+      assert.equal(job.automatic_correction?.next_job_id, undefined);
+      assert.ok(job.correction_review?.assessments?.every((pass) => pass.corrections[0].progress?.outcome === outcome));
+    } finally { f.close(); }
+  }
+});
+
+test("improved but incomplete corrections still honor the existing automatic attempt limit", async () => {
+  const f = setup();
+  try {
+    const s = scene(f.store), parent = imported(f.store, s.id);
+    const mark = highlight(f.store, s.id, parent.id, "Align the chest with the camera grid.");
+    let images = 0, checks = 0;
+    const studio = new Studio(f.store, { async request(input, options) {
+      if (options.image) { images++; return result({ image: png }); }
+      checks++;
+      const pass = JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK") ? "detail" : "overview";
+      return result({ text: correctionAnswer(mark.id, pass, "unmet") });
+    } }, () => {}, () => {});
+    const rootId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] });
+    await studio.pending;
+    const sequence = f.store.data.jobs.filter((job) => job.automatic_correction?.root_job_id === rootId);
+    assert.equal(images, 4, "the root image plus three automatic attempts are allowed");
+    assert.equal(checks, 8);
+    assert.equal(sequence.length, 4);
+    assert.equal(sequence.at(-1)?.automatic_correction?.attempt, 3);
+    assert.equal(sequence.at(-1)?.automatic_correction?.stop_reason, "limit");
+    assert.equal(sequence.at(-1)?.automatic_correction?.next_job_id, undefined);
+  } finally { f.close(); }
+});
+
 test("Feudal Village wall misses switch to a fresh redraw, keep current detail crops and stop on confirmed lack of progress", async () => {
   const full = fs.readFileSync(path.resolve("tests/fixtures/stronghold-ruins.png"));
-  const cropCodec: ImageCodec = { ...codec, crop: (bytes, rect) => Buffer.concat([png, Buffer.from(hash(bytes) + JSON.stringify(rect))]) };
+  const cropCodec: ImageCodec = { ...codec, crop: (bytes, rect) => Buffer.concat([pngWithDimensions(rect.width, rect.height), Buffer.from(hash(bytes) + JSON.stringify(rect))]) };
   const f = setup(cropCodec);
   let reopened: LibraryStore | undefined;
   try {
@@ -872,7 +1100,9 @@ test("Feudal Village wall misses switch to a fresh redraw, keep current detail c
       }
       assert.match(JSON.stringify(input), /visible_change/);
       return result({ text: JSON.stringify({ corrections: [...walls, doors].map((a) => ({
-        annotation_id: a.id, status: a.id === doors.id ? "satisfied" : "unmet", visible_change: "unchanged",
+        annotation_id: a.id, status: a.id === doors.id ? "satisfied" : "unmet", visible_change: sentEdits.length === 1 ? "changed" : "unchanged",
+        progress: { version: 1, outcome: sentEdits.length === 1 && a.id !== doors.id ? "improved" : "unchanged",
+          evidence: sentEdits.length === 1 && a.id !== doors.id ? "The wall side planes are becoming more distinct." : "The requested wall side-plane geometry did not move toward the target." },
         evidence: a.id === doors.id ? "Door panels remain visible." : "The vertical walls remain columns of block tops without a separate lateral wall plane.",
         repair_instruction: a.id === doors.id ? "" : "Rebuild every vertical stone wall with distinct top and lateral planes.",
         remaining_regions: a.id === doors.id ? [] : [{ x: .1, y: .1, width: .2, height: .2 }],
@@ -891,7 +1121,7 @@ test("Feudal Village wall misses switch to a fresh redraw, keep current detail c
     assert.match(redraw.prompt_structure!.user_content, /REQUIRED REDRAW/);
     assert.equal(redraw.generation_strategy, "redraw");
     assert.equal(redraw.parent_id, root.result_revision_id);
-    assert.equal(redraw.automatic_correction?.stop_reason, "stalled");
+    assert.equal(redraw.automatic_correction?.stop_reason, "no_improvement");
     assert.equal(redraw.automatic_correction?.attempt, 1);
     assert.equal(redraw.automatic_correction?.next_job_id, undefined);
     assert.equal(redraw.correction_review?.status, "needs_changes");
@@ -899,7 +1129,7 @@ test("Feudal Village wall misses switch to a fresh redraw, keep current detail c
     assert.equal(redraw.references.filter((ref) => ref.generation_use === false).length, 6);
     assert.deepEqual(redraw.correction_review?.corrections[0].features?.map((feature) => feature.name), [...WALL_FEATURES]);
     assert.equal(redraw.correction_review?.corrections.find((c) => c.annotation_id === doors.id)?.status, "satisfied");
-    assert.equal(redraw.correction_review?.crops?.length, 3);
+    assert.equal(redraw.correction_review?.crops?.length, 3, JSON.stringify(redraw.correction_review?.crop_evidence));
     assert.ok(redraw.correction_review!.crops!.every((crop) => crop.inherited_locator));
     const current = f.store.revision(root.result_revision_id);
     const details = redraw.references.filter((ref) => ref.role === "Clean correction close-up");
@@ -914,7 +1144,7 @@ test("Feudal Village wall misses switch to a fresh redraw, keep current detail c
     assert.equal(studio.busy, null);
     f.store.close();
     reopened = new LibraryStore(f.root, resources, cropCodec);
-    assert.equal(reopened.find("jobs", redraw.id).automatic_correction?.stop_reason, "stalled");
+    assert.equal(reopened.find("jobs", redraw.id).automatic_correction?.stop_reason, "no_improvement");
     assert.equal(reopened.find("jobs", redraw.id).generation_strategy, "redraw");
   } finally { reopened?.close(); f.close(); }
 });
@@ -1046,6 +1276,186 @@ test("opt-in crop experiment falls back to the locator when a clean crop is inva
       assert.match(job.prompt_structure!.user_content, /Target region guide:/);
     } finally { f.close(); }
   }
+});
+
+// Deterministic crop bytes exercise provenance without real artwork or provider calls.
+const multiCropCodec: ImageCodec = { ...codec, crop: (bytes, rect) =>
+  Buffer.concat([pngWithDimensions(rect.width, rect.height), Buffer.from(hash(bytes) + JSON.stringify(rect))]) };
+function multiCropScene(store: LibraryStore, inherited = false) {
+  const full = fs.readFileSync(path.resolve("tests/fixtures/stronghold-ruins.png"));
+  const s = scene(store);
+  let parent = store.importResult(store.prepare(s.id, "", DEFAULT_WEIGHTS, "", "initial", []).id, full);
+  const first = highlight(store, s.id, parent.id, "Remove windows across the full image.", "ready", "Remove windows across the full image.", full);
+  if (inherited) parent = store.importResult(store.prepare(s.id, parent.id, DEFAULT_WEIGHTS, "", "next", []).id, full);
+  const notes = [first,
+    highlight(store, s.id, parent.id, "Show both lateral faces of every vertical wall", "ready", "Show both lateral faces of every vertical wall", full),
+    highlight(store, s.id, parent.id, "Remove the large plant pots", "ready", "Remove the large plant pots", full)];
+  store.commit(() => notes.forEach((note, index) => { note.points = [
+    { x: .1 + index * .2, y: .2 }, { x: .2 + index * .2, y: .2 },
+    { x: .2 + index * .2, y: .4 }, { x: .1 + index * .2, y: .4 }]; }));
+  return { full, s, parent, notes, input: { sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS,
+    note: "", annotationIds: [], imageTreatmentExperiment: "clean-crop-bounds/v2" as const } };
+}
+function imageItems(input: unknown[]) {
+  return (input as { content: { type: string; text?: string; image_url?: string }[] }[])
+    .flatMap((message) => message.content).filter((item) => item.type === "input_image");
+}
+
+for (const promptExperiment of [undefined, "stable-prefix/v1"] as const) {
+  test(`v2 sends three clean crops, archives locators and retries the exact frozen images after restart (${promptExperiment || "standard"})`, async () => {
+    const f = setup(multiCropCodec);
+    let reopened: LibraryStore | undefined;
+    try {
+      const { input, full, notes } = multiCropScene(f.store);
+      const bodies: unknown[][] = [];
+      const provider: Provider = { async request(input, options) {
+        assert.equal(options.image, true); bodies.push(input);
+        throw Error("Simulated transport failure");
+      } };
+      const studio = new Studio(f.store, provider, () => {}, () => {});
+      const job = studio.prepare({ ...input, promptExperiment });
+      const treatment = job.image_treatment_experiment!;
+      assert.equal(treatment.experiment, "clean-crop-bounds/v2");
+      if (treatment.experiment !== "clean-crop-bounds/v2") throw Error("Missing v2 treatment");
+      assert.equal(treatment.payload_version, 2);
+      assert.equal(treatment.corrections.filter((item) => item.mode === "clean_crop_bounds").length, 3);
+      assert.equal(job.references.length, 9);
+      assert.equal(job.references.filter((ref) => ref.generation_use !== false).length, 6);
+      for (const ref of job.references.filter((ref) => ref.role === "Target region guide")) {
+        assert.equal(ref.generation_use, false); assert.ok(fs.existsSync(ref.image_path));
+      }
+      assert.deepEqual(JSON.parse(fs.readFileSync(path.join(f.root, "jobs", job.id, "request.json"), "utf8")).image_treatment_experiment, treatment);
+      studio.runJob(job.id); await studio.pending;
+      assert.equal(imageItems(bodies[0]).length, 6);
+      const user = (bodies[0] as any[]).filter((message) => message.role === "user").at(-1).content;
+      assert.equal(user.find((item: any) => item.type === "input_image").image_url, `data:image/png;base64,${full.toString("base64")}`);
+      assert.doesNotMatch(JSON.stringify(bodies[0]), /Target region guide —/);
+      assert.match(JSON.stringify(bodies[0]), /across the full image/);
+      assert.equal(user.filter((item: any) => item.text?.startsWith("CLEAN CORRECTION CROP AND NORMALIZED BOUNDS")).length, 3);
+      assert.match(JSON.stringify(bodies[0]), /do not change the correction's explicit matching-instance scope/);
+      f.store.commit(() => { notes[0].instruction = "A later edit must not change this saved request"; });
+      f.store.close(); reopened = new LibraryStore(f.root, resources, multiCropCodec);
+      const retried = new Studio(reopened, provider, () => {}, () => {});
+      retried.runJob(job.id); await retried.pending;
+      assert.equal(bodies.length, 2);
+      assert.equal(JSON.stringify(bodies[0]), JSON.stringify(bodies[1]));
+    } finally { reopened?.close(); f.close(); }
+  });
+}
+
+test("v2 keeps only the inherited note's locator and records its approximate location", async () => {
+  const f = setup(multiCropCodec);
+  try {
+    const { input, notes } = multiCropScene(f.store, true);
+    const bodies: unknown[][] = [];
+    const studio = new Studio(f.store, { async request(body) { bodies.push(body); throw Error("Offline stop"); } }, () => {}, () => {});
+    const job = studio.prepare(input), treatment = job.image_treatment_experiment!;
+    if (treatment.experiment !== "clean-crop-bounds/v2") throw Error("Missing v2 treatment");
+    assert.deepEqual(treatment.corrections.filter((item) => item.fallback_reason).map((item) => [item.annotation_id, item.fallback_reason]),
+      [[notes[0].id, "annotation_bounds_are_not_from_current_parent"]]);
+    assert.equal(job.references.filter((ref) => ref.role === "Target region guide" && ref.generation_use !== false).length, 1);
+    assert.match(job.references.find((ref) => ref.role === "Clean correction close-up" && ref.annotation_id === notes[0].id)!.title, /approximate location inherited/);
+    studio.runJob(job.id); await studio.pending;
+    assert.equal(imageItems(bodies[0]).length, 7);
+  } finally { f.close(); }
+});
+
+for (const corruption of ["unreadable", "dimensions", "bytes"] as const) {
+  test(`v2 falls back for only one cached ${corruption} crop before freezing`, async () => {
+    const f = setup(multiCropCodec);
+    try {
+      const { input, notes } = multiCropScene(f.store);
+      let requests = 0;
+      const studio = new Studio(f.store, { async request(body) { requests++; assert.equal(imageItems(body).length, 6); throw Error("Offline stop"); } }, () => {}, () => {});
+      const before = studio.prepare(input);
+      const cached = before.references.find((ref) => ref.role === "Clean correction close-up" && ref.annotation_id === notes[0].id)!;
+      const sourcePath = String(cached.source_image_path);
+      const saved = fs.readFileSync(sourcePath);
+      fs.writeFileSync(sourcePath, corruption === "unreadable" ? Buffer.from("not a PNG") : corruption === "dimensions"
+        ? pngWithDimensions(1, 1) : Buffer.concat([saved, Buffer.from("changed pixels")]));
+      const job = studio.prepare(input), treatment = job.image_treatment_experiment!;
+      if (treatment.experiment !== "clean-crop-bounds/v2") throw Error("Missing v2 treatment");
+      assert.deepEqual(treatment.corrections.filter((item) => item.mode === "locator_fallback").map((item) => item.annotation_id), [notes[0].id]);
+      assert.ok(treatment.corrections[0].fallback_reason);
+      assert.equal(treatment.corrections.filter((item) => item.mode === "clean_crop_bounds").length, 2);
+      assert.equal(job.references.find((ref) => ref.role === "Target region guide" && ref.annotation_id === notes[0].id)!.generation_use, true);
+      assert.ok(job.references.filter((ref) => ref.role === "Clean correction close-up" && ref.generation_use !== false).every((ref) => ref.annotation_id !== notes[0].id));
+      studio.runJob(job.id); await studio.pending;
+      assert.equal(requests, 1);
+      assert.ok(fs.existsSync(sourcePath), "source evidence remains archived");
+    } finally { f.close(); }
+  });
+}
+
+for (const change of ["crop bytes", "bounds", "order", "caption", "treatment"] as const) {
+  test(`v2 refuses a changed frozen ${change} before any provider request`, async () => {
+    const f = setup(multiCropCodec);
+    try {
+      const { input } = multiCropScene(f.store);
+      let requests = 0;
+      const studio = new Studio(f.store, { async request() { requests++; throw Error("Must not send changed evidence"); } }, () => {}, () => {});
+      const job = studio.prepare(input), crop = job.references.find((ref) => ref.role === "Clean correction close-up")!;
+      if (change === "crop bytes") fs.appendFileSync(crop.image_path, "changed frozen file");
+      else f.store.commit(() => {
+        if (change === "bounds") crop.bounds = { x: 0, y: 0, width: 1, height: 1 };
+        if (change === "order") job.references.reverse();
+        if (change === "caption") crop.title = "Different caption";
+        if (change === "treatment") job.image_treatment_experiment!.mode = "locator_fallback";
+      });
+      studio.runJob(job.id); await studio.pending;
+      assert.equal(requests, 0);
+      assert.equal(job.state, "generation_failed");
+      assert.match(job.generation_error!, /frozen v2 clean-crop evidence failed integrity/);
+    } finally { f.close(); }
+  });
+}
+
+test("v2 withholds an invalid cached crop during the established redraw fallback", () => {
+  const f = setup(multiCropCodec);
+  try {
+    const { input, full, notes } = multiCropScene(f.store);
+    f.store.commit(() => { notes[1].excluded_from_refinement = true; });
+    const studio = new Studio(f.store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
+    const first = studio.prepare(input);
+    const cached = first.references.find((ref) => ref.role === "Clean correction close-up" && ref.annotation_id === notes[0].id)!;
+    const parent = f.store.importResult(first.id, full);
+    f.store.commit(() => { first.correction_review = { id: "redraw-check", created_at: "now", status: "needs_changes",
+      corrections: [notes[0], notes[2]].map((note) => ({ annotation_id: note.id, status: "unmet", evidence: "The unwanted detail remains.", repair_instruction: "Remove the unwanted detail." })) }; });
+    fs.writeFileSync(String(cached.source_image_path), pngWithDimensions(1, 1));
+    const redraw = studio.prepare({ ...input, parentId: parent.id }), treatment = redraw.image_treatment_experiment!;
+    if (treatment.experiment !== "clean-crop-bounds/v2") throw Error("Missing v2 treatment");
+    assert.equal(redraw.generation_strategy, "redraw");
+    assert.equal(treatment.corrections.find((item) => item.annotation_id === notes[0].id)?.fallback_reason, "clean_crop_dimensions_mismatch");
+    assert.equal(treatment.corrections.find((item) => item.annotation_id === notes[2].id)?.fallback_reason, "edit_strategy_required");
+    assert.equal(redraw.references.find((ref) => ref.role === "Clean correction close-up" && ref.annotation_id === notes[0].id)?.generation_use, false);
+    assert.equal(redraw.references.find((ref) => ref.role === "Clean correction close-up" && ref.annotation_id === notes[2].id)?.generation_use, true);
+  } finally { f.close(); }
+});
+
+test("automatic follow-ups keep v2 and preserve the existing redraw fallback", async () => {
+  const f = setup(multiCropCodec);
+  try {
+    const { input, full, notes } = multiCropScene(f.store);
+    f.store.commit(() => { notes[1].excluded_from_refinement = true; }); // Keep this an ordinary non-wall edit.
+    let images = 0;
+    const studio = new Studio(f.store, { async request(_body, options) {
+      if (options.image) { images++; return result({ image: full }); }
+      return result({ text: JSON.stringify({ corrections: [notes[0], notes[2]].map((note) => ({
+        annotation_id: note.id, status: images === 1 ? "unmet" : "satisfied", evidence: images === 1 ? "The unwanted detail is still visible." : "The unwanted detail is gone.",
+        repair_instruction: images === 1 ? "Remove the unwanted detail." : "", visible_change: "changed",
+        remaining_regions: images === 1 ? [{ x: .1, y: .2, width: .1, height: .2 }] : [] })) }) });
+    } }, () => {}, () => {});
+    const id = studio.generate(input); await studio.pending;
+    const root = f.store.find("jobs", id), followup = f.store.find("jobs", root.automatic_correction!.next_job_id!);
+    assert.equal(images, 2);
+    assert.equal(followup.image_treatment_experiment?.experiment, "clean-crop-bounds/v2");
+    const treatment = followup.image_treatment_experiment!;
+    if (treatment.experiment !== "clean-crop-bounds/v2") throw Error("Missing v2 treatment");
+    assert.equal(followup.generation_strategy, "redraw");
+    assert.ok(treatment.corrections.every((item) => item.fallback_reason === "edit_strategy_required"));
+    assert.ok(followup.references.filter((ref) => ref.role === "Clean correction close-up").every((ref) => ref.generation_use !== false));
+    assert.equal(followup.automatic_correction?.stop_reason, "passed");
+  } finally { f.close(); }
 });
 
 test("a stalled wall redraw uses a frozen targeted mask and reuses localization after an explicit generation retry", async () => {
@@ -2207,4 +2617,222 @@ test("provider parsing requires valid JSON and extracts PNG and reported usage",
     mergeLearning("Original", "- New rule").includes("Original"),
     true,
   );
+});
+
+function correctionAnswer(annotationId: string, pass: "overview" | "detail", status: "satisfied" | "unmet" = "satisfied") {
+  return JSON.stringify({ corrections: [{
+    annotation_id: annotationId,
+    status,
+    evidence: `${pass} confirms the requested doorway outcome in the result.`,
+    repair_instruction: status === "unmet" ? "Rebuild the requested doorway." : "",
+    visible_change: "changed",
+    progress: { version: 1, outcome: status === "unmet" ? "improved" : "unchanged",
+      evidence: `${pass} compares the requested doorway panels in the clean Parent and Generated result.` },
+    remaining_regions: status === "unmet" ? [{ x: .2, y: .3, width: .1, height: .1 }] : [],
+  }] });
+}
+
+function correctionEvidence(text: string, responseId: string) {
+  return parseResponse({
+    id: responseId,
+    status: "completed",
+    usage: { input_tokens: 30, output_tokens: 12 },
+    output: [{ type: "message", content: [{ type: "output_text", text }] }],
+  }).evidence!;
+}
+
+test("parallel checks are concurrent, retain fixed assessment order, and leave dual prompts unchanged", async () => {
+  const run = async (policy: "dual" | "parallel", delays: { overview: number; detail: number }) => {
+    const fixture = setup();
+    try {
+      const s = scene(fixture.store), parent = imported(fixture.store, s.id);
+      const mark = highlight(fixture.store, s.id, parent.id, "Remove the extra doorway.");
+      const completionOrder: string[] = [], activeLabels: string[] = [];
+      let activeChecks = 0, maxActiveChecks = 0;
+      let studio!: Studio;
+      const provider: Provider = { async request(input, options) {
+        if (options.image) return result({ image: png });
+        const pass = JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK") ? "detail" : "overview";
+        activeChecks++;
+        maxActiveChecks = Math.max(maxActiveChecks, activeChecks);
+        activeLabels.push(studio.busy?.label || "");
+        try {
+          await new Promise<void>((resolve) => setTimeout(resolve, delays[pass]));
+          completionOrder.push(pass);
+        } finally { activeChecks--; }
+        return result({ text: correctionAnswer(mark.id, pass) });
+      } };
+      studio = new Studio(fixture.store, provider, () => {}, () => {});
+      const jobId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS,
+        note: "", annotationIds: [], correctionCheckPolicy: policy });
+      await studio.pending;
+      const job = fixture.store.find("jobs", jobId), review = job.correction_review!;
+      const stableText = (value = "") => value.replaceAll(mark.id, "<correction>").replaceAll(parent.id, "<parent>");
+      const semanticReview = {
+        status: review.status,
+        error: review.error || "",
+        disagreements: review.disagreements || [],
+        corrections: review.corrections.map((correction) => ({ ...correction, annotation_id: "<correction>" })),
+        assessments: review.assessments!.map((assessment) => ({
+          pass: assessment.pass, status: assessment.status, prompt: stableText(assessment.prompt),
+          response_text: stableText(assessment.response_text), error: assessment.error || "",
+          corrections: assessment.corrections.map((correction) => ({ ...correction, annotation_id: "<correction>" })),
+        })),
+      };
+      return { maxActiveChecks, completionOrder, activeLabels, semanticReview, job };
+    } finally { fixture.close(); }
+  };
+
+  const parallel = await run("parallel", { overview: 55, detail: 55 });
+  const reversed = await run("parallel", { overview: 70, detail: 5 });
+  const dual = await run("dual", { overview: 55, detail: 55 });
+  assert.equal(parallel.maxActiveChecks, 2, "parallel policy must have both checks in flight together");
+  assert.equal(reversed.maxActiveChecks, 2, "parallel policy must overlap checks regardless of completion order");
+  assert.equal(dual.maxActiveChecks, 1, "dual policy must keep the checks sequential");
+  assert.deepEqual(reversed.completionOrder, ["detail", "overview"]);
+  assert.deepEqual(parallel.job.correction_review?.assessments?.map((assessment) => assessment.pass), ["overview", "detail"]);
+  assert.deepEqual(reversed.job.correction_review?.assessments?.map((assessment) => assessment.pass), ["overview", "detail"]);
+  assert.deepEqual(parallel.semanticReview, reversed.semanticReview);
+  assert.deepEqual(parallel.semanticReview, dual.semanticReview);
+  assert.ok(parallel.activeLabels.every((label) => label.includes("overview and detail in parallel")));
+  assert.equal(parallel.job.correction_check_policy?.mode, "parallel");
+  assert.match(parallel.job.prompt_structure?.checks?.developer_policy || "", /evidence: one sentence per item; repair direction only for unmet items\./);
+  assert.equal(dual.job.correction_check_policy?.mode, "dual");
+  assert.doesNotMatch(dual.job.prompt_structure?.checks?.developer_policy || "", /evidence: one sentence per item/);
+});
+
+test("a failed parallel sibling is visible, then retry requests only that pass and records check_failed", async () => {
+  const fixture = setup();
+  try {
+    const s = scene(fixture.store), parent = imported(fixture.store, s.id);
+    const mark = highlight(fixture.store, s.id, parent.id, "Remove the extra doorway.");
+    const requests: string[] = [];
+    let failDetailOnce = true;
+    const provider: Provider = { async request(input, options) {
+      if (options.image) return result({ image: png });
+      const pass = JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK") ? "detail" : "overview";
+      requests.push(pass);
+      if (pass === "detail" && failDetailOnce) { failDetailOnce = false; throw Error("Mock detail check failed"); }
+      return result({ text: correctionAnswer(mark.id, pass) });
+    } };
+    const studio = new Studio(fixture.store, provider, () => {}, () => {});
+    const jobId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS,
+      note: "", annotationIds: [], correctionCheckPolicy: "parallel" });
+    await studio.pending;
+    const job = fixture.store.find("jobs", jobId);
+    assert.equal(job.state, "imported");
+    assert.equal(job.correction_review?.status, "failed");
+    assert.match(job.correction_review?.error || "", /Mock detail check failed/);
+    assert.ok(job.correction_review?.assessments?.find((assessment) => assessment.pass === "overview")?.response_text);
+    assert.match(job.correction_review?.assessments?.find((assessment) => assessment.pass === "detail")?.error || "", /Mock detail check failed/);
+    assert.equal(job.automatic_correction?.stop_reason, "check_failed");
+
+    studio.checkCorrections(jobId);
+    await studio.pending;
+    assert.deepEqual(requests, ["overview", "detail", "detail"]);
+    assert.equal(fixture.store.find("jobs", jobId).correction_review?.status, "passed");
+    assert.equal(fixture.store.find("jobs", jobId).automatic_correction?.stop_reason, "passed");
+  } finally { fixture.close(); }
+});
+
+test("cancellation preserves a completed parallel response and restart requests only the missing pass", async () => {
+  const fixture = setup();
+  let reopened: LibraryStore | undefined;
+  let originalClosed = false;
+  try {
+    const s = scene(fixture.store), parent = imported(fixture.store, s.id);
+    const mark = highlight(fixture.store, s.id, parent.id, "Remove the extra doorway.");
+    let bothStarted!: () => void;
+    let overviewEvidenceSaved!: () => void;
+    const started = new Promise<void>((resolve) => { bothStarted = resolve; });
+    const evidenceSaved = new Promise<void>((resolve) => { overviewEvidenceSaved = resolve; });
+    const initialRequests: string[] = [];
+    const provider: Provider = { async request(input, options) {
+      if (options.image) return result({ image: png });
+      const pass = JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK") ? "detail" : "overview";
+      initialRequests.push(pass);
+      if (initialRequests.length === 2) bothStarted();
+      if (pass === "overview") {
+        const text = correctionAnswer(mark.id, pass);
+        options.onResponseEvidence?.(correctionEvidence(text, "saved-overview-response"));
+        overviewEvidenceSaved();
+      }
+      return new Promise<ProviderResult>((_resolve, reject) => {
+        options.signal.addEventListener("abort", () => reject(Error(`Mock ${pass} request cancelled`)), { once: true });
+      });
+    } };
+    const studio = new Studio(fixture.store, provider, () => {}, () => {});
+    const jobId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS,
+      note: "", annotationIds: [], correctionCheckPolicy: "parallel" });
+    await started;
+    await evidenceSaved;
+    const reviewFile = path.join(fixture.root, "jobs", jobId, "correction-review.json");
+    const deadline = Date.now() + 3000;
+    let savedOverview: Record<string, any> | undefined;
+    while (Date.now() < deadline) {
+      const review = JSON.parse(fs.readFileSync(reviewFile, "utf8"));
+      savedOverview = review.assessments.find((assessment: Record<string, any>) => assessment.pass === "overview");
+      if (savedOverview?.provider_response_file && fs.existsSync(savedOverview.provider_response_file)) break;
+      await new Promise<void>((resolve) => setTimeout(resolve, 5));
+    }
+    assert.ok(savedOverview?.provider_response_file, "overview evidence should be saved while the sibling is pending");
+    studio.cancel();
+    await studio.pending;
+    assert.deepEqual(initialRequests.sort(), ["detail", "overview"]);
+    assert.equal(fixture.store.find("jobs", jobId).automatic_correction?.stop_reason, "cancelled");
+
+    fixture.store.close();
+    originalClosed = true;
+    reopened = new LibraryStore(fixture.root, resources, codec);
+    const retryRequests: string[] = [];
+    const retryProvider: Provider = { async request(input, options) {
+      if (options.image) throw Error("Restart must only retry the missing text check.");
+      const pass = JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK") ? "detail" : "overview";
+      retryRequests.push(pass);
+      return result({ text: correctionAnswer(mark.id, pass) });
+    } };
+    const restored = new Studio(reopened, retryProvider, () => {}, () => {});
+    restored.checkCorrections(jobId);
+    await restored.pending;
+    assert.deepEqual(retryRequests, ["detail"]);
+    assert.equal(reopened.find("jobs", jobId).correction_review?.status, "passed");
+    assert.equal(reopened.find("jobs", jobId).correction_review_runs?.length, 1);
+  } finally {
+    reopened?.close();
+    if (!originalClosed) fixture.close();
+    else fs.rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("automatic redraws inherit the parallel check policy", async () => {
+  const fixture = setup();
+  try {
+    const s = scene(fixture.store), parent = imported(fixture.store, s.id);
+    const mark = highlight(fixture.store, s.id, parent.id, "Remove the extra doorway.");
+    let images = 0, startFollowup!: () => void;
+    const followupStarted = new Promise<void>((resolve) => { startFollowup = resolve; });
+    const provider: Provider = { async request(input, options) {
+      if (options.image) {
+        images++;
+        if (images === 1) return result({ image: png });
+        startFollowup();
+        return new Promise<ProviderResult>((_resolve, reject) => {
+          options.signal.addEventListener("abort", () => reject(Error("Cancel mock follow-up")), { once: true });
+        });
+      }
+      const pass = JSON.stringify(input).includes("INDEPENDENT DETAIL CHECK") ? "detail" : "overview";
+      return result({ text: correctionAnswer(mark.id, pass, "unmet") });
+    } };
+    const studio = new Studio(fixture.store, provider, () => {}, () => {});
+    const rootId = studio.generate({ sceneId: s.id, parentId: parent.id, targets: DEFAULT_WEIGHTS,
+      note: "", annotationIds: [], correctionCheckPolicy: "parallel" });
+    await followupStarted;
+    const root = fixture.store.find("jobs", rootId);
+    const child = fixture.store.find("jobs", root.automatic_correction!.next_job_id!);
+    assert.deepEqual(root.correction_check_policy, { version: 1, mode: "parallel" });
+    assert.deepEqual(child.correction_check_policy, { version: 1, mode: "parallel" });
+    assert.match(child.prompt_structure?.checks?.developer_policy || "", /evidence: one sentence per item/);
+    studio.cancel();
+    await studio.pending;
+  } finally { fixture.close(); }
 });

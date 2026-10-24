@@ -1,5 +1,5 @@
 import { IMAGE_MODEL, MAIN_MODEL } from "../shared/art";
-import type { Usage } from "../shared/types";
+import type { RequestActivity, Usage } from "../shared/types";
 export interface ProviderEvidence {
   responseId: string;
   status: string;
@@ -30,6 +30,7 @@ export interface ProviderRequestOptions {
   mask?: Buffer;
   signal: AbortSignal;
   onResponseEvidence?: (evidence: ProviderEvidence) => void;
+  onRequestStarted?: (request: RequestActivity) => void;
   onProgress?: (message: string) => void;
 }
 export interface Provider {
@@ -179,7 +180,9 @@ export class OpenAIProvider implements Provider {
     const payload = {
       model: MAIN_MODEL,
       store: false,
-      ...(options.image ? { stream: true } : {}),
+      // Text checks must stream too: without it, fetch can wait for the entire
+      // assessment before returning headers and leave the UI looking disconnected.
+      stream: true,
       input,
       ...(options.image
         ? {
@@ -228,7 +231,9 @@ export class OpenAIProvider implements Provider {
     // fetch/body reader must not keep the Studio busy after the deadline.
     const timer = setTimeout(() => controller.abort(Error(timeoutMessage)), timeout);
     const work = async () => {
-      progress("Connecting to OpenAI…");
+      signal.throwIfAborted();
+      options.onRequestStarted?.({ kind: options.image ? "image" : "text", startedAt: Date.now(), timeoutMs: timeout });
+      progress("Sending request to OpenAI…");
       const response = await fetch("https://api.openai.com/v1/responses", {
         method: "POST",
         headers: {
@@ -266,6 +271,7 @@ export class OpenAIProvider implements Provider {
         catch { throw Error("OpenAI returned an unreadable progress event."); }
         if (!isRecord(event)) throw Error("OpenAI returned an invalid progress event.");
         if (isRecord(event.response)) envelope = event.response;
+        if (event.type === "response.output_text.delta") progress("Receiving OpenAI's response…");
         if (event.type === "response.image_generation_call.in_progress") progress("OpenAI has started the image generator…");
         if (event.type === "response.image_generation_call.generating") progress("OpenAI is drawing your image…");
         if (event.type === "response.image_generation_call.completed") progress("Receiving the finished image…");

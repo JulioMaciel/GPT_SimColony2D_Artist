@@ -23,16 +23,35 @@ export function directionConditions(config: any, testCase: any) {
     higher: testCase.direction?.higher_condition || config.control_metric?.higher_condition };
 }
 export function conditionPromptOptions(condition: any) {
-  if (condition.prompt_experiment === undefined) return {};
-  assert.equal(condition.prompt_experiment, "stable-prefix/v1", "Choose a supported prompt experiment");
-  return { promptExperiment: "stable-prefix/v1" as const };
+  const options: any = {};
+  if (condition.prompt_experiment !== undefined) {
+    assert.equal(condition.prompt_experiment, "stable-prefix/v1", "Choose a supported prompt experiment");
+    options.promptExperiment = "stable-prefix/v1" as const;
+  }
+  if (condition.correction_check_policy !== undefined) {
+    assert.ok(["dual", "conditional", "parallel"].includes(condition.correction_check_policy), "Choose a supported correction-check policy");
+    options.correctionCheckPolicy = condition.correction_check_policy;
+  }
+  return options;
+}
+export function measureWallPromptShare(prompt: string) {
+  const sentences = prompt.split(/(?<=[.!?])\s+/).map((sentence) => sentence.trim()).filter(Boolean);
+  const wallSentences = sentences.filter((sentence) => /\bwall(?:s|ed|ing)?\b|\bmasonry\b|\bcapstones?\b|\blateral faces?\b/i.test(sentence));
+  const totalCharacters = sentences.reduce((sum, sentence) => sum + sentence.length, 0);
+  const wallCharacters = wallSentences.reduce((sum, sentence) => sum + sentence.length, 0);
+  return { total_sentences: sentences.length, wall_sentences: wallSentences.length, total_characters: totalCharacters,
+    wall_characters: wallCharacters, share: totalCharacters ? wallCharacters / totalCharacters : null };
 }
 export function validateArtConfiguration(config: any) {
-  assert.equal(config.conditions?.length, 2, "Use exactly two conditions");
-  for (const condition of config.conditions) conditionPromptOptions(condition);
+  const wallLearning = config.comparison_type === "wall_learning";
+  const wallRefinement = config.comparison_type === "wall_learning_refinement";
   const correctionFidelity = config.comparison_type === "correction_fidelity";
-  assert.ok(Number.isInteger(config.repetitions) && config.repetitions >= (correctionFidelity ? 1 : 2));
-  assert.equal(config.maximum_paid_images, config.cases.length * 2 * config.repetitions);
+  const expectedConditions = wallRefinement ? 1 : 2;
+  assert.equal(config.conditions?.length, expectedConditions, `Use exactly ${expectedConditions} conditions`);
+  for (const condition of config.conditions) conditionPromptOptions(condition);
+  const oneDraw = correctionFidelity || wallLearning || wallRefinement;
+  assert.ok(Number.isInteger(config.repetitions) && config.repetitions >= (oneDraw ? 1 : 2));
+  assert.equal(config.maximum_paid_images, config.cases.length * expectedConditions * config.repetitions);
   assert.ok(config.maximum_paid_images <= 12, "Each comparison is capped at 12 initial image jobs");
   for (const rows of [config.conditions, config.cases]) {
     assert.equal(new Set(rows.map((r: any) => r.id)).size, rows.length, "Condition and case IDs must be unique");
@@ -90,6 +109,52 @@ export function validateArtConfiguration(config: any) {
     assert.equal(schedule?.text_call_cap, config.maximum_paid_text_calls, "The frozen schedule must match the runner text cap");
     assert.equal(schedule?.automatic_image_follow_ups, 0, "Do not allocate automatic image follow-ups");
     assert.equal(schedule?.additional_localization_calls, 0, "Use the saved crop and bounds without an extra provider localization call");
+  }
+  if (wallLearning) {
+    assert.equal(config.repetitions, 1, "Wall learning uses one draw per fixed scene");
+    assert.equal(config.cases.length, 3, "Wall learning needs exactly three user-selected briefs");
+    assert.equal(config.maximum_paid_images, 6, "Wall learning is capped at six image jobs");
+    assert.equal(config.maximum_paid_image_calls ?? config.maximum_paid_images, 6, "Wall learning is capped at six image calls");
+    assert.equal(config.maximum_paid_text_calls, 0, "The wall benchmark does not allocate correction or review calls");
+    assert.equal(config.automatic_corrections, 0, "Wall benchmark disables image follow-ups");
+    const before = config.conditions.filter((condition: any) => condition.guide_id && condition.style_anchor_mode === "none");
+    const after = config.conditions.filter((condition: any) => condition.guide_source === "active" && condition.style_anchor_mode === "active");
+    assert.equal(before.length, 1, "Use one exact pre-rule guide and no style anchor");
+    assert.match(before[0].guide_id, /^[a-f0-9]{32}$/i, "Identify the frozen pre-rule guide by id");
+    assert.equal(after.length, 1, "Use the active post-rule guide and selected wall anchor");
+    assert.ok(config.conditions.every((condition: any) => !condition.composer_ref && !condition.targets &&
+      !condition.image_treatment_experiment && !condition.prompt_experiment && !condition.correction_check_policy),
+    "Keep the same production composer, controls and image treatment in both guide conditions");
+    assert.ok(config.cases.every((testCase: any) => typeof testCase.brief === "string" && testCase.brief.trim() &&
+      !testCase.scene_id && !testCase.parent_id && !testCase.setup_parent && !testCase.annotation_ids?.length),
+    "Use three new, parentless user-selected scene briefs");
+    assert.equal(new Set(config.cases.map((testCase: any) => testCase.brief.trim())).size, 3,
+      "The three fixed wall briefs must be distinct");
+    assert.ok(config.cases.every((testCase: any) => testCase.aspect === "1536x1024"), "Keep the production image dimensions fixed");
+  }
+  if (wallRefinement) {
+    assert.equal(config.repetitions, 1, "The refinement check uses one image");
+    assert.equal(config.cases.length, 1, "The refinement check uses one saved V1 parent");
+    assert.equal(config.maximum_paid_images, 1, "The refinement check is capped at one image job");
+    assert.equal(config.maximum_paid_image_calls ?? config.maximum_paid_images, 1, "The refinement check is capped at one image call");
+    assert.equal(config.maximum_paid_text_calls, 2, "Parallel checks are capped at two text calls");
+    assert.equal(config.automatic_corrections, 0, "The refinement check disables image follow-ups");
+    const condition = config.conditions[0];
+    assert.equal(condition.guide_source, "active", "Use the current approved guide");
+    assert.equal(condition.style_anchor_mode, "active", "Use the user's active style anchor");
+    assert.equal(condition.correction_check_policy, "parallel", "The refinement check uses parallel review passes");
+    assert.equal(condition.image_treatment_experiment, "clean-crop-bounds/v2", "Use the selected V2 clean-crop treatment");
+    const testCase = config.cases[0];
+    assert.ok(testCase.scene_id && testCase.parent_id, "Use the recorded V1 scene and parent");
+    assert.equal(testCase.annotation_ids?.length, 3, "Include the same three V2 notes");
+    assert.equal(new Set(testCase.annotation_ids).size, 3, "The three notes must be unique");
+    assert.ok(testCase.targets && ["wall_height", "wall_faces"].every((key) => Number.isFinite(testCase.targets[key])),
+      "Use the recorded V2 wall slider state");
+    assert.ok(config.paid_call_schedule && config.paid_call_schedule.image_calls === 1 &&
+      config.paid_call_schedule.correction_check_text_calls === 2 && config.paid_call_schedule.text_calls_planned === 2 &&
+      config.paid_call_schedule.text_call_cap === 2 && config.paid_call_schedule.automatic_image_follow_ups === 0 &&
+      config.paid_call_schedule.additional_localization_calls === 0,
+    "Freeze the one-image, two-check refinement budget");
   }
   if (setupCount) {
     assert.equal(config.automatic_corrections, 0, "Parent-control pilots use a single image per child");

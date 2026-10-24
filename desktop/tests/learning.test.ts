@@ -9,6 +9,8 @@ import { learningHistory, learningRevisionChain, parseGuideRuleReview, parseStyl
 import { sameCorrection } from "../src/main/corrections";
 import { compose, correctionRequests, generationGuide, learningPrompt } from "../src/main/prompts";
 import { DEFAULT_WEIGHTS, learnedSection, mergeLearning } from "../src/shared/art";
+import { annotationLearningOutcome } from "../src/shared/annotation-learning";
+import { APPROVED_WALL_GUIDE_RULE } from "../src/shared/learned-rules";
 import type { ProviderResult } from "../src/main/provider";
 import { preferenceReviewResponse } from "./preference-review-fixture";
 
@@ -311,6 +313,107 @@ test("highlight clarifications replace their own reusable rule and remove obsole
   } finally { f.close(); }
 });
 
+test("Region 01 can explicitly remember its scene-only note using one text review", async () => {
+  const f = setup();
+  try {
+    const fixture = JSON.parse(fs.readFileSync(path.resolve("tests/fixtures/cathedral-30/annotations.json"), "utf8"))
+      .annotations.find((item: Record<string, unknown>) => item.label === "Region 01");
+    const revision = f.add();
+    const annotation = f.store.createAnnotation(f.scene.id, revision.id, fixture.points, fixture.comment, png, DEFAULT_WEIGHTS);
+    const localReason = "A single scene example does not establish a preference for future drawings.";
+    f.store.commit(() => Object.assign(annotation, {
+      label: fixture.label,
+      instruction: fixture.instruction,
+      turns: structuredClone(fixture.turns),
+      status: "ready",
+      global_rule: "",
+      global_rule_review_decision: "local",
+      global_rule_review_reason: localReason,
+      global_guide_learning_status: "completed_no_change",
+      guide_rule_reviews: [{ decision: "local", reason: localReason, existing_rule: "", proposal: fixture.instruction }],
+    }));
+    assert.deepEqual(annotationLearningOutcome(annotation), { label: "Kept for this scene only", reason: localReason });
+
+    let reviewCalls = 0;
+    const studio = new Studio(f.store, { async request(input, options) {
+      reviewCalls++;
+      assert.equal(options.image, undefined);
+      assert.doesNotMatch(JSON.stringify(input), /input_image|data:image\/png/);
+      const prompt = (input as { content: { text: string }[] }[])[0].content[0].text;
+      assert.match(prompt, /explicitly asked to remember this for all future scenes/);
+      const request = JSON.parse(prompt.split("FROZEN REQUEST\n")[1]);
+      assert.equal(request.proposal, fixture.instruction);
+      assert.deepEqual(request.source_evidence, {
+        comment: fixture.comment,
+        clarifications: [],
+        explicit_user_request: true,
+      });
+      return result(preferenceReviewResponse(input, {
+        decision: "add",
+        reason: "The user explicitly asked to carry this instruction into future scenes.",
+      }));
+    } }, () => {}, () => {});
+    const previousGuideId = f.store.guide()!.id;
+    studio.rememberAnnotation(annotation.id);
+    await studio.pending;
+
+    assert.equal(reviewCalls, 1);
+    assert.notEqual(f.store.guide()!.id, previousGuideId);
+    assert.equal(annotation.global_rule_review_decision, "add");
+    assert.equal(annotation.global_rule, fixture.instruction);
+    assert.equal(annotation.global_guide_learning_status, "completed");
+    assert.equal(annotation.global_guide_revision_id, f.store.guide()!.id);
+    assert.equal(annotationLearningOutcome(annotation)?.label, "Added to the guide");
+  } finally { f.close(); }
+});
+
+test("Region 03 reports a covered preference with the cited guide rule", async () => {
+  const f = setup();
+  try {
+    const fixture = JSON.parse(fs.readFileSync(path.resolve("tests/fixtures/cathedral-30/annotations.json"), "utf8"))
+      .annotations.find((item: Record<string, unknown>) => item.label === "Region 03");
+    const rule = APPROVED_WALL_GUIDE_RULE;
+    f.store.saveGuide(`# Wall preferences\n\n- ${rule}`, "global");
+    const revision = f.add();
+    const annotation = f.store.createAnnotation(f.scene.id, revision.id, fixture.points, fixture.comment, png, DEFAULT_WEIGHTS);
+    const localReason = "The initial review treated this as a scene-specific correction.";
+    f.store.commit(() => Object.assign(annotation, {
+      label: fixture.label,
+      instruction: fixture.instruction,
+      turns: structuredClone(fixture.turns),
+      status: "ready",
+      global_rule: "",
+      global_rule_review_decision: "local",
+      global_rule_review_reason: localReason,
+      global_guide_learning_status: "completed_no_change",
+      guide_rule_reviews: [{ decision: "local", reason: localReason, existing_rule: "", proposal: fixture.instruction }],
+    }));
+    let reviewCalls = 0;
+    const studio = new Studio(f.store, { async request(input, options) {
+      reviewCalls++;
+      assert.equal(options.image, undefined);
+      return result(preferenceReviewResponse(input, {
+        decision: "covered",
+        reason: "The active wall convention already covers both readable side faces.",
+        citationText: rule,
+        citationOrigin: "editable_guide",
+      }));
+    } }, () => {}, () => {});
+    const guideId = f.store.guide()!.id;
+    studio.rememberAnnotation(annotation.id);
+    await studio.pending;
+
+    assert.equal(reviewCalls, 1);
+    assert.equal(f.store.guide()!.id, guideId);
+    assert.equal(annotation.global_rule_review_decision, "covered");
+    assert.equal(annotation.global_guide_learning_status, "completed_no_change");
+    assert.deepEqual(annotationLearningOutcome(annotation), {
+      label: `Already covered by: ${rule}`,
+      reason: "The active wall convention already covers both readable side faces.",
+    });
+  } finally { f.close(); }
+});
+
 test("a semantic preference check blocks a paraphrase without changing the guide or losing the edit", async () => {
   const f = setup();
   try {
@@ -336,6 +439,53 @@ test("a semantic preference check blocks a paraphrase without changing the guide
     assert.equal((annotation.guide_rule_reviews as Record<string, unknown>[])[0].decision, "covered");
     assert.throws(() => parseGuideRuleReview(JSON.stringify({ decision: "covered", reason: "Already covered", existing_rule: "invented quote" }), before.text), /did not cite/);
     assert.equal(parseGuideRuleReview(JSON.stringify({ decision: "add", reason: "A new qualified preference", existing_rule: "" }), before.text).decision, "add");
+  } finally { f.close(); }
+});
+
+test("guide rule merge makes one text-only suggestion and saves only after explicit approval", async () => {
+  const f = setup();
+  try {
+    const guide = f.store.saveGuide("# Wall style\n\n## Materials\n- Keep masonry blocks clearly separated.\n- Keep wall caps narrow and continuous.\n\n## Wood\n- Keep wood frames dark.", "global");
+    const selected = guide.rules!.filter((rule) => rule.status === "active" &&
+      ["Keep masonry blocks clearly separated.", "Keep wall caps narrow and continuous."].includes(rule.text));
+    assert.equal(selected.length, 2);
+    let calls = 0;
+    const mergedRule = "Keep masonry blocks clearly separated beneath narrow, continuous wall caps.";
+    const studio = new Studio(f.store, { async request(input, options) {
+      calls++;
+      assert.equal(options.image, undefined);
+      assert.doesNotMatch(JSON.stringify(input), /input_image/);
+      const prompt = JSON.stringify(input);
+      assert.match(prompt, /MERGE ACTIVE GUIDE RULES — TEXT ONLY/);
+      assert.match(prompt, /Keep masonry blocks clearly separated\./);
+      assert.match(prompt, /Keep wall caps narrow and continuous\./);
+      return result({ merged_rule: mergedRule });
+    } }, () => {}, () => {});
+    const before = structuredClone(f.store.data);
+    const woodRule = guide.rules!.find((rule) => rule.text === "Keep wood frames dark.")!;
+    await assert.rejects(() => studio.requestGuideRuleMerge({ guideId: guide.id, ruleIds: [selected[0].id, woodRule.id], scope: "global", sceneId: "" }), /same topic/);
+    assert.throws(() => studio.saveGuideRuleMerge({ guideId: guide.id, ruleIds: [selected[0].id, woodRule.id],
+      mergedRule: "Combine masonry walls and wood frames.", scope: "global", sceneId: "" }), /same topic/);
+    assert.equal(calls, 0, "mixed topics are rejected before a provider request");
+    const suggestion = await studio.requestGuideRuleMerge({ guideId: guide.id, ruleIds: selected.map((rule) => rule.id), scope: "global", sceneId: "" });
+    assert.equal(suggestion, mergedRule);
+    assert.equal(calls, 1);
+    assert.equal(f.store.guide("global")?.id, guide.id, "discarding the suggestion creates no guide version");
+    assert.equal(f.store.data.guides.length, before.guides.length);
+
+    const newGuideId = studio.saveGuideRuleMerge({ guideId: guide.id, ruleIds: selected.map((rule) => rule.id),
+      mergedRule: suggestion!, scope: "global", sceneId: "" });
+    const saved = f.store.find("guides", newGuideId);
+    assert.notEqual(saved.id, guide.id);
+    assert.equal(saved.parent_id, guide.id);
+    assert.equal(saved.text.includes(mergedRule), true);
+    assert.equal(calls, 1, "approval makes no second provider request");
+    for (const old of selected) {
+      const status = saved.rules?.find((rule) => rule.id === old.id);
+      assert.equal(status?.status, "superseded");
+      assert.equal(status?.superseded_by, mergedRule);
+    }
+    assert.equal(saved.rules?.find((rule) => rule.text === "Keep wood frames dark.")?.status, "active");
   } finally { f.close(); }
 });
 

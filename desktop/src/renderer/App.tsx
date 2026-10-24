@@ -44,25 +44,33 @@ import type {
   Annotation,
   Command,
   CommandMap,
+  ControlChoice,
   Feedback,
   Guide,
   Job,
+  LearningSession,
+  NormalizedBounds,
   Point,
   Revision,
   Scene,
   Snapshot,
+  StyleAnchorTopic,
   StyleSession,
   Weights,
 } from "../shared/types";
 import {
+  CONTROLS,
   MAIN_MODEL,
   IMAGE_MODEL,
   normalizeWeights,
 } from "../shared/art";
 import { CreatureActions, CreatureGallery, NewCreature } from "./CreatureStudio";
+import { RandomStudio } from "./RandomStudio";
 import { CreatureControls } from "./CreatureControls";
 import { creatureFeatureValues } from "../shared/creature-features";
-import { isCreature, normalizeCreatureWeights, type CreatureInput, type StudioModule } from "../shared/creatures";
+import { CREATURE_CONTROLS, isCreature, normalizeCreatureWeights, type CreatureInput, type StudioModule } from "../shared/creatures";
+import { associateControlWithCorrections, defaultControlChoice } from "../shared/control-associations";
+import { pendingControlRequests } from "../main/control-outcomes";
 import { Viewer } from "./Viewer";
 import { ArtReviewWorkspace, CreateArtReviewDialog } from "./ArtReviewWorkspace";
 import type { CreateArtReviewInput } from "../shared/art-reviews";
@@ -70,10 +78,15 @@ import { AssetLayoutPreview } from "./AssetLayoutPreview";
 import { TERRAIN_CONTROL_KEYS } from "../shared/terrain";
 import { WALL_CONTROL_KEYS } from "../shared/walls";
 import { DirectionSliders } from "./DirectionSliders";
-import { branchAnnotations, includesAnnotation, uniqueAnnotations } from "../shared/annotations";
+import { WallModePicker } from "./WallModePicker";
+import { STYLE_ANCHOR_TOPICS, styleAnchorBounds } from "../shared/style-anchors";
+import { annotationInstructionSource, branchAnnotations, includesAnnotation, uniqueAnnotations } from "../shared/annotations";
+import { annotationLearningOutcome } from "../shared/annotation-learning";
 import { latestGlobalGuide, sceneHasLatestGlobalGuide } from "../shared/guides";
-import { MAX_AUTOMATIC_CORRECTIONS, refinementStrategy, reviewRequests, unresolvedCorrections } from "../shared/corrections";
-import { usesWallSideTarget, wallTargetSpec } from "../shared/wall-target";
+import { learnedRuleKey } from "../shared/learned-rules";
+import { ruleRepeatReport } from "../shared/rule-repeats";
+import { correctionResultsForJob, MAX_AUTOMATIC_CORRECTIONS, refinementStrategy, reviewRequests, unresolvedCorrections } from "../shared/corrections";
+import { hasOpposingWallControlChanges, usesWallSideTarget, wallTargetSpec, WALL_MODES, type WallMode } from "../shared/wall-target";
 import {
   collectUsageLedger,
   summarizeUsage,
@@ -81,6 +94,10 @@ import {
 } from "../shared/usage";
 import wallTargetUrl from "../../resources/references/north-south-wall-faces.png";
 import cardinalWallTargetUrl from "../../resources/references/cardinal-wall-faces.png";
+import thinFaceTargetUrl from "../../resources/references/two-face-wall-thin-faces.png";
+import equalPlaneTargetUrl from "../../resources/references/two-face-wall-balanced.png";
+import broadFaceTargetUrl from "../../resources/references/two-face-wall-broad-faces.png";
+const wallModeTargetUrls: Record<WallMode, string> = { "thin-faces": thinFaceTargetUrl, balanced: equalPlaneTargetUrl, "broad-faces": broadFaceTargetUrl };
 type Run = <K extends Command>(
   name: K,
   input: CommandMap[K]["input"],
@@ -129,6 +146,7 @@ export function Modal({
     <dialog
       ref={dialog}
       className={"modal " + (wide ? "wide" : "")}
+      aria-label={title}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -157,6 +175,7 @@ export function App() {
     [reviewSetId, setReviewSetId] = useState(""),
     [reviewDraft, setReviewDraft] = useState<CreateArtReviewInput | null>(null),
     [newScene, setNewScene] = useState(false),
+    [randomizer, setRandomizer] = useState<{ module: StudioModule; preset?: CreatureInput } | null>(null),
     [module, setModule] = useState<StudioModule>("scenes"),
     [creaturePreset, setCreaturePreset] = useState<CreatureInput | undefined>();
   const refreshCount = useRef(0),
@@ -224,9 +243,8 @@ export function App() {
     }
   }, [snapshot?.settings.libraryPath]);
   async function quickScene(practice = false, creaturePreset?: CreatureInput) {
-    if (module === "creatures" && !practice) {
-      const id = await run("createCreature", { ...creaturePreset, random: true });
-      if (id) { setSceneId(id); setScreen("workspace"); }
+    if (!practice) {
+      setRandomizer({ module, preset: creaturePreset });
       return;
     }
     const id = await run("createScene", {
@@ -455,7 +473,7 @@ export function App() {
           {screen === "reviews" && <ArtReviewWorkspace snapshot={snapshot} run={run} notify={notify} initialSetId={reviewSetId}
             onSelectSet={setReviewSetId} onCreate={() => setReviewDraft({ revisionA: "", revisionB: "", title: "", request: "" })} />}
           {screen === "usage" && <UsageScreen />}
-          {screen === "settings" && <SettingsScreen />}
+          {screen === "settings" && <SettingsScreen onCreated={(id) => { setSceneId(id); setScreen("workspace"); }} />}
         </main>
       </div>
       {reviewDraft && <CreateArtReviewDialog library={snapshot.library} initial={reviewDraft} run={run}
@@ -479,6 +497,7 @@ export function App() {
         />
       )}
       {newScene && module === "creatures" && <NewCreature preset={creaturePreset} onClose={() => { setNewScene(false); setCreaturePreset(undefined); }} onCreated={(id) => { setNewScene(false); setCreaturePreset(undefined); setSceneId(id); setScreen("workspace"); }} />}
+      {randomizer && <RandomStudio module={randomizer.module} preset={randomizer.preset} onClose={() => setRandomizer(null)} onCreated={(id) => { setRandomizer(null); setSceneId(id); setScreen("workspace"); }} />}
     </Context.Provider>
   );
 }
@@ -928,17 +947,18 @@ function NewScene({
     </Modal>
   );
 }
-function GenerationProgress({ job, progress }: { job: Job; progress?: string }) {
+function GenerationProgress({ job, busy }: { job: Job; busy?: NonNullable<Snapshot["busy"]> }) {
   const [clock, setClock] = useState(Date.now);
   useEffect(() => {
     const timer = setInterval(() => setClock(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
-  const started = Date.parse(job.generation_started_at || job.created_at);
+  const started = busy?.request?.startedAt ?? Date.parse(job.generation_started_at || job.created_at);
   const elapsed = Number.isFinite(started) ? Math.max(0, Math.floor((clock - started) / 1000)) : 0;
   return <>
-    {progress || "Waiting for OpenAI…"} · {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")} elapsed.
-    {elapsed >= 30 && " Image requests stop waiting after 60 seconds. You can also cancel now."}
+    {busy?.request?.kind === "text" && busy.label.startsWith("Checking") && job.generated_at && "Your image is saved. "}
+    {busy?.progress || "Preparing the next step…"} · {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")} elapsed{busy?.request ? " in this step" : ""}.
+    {elapsed >= 30 && busy?.request && ` ${busy.request.kind === "image" ? "Image requests" : "This step"} stop${busy.request.kind === "image" ? "" : "s"} waiting after ${Math.ceil(busy.request.timeoutMs / 1000)} seconds. You can also cancel now.`}
   </>;
 }
 
@@ -959,16 +979,20 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
       guide: string;
     } | null>(null),
     [comment, setComment] = useState(""),
-    [highlightAction, setHighlightAction] = useState<"correction" | "terrain" | "paths" | "walls">("correction"),
+    [highlightAction, setHighlightAction] = useState<"correction" | "terrain" | "paths" | "walls" | "anchor">("correction"),
     [terrainDescription, setTerrainDescription] = useState(""),
     [pathDescription, setPathDescription] = useState(""),
     [wallDescription, setWallDescription] = useState(""),
+    [anchorTopic, setAnchorTopic] = useState<StyleAnchorTopic>("wall"),
+    [anchorName, setAnchorName] = useState(""),
+    [anchorNote, setAnchorNote] = useState(""),
     [extractingTerrain, setExtractingTerrain] = useState(false),
     [savingHighlight, setSavingHighlight] = useState(false),
     [showPrompt, setShowPrompt] = useState(false),
     [scoreModal, setScoreModal] = useState(false),
     [score, setScore] = useState(0),
-    [details, setDetails] = useState(false);
+    [details, setDetails] = useState(false),
+    [instructionFocusId, setInstructionFocusId] = useState("");
   const highlightSubmitting = useRef(false);
   const revision = revisions.find((x) => x.id === selected),
     parent = library.revisions.find((x) => x.id === revision?.parent_id),
@@ -1081,11 +1105,15 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
                     setTerrainDescription("");
                     setPathDescription("");
                     setWallDescription("");
+                    setAnchorName("");
+                    setAnchorNote("");
+                    setAnchorTopic("wall");
                     setHighlightAction("correction");
                   }
             }
           />
-          {selectedJob && reviewRequests(selectedJob).length ? <CorrectionCheck key={selectedJob.id} job={selectedJob} /> : null}
+          {selectedJob && reviewRequests(selectedJob).length ? <CorrectionCheck key={selectedJob.id} job={selectedJob}
+            onEditInstruction={setInstructionFocusId} onGenerated={setPendingJob} /> : null}
           {jobs.map((job) => (
             <div
               className={
@@ -1103,14 +1131,14 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
                 <span>
                   <strong>
                     {job.state === "generating"
-                      ? busy?.label === "Checking highlighted corrections" ? "Checking highlighted corrections…" : "Generating your image…"
+                      ? busy?.id === job.id ? `${busy.label}…` : "Generating your image…"
                       : job.state === "generation_failed"
                         ? "Image request needs attention"
                         : "Saved request"}
                   </strong>
                   <small>
                     {job.state === "generating"
-                      ? <GenerationProgress job={job} progress={busy?.id === job.id ? busy.progress : undefined} />
+                      ? <GenerationProgress job={job} busy={busy?.id === job.id ? busy : undefined} />
                       : job.generation_error || "The request and references are saved in your library."}
                   </small>
                 </span>
@@ -1218,6 +1246,8 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
               scene={scene}
               revision={revision}
               onGenerated={setPendingJob}
+              instructionFocusId={instructionFocusId}
+              onInstructionFocused={() => setInstructionFocusId("")}
             />
         )}
       </div>
@@ -1305,7 +1335,7 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
       )}
       {highlight && (
         <Modal
-          title={highlightAction === "walls" ? "Draw tiled walls" : highlightAction === "paths" ? "Draw tiled paths" : highlightAction === "terrain" ? "Draw seamless terrain" : "Describe the highlighted issue"}
+          title={highlightAction === "anchor" ? "Save a style anchor" : highlightAction === "walls" ? "Draw tiled walls" : highlightAction === "paths" ? "Draw tiled paths" : highlightAction === "terrain" ? "Draw seamless terrain" : "Describe the highlighted issue"}
           onClose={() => setHighlight(null)}
         >
           {!isCreature(scene) && <div className="highlight-actions" role="group" aria-label="Highlighted region action">
@@ -1313,15 +1343,28 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
             <button type="button" className={highlightAction === "terrain" ? "active" : ""} onClick={() => setHighlightAction("terrain")}>Draw seamless terrain</button>
             <button type="button" className={highlightAction === "paths" ? "active" : ""} onClick={() => setHighlightAction("paths")}>Draw tiled paths</button>
             <button type="button" className={highlightAction === "walls" ? "active" : ""} onClick={() => setHighlightAction("walls")}>Draw tiled walls</button>
+            <button type="button" className={highlightAction === "anchor" ? "active" : ""} onClick={() => setHighlightAction("anchor")}>Save as style anchor</button>
           </div>}
           <img className="highlight-preview" src={highlight.guide} alt="Highlighted source region" />
           <p className="muted">
-            {highlightAction === "walls" ? "Turn the highlighted wall into 16 connecting 64 × 64 tiles on a transparent 256 × 256 PNG sheet. Includes straight runs, square corners, T junctions, a cross junction, end caps and an isolated pillar. Walls have a narrow top cap, visible side faces and matching centered 32-pixel-wide connections." : highlightAction === "paths" ? "Turn the highlighted path into 16 connecting 64 × 64 tiles on a transparent 256 × 256 PNG sheet. Includes straights, corners, T junctions, crossroads, dead ends and an isolated piece, with matching centered 32-pixel-wide connections." : highlightAction === "terrain" ? "Turn the highlighted ground material into a separate, seamless 1024 × 1024 PNG for your game. The selected material fills the tile; scene objects are left out." : "Luna checks the full image for clear matches. Say “only this region” if the correction should stay local."}
+            {highlightAction === "anchor" ? "Save a clean crop from this generated PNG as a global style reference. It makes no provider request. The crop must be 768 pixels or smaller on each side." : highlightAction === "walls" ? "Turn the highlighted wall into 16 connecting 64 × 64 tiles on a transparent 256 × 256 PNG sheet. Includes straight runs, square corners, T junctions, a cross junction, end caps and an isolated pillar. Walls have a narrow top cap, visible side faces and matching centered 32-pixel-wide connections." : highlightAction === "paths" ? "Turn the highlighted path into 16 connecting 64 × 64 tiles on a transparent 256 × 256 PNG sheet. Includes straights, corners, T junctions, crossroads, dead ends and an isolated piece, with matching centered 32-pixel-wide connections." : highlightAction === "terrain" ? "Turn the highlighted ground material into a separate, seamless 1024 × 1024 PNG for your game. The selected material fills the tile; scene objects are left out." : "Luna checks the full image for clear matches. Say “only this region” if the correction should stay local."}
           </p>
           <form
             onSubmit={async (event) => {
               event.preventDefault();
               if (!revision) return;
+              if (highlightAction === "anchor") {
+                if (extractingTerrain) return;
+                const bounds = styleAnchorBounds(highlight.points);
+                if (!bounds) { notify("Select a clear region for the style anchor."); return; }
+                setExtractingTerrain(true);
+                try {
+                  const id = await run("saveStyleAnchor", { revisionId: revision.id, bounds, topic: anchorTopic,
+                    name: anchorName, anchorNote });
+                  if (id) { setHighlight(null); notify("Saved the clean crop as a global style anchor. No provider request was made."); }
+                } finally { setExtractingTerrain(false); }
+                return;
+              }
               if (highlightAction !== "correction") {
                 if (extractingTerrain) return;
                 setExtractingTerrain(true);
@@ -1350,7 +1393,20 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
               } finally { highlightSubmitting.current = false; setSavingHighlight(false); }
             }}
           >
-            <label>
+            {highlightAction === "anchor" ? <>
+              <label>Topic
+                <select value={anchorTopic} onChange={(event) => setAnchorTopic(event.target.value as StyleAnchorTopic)}>
+                  {STYLE_ANCHOR_TOPICS.map((topic) => <option key={topic} value={topic}>{topic[0].toUpperCase() + topic.slice(1)}</option>)}
+                </select>
+              </label>
+              <label>Anchor name
+                <input autoFocus required maxLength={80} value={anchorName} onChange={(event) => setAnchorName(event.target.value)} placeholder="e.g. Catacombs wall run" />
+              </label>
+              <label>Optional anchor note
+                <textarea rows={3} maxLength={500} value={anchorNote} onChange={(event) => setAnchorNote(event.target.value)}
+                  placeholder="Add a specific style detail to preserve." />
+              </label>
+            </> : <label>
               {highlightAction === "walls" ? "Wall description (optional)" : highlightAction === "paths" ? "Path description (optional)" : highlightAction === "terrain" ? "Terrain description (optional)" : "Your comment"}
               <textarea
                 autoFocus
@@ -1361,14 +1417,14 @@ function Workspace({ scene, onBack, onOpen, onReview }: { scene: Scene; onBack: 
                 onChange={(e) => highlightAction === "walls" ? setWallDescription(e.target.value) : highlightAction === "paths" ? setPathDescription(e.target.value) : highlightAction === "terrain" ? setTerrainDescription(e.target.value) : setComment(e.target.value)}
                 placeholder={highlightAction === "walls" ? "e.g. The weathered stone wall, with the same masonry, cap and side-face shading." : highlightAction === "paths" ? "e.g. The worn cobblestone path, with the same stone sizes and muted colors." : highlightAction === "terrain" ? "e.g. The dark grass inside the highlight, with the same colors and fine texture." : "What should change in the highlighted example?"}
               />
-            </label>
+            </label>}
             <div className="modal-actions">
               <button type="button" onClick={() => setHighlight(null)}>
                 Cancel
               </button>
-              <button className="primary" disabled={!!busy || savingHighlight || extractingTerrain || (highlightAction === "correction" && !comment.trim())}>
+              <button className="primary" disabled={!!busy || savingHighlight || extractingTerrain || (highlightAction === "correction" && !comment.trim()) || (highlightAction === "anchor" && !anchorName.trim())}>
                 <Sparkles size={16} />
-                {highlightAction === "walls" ? "Generate 64 × 64 wall tiles" : highlightAction === "paths" ? "Generate 64 × 64 path tiles" : highlightAction === "terrain" ? "Generate 1024 × 1024 texture" : "Review with Luna"}
+                {highlightAction === "anchor" ? "Save style anchor" : highlightAction === "walls" ? "Generate 64 × 64 wall tiles" : highlightAction === "paths" ? "Generate 64 × 64 path tiles" : highlightAction === "terrain" ? "Generate 1024 × 1024 texture" : "Review with Luna"}
               </button>
             </div>
           </form>
@@ -1694,10 +1750,14 @@ function RefinementPanel({
   scene,
   revision,
   onGenerated,
+  instructionFocusId,
+  onInstructionFocused,
 }: {
   scene: Scene;
   revision?: Revision;
   onGenerated: (jobId: string) => void;
+  instructionFocusId: string;
+  onInstructionFocused: () => void;
 }) {
   const { snapshot, run, notify } = useStudio(),
     { library, busy, settings } = snapshot;
@@ -1706,33 +1766,74 @@ function RefinementPanel({
   const draft = library.refinement_drafts.find(
       (x) => x.revision_id === revision?.id,
     ),
+    revisionJob = revision ? library.jobs.find((job) => job.result_revision_id === revision.id) : undefined,
     initial = scene.electron_initial_draft as
-      { note?: string; targets?: Weights } | undefined;
+      { note?: string; targets?: Weights; control_choices?: Record<string, ControlChoice>; include_style_changes?: boolean } | undefined;
+  const revisionTargets = revision ? {
+    ...moduleWeights,
+    ...revision.targets,
+    ...Object.fromEntries((revisionJob?.deferred_controls || []).map((control) => [control.control_key, control.to_value])),
+  } : undefined;
+  const legacyControlChoices = revisionJob ? Object.fromEntries([
+      ...(revisionJob?.control_requests || []).map((control) => [control.control_key, "submit"]),
+      ...(revisionJob?.deferred_controls || []).map((control) => [control.control_key, "defer"]),
+    ]) as Record<string, ControlChoice> : undefined;
+  const restoredControlChoices = draft?.control_choices ?? revisionJob?.control_intent?.overrides ??
+    legacyControlChoices ?? initial?.control_choices ?? {};
+  const restoredIncludeAll = draft?.include_style_changes ?? revisionJob?.control_intent?.include_all ??
+    revisionJob?.include_style_changes ?? initial?.include_style_changes ?? false;
   const [targets, setTargets] = useState<Weights>(
-      normalize(draft?.targets || (creature && revision ? { ...moduleWeights, ...creatureFeatureValues(revision.targets) } : initial?.targets || moduleWeights)),
+      normalize(draft?.targets || revisionTargets || initial?.targets || moduleWeights),
     ),
     [note, setNote] = useState(draft?.note || initial?.note || ""),
     [focus, setFocus] = useState(draft?.focus_annotation_id || ""),
+    [controlChoices, setControlChoices] = useState<Record<string, ControlChoice>>(
+      restoredControlChoices || initial?.control_choices || {},
+    ),
+    [includeStyleChanges, setIncludeStyleChanges] = useState<boolean>(restoredIncludeAll),
+    [useCleanCrops, setUseCleanCrops] = useState(false),
+    [targetedCreatureRepair, setTargetedCreatureRepair] = useState(false),
+    [runParallelChecks, setRunParallelChecks] = useState(false),
+    [wallMode, setWallMode] = useState<WallMode | "">(""),
     [tab, setTab] = useState("direction"),
     [role, setRole] = useState("Style"),
     [referenceScene, setReferenceScene] = useState("");
   const baseline = useRef(normalize(moduleWeights)),
     dirty = useRef(false),
-    latest = useRef({ targets, note, focus, ids: draft?.annotation_ids || [] });
-  latest.current = { targets, note, focus, ids: draft?.annotation_ids || [] };
+    latest = useRef({ targets, note, focus, ids: draft?.annotation_ids || [], controlChoices, includeStyleChanges });
+  latest.current = { targets, note, focus, ids: draft?.annotation_ids || [], controlChoices, includeStyleChanges };
   const draftVersion = JSON.stringify([
     draft?.note,
     draft?.targets,
     draft?.annotation_ids,
     draft?.focus_annotation_id,
+    JSON.stringify(draft?.control_choices || {}),
+    draft?.include_style_changes,
   ]);
   useEffect(() => {
     if (!dirty.current && draft) {
       setTargets(normalize(draft.targets));
       setNote(draft.note);
       setFocus(draft.focus_annotation_id || "");
+      setControlChoices(draft.control_choices || {});
+      setIncludeStyleChanges(draft.include_style_changes ?? false);
     }
   }, [draftVersion]);
+  useEffect(() => {
+    if (!instructionFocusId) return;
+    if (tab !== "highlights") {
+      setTab("highlights");
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      const instruction = document.getElementById(`correction-instruction-${instructionFocusId}`) as HTMLTextAreaElement | null;
+      if (!instruction) return;
+      instruction.scrollIntoView({ behavior: "smooth", block: "center" });
+      instruction.focus();
+      onInstructionFocused();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [tab, instructionFocusId]);
   const saveRefinement = useRef(async () => {});
   saveRefinement.current = async () => {
     if (!dirty.current) return;
@@ -1744,6 +1845,8 @@ function RefinementPanel({
       note: value.note,
       annotationIds: value.ids,
       focusAnnotationId: value.focus,
+      controlChoices: value.controlChoices,
+      includeStyleChanges: value.includeStyleChanges,
     });
     if (latest.current === value) dirty.current = false;
   };
@@ -1753,7 +1856,7 @@ function RefinementPanel({
       void saveRefinement.current().catch((error) => notify(error.message));
     }, 300);
     return () => clearTimeout(timer);
-  }, [targets, note, focus]);
+  }, [targets, note, focus, controlChoices, includeStyleChanges]);
   useEffect(() => {
     const save = () => saveRefinement.current();
     draftSaves.add(save);
@@ -1765,13 +1868,50 @@ function RefinementPanel({
   const refs = library.references.filter(
       (x) => x.active !== false && (x.scene_id === scene.id || (!x.scene_id && (!creature && !scene.terrain && !scene.paths && !scene.walls || /master/i.test(x.role)))),
     ),
+    styleAnchors = library.references.filter((reference) => reference.role === "Style anchor"),
     annotations = branchAnnotations(library, scene.id, revision?.id || ""),
     includedHighlights = uniqueAnnotations(annotations.filter(includesAnnotation)).length,
     strategy = refinementStrategy(library.jobs.find((job) => job.id === revision?.job_id),
       annotations.filter((a) => includesAnnotation(a) && (!focus || a.id === focus)), note),
     wallTarget = annotations.some((a) => includesAnnotation(a) && (!focus || a.id === focus) && usesWallSideTarget(a, note));
+  const wallModeAvailable = !!revision && !creature && !scene.terrain && !scene.paths && !scene.walls &&
+    (wallTarget || ((!includedHighlights || includeStyleChanges) && ["wall_height", "wall_faces"].some((key) =>
+      (targets[key] || 0) !== (revision.targets[key] || 0))));
+  const correctionAnnotations = annotations.filter((annotation) => includesAnnotation(annotation) && (!focus || annotation.id === focus));
+  const pendingControlRows = revision
+    ? pendingControlRequests(creature ? "creatures" : "scenes", targets, revision, revisionJob, library.jobs)
+    : [];
+  const selectedControlEntries = pendingControlRows.map((control) => {
+    const { control_key: key, label, from_value: fromValue, to_value: selectedValue } = control;
+    const association = associateControlWithCorrections(key, correctionAnnotations, note, selectedValue);
+    const defaultChoice = defaultControlChoice(correctionAnnotations.length > 0, association);
+    const choice = includeStyleChanges ? "submit" : controlChoices[key] || defaultChoice;
+    const reason = includeStyleChanges ? "Included by the include-all choice."
+      : controlChoices[key] === "submit" ? "Included individually."
+      : controlChoices[key] === "defer" ? "Kept pending by your choice."
+      : !correctionAnnotations.length ? "No correction notes are included, so this selected change will run."
+      : association.relationship === "direct" && !["wall_height", "wall_faces"].includes(key)
+        ? "Directly related, but this sheet-wide slider stays pending until you include it individually."
+      : association.reason;
+    return { key, label, fromValue, selectedValue, choice, association, reason };
+  });
+  const controlsToRun = selectedControlEntries.filter((entry) => entry.choice === "submit");
+  const controlsPending = selectedControlEntries.filter((entry) => entry.choice === "defer");
+  useEffect(() => {
+    if (targetedCreatureRepair && controlsToRun.length) setTargetedCreatureRepair(false);
+  }, [targetedCreatureRepair, controlsToRun.length]);
   const globalGuide = latestGlobalGuide(library, creature ? "creature" : "global"),
     hasLatestRules = sceneHasLatestGlobalGuide(library, scene.id, creature ? "creature" : "global");
+  const guideVersionsFromNotes = library.annotations
+    .filter((annotation) => annotation.scene_id === scene.id && typeof annotation.global_guide_revision_id === "string" && annotation.global_guide_revision_id)
+    .flatMap((annotation) => {
+      const guide = library.guides.find((item) => item.id === annotation.global_guide_revision_id);
+      return guide ? [{ annotation, guide }] : [];
+    })
+    .filter((entry, index, all) => all.findIndex((candidate) => candidate.guide.id === entry.guide.id) === index)
+    .sort((a, b) => a.guide.created_at.localeCompare(b.guide.created_at))
+    .slice(-5)
+    .reverse();
   useEffect(() => {
     if (focus && !annotations.some((a) => a.id === focus && includesAnnotation(a))) { dirty.current = true; setFocus(""); }
   }, [focus, JSON.stringify(annotations.map((a) => [a.id, includesAnnotation(a)]))]);
@@ -1784,6 +1924,8 @@ function RefinementPanel({
         note,
         annotationIds: draft?.annotation_ids || [],
         focusAnnotationId: focus,
+        controlChoices,
+        includeStyleChanges,
       });
       dirty.current = false;
     } catch (error) {
@@ -1797,6 +1939,12 @@ function RefinementPanel({
       note,
       annotationIds: draft?.annotation_ids || [],
       focusAnnotationId: focus,
+      includeStyleChanges,
+      controlChoices,
+      ...(targetedCreatureRepair ? { targetedCreatureRepair: true } : {}),
+      ...(runParallelChecks ? { correctionCheckPolicy: "parallel" as const } : {}),
+      ...(useCleanCrops ? { imageTreatmentExperiment: "clean-crop-bounds/v2" as const } : {}),
+      ...(wallModeAvailable && wallMode ? { wallMode } : {}),
     });
     if (id) onGenerated(id);
   }
@@ -1814,12 +1962,24 @@ function RefinementPanel({
         surfaceLabel={scene.walls ? "WALL SURFACE" : scene.paths ? "PATH SURFACE" : undefined}
         baseline={baseline.current}
         targets={targets}
+        wallControls={<>
+          <WallModePicker value={wallMode} onChange={setWallMode} disabled={!!busy || !wallModeAvailable}
+            unavailableReason={!wallModeAvailable ? !revision ? "Import or generate an image to try wall proportions." :
+              includedHighlights > 0 && !includeStyleChanges && !wallTarget ? "Include a wall-side correction, or turn on ‘Include all changed style sliders with these notes’ and adjust a wall parameter." :
+                "Adjust wall height or side-face exposure, or include a wall correction, to try proportions." : undefined} />
+          <details className="wall-construction-reference">
+            <summary>Wall construction reference</summary>
+            <img src={wallModeAvailable && wallMode ? wallModeTargetUrls[wallMode] : annotations.some((annotation) => includesAnnotation(annotation) && (!focus || annotation.id === focus) && wallTargetSpec(annotation, note)?.required_features.some((feature) => feature !== "narrow_top_cap" && !["left_lateral_face", "right_lateral_face"].includes(feature))) ? cardinalWallTargetUrl : wallTargetUrl}
+              alt="Wall construction target showing separate opposite masonry faces and a continuous cap for the requested orientations" />
+            <p>{wallTarget || wallModeAvailable ? "This example goes to the generator and both visual checks. Each side must be visible separately." : "Construction example: two visible side faces and a continuous top cap. Applied when a wall correction is included."}</p>
+          </details>
+        </>}
         onChange={(values) => {
           dirty.current = true;
           setTargets(values);
         }}
       />}
-      <aside className="refinement-panel">
+      <aside className={`refinement-panel${wallModeAvailable ? " with-wall-modes" : ""}`}>
       <div className="panel-heading">
         <span className="eyebrow">SHAPE THE NEXT VERSION</span>
         <h2>Art direction</h2>
@@ -1828,7 +1988,7 @@ function RefinementPanel({
       <div className="panel-tabs tabs">
         {[
           ["direction", "Direction"],
-          ["references", `References ${refs.length}`],
+          ["references", `References ${refs.length + styleAnchors.filter((anchor) => anchor.active !== false).length}`],
           ["highlights", `Highlights ${annotations.length}`],
         ].map(([value, label]) => (
           <button
@@ -1870,6 +2030,7 @@ function RefinementPanel({
             The master sheet anchors style. Add references for palette,
             materials, layout, or another scene.
           </p>
+          <StyleAnchorManager />
           {refs.map((ref) => (
             <div className="reference-row" key={ref.id}>
               <img src={imageUrl(ref.image_path)} alt={ref.title} />
@@ -1949,6 +2110,12 @@ function RefinementPanel({
               describe the correction.
             </p>
           )}
+          {!!guideVersionsFromNotes.length && <div className="field-help" role="status">
+            <b>Guide versions created from this scene’s notes</b>
+            <ul>{guideVersionsFromNotes.map(({ annotation, guide }) => <li key={guide.id}>
+              {annotation.label || annotation.region_label || annotation.comment.slice(0, 50)} → guide {guide.id.slice(0, 8)} · {new Date(guide.created_at).toLocaleDateString()}
+            </li>)}</ul>
+          </div>}
           {annotations.map((annotation) => (
             <AnnotationCard key={annotation.id} annotation={annotation}
               inherited={annotation.revision_id !== revision?.id} />
@@ -1956,18 +2123,66 @@ function RefinementPanel({
         </>
       )}
       <div className="generation-actions">
-        {wallTarget && <details className="field-help">
-          <summary>Wall target: both side faces visible</summary>
-          <img src={annotations.some((annotation) => includesAnnotation(annotation) && (!focus || annotation.id === focus) && wallTargetSpec(annotation, note)?.required_features.some((feature) => feature !== "narrow_top_cap" && !["left_lateral_face", "right_lateral_face"].includes(feature))) ? cardinalWallTargetUrl : wallTargetUrl}
-            alt="Wall construction target showing separate opposite masonry faces and narrow caps for the requested orientations" style={{ width: "100%", height: "auto", marginTop: 8 }} />
-          <p>This construction example goes to the generator and both visual checks. Each side must be visible separately.</p>
-        </details>}
         {strategy === "redraw" && <p className="field-help" role="status">The last check found a missed correction. The next image will rebuild the affected forms from the current scene reference, preserving the scene and unrelated features.</p>}
         {strategy === "masked_edit" && <p className="field-help" role="status">The redraw left the wall geometry unchanged. The next request will locate the matching walls and use a targeted repaint mask with the both-sided construction example. This includes one text-only localization request.</p>}
+        {targetedCreatureRepair && <p className="field-help" role="status">The app will locate the boundary in each requested view first. If any view is unclear or the mask would be too broad, it stops before generating an image. A masked edit can still change pixels outside its target; inspect the saved N/E/S comparisons and preservation measurement before accepting it.</p>}
         {!!annotations.length && <p className="field-help" role="status">
           {includedHighlights} highlighted {includedHighlights === 1 ? "correction" : "corrections"} included in the next drawing.
           {" "}<button className="quiet" onClick={() => setTab("highlights")}>Review included highlights</button>
         </p>}
+          {!!selectedControlEntries.length && <section className="control-intent-summary" aria-label="Selected slider changes">
+            <h3>Selected slider changes</h3>
+            <p className="field-help" role="status">
+              {controlsToRun.length} will run; {controlsPending.length} will stay pending and be left out of this image's success check.
+            </p>
+            <ul>{selectedControlEntries.map((entry) => <li key={entry.key}>
+              <label className="checkbox-label">
+                <input type="checkbox" checked={entry.choice === "submit"} disabled={!!busy || includeStyleChanges}
+                  onChange={(event) => {
+                    dirty.current = true;
+                    setControlChoices({ ...controlChoices, [entry.key]: event.target.checked ? "submit" : "defer" });
+                  }} />
+                <span><strong>{entry.label}: {entry.fromValue} → {entry.selectedValue}</strong>
+                  <span className="field-help">{entry.choice === "submit" ? "Will run" : "Stays pending"}. {entry.reason}
+                    {entry.reason === entry.association.reason ? "" : ` ${entry.association.reason}`}</span>
+                </span>
+              </label>
+            </li>)}</ul>
+            <label className="checkbox-label">
+              <input type="checkbox" checked={includeStyleChanges} disabled={!!busy} onChange={(event) => {
+                dirty.current = true;
+                setIncludeStyleChanges(event.target.checked);
+              }} />
+              Include all selected style changes
+              <span className="field-help">The include-all choice submits every selected slider. Turn it off to use each slider's saved choice.</span>
+            </label>
+          </section>}
+        {creature && !!revision && correctionAnnotations.length === 1 && <label className="checkbox-label" style={{ alignItems: "flex-start" }}>
+          <input type="checkbox" style={{ marginTop: 3 }} checked={targetedCreatureRepair} disabled={!!busy || controlsToRun.length > 0} onChange={(event) => {
+            setTargetedCreatureRepair(event.target.checked);
+            if (event.target.checked) setUseCleanCrops(false);
+          }} />
+          <span>
+            Use targeted creature repair (experimental)
+            <span className="field-help" style={{ display: "block", marginTop: 4 }}>{controlsToRun.length
+              ? "Defer selected sheet-wide slider changes to use this local repair."
+              : "One text-only location check finds the boundary in each requested view, then one masked image request runs. An unclear location stops without a full-sheet redraw."}</span>
+          </span>
+        </label>}
+        {!!revision && !!includedHighlights && <label className="checkbox-label" style={{ alignItems: "flex-start" }}>
+          <input type="checkbox" style={{ marginTop: 3 }} checked={useCleanCrops} disabled={!!busy || targetedCreatureRepair} onChange={(event) => setUseCleanCrops(event.target.checked)} />
+          <span>
+            Use clean close-ups for corrections (experimental)
+            <span className="field-help" style={{ display: "block", marginTop: 4 }}>Earlier or unavailable locations keep their existing reference. Notes still apply to all matching features they describe.</span>
+          </span>
+        </label>}
+        {!!revision && !!includedHighlights && <label className="checkbox-label" style={{ alignItems: "flex-start" }}>
+          <input type="checkbox" style={{ marginTop: 3 }} checked={runParallelChecks} disabled={!!busy} onChange={(event) => setRunParallelChecks(event.target.checked)} />
+          <span>
+            Run the two correction checks in parallel (experimental)
+            <span className="field-help" style={{ display: "block", marginTop: 4 }}>Starts the overview and detail checks together; may use about 5K more input tokens.</span>
+          </span>
+        </label>}
         <button
           className="primary full-width"
           disabled={!!busy}
@@ -2038,27 +2253,129 @@ function PreferenceReviewNotice({ owner }: { owner: { [key: string]: unknown } }
     <small>These proposals were held. Edit the art guide or clarify the intended preference before saving a replacement.</small>
   </details>;
 }
-function CorrectionCheck({ job }: { job: Job }) {
+function CorrectionCheck({ job, onEditInstruction, onGenerated }: {
+  job: Job;
+  onEditInstruction: (annotationId: string) => void;
+  onGenerated: (jobId: string) => void;
+}) {
   const { snapshot, run } = useStudio();
   const review = job.correction_review;
   const checklist = reviewRequests(job);
   const labels = new Map(checklist.map((annotation, index) =>
     [annotation.id, annotation.label || annotation.region_label || `Region ${index + 1}`]));
   const requests = new Map(checklist.map((annotation) => [annotation.id, annotation.comment]));
-  const pending = unresolvedCorrections(review);
+  const submitted = correctionResultsForJob(job);
+  const pending = unresolvedCorrections(review ? { ...review, ...submitted } : undefined);
   const automatic = job.automatic_correction;
   const repaintParent = snapshot.library.revisions.find((revision) => revision.id === job.parent_id);
+  const requestedControls = [...(job.control_requests || []), ...(job.deferred_controls || [])];
+  const opposingWallControls = hasOpposingWallControlChanges(requestedControls);
+  const reviewRequired = automatic?.stop_reason === "review_required";
+  const annotationIds = new Set((job.annotation_snapshots || []).map((annotation) => annotation.id));
+  const unresolved = submitted.corrections.filter((correction) => correction.status === "uncertain" || correction.status === "unmet");
+  const unmet = submitted.corrections.filter((correction) => correction.status === "unmet");
+  const visibleReviewStatus = !review ? undefined : review.status === "failed" || review.error
+    ? "failed" : unmet.length ? "needs_changes"
+    : unresolved.length || submitted.disagreements.length ? "uncertain" : "passed";
+  const visibleCorrections = reviewRequired ? unresolved : submitted.corrections;
+  const disputedLabels = submitted.disagreements.map((id) => labels.get(id) || id);
+  const unmetLabels = unmet.map((item) => labels.get(item.annotation_id) || item.annotation_id);
+  async function startFocusedRepair(annotationId: string) {
+    if (!job.result_revision_id || !annotationIds.has(annotationId)) return;
+    const id = await run("generate", {
+      sceneId: job.scene_id,
+      parentId: job.result_revision_id,
+      targets: job.control_intent?.selected_targets || { ...job.targets,
+        ...Object.fromEntries((job.deferred_controls || []).map((control) => [control.control_key, control.to_value])) },
+      note: job.note,
+      annotationIds: [annotationId],
+      focusAnnotationId: annotationId,
+      controlChoices: job.control_intent?.choices || Object.fromEntries([
+        ...(job.control_requests || []).map((control) => [control.control_key, "submit"]),
+        ...(job.deferred_controls || []).map((control) => [control.control_key, "defer"]),
+      ]) as Record<string, ControlChoice>,
+      includeStyleChanges: job.control_intent?.include_all ?? job.include_style_changes ?? false,
+      correctionCheckPolicy: job.correction_check_policy?.mode || "dual",
+      ...(job.wall_convention ? { wallMode: job.wall_convention.mode } : {}),
+      ...(job.image_treatment_experiment ? { imageTreatmentExperiment: job.image_treatment_experiment.experiment } : {}),
+      ...(job.prompt_structure?.version === 4 ? { promptExperiment: "stable-prefix/v1" as const } : {}),
+    });
+    if (id) onGenerated(id);
+  }
+  function renderCorrection(correction: (typeof submitted.corrections)[number]) {
+    const repair = pending.find((item) => item.annotation_id === correction.annotation_id)?.repair_instruction;
+    const observations = review?.assessments?.flatMap((assessment) => {
+      const item = assessment.corrections.find((item) => item.annotation_id === correction.annotation_id);
+      return item || assessment.error ? [{ pass: assessment.pass, item, error: assessment.error }] : [];
+    });
+    const label = labels.get(correction.annotation_id) || correction.annotation_id;
+    return <article className="correction-item" key={correction.annotation_id}>
+      <b>{label} · {correction.status.replaceAll("_", " ")}</b>
+      <p className="correction-request">Your request: {requests.get(correction.annotation_id) || "Saved correction request"}</p>
+      {!!correction.features?.length && <ul>{correction.features.map((feature) => <li key={feature.name}>
+        <b>{feature.name.replaceAll("_", " ")}: {feature.status}</b><br />{feature.evidence}
+      </li>)}</ul>}
+      {observations?.length ? observations.map(({ pass, item, error }) => <p className="correction-evidence" key={pass}>
+        <b>{pass === "overview" ? "Whole image" : "Close-up and whole image"}: {item?.status || "check failed"}</b>
+        <br />{item?.evidence || error}
+        {item?.progress && <><br /><b>Requested progress ({item.progress.outcome}):</b> {item.progress.evidence}</>}
+      </p>) : <p className="correction-evidence">{correction.evidence}</p>}
+      {repair && <p className="correction-repair"><b>{correction.status === "uncertain" ? "Suggested next edit (unconfirmed)" : "Next edit"}:</b> {repair}</p>}
+      {correction.status !== "satisfied" && annotationIds.has(correction.annotation_id) &&
+        (reviewRequired || ["stalled", "no_improvement", "regressed"].includes(automatic?.stop_reason || "")) &&
+        <button onClick={() => onEditInstruction(correction.annotation_id)}>Edit {label} instruction</button>}
+      {correction.status === "unmet" && annotationIds.has(correction.annotation_id) && automatic?.stop_reason === "limit" &&
+        <button disabled={!!snapshot.busy} onClick={() => void startFocusedRepair(correction.annotation_id)}>
+          Focused repair: {label}
+        </button>}
+      {!!correction.remaining_regions?.length && job.result_revision_id && <details>
+        <summary>Show locations cited by the checks</summary>
+        <div style={{ position: "relative" }}>
+          <img src={window.studio.imageUrl(snapshot.library.revisions.find((revision) => revision.id === job.result_revision_id)!.image_path)} alt="Result with the remaining defect locations cited by the checks" style={{ display: "block", width: "100%" }} />
+          {correction.remaining_regions.map((rect, index) => <span key={index} style={{ position: "absolute", pointerEvents: "none",
+            left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%`,
+            outline: "2px solid #ffb43c", background: "rgba(255,180,60,.12)" }} />)}
+        </div>
+      </details>}
+    </article>;
+  }
   return (
-    <section className={`job-notice correction-check ${review && review.status !== "passed" ? "failed" : ""}`} aria-label="Highlighted correction check">
+    <section className={`job-notice correction-check ${review && visibleReviewStatus !== "passed" ? "failed" : ""}`} aria-label="Highlighted correction check">
       <strong>{!review ? "Requested changes have not been checked" :
-        review.status === "passed" ? "Visual check: requested changes appear satisfied" :
-        review.status === "needs_changes" ? "Visual check: highlighted corrections still need changes" :
-        review.status === "uncertain" ? "Visual check could not confirm every correction" : "Highlighted correction check could not finish"}</strong>
+        visibleReviewStatus === "passed" ? "Visual check: requested changes appear satisfied" :
+        visibleReviewStatus === "needs_changes" ? "Visual check: highlighted corrections still need changes" :
+        visibleReviewStatus === "uncertain" ? "Visual check could not confirm every correction" : "Highlighted correction check could not finish"}</strong>
       {review?.error && <p>{review.error}</p>}
       {review?.skipped_passes?.some((item) => item.pass === "detail" && item.reason === "conditional_all_required_corrections_unmet") &&
         <p role="status">The detail check was deliberately skipped by the experimental policy because the complete overview marked every correction unmet. This is one model assessment; no second check confirmed it.</p>}
       {job.generation_strategy === "redraw" && <p role="status">This version used a fresh redraw to address corrections missed by the previous edit.</p>}
       {job.generation_strategy === "masked_edit" && <p role="status">This version used a targeted wall repaint mask and the both-sided construction example.</p>}
+      {job.generation_strategy === "creature_masked_edit" && <p role="status">This version used a targeted creature mask. The named internal boundary was allowed to change; inspect the N/E/S crops and preservation measurement before accepting the revision.</p>}
+      {job.creature_repair_plan?.error && <div role="status"><p>{job.creature_repair_plan.error}</p><p>Review the correction and its requested views, then create a new refinement. The app will not broaden this request into a whole-sheet redraw.</p></div>}
+      {!!job.creature_repair_plan?.regions.length && repaintParent && <details>
+        <summary>Review targeted creature regions ({job.creature_repair_plan.regions.length})</summary>
+        <p className="field-help">The boxes show where the mask permitted edits. The paired close-ups use the saved Parent dimensions and let you inspect the boundary seams.</p>
+        <div style={{ position: "relative", maxWidth: 720, marginTop: 8 }}>
+          <img src={window.studio.imageUrl(repaintParent.image_path)} alt="Current Parent with targeted creature repair regions" style={{ display: "block", width: "100%" }} />
+          {job.creature_repair_plan.regions.map(({ view, rect }, index) => <div key={index} title={`${view} view`}
+            style={{ position: "absolute", pointerEvents: "none", left: `${rect.x / repaintParent.width * 100}%`,
+              top: `${rect.y / repaintParent.height * 100}%`, width: `${rect.width / repaintParent.width * 100}%`,
+              height: `${rect.height / repaintParent.height * 100}%`, background: "rgba(255,180,60,.3)", outline: "1px solid #ffb43c" }} />)}
+        </div>
+        {!!job.creature_repair_plan.crops?.length && <div className="parameter-samples">
+          {job.creature_repair_plan.crops.map((crop, index) => <figure key={`${crop.view}-${index}`}>
+            <figcaption>{crop.view.toUpperCase()} · clean Parent</figcaption>
+            <img src={window.studio.imageUrl(crop.image_path)} alt={`Clean ${crop.view} Parent boundary crop`} />
+            {crop.result_image_path && <>
+              <figcaption>{crop.view.toUpperCase()} · generated result</figcaption>
+              <img src={window.studio.imageUrl(crop.result_image_path)} alt={`Generated ${crop.view} boundary crop for seam review`} />
+            </>}
+          </figure>)}
+        </div>}
+        {job.creature_repair_plan.preservation_measurement?.status === "measured" && <p role="status">Changed pixels outside the mask: {job.creature_repair_plan.preservation_measurement.exterior_changed_percent?.toFixed(2)}% ({job.creature_repair_plan.preservation_measurement.exterior_changed_pixels} of {job.creature_repair_plan.preservation_measurement.exterior_pixels}). Changes near the mask edge: {job.creature_repair_plan.preservation_measurement.boundary_changed_percent?.toFixed(2)}% of measured edge pixels. This measures pixel differences; it does not decide whether the changes are acceptable.</p>}
+        {job.creature_repair_plan.preservation_measurement?.status === "unavailable" && <p role="status">Pixel preservation could not be measured: {job.creature_repair_plan.preservation_measurement.reason}</p>}
+        {job.creature_repair_plan.preservation_measurement?.crop_error && <p role="status">Generated close-ups could not be prepared: {job.creature_repair_plan.preservation_measurement.crop_error}</p>}
+      </details>}
       {job.repaint_plan?.error && <p>{job.repaint_plan.error}</p>}
       {!!job.repaint_plan?.regions.length && repaintParent && <details>
         <summary>View targeted walls ({job.repaint_plan.regions.length})</summary>
@@ -2072,61 +2389,62 @@ function CorrectionCheck({ job }: { job: Job }) {
       </details>}
       {!!automatic?.attempt && <p role="status">Automatic correction {automatic.attempt} of {automatic.limit}.</p>}
       {automatic?.next_job_id && <p role="status">Visual feedback triggered an automatic follow-up image. Its version is saved in the history.</p>}
-      {automatic?.stop_reason === "limit" && <p role="status">Stopped after {automatic.limit} automatic correction images. Some corrections remain unresolved.</p>}
-      {automatic?.stop_reason === "stalled" && <p role="status">Automatic corrections stopped: both visual checks found no confirmed progress on the required corrections. Review the highlighted feedback before trying again.</p>}
-      {automatic?.stop_reason === "review_required" && <p role="status">Automatic images stopped for review. A disputed or unlocated defect needs a clearer check before another image is generated.</p>}
+      {automatic?.stop_reason === "limit" && <div role="status">
+        <p>Stopped after {automatic.limit} automatic correction images. {unmetLabels.length ? `Still unmet: ${unmetLabels.join(", ")}.` : "Some submitted corrections remain unresolved."}</p>
+        {unmet.some((item) => annotationIds.has(item.annotation_id)) && <small>Choose one named correction for a focused repair. That click starts a new image request with only that correction.</small>}
+      </div>}
+      {automatic?.stop_reason === "stalled" && <p role="status">Automatic corrections stopped because both visual checks found no confirmed progress{unmetLabels.length ? ` on ${unmetLabels.join(", ")}` : " on the required corrections"}. Edit the instruction before another image.</p>}
+      {automatic?.stop_reason === "no_improvement" && <p role="status">Both visual checks agreed that the requested change did not improve. Review the evidence or edit the instruction before another image.</p>}
+      {automatic?.stop_reason === "regressed" && <p role="status">Both visual checks agreed that the requested feature moved farther from the requested outcome. Review the evidence or edit the instruction before another image.</p>}
+      {automatic?.stop_reason === "targeted_repair_review" && <p role="status">The targeted repair produced one candidate and stopped for review. No automatic redraw will follow it.</p>}
+      {reviewRequired && <p role="status">Automatic images stopped for review.{disputedLabels.length ? ` The checks disagree about ${disputedLabels.join(", ")}.` : " A submitted correction is uncertain, lacks a confirmed location, or has no current progress assessment."}{unmetLabels.length ? ` ${unmetLabels.join(", ")} remains unmet.` : ""} Compare the evidence below.</p>}
+      {automatic?.stop_reason === "check_failed" && <p role="status">The correction check failed. Recheck it using text only; this will not generate an image.</p>}
       {job.recovered_result && <p role="status">Recovered the saved image without another generation. {job.recovered_result.review_pending ? "Its requested changes still need review." : "Its saved checks are available."}</p>}
       {!!job.recovered_result?.pending_control_keys?.length && <p>{job.recovered_result.pending_control_keys.length} earlier slider changes are unverified and will carry into the next refinement.</p>}
       {!!job.control_requests?.length && <p>Selected control changes are included in this check. Their saved settings describe your request; they are not proof that the image achieved it.</p>}
+      {!!job.deferred_controls?.length && <div role="status">
+        <b>Not applied this run</b>
+        <ul>{job.deferred_controls.map((control) => {
+          const label = CONTROLS.find(([key]) => key === control.control_key)?.[1] || control.control_key;
+          return <li key={control.control_key}>{label}: {control.from_value} → {control.to_value}</li>;
+        })}</ul>
+      </div>}
+      {job.wall_convention && <p role="status">Wall mode: {WALL_MODES.find((mode) => mode.id === job.wall_convention!.mode)?.label} · both opposite faces required.</p>}
+      {opposingWallControls && !job.wall_convention &&
+        <p role="alert">These wall settings move in opposite directions. Both stay at your selected values; inspect the result before changing them.</p>}
       {automatic?.stop_reason === "cancelled" && <p role="status">Automatic corrections cancelled. Saved images remain in the history.</p>}
       {automatic?.stop_reason === "feedback_changed" && <p role="status">Automatic corrections stopped because the unresolved highlights were changed or excluded.</p>}
       {automatic?.stop_reason === "preparation_failed" && <p role="status">Automatic correction could not start: {automatic.error}</p>}
-      {!!review?.disagreements?.length && <p>The whole-image and detail checks did not reach a shared verdict on {review.disagreements.length} {review.disagreements.length === 1 ? "correction" : "corrections"}. Those requests remain unresolved. Their observations and suggested repairs carry into the next refinement.</p>}
-      {!!review?.corrections.length && <details>
-        <summary>Review {review.corrections.length} requested {review.corrections.length === 1 ? "change" : "changes"}</summary>
-        {review.corrections.map((correction) => {
-          const repair = pending.find((item) => item.annotation_id === correction.annotation_id)?.repair_instruction;
-          const observations = review.assessments?.flatMap((assessment) => {
-            const item = assessment.corrections.find((item) => item.annotation_id === correction.annotation_id);
-            return item || assessment.error ? [{ pass: assessment.pass, item, error: assessment.error }] : [];
-          });
-          return <article className="correction-item" key={correction.annotation_id}>
-            <b>{labels.get(correction.annotation_id)} · {correction.status.replaceAll("_", " ")}</b>
-            <p className="correction-request">Your request: {requests.get(correction.annotation_id)}</p>
-            {!!correction.features?.length && <ul>{correction.features.map((feature) => <li key={feature.name}>
-              <b>{feature.name.replaceAll("_", " ")}: {feature.status}</b><br />{feature.evidence}
-            </li>)}</ul>}
-            {observations?.length ? observations.map(({ pass, item, error }) => <p className="correction-evidence" key={pass}>
-              <b>{pass === "overview" ? "Whole image" : "Close-up and whole image"}: {item?.status || "check failed"}</b>
-              <br />{item?.evidence || error}
-            </p>) : <p className="correction-evidence">{correction.evidence}</p>}
-            {repair && <p className="correction-repair"><b>{correction.status === "uncertain" ? "Suggested next edit (unconfirmed)" : "Next edit"}:</b> {repair}</p>}
-            {!!correction.remaining_regions?.length && job.result_revision_id && <details>
-              <summary>Show locations cited by the checks</summary>
-              <div style={{ position: "relative" }}>
-                <img src={imageUrl(snapshot.library.revisions.find((revision) => revision.id === job.result_revision_id)!.image_path)} alt="Result with the remaining defect locations cited by the checks" style={{ display: "block", width: "100%" }} />
-                {correction.remaining_regions.map((rect, index) => <span key={index} style={{ position: "absolute", pointerEvents: "none",
-                  left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%`,
-                  outline: "2px solid #ffb43c", background: "rgba(255,180,60,.12)" }} />)}
-              </div>
-            </details>}
-          </article>;
-        })}
-        {["needs_changes", "uncertain", "failed"].includes(review.status) && <small>Missed corrections switch the next image to a fresh redraw. Automatic follow-ups stop on confirmed lack of progress or after {MAX_AUTOMATIC_CORRECTIONS} correction images. Review the image before keeping it.</small>}
+      {!!submitted.disagreements.length && <p>The whole-image and detail checks disagree on {disputedLabels.join(", ")}. Those submitted requests remain uncertain; both observations are shown below.</p>}
+      {!!visibleCorrections.length && <details open={reviewRequired || ["stalled", "no_improvement", "regressed", "limit"].includes(automatic?.stop_reason || "")}>
+        <summary>{reviewRequired
+          ? `Review ${visibleCorrections.length} disputed or unmet ${visibleCorrections.length === 1 ? "item" : "items"}`
+          : `Review ${submitted.corrections.length} requested ${submitted.corrections.length === 1 ? "change" : "changes"}`}</summary>
+        {visibleCorrections.map(renderCorrection)}
+        {reviewRequired && submitted.corrections.length > visibleCorrections.length && <details>
+          <summary>Show all {submitted.corrections.length} submitted requests</summary>
+          {submitted.corrections.filter((correction) => !visibleCorrections.some((visible) => visible.annotation_id === correction.annotation_id)).map(renderCorrection)}
+        </details>}
+        {submitted.corrections.length > 0 && ["needs_changes", "uncertain", "failed"].includes(visibleReviewStatus || "") &&
+          <small>Missed corrections switch the next image to a fresh redraw. Automatic follow-ups stop on confirmed lack of progress or after {MAX_AUTOMATIC_CORRECTIONS} correction images. Review the image before keeping it.</small>}
       </details>}
-      {(!review || ["failed", "uncertain"].includes(review.status)) && <button disabled={!!snapshot.busy}
+      {(!review || ["failed", "uncertain"].includes(visibleReviewStatus || "") || reviewRequired || automatic?.stop_reason === "check_failed") && <button disabled={!!snapshot.busy}
         onClick={() => void run("checkCorrections", job.id)}>
-        {review ? "Retry correction check" : "Check requested changes"}
+        {automatic?.stop_reason === "check_failed" || reviewRequired || visibleReviewStatus === "failed" || visibleReviewStatus === "uncertain"
+          ? "Recheck (text-only)" : "Check requested changes (text-only)"}
       </button>}
       <small>{review?.skipped_passes?.some((item) => item.pass === "detail")
         ? "The experimental conditional policy may skip the detail pass only when every required correction is marked unmet in a complete overview. This single assessment is not independent confirmation."
-        : "Two independent visual checks compare the whole images and clean details. Checking uses paid text requests and does not generate another image."}</small>
+        : "Two independent text checks compare the whole images and clean details. Rechecking does not generate another image."}</small>
     </section>
   );
 }
 function AnnotationCard({ annotation, inherited = false }: { annotation: Annotation; inherited?: boolean }) {
   const { snapshot, run } = useStudio(),
-    [answer, setAnswer] = useState("");
+    [answer, setAnswer] = useState(""),
+    [instructionDraft, setInstructionDraft] = useState(annotation.instruction);
+  useEffect(() => setInstructionDraft(annotation.instruction), [annotation.id, annotation.instruction]);
+  const learningOutcome = annotationLearningOutcome(annotation);
   return (
     <article className="annotation-card">
       <div className="row spread">
@@ -2141,15 +2459,39 @@ function AnnotationCard({ annotation, inherited = false }: { annotation: Annotat
         {includesAnnotation(annotation) && !["ready", "applied"].includes(annotation.status) &&
           " Your original comment is included while review is unfinished."}
       </p>
+      <p className="field-help"><b>Original comment</b></p>
       <p>{annotation.comment}</p>
-      {annotation.instruction && (
-        <blockquote>{annotation.instruction}</blockquote>
+      {(annotation.instruction || annotationInstructionSource(annotation) === "user_edited") && (
+        <div className="annotation-instruction-editor">
+          <label htmlFor={`correction-instruction-${annotation.id}`}>
+            Instruction{annotationInstructionSource(annotation) === "user_edited" && <span className="field-help"> · Edited by you</span>}
+          </label>
+          <textarea
+            id={`correction-instruction-${annotation.id}`}
+            aria-label="Correction instruction"
+            rows={3}
+            value={instructionDraft}
+            disabled={!!snapshot.busy || annotation.status === "analyzing"}
+            onChange={(event) => setInstructionDraft(event.target.value)}
+          />
+          {instructionDraft !== annotation.instruction && (
+            <button
+              disabled={!!snapshot.busy || annotation.status === "analyzing"}
+              onClick={() => void run("editAnnotationInstruction", { id: annotation.id, instruction: instructionDraft })}
+            >
+              Save instruction
+            </button>
+          )}
+        </div>
       )}
       {annotation.global_rule && String(annotation.global_guide_learning_status).startsWith("completed") ? (
         <p className="field-help">Saved for future drawings: {annotation.global_rule}</p>
       ) : null}
       <PreferenceReviewNotice owner={annotation} />
-      {!annotation.global_rule && typeof annotation.global_rule_review_reason === "string" ? (
+      {learningOutcome && (
+        <p className="field-help"><b>{learningOutcome.label}</b>{learningOutcome.reason && <><br />{learningOutcome.reason}</>}</p>
+      )}
+      {!learningOutcome && !annotation.global_rule && typeof annotation.global_rule_review_reason === "string" ? (
         <p className="field-help">{annotation.global_rule_review_reason}</p>
       ) : null}
       {typeof annotation.global_guide_learning_error === "string" && annotation.global_guide_learning_error ? (
@@ -2200,6 +2542,14 @@ function AnnotationCard({ annotation, inherited = false }: { annotation: Annotat
             Exclude from next drawing
           </button>
         )}
+        {["ready", "applied"].includes(annotation.status) && (annotation.global_rule?.trim() || annotation.instruction.trim()) && (
+          <button
+            disabled={!!snapshot.busy}
+            onClick={() => void run("rememberAnnotation", { id: annotation.id })}
+          >
+            Remember for all future scenes
+          </button>
+        )}
         {(["queued", "analysis_failed", "waiting_for_api_key"].includes(
           annotation.status,
         ) || annotation.global_guide_learning_status === "failed") && (
@@ -2223,6 +2573,117 @@ function AnnotationCard({ annotation, inherited = false }: { annotation: Annotat
     </article>
   );
 }
+function StyleAnchorManager() {
+  const { snapshot, run } = useStudio(), { library, busy } = snapshot;
+  const [styleAnchorNames, setStyleAnchorNames] = useState<Record<string, string>>({});
+  const styleAnchors = library.references.filter((reference) => reference.role === "Style anchor");
+  return (
+    <section className="style-anchor-manager" aria-label="Style anchors">
+      <div className="row spread">
+        <strong>Style anchors · {styleAnchors.filter((anchor) => anchor.active !== false).length} active</strong>
+      </div>
+      <p className="field-help">A brief or included note selects matching topics automatically. Keep up to three active anchors, one per topic.</p>
+      {styleAnchors.map((anchor) => {
+        const sourceScene = library.scenes.find((item) => item.id === anchor.source_scene_id),
+          sourceLearning = library.learn_sessions.find((item) => item.id === anchor.source_learning_session_id),
+          name = styleAnchorNames[anchor.id] ?? anchor.title;
+        return <div className="style-anchor-row" key={anchor.id}>
+          <img src={imageUrl(anchor.image_path)} alt={`${anchor.anchor_topic} style anchor: ${anchor.title}`} />
+          <div className="style-anchor-details">
+            <label>{anchor.anchor_topic || "Asset"} anchor name
+              <input aria-label={`Style anchor name: ${anchor.title}`} value={name} maxLength={80}
+                onChange={(event) => setStyleAnchorNames((current) => ({ ...current, [anchor.id]: event.target.value }))} />
+            </label>
+            <small>{anchor.source_learning_session_id ? `Learning reference: ${sourceLearning?.reference_name || "Saved reference"}` : `${sourceScene?.title || "Source scene"} · version ${anchor.source_revision_id?.slice(0, 8) || "unknown"}`}{anchor.active === false ? " · disabled" : ""}</small>
+            {anchor.anchor_note && <small>{anchor.anchor_note}</small>}
+            <div className="row wrap">
+              <button disabled={!!busy || !name.trim() || name.trim() === anchor.title}
+                onClick={() => void run("updateStyleAnchor", { id: anchor.id, name })}>Save name</button>
+              <button disabled={!!busy}
+                onClick={() => void run("updateStyleAnchor", { id: anchor.id, active: anchor.active === false })}>
+                {anchor.active === false ? "Enable" : "Disable"}
+              </button>
+              <button disabled={!!busy} onClick={async () => {
+                await run("removeStyleAnchor", anchor.id);
+                setStyleAnchorNames((current) => { const next = { ...current }; delete next[anchor.id]; return next; });
+              }}>Remove</button>
+            </div>
+          </div>
+        </div>;
+      })}
+      {!styleAnchors.length && <p className="field-help">Choose “Save as style anchor” on a learning reference, or trace a region in a scene viewer, to add a reusable crop.</p>}
+    </section>
+  );
+}
+function LearningStyleAnchorDialog({ session, onClose }: { session: LearningSession; onClose: () => void }) {
+  const { snapshot, notify } = useStudio();
+  const [topic, setTopic] = useState<StyleAnchorTopic>("wall"),
+    [name, setName] = useState(""), [note, setNote] = useState(""),
+    [source, setSource] = useState<HTMLImageElement>(),
+    [bounds, setBounds] = useState<NormalizedBounds>(),
+    [preview, setPreview] = useState(""), [error, setError] = useState(""),
+    [saving, setSaving] = useState(false);
+  const submitting = useRef(false);
+  useEffect(() => {
+    let alive = true;
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.onload = () => { if (alive) setSource(image); };
+    image.onerror = () => { if (alive) setError("This reference image could not be opened."); };
+    image.src = imageUrl(session.reference_path);
+    return () => { alive = false; };
+  }, [session.id]);
+  return <Modal title="Save a style anchor" wide onClose={onClose}>
+    <p className="field-help">Highlight a clean region in {session.reference_name}, then name the style you want future drawings to follow. Saving uses no API credits.</p>
+    <form onSubmit={async (event) => {
+      event.preventDefault();
+      if (!bounds || submitting.current) return;
+      submitting.current = true; setSaving(true);
+      try {
+        const id = await window.studio.invoke("saveLearningStyleAnchor", { sessionId: session.id, bounds, topic, name, anchorNote: note });
+        if (id) { notify("Saved the clean crop as a global style anchor. No provider request was made."); onClose(); }
+      } catch (failure) {
+        setError((failure as Error).message);
+      } finally { submitting.current = false; setSaving(false); }
+    }}>
+      <div className="learning-anchor-editor">
+        <div className="learning-anchor-crop">
+          <Viewer revision={source ? { id: session.id, image_path: session.reference_path,
+            width: source.naturalWidth, height: source.naturalHeight } : undefined}
+            disabled={!!snapshot.busy || saving}
+            onHighlight={(points) => {
+              if (!source) return;
+              const selected = styleAnchorBounds(points);
+              if (!selected) return;
+              const x = Math.floor(selected.x * source.naturalWidth), y = Math.floor(selected.y * source.naturalHeight),
+                width = Math.ceil((selected.x + selected.width) * source.naturalWidth) - x,
+                height = Math.ceil((selected.y + selected.height) * source.naturalHeight) - y;
+              if (width < 12 || height < 12 || width > 768 || height > 768) {
+                setBounds(undefined); setPreview("");
+                setError("Choose a crop between 12 and 768 pixels on each side."); return;
+              }
+              const crop = document.createElement("canvas"); crop.width = width; crop.height = height;
+              crop.getContext("2d")!.drawImage(source, x, y, width, height, 0, 0, width, height);
+              setBounds(selected); setPreview(crop.toDataURL("image/png")); setError("");
+            }} />
+        </div>
+        <div>
+          <label>Topic<select aria-label="Topic" value={topic} onChange={(event) => setTopic(event.target.value as StyleAnchorTopic)}>
+            {STYLE_ANCHOR_TOPICS.map((item) => <option key={item} value={item}>{item[0].toUpperCase() + item.slice(1)}</option>)}
+          </select></label>
+          <label>Anchor name<input required maxLength={80} value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Clean stone wall" /></label>
+          <label>Optional anchor note<textarea rows={3} maxLength={500} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Add a specific style detail to preserve." /></label>
+          {preview ? <img className="highlight-preview" src={preview} alt="Clean style anchor crop" /> : <p className="field-help">Use Highlight region and trace the asset you want to keep. The crop must be 12–768 pixels on each side.</p>}
+          {error && <p className="error-text" role="alert">{error}</p>}
+        </div>
+      </div>
+      <div className="modal-actions">
+        <button type="button" onClick={onClose}>Cancel</button>
+        <button className="primary" disabled={!!snapshot.busy || saving || !bounds || !name.trim()}>Save style anchor</button>
+      </div>
+    </form>
+  </Modal>;
+}
 function LearningScreen({
   module,
   selectedId,
@@ -2238,7 +2699,8 @@ function LearningScreen({
 }) {
   const { snapshot, run } = useStudio(),
     [message, setMessage] = useState(""),
-    [review, setReview] = useState(false);
+    [review, setReview] = useState(false),
+    [anchorSession, setAnchorSession] = useState<LearningSession>();
   const sessions = [...snapshot.library.learn_sessions].filter((s) => (s.module || "scenes") === module).reverse(),
     session = sessions.find((x) => x.id === selectedId),
     last = session?.messages.filter((x) => x.role === "assistant").at(-1),
@@ -2360,6 +2822,11 @@ function LearningScreen({
                 The marked areas illustrate the current discussion. Your
                 reference image stays unchanged.
               </p>
+              <button disabled={!!snapshot.busy} onClick={() => setAnchorSession(session)}>
+                <ImagePlus size={15} />Save as style anchor
+              </button>
+              <p className="field-help">Choose a clean crop to use in future drawings. Saving an anchor uses no API credits.</p>
+              <StyleAnchorManager />
               {session.instruction_proposals && (
                 <div className="reference-preferences">
                   <span className="eyebrow">CONFIRMED STYLE PREFERENCES</span>
@@ -2530,6 +2997,7 @@ function LearningScreen({
           </div>
         )}
       </div>
+      {anchorSession && <LearningStyleAnchorDialog key={anchorSession.id} session={anchorSession} onClose={() => setAnchorSession(undefined)} />}
       {review && session && (
         <Modal
           title="Save reference preferences to the art guide"
@@ -2578,6 +3046,8 @@ function GuideScreen({ sceneId, module }: { sceneId: string; module: StudioModul
     [scope, setScope] = useState<Guide["scope"]>(module === "creatures" ? "creature" : "global"),
     [text, setText] = useState(""),
     [historyId, setHistoryId] = useState(""),
+    [mergeRuleIds, setMergeRuleIds] = useState<string[]>([]),
+    [mergeProposal, setMergeProposal] = useState<{ guideId: string; ruleIds: string[]; originals: { text: string; applies_to: string }[]; mergedRule: string } | null>(null),
     [dirty, setDirty] = useState(false);
   const guides = [...snapshot.library.guides]
       .reverse()
@@ -2609,7 +3079,13 @@ function GuideScreen({ sceneId, module }: { sceneId: string; module: StudioModul
     setText(current?.text || "");
     setDirty(false);
     setHistoryId("");
+    setMergeRuleIds([]);
+    setMergeProposal(null);
   }, [current?.id, scope, sceneId]);
+  const activeRules = current?.rules?.filter((rule) => rule.status === "active") || [];
+  const repeatedRules = useMemo(() => ruleRepeatReport(snapshot.library.annotations).rules,
+    [snapshot.library.annotations]);
+  const selectedTopic = activeRules.find((rule) => mergeRuleIds.includes(rule.id))?.applies_to.replace(/\s+/g, " ").trim().toLowerCase() || "";
   return (
     <div className="page guide-page">
       <div className="page-heading">
@@ -2682,15 +3158,43 @@ function GuideScreen({ sceneId, module }: { sceneId: string; module: StudioModul
             original guide snapshots.
           </p>
           {!!current?.rules?.length && <details className="rule-catalog">
-            <summary>Preference sources and scope · {current.rules.filter((r) => r.status === "active").length} active</summary>
+            <summary>Preference sources and scope · {activeRules.length} active</summary>
             {current.rules.map((rule) => <p key={rule.id}>
+              {rule.status === "active" && <label className="merge-rule-select">
+                <input type="checkbox" aria-label={`Select rule: ${rule.text}`} checked={mergeRuleIds.includes(rule.id)}
+                  disabled={!!snapshot.busy || dirty || !!historical || (!!selectedTopic && selectedTopic !== rule.applies_to.replace(/\s+/g, " ").trim().toLowerCase() && !mergeRuleIds.includes(rule.id))}
+                  onChange={() => setMergeRuleIds((selected) => selected.includes(rule.id)
+                    ? selected.filter((id) => id !== rule.id) : [...selected, rule.id])} />
+                <span>Select for merge</span>
+              </label>}
               <b>{rule.status === "active" ? rule.confidence === "inferred" ? "Inferred from scores" : "Explicit instruction" : rule.status === "superseded" ? "Replaced" : "Retired"}</b>
               <br />{rule.text}<br /><small>Applies to: {rule.applies_to}<br />{(rule.contributors?.length ? rule.contributors : [{ source: rule.source, applies_to: rule.applies_to, confidence: rule.confidence }])
                 .map((item) => `${item.confidence === "inferred" ? "Score-inferred" : "Explicit"} · ${ruleSource(item.source)}`)
                 .filter((value, index, all) => all.indexOf(value) === index).join("; ")}</small>
+              {repeatedRules.filter((group) => group.rule_key === learnedRuleKey(rule.text)).map((group) => <small
+                key={`${group.decision}:${group.rule_key}`} className={`rule-repeat-summary${group.flagged ? " flagged" : ""}`}>
+                {group.decision === "covered" ? "Covered again" : "Conflict repeated"} in {group.distinct_scene_count} {group.distinct_scene_count === 1 ? "scene" : "scenes"} across {group.distinct_scene_revision_count} {group.distinct_scene_revision_count === 1 ? "version" : "versions"}
+                {group.latest_date ? ` · latest ${date(group.latest_date)}` : ""}
+                {group.flagged && <><br />Not changing the result. Consider a style anchor or the tile workflow.</>}
+              </small>)}
               {rule.superseded_by && <small><br />Replaced by: {rule.superseded_by}</small>}
             </p>)}
           </details>}
+          {activeRules.length >= 2 && <div className="merge-rule-actions">
+            <button disabled={!!snapshot.busy || dirty || !!historical || mergeRuleIds.length < 2 || !current}
+              onClick={async () => {
+                if (!current) return;
+                const selected = activeRules.filter((rule) => mergeRuleIds.includes(rule.id));
+                const mergedRule = await run("requestGuideRuleMerge", {
+                  guideId: current.id, ruleIds: selected.map((rule) => rule.id), scope, sceneId,
+                });
+                if (mergedRule) setMergeProposal({ guideId: current.id, ruleIds: selected.map((rule) => rule.id),
+                  originals: selected.map(({ text, applies_to }) => ({ text, applies_to })), mergedRule });
+              }}>
+              Merge rules on this topic{mergeRuleIds.length >= 2 ? ` (${mergeRuleIds.length} selected)` : ""}
+            </button>
+            <span>{mergeRuleIds.length < 2 ? "Select two or more active rules with the same topic." : "Review the suggested wording before saving."}</span>
+          </div>}
         </div>
         <aside className="guide-history">
           <span className="eyebrow">VERSION HISTORY</span>
@@ -2731,6 +3235,38 @@ function GuideScreen({ sceneId, module }: { sceneId: string; module: StudioModul
           )}
         </aside>
       </div>
+      {mergeProposal && <Modal title="Merge rules on this topic" wide onClose={() => setMergeProposal(null)}>
+        <p>Compare the selected rules with the suggested wording. Saving creates a new guide version and marks the originals as replaced.</p>
+        <div className="merge-rule-originals">
+          {mergeProposal.originals.map((rule, index) => <div key={index}>
+            <b>Original rule {index + 1}</b>
+            <p>{rule.text}</p>
+            <small>Applies to: {rule.applies_to}</small>
+          </div>)}
+        </div>
+        <label className="merge-rule-editor">Suggested merged rule
+          <textarea aria-label="Suggested merged rule" value={mergeProposal.mergedRule}
+            onChange={(event) => setMergeProposal({ ...mergeProposal, mergedRule: event.target.value })} />
+        </label>
+        <div className="modal-actions">
+          <button onClick={() => setMergeProposal(null)}>Discard</button>
+          <button disabled={!!snapshot.busy || !mergeProposal.mergedRule.trim()} className="primary"
+            onClick={async () => {
+              const saved = await run("saveGuideRuleMerge", {
+                guideId: mergeProposal.guideId, ruleIds: mergeProposal.ruleIds,
+                mergedRule: mergeProposal.mergedRule, scope, sceneId,
+              });
+              if (saved) {
+                setMergeProposal(null);
+                setMergeRuleIds([]);
+                setDirty(false);
+                notify("Saved a new art guide version with the merged rule.");
+              }
+            }}>
+            <Check size={16} /> Save merged rule
+          </button>
+        </div>
+      </Modal>}
       {historical && (
         <Modal title="Art guide revision" wide onClose={() => setHistoryId("")}>
           {typeof historical.summary === "string" && historical.summary ? <p>{historical.summary}</p> : null}
@@ -2762,11 +3298,12 @@ function GuideScreen({ sceneId, module }: { sceneId: string; module: StudioModul
     </div>
   );
 }
-function SettingsScreen() {
+function SettingsScreen({ onCreated }: { onCreated: (id: string) => void }) {
   const { snapshot, run, notify } = useStudio(),
     { settings, busy } = snapshot;
   const [apiKey, setApiKey] = useState(""),
-    [remember, setRemember] = useState(settings.rememberKey);
+    [remember, setRemember] = useState(settings.rememberKey),
+    [randomModule, setRandomModule] = useState<StudioModule | null>(null);
   return (
     <div className="page settings-page">
       <div className="page-heading">
@@ -2903,7 +3440,16 @@ function SettingsScreen() {
       </section>
       <section className="settings-section">
         <div>
-          <span className="eyebrow">03 / GENERATION</span>
+          <span className="eyebrow">03 / RANDOM GENERATION</span>
+          <h2>Your option lists</h2>
+          <p>Customize the choices behind Random scene and Random creature.</p>
+        </div>
+        <div><div className="row wrap"><button onClick={() => setRandomModule("scenes")}><Settings2 size={16} />Edit scene options</button><button onClick={() => setRandomModule("creatures")}><Settings2 size={16} />Edit creature options</button></div><p className="field-help">Manage settings, species, professions, frequencies, output sizes and default design notes. You can also open these controls from either Random button.</p></div>
+      </section>
+      {randomModule && <RandomStudio module={randomModule} edit onClose={() => setRandomModule(null)} onCreated={onCreated} />}
+      <section className="settings-section">
+        <div>
+          <span className="eyebrow">04 / GENERATION</span>
           <h2>Models and output</h2>
           <p>The same model choices and artwork rules as your Godot app.</p>
         </div>

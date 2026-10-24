@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { catalogRules, freezeRuleCatalog, parsePreferenceReview, parsePreferenceReviewV2, preferenceReviewPromptV2, preferenceReviewRequestV2, preferences, protectedRuleContext, resolveRuleCitation } from "../src/main/rules";
+import { catalogRules, freezeRuleCatalog, parsePreferenceReview, parsePreferenceReviewV2, preferenceReviewPromptV2, preferenceReviewRequestV2, preferences, protectedEditableRule, protectedRuleContext, resolveRuleCitation } from "../src/main/rules";
 import { regionRect } from "../src/main/regions";
 import { reconcileCorrections } from "../src/main/corrections";
 import { validateRatings, summarizeHumanRatings } from "../tools/benchmark-report";
@@ -11,6 +11,8 @@ import type { AnnotationSnapshot, CorrectionAssessment } from "../src/shared/typ
 import { consolidateLearnedRules, mergeLearnedRules, readLearnedRules } from "../src/shared/learned-rules";
 import { generationGuide } from "../src/main/prompts";
 import { writeRuleRenderReport } from "../src/main/rule-report";
+import { APPROVED_WALL_GUIDE_RULE } from "../src/shared/learned-rules";
+import { preferenceReviewResponse } from "./preference-review-fixture";
 
 test("clean crops clamp normalized legacy and current points without changing pixel scale", () => {
   const current = [{ x: .1, y: .2 }, { x: .3, y: .4 }];
@@ -157,7 +159,21 @@ test("versioned preference review resolves the saved pool/grid citation to its e
   assert.ok(editable);
   assert.ok(request.protected_rules.every((rule) => rule.origin === "protected_policy"));
   assert.ok(request.editable_rules.every((rule) => rule.origin === "editable_guide"));
-  assert.doesNotMatch(preferenceReviewPromptV2(request), /existing_rule_origin/);
+  const ordinaryPrompt = preferenceReviewPromptV2(request);
+  assert.doesNotMatch(ordinaryPrompt, /existing_rule_origin/);
+  assert.doesNotMatch(ordinaryPrompt, /explicitly asked to remember this for all future scenes/);
+  const ordinaryPromptBeforeExplicitOverride = `REVIEW REUSABLE GUIDE PREFERENCE — CONTRACT ${request.contract_version}
+This text-only review concerns one proposed reusable rule. Compare meaning, including paraphrases, narrower restatements and examples. Use the complete editable_rules and protected_rules collections supplied below. These are separate collections: editable_rules may contain guide preferences; protected_rules are immutable application policy. Do not infer a rule's origin from its wording. Do not invent user scores or confirmation.
+Return JSON with contract_version, catalog_id, module, decision (add, covered, local, replace, conflict, uncertain), reason, citation_id, applies_to, replacement_quote. For covered, conflict or replace, citation_id must be copied exactly from the one cited entry in the supplied collections. For add, local or uncertain, citation_id must be empty. Do not return quoted rule text or a claimed origin; the application resolves both from citation_id. Include catalog_id and module exactly as given.
+Only add or a fully supported replace may change the guide. Replacement can cite only an active editable_rules entry whose eligible_for_replacement is true. A protected_rules entry cannot be replaced. A replacement requires explicit highlight/reference feedback that clearly changes the previous preference and replacement_quote must exactly match the user's words. Score-inferred proposals cannot replace a rule. When two adjustable style preferences conflict, do not choose one silently: use an explicitly supported replacement or return conflict/uncertain. Preserve material scope and qualifiers. A local edit alone does not establish a preference for future drawings. Reject overly broad asset bans or incidental scene content.
+FROZEN REQUEST
+${JSON.stringify(request)}`;
+  assert.equal(ordinaryPrompt, ordinaryPromptBeforeExplicitOverride);
+  const explicitFeedback = { comment: "Keep rivers and pools grid-aligned.", clarifications: [], explicit_user_request: true };
+  const explicitRequest = preferenceReviewRequestV2(catalog, request.proposal,
+    { kind: "highlight", feedback: explicitFeedback }, "annotation-1", "global");
+  assert.deepEqual(explicitRequest.source_evidence, explicitFeedback);
+  assert.match(preferenceReviewPromptV2(explicitRequest), /explicitly asked to remember this for all future scenes, so do not return local for scope alone/);
   const response = { contract_version: request.contract_version, catalog_id: request.catalog_id, module: request.module,
     decision: "covered", reason: "The existing rule already covers the pool and river grid treatment.",
     citation_id: editable.citation_id, applies_to: "Rivers, shorelines and pools", replacement_quote: "" };
@@ -187,6 +203,39 @@ test("versioned preference review resolves the saved pool/grid citation to its e
   assert.equal(parsePreferenceReviewV2(JSON.stringify(replacement), replaceCatalog, "Use light internal outlines.", referenceSource).decision, "replace");
   assert.equal(parsePreferenceReviewV2(JSON.stringify(replacement), replaceCatalog, "Use light internal outlines.",
     { kind: "score", feedback: [replacement.replacement_quote] }).decision, "conflict");
+});
+
+test("the approved wall convention stays editable as one rule and can be cited as a conflict", () => {
+  const material = "Stone walls: simple, consistent blocks, a narrow continuous capstone plane, darker faces, interlocking corners and selective wear.";
+  const footprint = "Keep caps and faces within wall footprints so they do not cover neighboring gameplay cells.";
+  const guide = `# Guide\n\n## Materials\n- ${material}\n- ${APPROVED_WALL_GUIDE_RULE}\n- ${footprint}`;
+  const rules = catalogRules(guide);
+  const approved = rules.find((rule) => rule.text === APPROVED_WALL_GUIDE_RULE);
+  assert.ok(approved, "the multi-sentence convention stays a single catalog entry");
+  assert.equal(protectedEditableRule(APPROVED_WALL_GUIDE_RULE, protectedRuleContext("global")), false);
+  assert.equal(protectedEditableRule(footprint, protectedRuleContext("global")), true);
+
+  const catalog = freezeRuleCatalog({ module: "scenes", guide: { id: "wall-guide", text: guide, rules },
+    protected_rules: protectedRuleContext("global") });
+  const proposal = "Show clear side faces from top to ground on vertical wall runs";
+  const source = { kind: "highlight" as const, feedback: { comment: proposal } };
+  const request = preferenceReviewRequestV2(catalog, proposal, source, "wall-note", "global");
+  const activeWallRuleTexts = rules.filter((rule) => rule.status === "active" && /wall|masonry|cap|footprint/i.test(rule.text))
+    .map((rule) => rule.text);
+  const requestedWallRuleTexts = request.editable_rules.filter((rule) => /wall|masonry|cap|footprint/i.test(rule.text))
+    .map((rule) => rule.text);
+  assert.deepEqual(requestedWallRuleTexts, activeWallRuleTexts);
+
+  const prompt = preferenceReviewPromptV2(request);
+  const response = preferenceReviewResponse([{ role: "user", content: [{ text: prompt }] }], {
+    decision: "conflict", reason: "The existing wall convention already sets the side-face construction.",
+    citationText: APPROVED_WALL_GUIDE_RULE, citationOrigin: "editable_guide",
+  });
+  const parsed = parsePreferenceReviewV2(JSON.stringify(response), catalog, proposal, source);
+  assert.equal(parsed.decision, "conflict");
+  assert.equal(parsed.existing_rule, APPROVED_WALL_GUIDE_RULE);
+  assert.throws(() => parsePreferenceReviewV2(JSON.stringify({ ...response, citation_id: "unknown-wall-rule" }),
+    catalog, proposal, source), /invalid rule ID \(unknown_id\)/);
 });
 
 test("legacy learned sources consolidate once and removing one source preserves duplicates from others", () => {
@@ -223,7 +272,16 @@ test("rule coverage report writes a candidate outside the source and leaves the 
   fs.mkdirSync(library);
   const text = "# Guide\n\n<!-- BEGIN HIGHLIGHT LEARNING ann-1 -->\n## Highlight\n- Keep stone facets quiet.\n<!-- END HIGHLIGHT LEARNING ann-1 -->\n\n<!-- BEGIN REFERENCE LEARNING ref-2 -->\n## Reference\n- Keep stone facets quiet.\n<!-- END REFERENCE LEARNING ref-2 -->";
   const source = path.join(library, "library.json");
-  fs.writeFileSync(source, JSON.stringify({ guides: [{ id: "guide-1", created_at: "now", text, scope: "global", scene_id: "", status: "applied", parent_id: "" }] }));
+  fs.writeFileSync(source, JSON.stringify({
+    guides: [{ id: "guide-1", created_at: "now", text, scope: "global", scene_id: "", status: "applied", parent_id: "" }],
+    annotations: [
+      { id: "annotation-covered", created_at: "2026-10-01T10:00:00Z", scene_id: "scene-a", revision_id: "revision-a",
+        comment: "Keep stone facets quiet.", guide_rule_reviews: [{ id: "review-covered", status: "completed", created_at: "2026-10-01T10:01:00Z",
+          decision: "covered", existing_rule: "Keep stone facets quiet.", proposal: "Keep stone facets quiet." }] },
+      { id: "annotation-unchanged", created_at: "2026-10-02T10:00:00Z", scene_id: "scene-b", revision_id: "revision-b",
+        comment: "No reusable rule was proposed.", global_guide_learning_status: "completed_no_change", global_rule_review_decision: "unchanged" },
+    ],
+  }));
   const before = fs.readFileSync(source);
   try {
     const result = writeRuleRenderReport(source, output);
@@ -231,6 +289,11 @@ test("rule coverage report writes a candidate outside the source and leaves the 
     assert.deepEqual(fs.readFileSync(source), before);
     assert.equal(result.report.guides[0].lostSourceContributions, 0);
     assert.equal(result.report.guides[0].lostActiveRules.length, 0);
+    assert.equal(result.report.rule_repeats.rules[0].distinct_scene_count, 1);
+    assert.equal(result.report.rule_repeats.no_rule_proposed[0].annotation_id, "annotation-unchanged");
+    const reportText = fs.readFileSync(result.reportPath, "utf8");
+    assert.match(reportText, /Rules repeated after being saved/);
+    assert.match(reportText, /No rule proposed/);
     assert.match(fs.readFileSync(result.candidatePaths[0], "utf8"), /Keep stone facets quiet/);
     assert.throws(() => writeRuleRenderReport(source, path.join(library, "inside")), /outside the source library/);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }

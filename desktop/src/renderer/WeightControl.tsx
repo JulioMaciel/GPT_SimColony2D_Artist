@@ -14,10 +14,12 @@ export function WeightControl({ label, value, description, valueLabel, minimum, 
   onSample: (element: HTMLElement) => void;
 }) {
   const id = useId();
-  const change = (direction: -1 | 1) => onChange(Math.max(minimum ?? -Infinity, adjustWeight(value, direction)));
+  const change = (direction: -1 | 1, shiftKey: boolean) =>
+    onChange(Math.max(minimum ?? -Infinity, adjustWeight(value, direction, shiftKey ? 5 : WEIGHT_STEP)));
   return <div className="weight-control" role="group" aria-label={`${label} weight`} aria-describedby={description}>
     <button type="button" className="weight-step" aria-label={`Decrease ${label} by ${WEIGHT_STEP} weight unit`}
-      aria-describedby={description} disabled={minimum !== undefined && value <= minimum} onClick={() => change(-1)}>
+      title="Decrease by 1 · Shift-click to decrease by 5"
+      aria-describedby={description} disabled={minimum !== undefined && value <= minimum} onClick={(event) => change(-1, event.shiftKey)}>
       <Minus size={13} />
     </button>
     <div className="weight-readout">
@@ -31,7 +33,8 @@ export function WeightControl({ label, value, description, valueLabel, minimum, 
       </output>
     </div>
     <button type="button" className="weight-step" aria-label={`Increase ${label} by ${WEIGHT_STEP} weight unit`}
-      aria-describedby={description} onClick={() => change(1)}>
+      title="Increase by 1 · Shift-click to increase by 5"
+      aria-describedby={description} onClick={(event) => change(1, event.shiftKey)}>
       <Plus size={13} />
     </button>
   </div>;

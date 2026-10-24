@@ -1,6 +1,7 @@
 import type { GuideRule } from "./types";
 
 export const LEARNED_RULES_MARKER = "LEARNED DRAWING PREFERENCES";
+export const APPROVED_WALL_GUIDE_RULE = "Walls: keep masonry walls low-profile. Every wall run, vertical or horizontal, shows a narrow continuous cap and two short, readable lateral faces (left and right on vertical runs, north and south on horizontal runs) with visible block courses. Faces stay thin and never grow tall enough to overpower the cap or hide the cell above. Walls follow whole cells and straight cardinal axes, with no diagonal runs.";
 export type LearnedRuleSource = GuideRule["source"];
 export interface LearnedRuleContribution {
   source: LearnedRuleSource;
@@ -14,6 +15,16 @@ export interface LearnedRule {
 
 const collapse = (text: string) => text.replace(/\s+/g, " ").trim();
 export const learnedRuleKey = (text: string) => collapse(text).toLowerCase().replace(/[.!?;]+$/, "");
+export function assertGuideRulesShareTopic(rules: Pick<GuideRule, "applies_to">[]) {
+  const topics = rules.map((rule) => collapse(rule.applies_to).toLowerCase());
+  if (topics.length < 2 || !topics[0] || topics.some((topic) => topic !== topics[0]))
+    throw Error("Select at least two active guide rules from the same topic to merge.");
+}
+export function guideRulePieces(text: string) {
+  const value = collapse(text.replace(/^[-*]\s+/, ""));
+  return (value === APPROVED_WALL_GUIDE_RULE ? [value] : value.split(/(?<=[.!?])\s+(?=[A-Z])/))
+    .map(collapse).filter(Boolean);
+}
 const validKind = (value: unknown): value is LearnedRuleSource["kind"] =>
   ["manual", "seed", "highlight", "reference", "score"].includes(String(value));
 
@@ -109,7 +120,7 @@ export function readLearnedRules(text: string, previous: GuideRule[] = []): Lear
       const next = lines[index + 1]?.match(/^\s*[-*]\s+(.*)$/);
       if (next) {
         const sentence = next[1].trim();
-        const pieces = sentence.split(/(?<=[.!?])\s+(?=[A-Z])/).map(collapse).filter(Boolean);
+        const pieces = guideRulePieces(sentence);
         for (const piece of pieces)
           addRule(result, piece, contributors || fallbackContribution(piece, marker, markerId, previous));
         index++;
@@ -118,7 +129,7 @@ export function readLearnedRules(text: string, previous: GuideRule[] = []): Lear
     }
     const bullet = line.match(/^\s*[-*]\s+(.*)$/);
     if (!bullet || /^\s*<!--/.test(line)) continue;
-    const pieces = bullet[1].split(/(?<=[.!?])\s+(?=[A-Z])/).map(collapse).filter(Boolean);
+    const pieces = guideRulePieces(bullet[1]);
     for (const piece of pieces) {
       const old = previous.find((rule) => learnedRuleKey(rule.text) === learnedRuleKey(piece));
       const contributors = fallbackContribution(piece, marker, markerId, previous).map((item) => ({
@@ -201,6 +212,47 @@ export function mergeLearnedRules(base: string, accepted: string[], options: {
   return rendered ? `${cleaned}${cleaned ? "\n\n" : ""}${rendered}` : cleaned;
 }
 
+/** Replace a human-selected set of guide rules with one human-approved rule. */
+export function mergeSelectedGuideRules(base: string, selected: { text: string; applies_to: string }[], mergedText: string,
+  previousRules: GuideRule[] = []) {
+  const merged = collapse(mergedText);
+  assertGuideRulesShareTopic(selected);
+  const selectedByKey = new Map<string, { text: string; applies_to: string }>();
+  for (const rule of selected) {
+    const key = learnedRuleKey(rule.text);
+    if (key) selectedByKey.set(key, rule);
+  }
+  if (selectedByKey.size < 2) throw Error("Select at least two different active guide rules to merge.");
+  if (!merged || selectedByKey.has(learnedRuleKey(merged))) throw Error("The merged rule must combine the selected rules into new wording.");
+
+  const lines = base.split(/\r?\n/), kept: string[] = [];
+  let managed = "", managedId = "";
+  for (const line of lines) {
+    if (!managed) {
+      const begin = line.match(/^\s*<!-- BEGIN (LEARNED DRAWING PREFERENCES|STYLE PRACTICE LEARNINGS|HIGHLIGHT LEARNING|REFERENCE LEARNING)\s*(.*?) -->\s*$/);
+      if (begin) { managed = begin[1]; managedId = begin[2].trim(); kept.push(line); continue; }
+      const bullet = line.match(/^(\s*[-*]\s+)?(.*)$/)!;
+      const sentences = guideRulePieces(bullet[2]);
+      const remaining = sentences.filter((part) => !selectedByKey.has(learnedRuleKey(part)));
+      if (remaining.length === sentences.length) kept.push(line);
+      else if (remaining.length) kept.push(`${bullet[1] || ""}${remaining.join(" ")}`);
+      continue;
+    }
+    kept.push(line);
+    if (line.includes(`<!-- END ${managed}${managedId ? ` ${managedId}` : ""} -->`)) { managed = ""; managedId = ""; }
+  }
+  if (managed) throw Error("The art guide has an incomplete learned-preference marker; its text was preserved.");
+
+  const superseded = Object.fromEntries([...selectedByKey.values()].map((rule) => [rule.text, merged]));
+  const scopes = { [merged]: [...new Set([...selectedByKey.values()].map((rule) => collapse(rule.applies_to)).filter(Boolean))].join("; ") || "General drawing style" };
+  const cleaned = kept.join("\n").replace(/^\s*[-*]\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+  return {
+    text: mergeLearnedRules(cleaned, [merged], { source: { kind: "manual", id: "" }, scopes, superseded, previousRules }),
+    superseded_rules: superseded,
+    rule_scopes: scopes,
+  };
+}
+
 /** Replace managed learned sections from application-owned rule state. */
 export function replaceLearnedRules(base: string, rules: LearnedRule[]) {
   const cleaned = removeLearnedSections(base);
@@ -245,7 +297,7 @@ export function learnedRuleOccurrenceCounts(text: string) {
       else if (!line.trim() || /^\s*#+\s/.test(line) || /^\s*<!--/.test(line)) continue;
       else value = line.trim();
     }
-    for (const sentence of value.split(/(?<=[.!?])\s+(?=[A-Z])/)) {
+    for (const sentence of guideRulePieces(value)) {
       const key = learnedRuleKey(sentence);
       if (key) counts.set(key, (counts.get(key) || 0) + 1);
     }

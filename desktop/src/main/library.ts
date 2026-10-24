@@ -3,10 +3,11 @@ import { MAX_AUTOMATIC_CORRECTIONS } from "../shared/corrections";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 import { annotationIdentity, branchAnnotations, includesAnnotation, uniqueAnnotations } from "../shared/annotations";
-import { WALL_TARGET_ID, WALL_FEATURES } from "../shared/wall-target";
+import { WALL_TARGET_ID, WALL_FEATURES, wallConventionText, type WallConvention } from "../shared/wall-target";
 import { catalogRules, parsePreferenceReviewV2, type FrozenRuleCatalog } from "./rules";
 import { pendingControlRequests } from "./control-outcomes";
 import { chooseRandomSceneSetting } from "./random-scenes";
+import { defaultRandomOptions, randomSceneBrief, resolveRandomCreature, type RandomOptions } from "../shared/random-options";
 import { terrainRect, TERRAIN_SIZE } from "./terrain";
 import { validPathSourceSize } from "./paths";
 import { PATH_LAYOUT, PATH_SHEET_SIZE, PATH_TILE_SIZE, PATH_TILES, PATH_WIDTH } from "../shared/paths";
@@ -16,6 +17,8 @@ import { creatureFeatureValues, withGlobalCreatureFeatures } from "../shared/cre
 import type {
   Annotation,
   ControlRequest,
+  ControlChoice,
+  ControlIntentV1,
   Draft,
   Feedback,
   FrozenPayloadReference,
@@ -28,7 +31,11 @@ import type {
   StyleSession,
   Weights,
   PixelRect,
+  NormalizedBounds,
+  StyleAnchorTopic,
+  CreatureRepairContractV1,
 } from "../shared/types";
+import { MAX_STYLE_ANCHORS, STYLE_ANCHOR_TOPICS } from "../shared/style-anchors";
 import {
   DEFAULT_WEIGHTS,
   MAIN_MODEL,
@@ -222,6 +229,10 @@ export interface ImageCodec {
   crop?(bytes: Buffer, rect: PixelRect): Buffer;
   mask?(width: number, height: number, regions: PixelRect[]): Buffer;
   clearRegions?(bytes: Buffer, regions: PixelRect[]): Buffer;
+  measureMaskDrift?(parent: Buffer, result: Buffer, mask: Buffer, width: number, height: number): {
+    target_pixels: number; exterior_pixels: number; exterior_changed_pixels: number; exterior_changed_percent: number;
+    boundary_pixels: number; boundary_changed_pixels: number; boundary_changed_percent: number;
+  };
   resize?(bytes: Buffer, width: number, height: number): Buffer;
   terrain?(bytes: Buffer): Buffer;
   paths?(bytes: Buffer): Buffer;
@@ -334,7 +345,12 @@ function validate(data: Library) {
       if (!["pawn", "wild", "monster"].includes(design.kind) || !["male", "female"].includes(design.gender) ||
         typeof design.species !== "string" || !design.species || typeof design.profession !== "string" ||
         (design.kind === "pawn" && !design.profession) || (design.kind === "wild" && design.asset !== "outfitted")) throw Error("A creature identity is damaged.");
-      resolveCreature(design);
+      const identity = design.identity;
+      if (identity && (!identity.name?.trim() || [identity.name, identity.description, identity.profession_name, identity.profession_description].some((value) => typeof value !== "string" || value.length > 4000))) throw Error("A customized creature identity is damaged.");
+      resolveCreature(design, Math.random, identity ? {
+        roster: [[design.species, identity.name, identity.description]],
+        professions: [[design.profession, identity.profession_name, "Custom", identity.profession_description]],
+      } : undefined);
       if (design.asset === "equipment" && !EQUIPMENT_SLOTS.some(([key]) => key === design.equipment)) throw Error("A creature equipment slot is damaged.");
     }
     if (
@@ -1065,7 +1081,8 @@ export class LibraryStore {
     aspect: string;
     random?: boolean;
     practice?: boolean;
-  }) {
+    settingId?: string;
+  }, randomOptions = defaultRandomOptions()) {
     if (!validAspect(input.aspect))
       throw Error("Use WIDTHxHEIGHT with each dimension from 64 to 16384.");
     let biome = "";
@@ -1079,17 +1096,20 @@ export class LibraryStore {
         const choices = SETTINGS.filter((x) => !recent.includes(x));
         biome = choices[Math.floor(Math.random() * choices.length)];
       } else {
-        biome = chooseRandomSceneSetting(this.data);
+        const selected = input.settingId ? randomOptions.scenes.options.find((row) => row.id === input.settingId && row.enabled) : undefined;
+        if (input.settingId && !selected) throw Error("This scene setting is unavailable. Choose an enabled setting.");
+        biome = selected?.name || chooseRandomSceneSetting(this.data, Math.random, randomOptions.scenes);
       }
       const variation = RANDOM_SCENE_VARIATIONS.find((x) => x.biome === biome);
       input.title = input.practice
         ? `Style practice · ${biome}`
         : `${biome} · ${this.data.scenes.filter((x) => x.random_scene).length + 1}`;
-      input.brief = `A dark medieval fantasy ${biome.toLowerCase()} environment with distinctive architecture, natural features, connected walking paths and a small group of readable props.${variation ? ` ${variation.brief}` : ""} Choose a coherent subject. Keep this scene subject fixed through refinements.`;
+      const selected = !input.practice && randomOptions.scenes.options.find((row) => row.name === biome);
+      input.brief = selected ? randomSceneBrief(selected, input.brief) : `A dark medieval fantasy ${biome.toLowerCase()} environment with distinctive architecture, natural features, connected walking paths and a small group of readable props.${variation ? ` ${variation.brief}` : ""} Choose a coherent subject. Keep this scene subject fixed through refinements.`;
       input.tags = [
         input.practice ? "style-practice" : "random-scene",
         biome.toLowerCase().replaceAll(" ", "-"),
-        ...(variation ? [`inspired-by-${variation.inspiration.toLowerCase().replaceAll("'", "").replaceAll(" ", "-")}`] : []),
+        ...((selected ? selected.inspiration : variation?.inspiration) ? [`inspired-by-${(selected ? selected.inspiration! : variation!.inspiration).toLowerCase().replaceAll("'", "").replaceAll(" ", "-")}`] : []),
       ];
     }
     if (!input.title.trim()) throw Error("Give this scene a name.");
@@ -1103,6 +1123,7 @@ export class LibraryStore {
       aspect: input.aspect,
       accepted_revision_id: "",
       random_scene: !!input.random,
+      ...(input.random ? { random_setting_id: randomOptions.scenes.options.find((row) => row.name === biome)?.id } : {}),
       style_practice: !!input.practice,
       biome,
     };
@@ -1135,12 +1156,12 @@ export class LibraryStore {
     });
     return scene;
   }
-  createCreature(input: CreatureInput) {
-    const design = resolveCreature(input);
+  createCreature(input: CreatureInput, randomOptions = defaultRandomOptions()) {
+    const design = resolveRandomCreature(input, randomOptions.creatures);
     const aspect = input.aspect || CREATURE_FORMATS[0];
     if (!(CREATURE_FORMATS as readonly string[]).includes(aspect)) throw Error("Choose a supported creature sheet size.");
     this.ensureCreatureGuide();
-    const profession = PROFESSIONS.find(([key]) => key === design.profession)?.[1];
+    const profession = design.identity?.profession_name || PROFESSIONS.find(([key]) => key === design.profession)?.[1];
     const scene: Scene = {
       id: id(), created_at: now(), updated_at: now(), module: "creatures", creature: design,
       title: input.title?.trim() || `${creatureName(design)}${profession ? ` ${profession.toLowerCase()}` : ""} · ${design.gender}`,
@@ -1191,6 +1212,20 @@ export class LibraryStore {
     pngHeader(bytes);
     this.codec.inspect(bytes);
     return bytes;
+  }
+  inspectImage(bytes: Buffer) {
+    pngHeader(bytes);
+    return this.codec.inspect(bytes);
+  }
+  resizeImage(bytes: Buffer, width: number, height: number) {
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1)
+      throw Error("The comparison canvas dimensions are invalid.");
+    const resized = this.codec.resize?.(bytes, width, height);
+    if (!resized) return undefined;
+    const size = this.codec.inspect(resized);
+    if (size.width !== width || size.height !== height)
+      throw Error("The image runtime returned an unexpected comparison size.");
+    return resized;
   }
   crop(bytes: Buffer, rect: PixelRect) {
     return this.codec.crop?.(bytes, rect);
@@ -1259,7 +1294,7 @@ export class LibraryStore {
     if (result.width !== PATH_SHEET_SIZE || result.height !== PATH_SHEET_SIZE) throw Error(`The processed ${kind} tilemap dimensions are invalid.`);
     return processed;
   }
-  wallConstructionReference(sceneId: string, annotationIds: string[], specifications?: import("../shared/wall-target").WallTargetSpec[]): Reference {
+  wallConstructionReference(sceneId: string, annotationIds: string[], specifications?: import("../shared/wall-target").WallTargetSpec[], convention?: WallConvention): Reference {
     return {
       id: specifications ? "cardinal-wall-faces-v1" : WALL_TARGET_ID, created_at: now(), scene_id: sceneId,
       role: "Wall construction target", title: "Both lateral faces and a narrow top cap — geometry only",
@@ -1267,6 +1302,12 @@ export class LibraryStore {
       target_annotation_ids: annotationIds,
       required_features: specifications ? [...new Set(specifications.flatMap((spec) => spec.required_features))] : [...WALL_FEATURES],
       ...(specifications ? { wall_targets: structuredClone(specifications) } : {}),
+      ...(convention ? {
+        id: `two-face-wall-${convention.mode}`,
+        image_path: path.join(this.resources, "references", `two-face-wall-${convention.mode}.png`),
+        title: `Both opposite faces and a continuous cap — geometry only. ${wallConventionText(convention)}`,
+        wall_convention: { ...convention },
+      } : {}),
     };
   }
   repaintMask(width: number, height: number, regions: PixelRect[]) {
@@ -1276,6 +1317,9 @@ export class LibraryStore {
   repaintCanvas(bytes: Buffer, regions: PixelRect[]) {
     if (!this.codec.clearRegions) throw Error("Temporary repaint canvases are unavailable in this image runtime.");
     return this.codec.clearRegions(bytes, regions);
+  }
+  measureMaskDrift(parent: Buffer, result: Buffer, mask: Buffer, width: number, height: number) {
+    return this.codec.measureMaskDrift?.(parent, result, mask, width, height);
   }
   addReference(sceneId: string, file: string, role: string) {
     if (sceneId) this.scene(sceneId);
@@ -1310,6 +1354,95 @@ export class LibraryStore {
     this.commit((data) => data.references.push(record));
     return record;
   }
+  saveStyleAnchor(revisionId: string, bounds: NormalizedBounds, topic: StyleAnchorTopic, name: string, anchorNote = "") {
+    const revision = this.revision(revisionId), scene = this.scene(revision.scene_id),
+      job = revision.job_id ? this.find("jobs", revision.job_id) : undefined;
+    if (!job || job.result_revision_id !== revision.id || job.scene_id !== scene.id ||
+      revision.model_source !== "openai_api_response")
+      throw Error("Only images generated in this app can become style anchors.");
+    const source = this.image(revision.image_path, 18 * 1024 * 1024);
+    if (hash(source) !== revision.sha256) throw Error("The saved source image changed outside the library.");
+    return this.saveStyleAnchorCrop(source, revision.width, revision.height, {
+      source_scene_id: scene.id, source_revision_id: revision.id, source_sha256: revision.sha256,
+    }, bounds, topic, name, anchorNote);
+  }
+  saveLearningStyleAnchor(sessionId: string, bounds: NormalizedBounds, topic: StyleAnchorTopic, name: string, anchorNote = "") {
+    const session = this.find("learn_sessions", sessionId),
+      source = this.image(session.reference_path, 18 * 1024 * 1024),
+      sourceHash = hash(source), image = this.codec.inspect(source);
+    if (session.reference_sha256 && sourceHash !== session.reference_sha256)
+      throw Error("The saved reference image changed outside the library. Attach it again before saving an anchor.");
+    return this.saveStyleAnchorCrop(source, image.width, image.height, {
+      source_learning_session_id: session.id, source_sha256: sourceHash,
+    }, bounds, topic, name, anchorNote);
+  }
+  private saveStyleAnchorCrop(source: Buffer, width: number, height: number,
+    provenance: Pick<Reference, "source_scene_id" | "source_revision_id" | "source_learning_session_id" | "source_sha256">,
+    bounds: NormalizedBounds, topic: StyleAnchorTopic, name: string, anchorNote: string) {
+    const label = typeof name === "string" ? name.trim() : "",
+      note = typeof anchorNote === "string" ? anchorNote.trim() : "";
+    if (!STYLE_ANCHOR_TOPICS.includes(topic)) throw Error("Choose wall, plant, terrain, or prop for this style anchor.");
+    if (!label || label.length > 80) throw Error("Give this style anchor a name of 1–80 characters.");
+    if (note.length > 500) throw Error("Keep the style anchor note within 500 characters.");
+    const currentAnchors = this.data.references.filter((reference) => reference.role === "Style anchor" && reference.active !== false);
+    if (currentAnchors.some((reference) => reference.anchor_topic === topic))
+      throw Error(`An active ${topic} style anchor already exists. Disable or remove it before adding another.`);
+    if (currentAnchors.length >= MAX_STYLE_ANCHORS) throw Error(`You can keep up to ${MAX_STYLE_ANCHORS} active style anchors. Disable or remove one first.`);
+    if (!bounds || ![bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isFinite) ||
+      bounds.x < 0 || bounds.y < 0 || bounds.width <= 0 || bounds.height <= 0 ||
+      bounds.x + bounds.width > 1 || bounds.y + bounds.height > 1)
+      throw Error("Select a valid crop inside the saved image.");
+    const x = Math.floor(bounds.x * width), y = Math.floor(bounds.y * height),
+      right = Math.ceil((bounds.x + bounds.width) * width), bottom = Math.ceil((bounds.y + bounds.height) * height),
+      rect = { x, y, width: right - x, height: bottom - y };
+    if (rect.width < 12 || rect.height < 12) throw Error("Choose a larger crop so the style details remain visible.");
+    if (rect.width > 768 || rect.height > 768) throw Error("Choose a smaller crop (768 pixels maximum on each side) for a clear style reference.");
+    const bytes = this.crop(source, rect);
+    if (!bytes) throw Error("Style anchor cropping is unavailable in this image runtime.");
+    pngHeader(bytes);
+    const image = this.codec.inspect(bytes);
+    if (image.width !== rect.width || image.height !== rect.height)
+      throw Error("The selected crop could not be saved at its original dimensions.");
+    const recordId = id(), destination = path.join(this.root, "references", recordId, "reference.png"),
+      record: Reference = {
+        id: recordId, created_at: now(), scene_id: "", role: "Style anchor", title: label,
+        image_path: destination, thumbnail_path: destination, sha256: hash(bytes),
+        width: image.width, height: image.height, active: true, generation_use: true,
+        anchor_topic: topic, ...(note ? { anchor_note: note } : {}),
+        ...provenance,
+        bounds: { x: rect.x / width, y: rect.y / height,
+          width: rect.width / width, height: rect.height / height },
+      };
+    writeNew(destination, bytes);
+    writeNew(path.join(path.dirname(destination), "reference.json"), JSON.stringify(record, null, 2));
+    this.commit((data) => data.references.push(record));
+    return record;
+  }
+  updateStyleAnchor(referenceId: string, name?: string, active?: boolean) {
+    const reference = this.find("references", referenceId);
+    if (reference.role !== "Style anchor") throw Error("The selected reference is not a style anchor.");
+    const label = name === undefined ? reference.title : typeof name === "string" ? name.trim() : "";
+    if (!label || label.length > 80) throw Error("Give this style anchor a name of 1–80 characters.");
+    if (active !== undefined && typeof active !== "boolean") throw Error("Choose whether this style anchor is enabled.");
+    if (active && reference.active === false) {
+      const currentAnchors = this.data.references.filter((item) => item.id !== reference.id && item.role === "Style anchor" && item.active !== false);
+      if (currentAnchors.some((item) => item.anchor_topic === reference.anchor_topic))
+        throw Error(`An active ${reference.anchor_topic} style anchor already exists.`);
+      if (currentAnchors.length >= MAX_STYLE_ANCHORS) throw Error(`You can keep up to ${MAX_STYLE_ANCHORS} active style anchors.`);
+    }
+    this.commit(() => {
+      reference.title = label;
+      if (active !== undefined) reference.active = active;
+    });
+  }
+  removeStyleAnchor(referenceId: string) {
+    const reference = this.find("references", referenceId);
+    if (reference.role !== "Style anchor") throw Error("The selected reference is not a style anchor.");
+    this.commit((data) => { data.references = data.references.filter((item) => item.id !== reference.id); });
+    const directory = path.resolve(this.root, "references", reference.id), expected = path.resolve(this.root, "references");
+    if (path.dirname(path.resolve(reference.image_path)) === directory && directory.startsWith(expected + path.sep))
+      fs.rmSync(directory, { recursive: true, force: true });
+  }
   saveDraft(
     sceneId: string,
     revisionId: string,
@@ -1317,6 +1450,8 @@ export class LibraryStore {
     note: string,
     annotationIds: string[],
     focusAnnotationId = "",
+    controlChoices?: Record<string, ControlChoice>,
+    includeStyleChanges?: boolean,
   ) {
     this.scene(sceneId);
     if (this.revision(revisionId).scene_id !== sceneId)
@@ -1343,6 +1478,8 @@ export class LibraryStore {
       allow_layout: true,
       annotation_ids: annotationIds,
       focus_annotation_id: focusAnnotationId,
+      ...(controlChoices ? { control_choices: structuredClone(controlChoices) } : {}),
+      ...(includeStyleChanges !== undefined ? { include_style_changes: includeStyleChanges } : {}),
     };
     this.commit((data) => {
       data.refinement_drafts = data.refinement_drafts.filter(
@@ -1369,6 +1506,11 @@ export class LibraryStore {
     correctionCheckPolicy: Job["correction_check_policy"] = { version: 1, mode: "dual" },
     imageTreatmentExperiment?: Job["image_treatment_experiment"],
     controlRequests: ControlRequest[] = [],
+    deferredControls: NonNullable<Job["deferred_controls"]> = [],
+    includeStyleChanges = false,
+    wallConvention?: Job["wall_convention"],
+    controlIntent?: ControlIntentV1,
+    creatureRepairContract?: CreatureRepairContractV1,
   ) {
     const scene = this.scene(sceneId),
       parent = parentId ? this.revision(parentId) : undefined;
@@ -1408,6 +1550,7 @@ export class LibraryStore {
         points: structuredClone(annotation.points),
         comment: annotation.comment,
         instruction: annotation.instruction,
+        instruction_source: annotation.instruction_source,
         turns: structuredClone(annotation.turns),
         status: annotation.status,
         slider_targets: { ...annotation.slider_targets },
@@ -1439,10 +1582,20 @@ export class LibraryStore {
       targets: this.normalizeTargets(sceneId, targets),
       note,
       prompt,
+      ...(wallConvention ? { wall_convention: structuredClone(wallConvention) } : {}),
       ...(imageTreatmentExperiment ? { image_treatment_experiment: structuredClone(imageTreatmentExperiment) } : {}),
       ...(promptStructure ? { prompt_structure: structuredClone(promptStructure) } : {}),
       ...(correctionCheckPolicy ? { correction_check_policy: structuredClone(correctionCheckPolicy) } : {}),
       references,
+      ...(references.some((reference) => reference.role === "Style anchor") ? {
+        style_anchor_snapshot: references.filter((reference) => reference.role === "Style anchor").map((reference) => ({
+          id: reference.id, sha256: reference.sha256!, topic: reference.anchor_topic!,
+          source_scene_id: reference.source_scene_id || "", source_revision_id: reference.source_revision_id || "",
+          ...(reference.source_learning_session_id ? { source_learning_session_id: reference.source_learning_session_id } : {}),
+          source_sha256: reference.source_sha256!, bounds: structuredClone(reference.bounds!),
+          ...(reference.anchor_note ? { anchor_note: reference.anchor_note } : {}),
+        })),
+      } : {}),
       reference_ids: references.map((x) => x.id).filter(Boolean),
       guide_ids: guides.map((x) => x.id),
       guide_snapshots: structuredClone(guides),
@@ -1451,9 +1604,13 @@ export class LibraryStore {
       annotation_ids: annotationIds,
       annotation_snapshots: annotations,
       ...(controlRequests.length ? { control_requests: structuredClone(controlRequests) } : {}),
+      ...(deferredControls.length ? { deferred_controls: structuredClone(deferredControls) } : {}),
+      ...(controlIntent ? { control_intent: structuredClone(controlIntent) } : {}),
+      ...(includeStyleChanges ? { include_style_changes: true } : {}),
       focus_annotation_id: focusAnnotationId,
       deferred_annotation_ids: deferredAnnotationIds,
       generation_strategy: generationStrategy,
+      ...(creatureRepairContract ? { creature_repair_contract: structuredClone(creatureRepairContract) } : {}),
       ...(generationInstructions ? { generation_instructions: generationInstructions } : {}),
       automatic_correction: (annotations.length || controlRequests.length) && !session ? automaticCorrection || {
         root_job_id: jobId, attempt: 0, limit: MAX_AUTOMATIC_CORRECTIONS,
@@ -1509,7 +1666,7 @@ export class LibraryStore {
     }
     if (isCreature(job.scene_snapshot) && generated && this.codec.resize) {
       const [width, height] = job.scene_snapshot.aspect.split("x").map(Number);
-      bytes = this.codec.resize(bytes, width, height);
+      bytes = this.resizeImage(bytes, width, height) || bytes;
     }
     const image = this.codec.inspect(bytes);
     const revisionId = id(),
@@ -1703,6 +1860,7 @@ export class LibraryStore {
       turns: [],
       status: "queued",
       instruction: "",
+      instruction_source: "generated",
       slider_targets: {},
       base_targets: this.normalizeTargets(sceneId, targets),
       clarifying_question: "",
@@ -1735,7 +1893,9 @@ export class LibraryStore {
         if (metadata[field] !== undefined) job[field] = structuredClone(metadata[field]);
     });
     const revision = this.importResult(job.id, bytes, true);
-    const pendingControls = pendingControlRequests(isCreature(job.scene_snapshot) ? "creatures" : "scenes", job.targets, revision, job, this.data.jobs);
+    const pendingControls = pendingControlRequests(isCreature(job.scene_snapshot) ? "creatures" : "scenes",
+      { ...job.targets, ...Object.fromEntries((job.deferred_controls || []).map((control) => [control.control_key, control.to_value])) },
+      revision, job, this.data.jobs);
     this.commit(() => {
       job.saved_result_available = false;
       job.generation_error = "";
@@ -1749,7 +1909,9 @@ export class LibraryStore {
   }
   exportRevision(revisionId: string, destination: string) {
     const revision = this.revision(revisionId),
-      bytes = this.image(revision.image_path), prompt = loadFrozenPayload<string>(revision, "prompt");
+      bytes = this.image(revision.image_path), prompt = loadFrozenPayload<string>(revision, "prompt"),
+      sourceJob = this.data.jobs.find((job) => job.id === revision.job_id),
+      deferredValues = Object.fromEntries((sourceJob?.deferred_controls || []).map((control) => [control.control_key, control.to_value]));
     if (hash(bytes) !== revision.sha256)
       throw Error("The original PNG changed outside the library.");
     if (!destination.toLowerCase().endsWith(".png")) destination += ".png";
@@ -1765,6 +1927,21 @@ export class LibraryStore {
             exported_png: path.basename(destination),
             png_sha256: hash(bytes),
             revision_snapshot: revision,
+            control_intent: {
+              version: 1,
+              selected_targets: structuredClone(sourceJob?.control_intent?.selected_targets || {
+                ...(sourceJob?.targets || revision.targets), ...deferredValues,
+              }),
+              choices: structuredClone(sourceJob?.control_intent?.choices || Object.fromEntries([
+                ...(sourceJob?.control_requests || []).map((control) => [control.control_key, "submit"]),
+                ...(sourceJob?.deferred_controls || []).map((control) => [control.control_key, "defer"]),
+              ])),
+              overrides: structuredClone(sourceJob?.control_intent?.overrides || {}),
+              include_all: sourceJob?.control_intent?.include_all ?? sourceJob?.include_style_changes === true,
+              submitted: structuredClone(sourceJob?.control_requests || []),
+              deferred: structuredClone(sourceJob?.deferred_controls || []),
+              associations: structuredClone(sourceJob?.control_intent?.controls || []),
+            },
             ...(this.scene(revision.scene_id).walls ? {
               walls: revision.walls || this.scene(revision.scene_id).walls,
               tilemap: { layout: WALL_LAYOUT, width: revision.width, height: revision.height,

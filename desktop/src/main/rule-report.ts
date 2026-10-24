@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import type { Guide } from "../shared/types";
+import type { Annotation, Guide } from "../shared/types";
 import { consolidateLearnedRules, learnedRuleContributions, learnedRuleOccurrenceCounts, readLearnedRules, learnedRuleKey } from "../shared/learned-rules.ts";
+import { ruleRepeatReport } from "../shared/rule-repeats.ts";
 import { catalogRules } from "./rules";
 
 const sha256 = (data: Buffer | string) => createHash("sha256").update(data).digest("hex");
@@ -37,6 +38,9 @@ export function writeRuleRenderReport(sourcePath: string, outputDirectory: strin
   const library = JSON.parse(sourceBefore.toString("utf8")) as unknown;
   const guides = currentGuides(library);
   if (!guides.length) throw Error("The selected manifest has no applied guides to report.");
+  const annotations = library && typeof library === "object" && Array.isArray((library as { annotations?: unknown }).annotations)
+    ? (library as { annotations: Annotation[] }).annotations : [];
+  const ruleRepeats = ruleRepeatReport(annotations);
   fs.mkdirSync(output, { recursive: true });
 
   const results = guides.map((guide) => {
@@ -100,8 +104,21 @@ export function writeRuleRenderReport(sourcePath: string, outputDirectory: strin
     sourceManifestReadOnlyVerified: false,
     method: "Read-only JSON parse; legacy source blocks normalized into one source-aware learned section; exact text and source contributions compared. No semantic condensation.",
     guides: results.map(({ candidate: _candidate, ...result }) => result),
+    rule_repeats: ruleRepeats,
   };
   fs.writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+  const repeatedRuleLines = ruleRepeats.rules.flatMap((group) => [
+    `### ${group.decision === "covered" ? "Covered" : "Conflicting"}: ${group.rule_text}`,
+    "",
+    `Scenes (${group.distinct_scene_count}): ${group.distinct_scene_ids.map((id) => `\`${id}\``).join(", ") || "none"}. Versions: ${group.distinct_scene_revision_count}. Latest date: ${group.latest_date || "unknown"}.`,
+    ...(group.flagged ? ["Not changing the result. Consider a style anchor or the tile workflow."] : []),
+    "",
+    ...group.notes.map((note) => `- ${note.date || "Unknown date"} · annotation \`${note.annotation_id}\` · scene \`${note.scene_id || "unknown"}\` · revision \`${note.revision_id || "unknown"}\` · ${note.comment.replace(/\s+/g, " ")}`),
+    "",
+  ]);
+  const noRuleLines = ruleRepeats.no_rule_proposed.flatMap((note) => [
+    `- ${note.date || "Unknown date"} · ${note.decision || "no decision recorded"} · annotation \`${note.annotation_id}\` · scene \`${note.scene_id || "unknown"}\` · revision \`${note.revision_id || "unknown"}\` · ${note.comment.replace(/\s+/g, " ")}`,
+  ]);
   const markdown = [
     "# Learned-rule rendering candidate and coverage",
     "",
@@ -125,6 +142,15 @@ export function writeRuleRenderReport(sourcePath: string, outputDirectory: strin
       `Candidate: \`${path.basename(candidatePaths[index])}\``,
       "",
     ]),
+    "## Rules repeated after being saved",
+    "",
+    "Covered and conflicting annotation reviews are grouped by the cited rule. Counts use distinct scenes and distinct scene plus revision pairs.",
+    "",
+    ...(repeatedRuleLines.length ? repeatedRuleLines : ["No completed covered or conflicting annotation reviews cite a guide rule.", ""]),
+    "### No rule proposed",
+    "",
+    ...(noRuleLines.length ? noRuleLines : ["No completed annotation reviews were recorded without a rule proposal."]),
+    "",
     "Exact duplicate lines are rendered once while contributor IDs, scopes, confidence and catalog history remain represented in guide metadata. Human review and visual validation are still required before any production guide rewrite.",
   ].join("\n");
   fs.writeFileSync(reportPath, markdown, "utf8");

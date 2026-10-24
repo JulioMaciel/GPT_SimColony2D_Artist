@@ -1,12 +1,10 @@
-import type { CSSProperties } from "react";
 import { CREATURE_DIRECTION_PARAMETERS, SCENE_DIRECTION_PARAMETERS, type DirectionParameterKey } from "../shared/direction-parameters";
+import { creatureSampleCropStyle, sampleCropStyle, type SampleCrop } from "./sample-crops";
 
 const samples = import.meta.glob<string>(
   "../../resources/references/{property_samples,creature_property_samples}/*_comparison.png",
   { eager: true, query: "?url", import: "default" },
 );
-
-type SampleCrop = { zoom: number; focusX?: number; focusY?: number };
 
 // Keep these as display-only crops. Missing entries deliberately preserve the
 // broad original view when a tighter crop would hide useful context.
@@ -30,34 +28,15 @@ const sampleCrops: Partial<Record<DirectionParameterKey, SampleCrop>> = {
   matte_transitions: { zoom: 1.16 },
 };
 
-function cropStyle(property: DirectionParameterKey, more: boolean): CSSProperties | undefined {
-  const crop = sampleCrops[property];
-  if (!crop || !Number.isFinite(crop.zoom) || crop.zoom <= 1) return undefined;
-
-  // Bound the zoom and clamp the focus so the crop never exposes empty edges.
-  const zoom = Math.min(crop.zoom, 1.35);
-  const margin = 0.5 / zoom;
-  const focusX = Math.max(margin, Math.min(1 - margin, crop.focusX ?? 0.5));
-  const focusY = Math.max(margin, Math.min(1 - margin, crop.focusY ?? 0.5));
-  const originX = (more ? 0.5 + focusX / 2 : focusX / 2) * 100;
-
-  return {
-    "--sample-zoom": zoom,
-    "--sample-origin-x": `${originX}%`,
-    "--sample-origin-y": `${focusY * 100}%`,
-    "--sample-pan-x": `${(0.25 - focusX / 2) * 100}%`,
-    "--sample-pan-y": `${(0.5 - focusY) * 100}%`,
-  } as CSSProperties;
-}
-
 export function ParameterSample({ property, more, creature = false }: {
   property: DirectionParameterKey; more: boolean; creature?: boolean;
 }) {
   const label = [...SCENE_DIRECTION_PARAMETERS, ...CREATURE_DIRECTION_PARAMETERS].find(({ key }) => key === property)!.label;
   const folder = creature ? "creature_property_samples" : "property_samples";
   const amount = creature ? more ? "Maximum" : "Minimum" : more ? "More" : "Less";
-  return <div className={`property-sample-image comparison${more ? " more" : ""}`} style={cropStyle(property, more)}>
+  return <div className={`property-sample-image comparison${more ? " more" : ""}`}>
     <img src={samples[`../../resources/references/${folder}/${property}_comparison.png`]}
+      style={creature ? creatureSampleCropStyle(property, more) : sampleCropStyle(sampleCrops[property], { column: more ? 1 : 0 })}
       alt={`${amount} ${label}${creature ? " creature sample" : ""}`} draggable={false} />
   </div>;
 }

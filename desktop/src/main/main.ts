@@ -6,6 +6,7 @@ import {
   ipcMain,
   nativeImage,
   protocol,
+  screen,
   safeStorage,
 } from "electron";
 import fs from "node:fs";
@@ -25,7 +26,7 @@ import { Studio } from "./studio";
 import { ArtReviewStore } from "./art-reviews";
 import { creatureFeatureValues, persistentCreatureWeights } from "../shared/creature-features";
 import { OpenAIProvider } from "./provider";
-import { repaintBitmap, clearRepaintPixels } from "./repaint";
+import { repaintBitmap, clearRepaintPixels, measureMaskedPixelDrift } from "./repaint";
 import { seamlessTerrainPixels } from "./terrain";
 import { connectedPathPixels, pathTemplatePixels } from "./paths";
 import { PATH_GENERATION_SIZE, PATH_SHEET_SIZE } from "../shared/paths";
@@ -34,6 +35,8 @@ import { WALL_GENERATION_SIZE, WALL_SHEET_SIZE } from "../shared/walls";
 import { DEFAULT_WEIGHTS, normalizeWeights } from "../shared/art";
 import { CREATURE_WEIGHTS, isCreature, normalizeCreatureWeights } from "../shared/creatures";
 import type { Command, CommandMap, Settings, Weights } from "../shared/types";
+import { prepareRuntimeProfile, resolveRuntimePaths } from "./app-paths";
+import { defaultRandomOptions, loadRandomOptions, validateRandomOptions, type RandomOptions } from "../shared/random-options";
 const windowsAppId = "com.stronghold.artstudio.electron";
 if (process.platform === "win32") app.setAppUserModelId(windowsAppId);
 
@@ -48,20 +51,12 @@ protocol.registerSchemesAsPrivileged([
     },
   },
 ]);
-const isolatedDataRoot = process.env.STUDIO_DATA_DIR
-  ? path.resolve(process.env.STUDIO_DATA_DIR)
-  : "";
-const dataRoot = isolatedDataRoot ||
-  path.join(app.getPath("appData"), "Stronghold Art Studio Next");
-const repositoryRoot = process.env.PORTABLE_EXECUTABLE_DIR
-  ? path.resolve(process.env.PORTABLE_EXECUTABLE_DIR, "..", "..")
-  : app.isPackaged
-    ? path.resolve(app.getAppPath(), "..", "..", "..", "..", "..")
-    : path.resolve(__dirname, "..", "..");
-const defaultLibraryPath = isolatedDataRoot
-  ? path.join(dataRoot, "library")
-  : path.join(repositoryRoot, "data", "library");
+const runtimePaths = resolveRuntimePaths(app.getAppPath(), app.getPath("appData"));
+prepareRuntimeProfile(runtimePaths);
+const dataRoot = runtimePaths.profileRoot;
+const defaultLibraryPath = runtimePaths.defaultLibraryPath;
 app.setPath("userData", dataRoot);
+app.setPath("sessionData", dataRoot);
 const configPath = path.join(dataRoot, "settings.json"),
   keyPath = path.join(dataRoot, "api-key.encrypted");
 let window: BrowserWindow | null = null,
@@ -71,12 +66,33 @@ let window: BrowserWindow | null = null,
   switching = false,
   closeAllowed = false,
   closing = false;
-let config: { libraryPath: string; rememberKey: boolean; weights: Weights; creatureWeights: Weights } = {
+type WindowBounds = { x: number; y: number; width: number; height: number };
+let config: {
+  libraryPath: string;
+  rememberKey: boolean;
+  weights: Weights;
+  creatureWeights: Weights;
+  randomOptions: RandomOptions;
+  windowBounds: WindowBounds | null;
+  windowMaximized: boolean;
+} = {
   libraryPath: defaultLibraryPath,
   rememberKey: true,
   weights: { ...DEFAULT_WEIGHTS },
   creatureWeights: { ...CREATURE_WEIGHTS },
+  randomOptions: defaultRandomOptions(),
+  windowBounds: null,
+  windowMaximized: false,
 };
+function validWindowBounds(value: unknown): WindowBounds | null {
+  if (!value || typeof value !== "object") return null;
+  const bounds = value as Partial<WindowBounds>;
+  if (![bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isFinite))
+    return null;
+  if (bounds.width! < 1080 || bounds.height! < 700 || bounds.width! > 10000 || bounds.height! > 10000)
+    return null;
+  return { x: bounds.x!, y: bounds.y!, width: bounds.width!, height: bounds.height! };
+}
 let startupError = "";
 let artReviews: ArtReviewStore | undefined, artReviewError = "";
 function reviewStore() {
@@ -94,7 +110,12 @@ try {
       rememberKey: loaded.rememberKey !== false,
       weights: normalizeWeights(loaded.weights),
       creatureWeights: normalizeCreatureWeights(loaded.creatureWeights),
+      randomOptions: defaultRandomOptions(),
+      windowBounds: validWindowBounds(loaded.windowBounds),
+      windowMaximized: loaded.windowMaximized === true,
     };
+    try { config.randomOptions = loadRandomOptions(loaded.randomOptions); }
+    catch { startupError = "Saved randomizer options could not be read. Built-in options are available; your other settings were preserved."; }
   }
 } catch {
   startupError =
@@ -109,6 +130,31 @@ const secure = () =>
     safeStorage.getSelectedStorageBackend() !== "basic_text");
 function saveConfig() {
   atomicJson(configPath, config);
+}
+function restoredWindowBounds(): WindowBounds | undefined {
+  const bounds = validWindowBounds(config.windowBounds);
+  if (!bounds) return undefined;
+  const right = bounds.x + bounds.width, bottom = bounds.y + bounds.height;
+  const visible = screen.getAllDisplays().some(({ workArea }) =>
+    bounds.x < workArea.x + workArea.width && right > workArea.x &&
+    bounds.y < workArea.y + workArea.height && bottom > workArea.y,
+  );
+  return visible ? bounds : undefined;
+}
+let windowStateSaveTimer: ReturnType<typeof setTimeout> | undefined;
+function saveWindowState() {
+  if (!window || window.isDestroyed()) return;
+  const bounds = validWindowBounds(window.getNormalBounds());
+  if (bounds) config.windowBounds = bounds;
+  config.windowMaximized = window.isMaximized();
+  saveConfig();
+}
+function scheduleWindowStateSave() {
+  if (windowStateSaveTimer) clearTimeout(windowStateSaveTimer);
+  windowStateSaveTimer = setTimeout(() => {
+    windowStateSaveTimer = undefined;
+    saveWindowState();
+  }, 300);
 }
 function changed() {
   window?.webContents.send("studio:changed");
@@ -141,6 +187,15 @@ const codec: ImageCodec = {
   clearRegions(bytes, regions) {
     const image = nativeImage.createFromBuffer(bytes), size = image.getSize();
     return nativeImage.createFromBitmap(clearRepaintPixels(image.toBitmap(), size.width, regions), size).toPNG();
+  },
+  measureMaskDrift(parent, result, mask, width, height) {
+    const sourceImage = nativeImage.createFromBuffer(parent), resultImage = nativeImage.createFromBuffer(result),
+      maskImage = nativeImage.createFromBuffer(mask);
+    if ([sourceImage, resultImage, maskImage].some((image) => image.isEmpty()) ||
+      [sourceImage, resultImage, maskImage].some((image) => {
+        const size = image.getSize(); return size.width !== width || size.height !== height;
+      })) throw Error("The targeted creature images and mask do not share the saved Parent dimensions.");
+    return measureMaskedPixelDrift(sourceImage.toBitmap(), resultImage.toBitmap(), maskImage.toBitmap(), width, height);
   },
   crop: (bytes, rect) => nativeImage.createFromBuffer(bytes).crop(rect).toPNG(),
   inspect(bytes) {
@@ -205,6 +260,7 @@ function settings(): Settings {
     rememberKey: config.rememberKey,
     weights: config.weights,
     creatureWeights: config.creatureWeights,
+    randomOptions: config.randomOptions,
     godotLibraryPath: godotPath(),
     canImportGodot: fs.existsSync(path.join(godotPath(), "library.json")),
     secureStorage: secure(),
@@ -282,7 +338,7 @@ async function command<K extends Command>(
     }
     case "createScene": {
       studio.ensureIdle();
-      const scene = store.createScene(value);
+      const scene = store.createScene(value, config.randomOptions);
       changed();
       if (scene.random_scene || scene.style_practice) {
         const session = store.data.style_sessions.find(
@@ -301,7 +357,7 @@ async function command<K extends Command>(
     }
     case "createCreature": {
       studio.ensureIdle();
-      const scene = store.createCreature(input as CommandMap["createCreature"]["input"]);
+      const scene = store.createCreature(input as CommandMap["createCreature"]["input"], config.randomOptions);
       changed();
       if ((input as CommandMap["createCreature"]["input"]).random)
         studio.generate({ sceneId: scene.id, parentId: "", targets: config.creatureWeights, note: "", annotationIds: [] });
@@ -349,6 +405,8 @@ async function command<K extends Command>(
           p.note,
           p.annotationIds,
           p.focusAnnotationId,
+          p.controlChoices,
+          p.includeStyleChanges,
         );
       else {
         const scene = store.scene(p.sceneId);
@@ -356,6 +414,8 @@ async function command<K extends Command>(
           scene.electron_initial_draft = {
             targets: store.normalizeTargets(p.sceneId, p.targets),
             note: p.note,
+            control_choices: structuredClone(p.controlChoices || {}),
+            include_style_changes: p.includeStyleChanges === true,
           };
         });
       }
@@ -432,6 +492,13 @@ async function command<K extends Command>(
       const p = input as CommandMap["learnFromScores"]["input"];
       studio.learnFromScores(p.id, !!p.intentionalReReview);
       break;
+    }
+    case "saveRandomOptions": {
+      const next = validateRandomOptions(input);
+      atomicJson(configPath, { ...config, randomOptions: next });
+      config.randomOptions = next;
+      changed();
+      return true;
     }
     case "saveSettings": {
       const p = input as CommandMap["saveSettings"]["input"];
@@ -546,6 +613,29 @@ async function command<K extends Command>(
       }
       break;
     }
+    case "saveStyleAnchor": {
+      studio.ensureIdle();
+      const p = input as CommandMap["saveStyleAnchor"]["input"];
+      const anchor = store.saveStyleAnchor(p.revisionId, p.bounds, p.topic, p.name, p.anchorNote);
+      changed(); return anchor.id;
+    }
+    case "saveLearningStyleAnchor": {
+      studio.ensureIdle();
+      const p = input as CommandMap["saveLearningStyleAnchor"]["input"];
+      const anchor = store.saveLearningStyleAnchor(p.sessionId, p.bounds, p.topic, p.name, p.anchorNote);
+      changed(); return anchor.id;
+    }
+    case "updateStyleAnchor": {
+      studio.ensureIdle();
+      const p = input as CommandMap["updateStyleAnchor"]["input"];
+      store.updateStyleAnchor(p.id, p.name, p.active);
+      changed(); break;
+    }
+    case "removeStyleAnchor": {
+      studio.ensureIdle();
+      store.removeStyleAnchor(String(input));
+      changed(); break;
+    }
     case "removeReference": {
       const ref = store.find("references", String(input));
       if (!ref.scene_id)
@@ -575,6 +665,16 @@ async function command<K extends Command>(
       } else store.saveGuide(p.text, p.scope, p.sceneId);
       break;
     }
+    case "requestGuideRuleMerge": {
+      const p = input as CommandMap["requestGuideRuleMerge"]["input"];
+      return studio.requestGuideRuleMerge(p);
+    }
+    case "saveGuideRuleMerge": {
+      const p = input as CommandMap["saveGuideRuleMerge"]["input"];
+      const guideId = studio.saveGuideRuleMerge(p);
+      changed();
+      return guideId;
+    }
     case "annotate": {
       studio.ensureIdle();
       const p = input as CommandMap["annotate"]["input"];
@@ -594,6 +694,16 @@ async function command<K extends Command>(
     case "analyzeAnnotation": {
       const p = input as CommandMap["analyzeAnnotation"]["input"];
       studio.analyzeAnnotation(p.id, p.answer);
+      break;
+    }
+    case "editAnnotationInstruction": {
+      const p = input as CommandMap["editAnnotationInstruction"]["input"];
+      studio.editAnnotationInstruction(p.id, p.instruction);
+      break;
+    }
+    case "rememberAnnotation": {
+      const p = input as CommandMap["rememberAnnotation"]["input"];
+      studio.rememberAnnotation(p.id);
       break;
     }
     case "applyAnnotation": {
@@ -737,9 +847,9 @@ else {
       if (rendererUrl && rendererUrl !== "http://127.0.0.1:5173")
         throw Error("Invalid development address.");
       const html = path.join(__dirname, "renderer/index.html");
+      const savedBounds = restoredWindowBounds();
       window = new BrowserWindow({
-        width: 1600,
-        height: 1050,
+        ...(savedBounds || { width: 1600, height: 1050 }),
         minWidth: 1080,
         minHeight: 700,
         backgroundColor: "#131717",
@@ -766,6 +876,16 @@ else {
           relaunchDisplayName: "Stronghold Art Studio Next",
         });
       }
+      window.on("resize", scheduleWindowStateSave);
+      window.on("move", scheduleWindowStateSave);
+      window.on("maximize", scheduleWindowStateSave);
+      window.on("unmaximize", scheduleWindowStateSave);
+      window.on("close", () => {
+        if (windowStateSaveTimer) clearTimeout(windowStateSaveTimer);
+        windowStateSaveTimer = undefined;
+        saveWindowState();
+      });
+      if (config.windowMaximized) window.maximize();
       window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
       window.webContents.on("will-navigate", (event) => event.preventDefault());
       window.webContents.session.setPermissionRequestHandler(

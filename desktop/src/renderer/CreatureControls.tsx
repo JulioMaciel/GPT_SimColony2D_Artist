@@ -10,6 +10,7 @@ import { fitSamplePair } from "./sample-layout";
 import { CREATURE_FEATURES, isCreatureFeature } from "../shared/creature-features";
 import { CreatureFeatureSample } from "./CreatureFeatureSample";
 import { CreatureEyeTreatmentSamples, CreatureStyleSample, type CreatureStyleProperty } from "./CreatureStyleSample";
+import { creatureSampleCropStyle } from "./sample-crops";
 
 type ControlKey = (typeof CREATURE_CONTROLS)[number][0];
 const samples = import.meta.glob<string>(
@@ -25,6 +26,7 @@ function Sample({ property, more }: { property: ControlKey; more: boolean }) {
   const label = CREATURE_CONTROLS.find(([key]) => key === property)![1];
   return <div className={`property-sample-image comparison${more ? " more" : ""}`}>
     <img src={samples[`../../resources/references/creature_property_samples/${property}_comparison.png`]}
+      style={creatureSampleCropStyle(property, more)}
       alt={`${more ? "Maximum" : "Minimum"} ${label.toLowerCase()} creature sample`} draggable={false} />
   </div>;
 }
@@ -105,14 +107,17 @@ export function CreatureControls({ baseline, targets, onChange, onPromote, busy 
   }, [preview]);
 
   const control = preview && CREATURE_CONTROLS.find(([key]) => key === preview.key);
-  function renderControl([key, label,, meaning]: (typeof CREATURE_CONTROLS)[number]) {
+  function renderControl([key, label]: (typeof CREATURE_CONTROLS)[number]) {
       const feature = isCreatureFeature(key);
       const choice = isCreatureChoice(key) ? CREATURE_CHOICE_CONTROLS.find((item) => item.key === key) : undefined;
       const base = baseline[key] ?? CREATURE_WEIGHTS[key];
-      const inputId = `${id}-${key}`, helpId = `${inputId}-help`;
-      const description = `${helpId}${preview?.key === key ? ` ${tooltipId}` : ""}`;
+      const inputId = `${id}-${key}`;
+      const description = preview?.key === key ? tooltipId : undefined;
       return <div className={`creature-slider${targets[key] !== base ? " changed" : ""}`} key={key} data-control={key}
-        onMouseEnter={(event) => showSample(key, event.currentTarget)} onMouseLeave={hideSample}
+        onMouseEnter={(event) => { if (focusFrame.current === undefined) showSample(key, event.currentTarget); }}
+        onMouseLeave={(event) => {
+          if (focusFrame.current === undefined && !event.currentTarget.contains(document.activeElement)) hideSample();
+        }}
         onMouseMove={(event) => { if (!timer.current && focusFrame.current === undefined && preview?.key !== key) showSample(key, event.currentTarget); }}
         onFocus={(event) => focusSample(key, event.currentTarget)}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) hideSample(); }}>
@@ -129,13 +134,12 @@ export function CreatureControls({ baseline, targets, onChange, onPromote, busy 
           description={description}
           onSample={(element) => showSample(key, element.closest<HTMLElement>(".creature-slider")!, 0)}
           onChange={(value) => onChange({ ...targets, [key]: value })} />}
-        <small id={helpId}>{feature ? meaning : controlDescription(key, meaning)}</small>
       </div>;
   }
   return <aside className="sliders-panel creature-sliders" aria-label="Creature style controls">
     <div className="panel-heading"><span className="eyebrow">DRAWING LANGUAGE</span><h2>Creature style</h2>
       <p>Style controls and per-art feature trials. Three directions, no arms or legs.</p></div>
-    <p className="sliders-hint">±1 weight unit per click · Hover or focus for samples</p>
+    <p className="sliders-hint">±1 per click · Shift-click: ±5 · Hover or focus for samples</p>
     {CREATURE_CONTROLS.filter(([key]) => !isCreatureFeature(key)).map(renderControl)}
     <section className="creature-feature-trials" aria-label="Per-art creature features">
       <span className="eyebrow">PER-ART EXPERIMENTS</span><h3>Creature features</h3>

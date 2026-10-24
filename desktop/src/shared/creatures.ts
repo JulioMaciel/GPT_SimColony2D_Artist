@@ -16,6 +16,8 @@ export interface CreatureDesign {
   equipment?: string;
   source_scene_id?: string;
   source_revision_id?: string;
+  /** Freeze customized identity text so later pool edits cannot change saved creatures. */
+  identity?: { name: string; description: string; profession_name: string; profession_description: string };
 }
 export interface CreatureInput {
   title?: string;
@@ -196,25 +198,29 @@ Keep the fixed anatomy, identity, view, alignment and transparent-output rules a
 function choose<T>(items: readonly T[], random: () => number): T {
   return items[Math.min(items.length - 1, Math.max(0, Math.floor(random() * items.length)))];
 }
-export function resolveCreature(input: CreatureInput, random = Math.random): CreatureDesign {
+export function resolveCreature(input: CreatureInput, random = Math.random, catalog?: {
+  roster: readonly (readonly [string, string, string])[];
+  professions: readonly (readonly [string, string, string, string])[];
+}): CreatureDesign {
   const kind = input.kind || choose(["pawn", "wild", "monster"] as const, random);
   if (!["pawn", "wild", "monster"].includes(kind)) throw Error("Choose a pawn, wild creature or monster.");
-  const roster = creatureRoster(kind);
+  const roster = catalog?.roster || creatureRoster(kind);
   const species = input.species || choose(roster, random)[0];
   if (!roster.some(([key]) => key === species)) throw Error("Choose a species from the selected creature family.");
   const gender = input.gender || choose(["male", "female"] as const, random);
   if (!["male", "female"].includes(gender)) throw Error("Choose male or female.");
-  const profession = kind === "pawn" ? input.profession || choose(PROFESSIONS, random)[0] : "";
+  const professions = catalog?.professions || PROFESSIONS;
+  const profession = kind === "pawn" ? input.profession || choose(professions, random)[0] : "";
   if (input.profession && kind !== "pawn") throw Error("Only humanoid pawns use professions; monsters keep their archetype's clothing and natural features.");
-  if (profession && !PROFESSIONS.some(([key]) => key === profession)) throw Error("Choose a listed profession.");
+  if (profession && !professions.some(([key]) => key === profession)) throw Error("Choose a listed profession.");
   return { kind, species, gender, profession, age: "adult", asset: "outfitted" };
 }
 export function creatureName(design: CreatureDesign) {
-  return creatureRoster(design.kind).find(([key]) => key === design.species)?.[1] || design.species;
+  return design.identity?.name || creatureRoster(design.kind).find(([key]) => key === design.species)?.[1] || design.species;
 }
 export function creatureBrief(design: CreatureDesign) {
-  const species = creatureRoster(design.kind).find(([key]) => key === design.species);
-  const profession = PROFESSIONS.find(([key]) => key === design.profession);
+  const species = design.identity ? [design.species, design.identity.name, design.identity.description] : creatureRoster(design.kind).find(([key]) => key === design.species);
+  const profession = design.identity && design.profession ? [design.profession, design.identity.profession_name, "Custom", design.identity.profession_description] : PROFESSIONS.find(([key]) => key === design.profession);
   const outfit = design.kind === "monster"
     ? " Monster archetype: retain its described clothing and natural features, with any explicit design notes. No pawn profession or unrequested garments. Simplify small ornaments into readable shapes; use the shared creature drawing style."
     : profession ? ` Profession: ${profession[1]}. ${profession[3]}` : " Unclothed wild creature with natural species features.";

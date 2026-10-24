@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { studioProfilePath } from "../src/main/app-paths";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { atomicJson, hash, now } from "../src/main/library";
@@ -41,7 +42,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
   const folder = path.resolve(args[index + 1]);
   const configBytes = fs.readFileSync(path.resolve(configIndex >= 0 ? args[configIndex + 1] : "tools/highlight-benchmark.config.json"));
   const config = JSON.parse(configBytes.toString()); validateHighlightConfiguration(config);
-  const profile = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
+  const profile = studioProfilePath(app);
   const settings = JSON.parse(fs.readFileSync(path.join(profile, "settings.json"), "utf8"));
   const sourceFile = path.join(settings.libraryPath, "library.json"), sourceBytes = fs.readFileSync(sourceFile);
   assertEvaluationOutput(settings.libraryPath, folder);

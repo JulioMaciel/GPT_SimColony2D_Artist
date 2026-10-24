@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { GripVertical, RotateCcw } from "lucide-react";
 import { CONTROLS } from "../shared/art";
@@ -11,6 +11,7 @@ import { fitSamplePair } from "./sample-layout";
 
 const ORDER_KEY = "stronghold.direction-control-order";
 const controlKeys = CONTROLS.map(([key]) => key);
+const wallControlKeys = new Set(["wall_height", "wall_faces"]);
 type ControlKey = (typeof controlKeys)[number];
 const sampleUrls = import.meta.glob<string>(
   "../../resources/references/property_samples/*.png",
@@ -76,8 +77,9 @@ function Sample({ property, more }: { property: ControlKey; more: boolean }) {
   </div>;
 }
 
-export function DirectionSliders({ baseline, targets, onChange, allowedKeys, surfaceLabel = "TERRAIN SURFACE" }: {
+export function DirectionSliders({ baseline, targets, onChange, allowedKeys, wallControls, surfaceLabel = "TERRAIN SURFACE" }: {
   allowedKeys?: string[];
+  wallControls?: ReactNode;
   surfaceLabel?: string;
   baseline: Weights;
   targets: Weights;
@@ -93,6 +95,7 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
   const draggedKey = useRef<ControlKey | null>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const previewId = useId();
+  const wallsHeadingId = useId();
 
   useEffect(() => {
     try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch { /* Controls still work without preference storage. */ }
@@ -139,7 +142,7 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
   }
   function commitOrder(next: ControlKey[], key: ControlKey) {
     setOrder(next);
-    const visibleControls = next.filter((item) => !allowedKeys || allowedKeys.includes(item));
+    const visibleControls = next.filter((item) => (!allowedKeys || allowedKeys.includes(item)) && wallControlKeys.has(item) === wallControlKeys.has(key));
     setAnnouncement(`${CONTROLS.find(([id]) => id === key)![1]} moved to position ${visibleControls.indexOf(key) + 1} of ${visibleControls.length} controls.`);
   }
   function stopDragging() {
@@ -149,17 +152,19 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
   }
   const control = preview && CONTROLS.find(([key]) => key === preview.key);
   const visibleOrder = order.filter((key) => !allowedKeys || allowedKeys.includes(key));
+  const drawingOrder = visibleOrder.filter((key) => !wallControlKeys.has(key));
+  const wallOrder = visibleOrder.filter((key) => wallControlKeys.has(key));
   const changed = visibleOrder.filter((key) => targets[key] !== baseline[key]).length;
 
-  function renderControls() {
+  function renderControls(keys: ControlKey[]) {
     return <div className="sliders" onDragOver={(event) => {
-      if (!draggedKey.current) return;
+      if (!draggedKey.current || !keys.includes(draggedKey.current)) return;
       event.preventDefault();
       const rect = panel.current!.getBoundingClientRect();
       if (event.clientY > rect.bottom - 45) panel.current!.scrollTop += 12;
       if (event.clientY < rect.top + 70) panel.current!.scrollTop -= 12;
     }}>
-      {visibleOrder.map((key, index) => {
+      {keys.map((key, index) => {
         const [, label] = CONTROLS.find(([id]) => id === key)!;
         const drop = dropTarget?.key === key;
         return <div key={key} data-control={key}
@@ -169,7 +174,7 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
           onFocus={(event) => { if (!(event.target as HTMLElement).closest(".slider-drag-handle")) showSample(key, event.currentTarget, 0); }}
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) hideSample(); }}
           onDragOver={(event) => {
-            if (!draggedKey.current || draggedKey.current === key) return;
+            if (!draggedKey.current || !keys.includes(draggedKey.current) || draggedKey.current === key) return;
             event.preventDefault();
             event.dataTransfer.dropEffect = "move";
             const rect = event.currentTarget.getBoundingClientRect();
@@ -177,7 +182,7 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
           }}
           onDrop={(event) => {
             const source = draggedKey.current;
-            if (!source) return;
+            if (!source || !keys.includes(source)) return;
             event.preventDefault();
             if (source !== key) {
               const next = order.filter((id) => id !== source);
@@ -201,9 +206,9 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
               if (!event.altKey || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
               event.preventDefault();
               const destination = index + (event.key === "ArrowUp" ? -1 : 1);
-              if (destination < 0 || destination >= visibleOrder.length) return;
+              if (destination < 0 || destination >= keys.length) return;
               const next = [...order];
-              const from = order.indexOf(key), to = order.indexOf(visibleOrder[destination]);
+              const from = order.indexOf(key), to = order.indexOf(keys[destination]);
               [next[from], next[to]] = [next[to], next[from]];
               commitOrder(next, key);
             }}><GripVertical size={13} /></button>
@@ -230,8 +235,14 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, sur
         <RotateCcw size={12} /> Reset
       </button>
     </div>
-    <p className="sliders-hint">±1 weight unit per click · {allowedKeys ? "Optional controls at 0 inherit" : "Outline hierarchy 0 inherits"} · Reorder controls · Hover for samples</p>
-    {renderControls()}
+    <p className="sliders-hint">±1 per click · Shift-click: ±5 · {allowedKeys ? "Optional controls at 0 inherit" : "Outline hierarchy 0 inherits"} · Reorder controls · Hover for samples</p>
+    {renderControls(drawingOrder)}
+    {wallOrder.length > 0 && <section className="wall-controls-section" aria-labelledby={wallsHeadingId}>
+      <h3 id={wallsHeadingId}>Walls</h3>
+      <p className="wall-controls-intro">Height, side faces and cap proportions.</p>
+      {renderControls(wallOrder)}
+      {wallControls}
+    </section>}
     <div className="sr-only" role="status">{announcement}</div>
     {preview && control && createPortal(<div ref={popover} id={previewId} className="property-sample-popover" role="tooltip" data-control={preview.key}
       style={{ left: preview.left, top: preview.top }}>

@@ -1,6 +1,7 @@
 import type { Annotation, AnnotationSnapshot, CorrectionAssessment, CorrectionReview, Job } from "./types";
 import { includesAnnotation } from "./annotations";
 import { usesWallSideTarget } from "./wall-target";
+import { annotationInstructionSource } from "./annotations";
 
 export const MAX_AUTOMATIC_CORRECTIONS = 3;
 
@@ -8,13 +9,53 @@ export function reviewRequests(job: Pick<Job, "annotation_snapshots" | "control_
   return [...(job.annotation_snapshots || []), ...(job.control_requests || [])];
 }
 
-export function automaticRepairNeedsReview(review: CorrectionReview) {
-  return review.status === "uncertain" || !!review.disagreements?.length || review.corrections.some((item) =>
-    item.status === "uncertain" || item.status === "unmet" &&
-    !(review.assessments?.length && review.assessments.every((pass) => {
-      const observation = pass.corrections.find((candidate) => candidate.annotation_id === item.annotation_id);
-      return observation?.status === "unmet" && observation.remaining_regions?.length;
-    })));
+export function correctionResultsForJob(
+  job: Pick<Job, "annotation_snapshots" | "control_requests" | "correction_review">,
+  review: CorrectionReview | undefined = job.correction_review,
+) {
+  const submittedIds = new Set(reviewRequests(job).map((request) => request.id));
+  const disagreements = (review?.disagreements || []).filter((annotationId) => submittedIds.has(annotationId));
+  const disputedIds = new Set(disagreements);
+  return {
+    corrections: (review?.corrections || []).filter((item) => submittedIds.has(item.annotation_id)).map((item) =>
+      disputedIds.has(item.annotation_id) && item.status !== "superseded" ? { ...item, status: "uncertain" as const } : item),
+    disagreements,
+  };
+}
+
+export function automaticRepairNeedsReview(review: CorrectionReview, submittedIds?: ReadonlySet<string>) {
+  const corrections = submittedIds
+    ? review.corrections.filter((item) => submittedIds.has(item.annotation_id))
+    : review.corrections;
+  const disagreements = submittedIds
+    ? (review.disagreements || []).filter((annotationId) => submittedIds.has(annotationId))
+    : review.disagreements || [];
+  const uncertain = submittedIds
+    ? corrections.some((item) => item.status === "uncertain")
+    : review.status === "uncertain" || corrections.some((item) => item.status === "uncertain");
+  const unmet = corrections.filter((item) => item.status === "unmet");
+  if (uncertain || disagreements.length > 0 || corrections.some((item) => item.status === "uncertain")) return true;
+  if (!unmet.length) return false;
+
+  const assessments = review.assessments || [];
+  const conditionalOverviewOnly = assessments.length === 1 && review.skipped_passes?.some((pass) =>
+    pass.pass === "detail" && pass.reason === "conditional_all_required_corrections_unmet");
+  if (assessments.length !== 2 && !conditionalOverviewOnly) return true;
+  if (assessments.some((pass) => pass.status === "failed" || !!pass.error)) return true;
+
+  const outcomes: string[] = [];
+  for (const item of unmet) {
+    const observations = assessments.map((pass) => pass.corrections.find((candidate) => candidate.annotation_id === item.annotation_id));
+    if (observations.some((observation) => observation?.status !== "unmet" || !observation.remaining_regions?.length ||
+      observation.progress?.version !== 1 || !observation.progress.evidence.trim() || observation.progress.outcome === "uncertain")) return true;
+    const passOutcomes = observations.map((observation) => observation!.progress!.outcome);
+    if (passOutcomes.some((outcome) => outcome !== passOutcomes[0])) return true;
+    // A single conditional overview can only justify continuing when it reports clear improvement.
+    if (conditionalOverviewOnly && passOutcomes[0] !== "improved") return true;
+    outcomes.push(passOutcomes[0]);
+  }
+  // Different correction directions need human review; one regressing item cannot be hidden by another improving.
+  return new Set(outcomes).size > 1;
 }
 
 /** A detail pass may be omitted only after a complete parsed overview found every
@@ -43,7 +84,7 @@ export function sameCorrection(a: AnnotationSnapshot, b: AnnotationSnapshot) {
     item.points || [],
     item.comment,
     (item.turns || []).filter((turn) => turn.role === "user").map((turn) => turn.text),
-    ["ready", "applied"].includes(item.status) ? item.instruction : "",
+    annotationInstructionSource(item) === "user_edited" || ["ready", "applied"].includes(item.status) ? item.instruction : "",
   ]);
   return signature(a) === signature(b);
 }
@@ -68,7 +109,10 @@ export function currentUnresolvedCorrections(
   job: Pick<Job, "correction_review" | "annotation_snapshots" | "control_requests">,
   annotations: Annotation[],
 ) {
-  return unresolvedCorrections(job.correction_review).filter((correction) => {
+  const submittedIds = new Set(reviewRequests(job).map((request) => request.id));
+  const submittedReview = job.correction_review ? { ...job.correction_review, ...correctionResultsForJob(job) } : undefined;
+  return unresolvedCorrections(submittedReview).filter((correction) => {
+    if (!submittedIds.has(correction.annotation_id)) return false;
     if (job.control_requests?.some((request) => request.id === correction.annotation_id)) return true;
     const current = annotations.find((annotation) => annotation.id === correction.annotation_id && includesAnnotation(annotation));
     const frozen = job.annotation_snapshots?.find((annotation) => annotation.id === correction.annotation_id);
@@ -82,18 +126,23 @@ export function refinementStrategy(parentJob: Job | undefined, annotations: Anno
   if (!parentJob || parentJob.correction_review?.error || parentJob.correction_review?.status === "failed") return "edit";
   const pending = currentUnresolvedCorrections(parentJob, annotations).filter((item) => item.status === "unmet");
   if (!pending.length) return "edit";
-  if ((parentJob.automatic_correction?.stop_reason === "stalled" || parentJob.generation_strategy === "masked_edit") && [...annotations, ...(parentJob.control_requests || [])].some((annotation) =>
+  if ((["stalled", "no_improvement", "regressed"].includes(parentJob.automatic_correction?.stop_reason || "") || parentJob.generation_strategy === "masked_edit") && [...annotations, ...(parentJob.control_requests || [])].some((annotation) =>
     usesWallSideTarget(annotation, note) && pending.some((item) => item.annotation_id === annotation.id))) return "masked_edit";
   return "redraw";
 }
 
+export function correctionProgressStopReason(job: Job, annotations: Annotation[]): "no_improvement" | "regressed" | undefined {
+  const review = job.correction_review;
+  if (!review) return;
+  const pending = currentUnresolvedCorrections(job, annotations).filter((item) => item.status === "unmet");
+  if (!pending.length || automaticRepairNeedsReview(review, new Set(reviewRequests(job).map((request) => request.id)))) return;
+  const assessments = review.assessments || [];
+  if (assessments.length !== 2) return; // A conditional one-pass review may continue only when it shows improvement.
+  const outcomes = pending.map((item) => assessments[0].corrections.find((observation) => observation.annotation_id === item.annotation_id)?.progress?.outcome);
+  if (outcomes.every((outcome) => outcome === "unchanged")) return "no_improvement";
+  if (outcomes.every((outcome) => outcome === "regressed")) return "regressed";
+}
+
 export function correctionsStalled(job: Job, annotations: Annotation[]) {
-  if (!["redraw", "masked_edit"].includes(job.generation_strategy || "") || job.correction_review?.error) return false;
-  const pending = currentUnresolvedCorrections(job, annotations);
-  const assessments = job.correction_review?.assessments || [];
-  return assessments.length === 2 && assessments.every((pass) => pass.status !== "failed" && !pass.error) &&
-    pending.length > 0 && pending.every((item) => item.status === "unmet" &&
-      assessments.every((pass) => pass.corrections.some((observation) => observation.annotation_id === item.annotation_id &&
-        observation.status === "unmet" && (observation.visible_change === "unchanged" ||
-          (job.generation_strategy === "masked_edit" && observation.features?.length && observation.features.every((feature) => feature.status === "unmet"))))));
+  return ["no_improvement", "regressed"].includes(correctionProgressStopReason(job, annotations) || "");
 }

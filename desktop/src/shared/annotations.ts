@@ -26,6 +26,10 @@ export function branchAnnotations(
 export const includesAnnotation = (annotation: Annotation) =>
   annotation.status !== "dismissed" && annotation.excluded_from_refinement !== true;
 
+export function annotationInstructionSource(annotation: Pick<Annotation, "instruction_source">): "generated" | "user_edited" {
+  return annotation.instruction_source ?? "generated";
+}
+
 export function annotationIdentity(annotation: Pick<Annotation, "revision_id" | "image_hash" | "points" | "comment"> & Partial<Pick<Annotation, "turns">>) {
   return JSON.stringify([annotation.revision_id, annotation.image_hash, annotation.points,
     annotation.comment.trim(), (annotation.turns || []).filter((turn) => turn.role === "user").map((turn) => turn.text)]);

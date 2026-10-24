@@ -1,7 +1,8 @@
 const { app, safeStorage, nativeImage } = require("electron");
 const path = require("node:path");
 const { require: tsxRequire } = require("tsx/cjs/api");
-app.setPath("userData", path.join(app.getPath("appData"), "Stronghold Art Studio Next"));
+const { studioProfilePath } = tsxRequire("../src/main/app-paths.ts", __filename);
+app.setPath("userData", studioProfilePath(app));
 app.whenReady().then(async () => {
   const { main } = tsxRequire("./verify-feudal-wall-target.ts", __filename);
   await main({ app, safeStorage, nativeImage });

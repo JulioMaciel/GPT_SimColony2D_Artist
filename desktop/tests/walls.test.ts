@@ -9,6 +9,10 @@ import { connectedWallPixels, wallTemplatePixels, WALL_INSTRUCTIONS } from "../s
 import { WALL_LAYOUT, WALL_TILES } from "../src/shared/walls";
 import { DEFAULT_WEIGHTS } from "../src/shared/art";
 import type { Provider, ProviderResult } from "../src/main/provider";
+import { WALL_CONVENTION_ID, WALL_CONVENTION_EXCEPTION, WALL_MODES, wallConventionText, visualTargetRequirements } from "../src/shared/wall-target";
+import { TWO_FACE_WALL_CONTROL_SEMANTICS } from "../src/shared/control-semantics";
+import { compose, correctionReviewPrompt } from "../src/main/prompts";
+import type { AnnotationSnapshot, Scene } from "../src/shared/types";
 
 const image = (width = 1024, height = 1024) => {
   const bytes = Buffer.alloc(24); Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(bytes);
@@ -29,6 +33,121 @@ const pixel = (pixels: Buffer, mask: number, x: number, y: number) => {
   const tile = WALL_TILES[mask], at = ((tile.y + y) * 256 + tile.x + x) * 4;
   return pixels.subarray(at, at + 4);
 };
+
+test("ordinary scene and correction prompts retain their pre-convention bytes", () => {
+  const scene = { id: "plain", title: "Garden", brief: "Quiet grass with a tree", aspect: "1536x1024" } as Scene;
+  const mark: AnnotationSnapshot = { id: "plant", revision_id: "parent", comment: "Remove the small bush", instruction: "Remove the small bush", turns: [], status: "ready" };
+  assert.equal(hash(compose(scene, undefined, DEFAULT_WEIGHTS, "", [], [])), "9df8b41a76b1a132798dff5d3b8c0014458cf05cf11c7b1e2cd4759cf78e4dbb");
+  assert.equal(hash(correctionReviewPrompt([mark], "")), "96e2818df8fde1c4fa2cfc0d914aaee520c6cb22ff613d3a5f353fec0f3e2a73");
+  assert.equal(hash(WALL_INSTRUCTIONS), "4494af077b34e90eb07ac8a26d9d821fbd9c81776fb1af26614655120df175ed");
+});
+
+test("wall modes freeze matching diagrams, proportions and the same convention in generation and both checks", () => {
+  const f = setup();
+  try {
+    const studio = new Studio(f.store, { async request() { throw Error("Offline prepare only"); } }, () => {}, () => {});
+    const input = { sceneId: f.source.id, parentId: f.original.id, targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] };
+    const legacy = studio.prepare(input);
+    const plain = studio.prepare({ ...input, wallMode: "thin-faces" });
+    assert.deepEqual(plain.prompt_structure, legacy.prompt_structure, "a mode with no wall target has no effect");
+    assert.equal(plain.wall_convention, undefined);
+    f.store.createAnnotation(f.source.id, f.original.id, points, "Show both wall faces in all orientations and corners.", image(1536, 1024), DEFAULT_WEIGHTS);
+    const old = studio.prepare(input), oldPrompt = old.prompt, oldChecks = structuredClone(old.prompt_structure!.checks);
+    const hashes = new Set<string>();
+    for (const mode of WALL_MODES) {
+      const job = studio.prepare({ ...input, wallMode: mode.id });
+      assert.deepEqual(job.wall_convention, { id: WALL_CONVENTION_ID, mode: mode.id });
+      const text = wallConventionText(job.wall_convention!);
+      for (const prompt of [job.prompt_structure!.developer_policy, job.prompt_structure!.user_content,
+        job.prompt_structure!.checks!.overview_content, job.prompt_structure!.checks!.detail_content]) {
+        assert.ok(prompt.includes(text)); assert.ok(prompt.includes(WALL_CONVENTION_EXCEPTION));
+      }
+      const ref = job.references.find((ref) => ref.role === "Wall construction target")!;
+      assert.ok(ref.title.includes(text)); assert.deepEqual(ref.wall_convention, job.wall_convention);
+      assert.equal(visualTargetRequirements(job.references)[0].required_features.length, 8);
+      assert.ok(visualTargetRequirements(job.references)[0].instruction!.includes(text));
+      hashes.add(ref.sha256!);
+      const saved = JSON.parse(fs.readFileSync(path.join(f.root, "jobs", job.id, "request.json"), "utf8"));
+      assert.deepEqual(saved.wall_convention, job.wall_convention);
+      assert.doesNotMatch(job.prompt_structure!.user_content, /flanking a narrower central top cap/);
+    }
+    assert.equal(hashes.size, WALL_MODES.length, "each proportion sends its own image");
+    assert.equal(old.prompt, oldPrompt); assert.deepEqual(old.prompt_structure!.checks, oldChecks);
+    const before = f.store.data.jobs.length;
+    assert.throws(() => studio.prepare({ ...input, wallMode: "invalid" as any }), /supported wall mode/);
+    assert.equal(f.store.data.jobs.length, before);
+  } finally { f.close(); }
+});
+
+test("lower height and clearer faces compose within the selected wall mode", () => {
+  const f = setup();
+  try {
+    const studio = new Studio(f.store, { async request() { throw Error("Offline prepare only"); } }, () => {}, () => {});
+    const job = studio.prepare({ sceneId: f.source.id, parentId: f.original.id,
+      targets: { ...DEFAULT_WEIGHTS, wall_height: -8, wall_faces: 20 }, note: "", annotationIds: [], wallMode: "balanced" });
+    assert.equal(job.wall_convention?.mode, "balanced");
+    for (const key of ["wall_height", "wall_faces"]) {
+      const control = job.control_requests!.find((control) => control.control_key === key)!;
+      assert.ok(control.instruction.includes(TWO_FACE_WALL_CONTROL_SEMANTICS[key].scope));
+      assert.ok(job.prompt_structure!.user_content.includes(TWO_FACE_WALL_CONTROL_SEMANTICS[key].scope));
+    }
+    assert.doesNotMatch(job.prompt_structure!.user_content, /Lower wall faces|Taller wall faces|Narrower top cap with wider/);
+  } finally { f.close(); }
+});
+
+test("automatic wall follow-ups retain the selected proportion mode", async () => {
+  const f = setup(); let images = 0;
+  try {
+    const mark = f.store.createAnnotation(f.source.id, f.original.id, points,
+      "Show both side faces on vertical walls.", image(1536, 1024), DEFAULT_WEIGHTS);
+    const studio = new Studio(f.store, { async request(_input, options) {
+      if (options.image) { images++; return result(Buffer.concat([image(1536, 1024), Buffer.from(`v${images}`)])); }
+      const satisfied = images > 1;
+      return { ...result(), image: undefined, text: JSON.stringify({ corrections: [{ annotation_id: mark.id,
+        status: satisfied ? "satisfied" : "unmet", visible_change: satisfied ? "changed" : "unchanged",
+        evidence: "The right masonry plane is visible only in the second result.", repair_instruction: satisfied ? "" : "Show both faces.",
+        remaining_regions: satisfied ? [] : [{ x: .2, y: .3, width: .2, height: .3 }],
+        features: ["left_lateral_face", "right_lateral_face", "narrow_top_cap"].map((name) => ({ name,
+          status: satisfied ? "satisfied" : "unmet", evidence: "Visible structural planes compared in the result." })) }] }) };
+    } }, () => {}, () => {});
+    const rootId = studio.generate({ sceneId: f.source.id, parentId: f.original.id, targets: DEFAULT_WEIGHTS,
+      note: "", annotationIds: [], wallMode: "broad-faces" });
+    await studio.pending;
+    const root = f.store.find("jobs", rootId), child = f.store.find("jobs", root.automatic_correction!.next_job_id!);
+    assert.equal(images, 2); assert.deepEqual(child.wall_convention, root.wall_convention);
+    assert.equal(child.automatic_correction?.stop_reason, "passed");
+    assert.ok(child.prompt.includes(wallConventionText(child.wall_convention!)));
+  } finally { f.close(); }
+});
+
+test("legacy and opted-in wall jobs replay identical frozen payloads after restart", async () => {
+  for (const mode of [undefined, "thin-faces"] as const) {
+    const f = setup(); let reopened: LibraryStore | undefined; const inputs: string[] = [];
+    try {
+      const mark = f.store.createAnnotation(f.source.id, f.original.id, points,
+        "Show both side faces on vertical walls.", image(1536, 1024), DEFAULT_WEIGHTS);
+      const provider: Provider = { async request(input, options) {
+        if (options.image) {
+          inputs.push(JSON.stringify(input));
+          if (inputs.length === 1) throw Error("Offline simulated failure");
+          return result(image(1536, 1024));
+        }
+        return { ...result(), image: undefined, text: JSON.stringify({ corrections: [{ annotation_id: mark.id, status: "uncertain",
+          evidence: "Insufficient test evidence.", repair_instruction: "", features: ["left_lateral_face", "right_lateral_face", "narrow_top_cap"].map((name) =>
+            ({ name, status: "uncertain", evidence: "Insufficient test evidence." })) }] }) };
+      } };
+      const studio = new Studio(f.store, provider, () => {}, () => {});
+      const id = studio.generate({ sceneId: f.source.id, parentId: f.original.id, targets: DEFAULT_WEIGHTS,
+        note: "", annotationIds: [], ...(mode ? { wallMode: mode } : {}) });
+      await studio.pending; f.store.close();
+      reopened = new LibraryStore(f.root, path.resolve("resources"), f.codec);
+      const restored = new Studio(reopened, provider, () => {}, () => {});
+      restored.runJob(id); await restored.pending;
+      assert.equal(inputs.length, 2); assert.equal(inputs[1], inputs[0]);
+      assert.equal(inputs[0].includes(WALL_CONVENTION_ID), !!mode);
+    } finally { reopened?.close(); f.close(); }
+  }
+});
 
 test("all sixteen wall pieces clear unused space, keep square caps and match every opposite peer port", () => {
   const input = Buffer.alloc(256 * 256 * 4);

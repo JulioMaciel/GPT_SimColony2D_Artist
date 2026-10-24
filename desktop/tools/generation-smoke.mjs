@@ -104,8 +104,59 @@ try {
   assert.equal(recovered.library.jobs.at(-1).state, "generation_failed");
   assert.equal(recovered.library.jobs.at(-1).response_id, "response-ui-stream");
   assert.match(recovered.library.jobs.at(-1).generation_error, /within 60 seconds/);
+
+  // Reproduce the reported case: generation finishes, then a slower text check
+  // must have a new timer, its own timeout, and a truthful stage label.
+  await app.evaluate((_electron, base64) => {
+    globalThis.phaseRequests = { image: 0, text: 0 };
+    globalThis.fetch = async (_url, options) => {
+      const payload = JSON.parse(options.body);
+      assertStreaming(payload);
+      const image = !!payload.tools?.some((tool) => tool.type === "image_generation");
+      globalThis.phaseRequests[image ? "image" : "text"]++;
+      const event = (type, fields = {}) => new TextEncoder().encode(`data: ${JSON.stringify({ type, ...fields })}\n\n`);
+      return new Response(new ReadableStream({ start(controller) {
+        controller.enqueue(event("response.created", { response: { id: image ? "response-phase-image" : "response-phase-check", status: "in_progress" } }));
+        if (image) controller.enqueue(event("response.completed", { response: {
+          id: "response-phase-image", status: "completed", output: [{ type: "image_generation_call", result: base64 }],
+        } }));
+        // The accepted text request stays open until cancellation.
+      } }), { headers: { "Content-Type": "text/event-stream" } });
+    };
+    function assertStreaming(payload) {
+      if (!payload.stream) throw Error("Every phase must stream its acceptance");
+    }
+  }, fs.readFileSync("tests/fixtures/stronghold-ruins.png").toString("base64"));
+  const parent = recovered.library.revisions[0];
+  await reopened.locator(".scene-card").filter({ hasText: recovered.library.scenes.find((scene) => scene.id === parent.scene_id).title }).click();
+  const checkJobId = await reopened.evaluate((parent) => window.studio.invoke("generate", {
+    sceneId: parent.scene_id, parentId: parent.id, targets: { ...parent.targets, outlines: parent.targets.outlines + 5 },
+    note: "", annotationIds: [],
+  }), parent);
+  await reopened.locator(".job-notice strong").getByText("Checking the whole image…", { exact: true }).waitFor();
+  const checking = await reopened.evaluate(() => window.studio.invoke("snapshot", undefined));
+  assert.equal(checking.busy.id, checkJobId);
+  assert.equal(checking.busy.request.kind, "text");
+  assert.equal(checking.busy.request.timeoutMs, 180_000);
+  await reopened.getByText(/Your image is saved\. OpenAI is processing the request/).waitFor();
+  await reopened.getByText(/0:0\d elapsed in this step/).waitFor();
+  await reopened.clock.install();
+  await reopened.clock.fastForward(98_000);
+  await reopened.getByText(/This step stops waiting after 180 seconds/).waitFor();
+  assert.equal(await reopened.getByText(/Image requests stop waiting after 60 seconds/).count(), 0);
+  assert.equal(await reopened.getByText(/Connecting to OpenAI/).count(), 0);
+  const checkWindow = await app.browserWindow(reopened);
+  fs.writeFileSync("test-results/generation-check-progress.png", Buffer.from(await checkWindow.evaluate(async (window) =>
+    (await window.webContents.capturePage(undefined, { stayHidden: true, stayAwake: true })).toPNG().toString("base64")), "base64"));
+  await reopened.locator(".job-notice").getByRole("button", { name: "Cancel request" }).click();
+  await reopened.waitForFunction(async () => !(await window.studio.invoke("snapshot", undefined)).busy);
+  const cancelledCheck = await reopened.evaluate((id) => window.studio.invoke("snapshot", undefined).then((value) => value.library.jobs.find((job) => job.id === id)), checkJobId);
+  assert.equal(cancelledCheck.state, "imported");
+  assert.ok(cancelledCheck.result_revision_id);
+  assert.equal(cancelledCheck.correction_review.status, "failed");
+  assert.deepEqual(await app.evaluate(() => globalThis.phaseRequests), { image: 1, text: 1 });
   assert.deepEqual(errors, []);
-  console.log("Generation UI passed: streaming progress, 60-second deadline, cancellation, explicit retry, dropped connection and restart.");
+  console.log("Generation UI passed: streaming progress, phase labels and timers, image/text deadlines, cancellation preserving the image, explicit retry, dropped connection and restart.");
 } finally {
   await app?.close().catch(() => {});
   console.log(`Isolated test library: ${data}`);

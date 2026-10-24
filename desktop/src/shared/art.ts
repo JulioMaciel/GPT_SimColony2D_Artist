@@ -134,9 +134,9 @@ export function roundWeight(value: number) {
   return Number(value.toFixed(6)) || 0;
 }
 
-// Each click moves the current absolute weight by one unit in either direction.
-export function adjustWeight(target: number, direction: -1 | 1) {
-  const next = roundWeight(target + direction * WEIGHT_STEP);
+// Move the current absolute weight by the requested step, one unit by default.
+export function adjustWeight(target: number, direction: -1 | 1, step = WEIGHT_STEP) {
+  const next = roundWeight(target + direction * step);
   return Number.isFinite(next) ? next : target;
 }
 

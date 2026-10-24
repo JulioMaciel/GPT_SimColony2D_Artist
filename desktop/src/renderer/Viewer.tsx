@@ -24,7 +24,7 @@ function savedSampling(): PreviewSampling {
 }
 type Mode = "single" | "side" | "wipe" | "repeat" | "connections";
 interface Props {
-  revision?: Revision;
+  revision?: Pick<Revision, "id" | "image_path" | "width" | "height">;
   parent?: Revision;
   annotations?: Annotation[];
   disabled?: boolean;
@@ -440,15 +440,15 @@ export function Viewer({
     <div className="viewer">
       <div className="viewer-toolbar">
         <div className="button-group">
-          {connectedSheet && <button disabled={!revision} title="Connections preview" className={mode === "connections" ? "active" : ""}
+          {connectedSheet && <button type="button" disabled={!revision} title="Connections preview" className={mode === "connections" ? "active" : ""}
             onClick={() => { setMode("connections"); setDrawing(false); }}>
             <Grid2X2 size={15} /><span>Connections preview</span>
           </button>}
-          {tileable && <button disabled={!revision} title="Repeat preview" className={mode === "repeat" ? "active" : ""}
+          {tileable && <button type="button" disabled={!revision} title="Repeat preview" className={mode === "repeat" ? "active" : ""}
             onClick={() => { setMode("repeat"); setDrawing(false); }}>
             <Grid2X2 size={15} /><span>Repeat preview</span>
           </button>}
-          <button
+          <button type="button"
             title="Single image"
             className={mode === "single" ? "active" : ""}
             onClick={() => setMode("single")}
@@ -456,7 +456,7 @@ export function Viewer({
             <MousePointer2 size={15} />
             <span>Single</span>
           </button>
-          <button
+          <button type="button"
             disabled={!parent}
             title="Side by side"
             className={mode === "side" ? "active" : ""}
@@ -465,7 +465,7 @@ export function Viewer({
             <Columns2 size={15} />
             <span>Compare</span>
           </button>
-          <button
+          <button type="button"
             disabled={!parent}
             title="Wipe comparison"
             className={mode === "wipe" ? "active" : ""}
@@ -476,7 +476,7 @@ export function Viewer({
           </button>
         </div>
         <div className="viewer-tools">
-          <button
+          <button type="button"
             title="Zoom out"
             disabled={!revision}
             onClick={() => zoom(1 / 1.25)}
@@ -484,21 +484,21 @@ export function Viewer({
             <ZoomOut size={16} />
           </button>
           <span className="zoom-label">{revision ? zoomLabel : "—"}</span>
-          <button
+          <button type="button"
             title="Zoom in"
             disabled={!revision}
             onClick={() => zoom(1.25)}
           >
             <ZoomIn size={16} />
           </button>
-          <button disabled={!revision} onClick={fit} title="Fit image">
+          <button type="button" disabled={!revision} onClick={fit} title="Fit image">
             <Maximize size={15} />
             Fit
           </button>
-          <button disabled={!revision} onClick={() => zoom(1, true)}>
+          <button type="button" disabled={!revision} onClick={() => zoom(1, true)}>
             1:1
           </button>
-          <button disabled={!revision} onClick={() => zoom(0.25, true)}>
+          <button type="button" disabled={!revision} onClick={() => zoom(0.25, true)}>
             Game
           </button>
           <select className="preview-sampling" aria-label="Preview sampling" title="Display only; does not change the PNG"
@@ -508,7 +508,7 @@ export function Viewer({
             }}>
             <option value="auto">Auto preview</option><option value="pixels">Crisp pixels</option><option value="smooth">Smooth preview</option>
           </select>
-          <button
+          <button type="button"
             disabled={!revision}
             className={grid ? "active" : ""}
             title="Toggle preview grid"
@@ -517,7 +517,7 @@ export function Viewer({
             <Grid2X2 size={16} />
           </button>
           {onHighlight && (
-            <button
+            <button type="button"
               className={drawing ? "active" : ""}
               disabled={!revision || disabled}
               onClick={() => {
@@ -538,7 +538,7 @@ export function Viewer({
           onChange={(event) => changeGrid({ x: event.target.valueAsNumber })} /></label>
         <label>Origin Y<input type="number" aria-label="Preview grid origin Y" value={gridConfig.y}
           onChange={(event) => changeGrid({ y: event.target.valueAsNumber })} /></label>
-        <button className="quiet" onClick={() => changeGrid({ ...DEFAULT_PREVIEW_GRID, cell: connectedSheet ? 64 : 32 })}>Reset overlay</button>
+        <button type="button" className="quiet" onClick={() => changeGrid({ ...DEFAULT_PREVIEW_GRID, cell: connectedSheet ? 64 : 32 })}>Reset overlay</button>
         <small>Manual overlay for this drawing. Align it to the artwork; it does not enforce or certify the generated world grid.</small>
       </div>}
       <div className={"canvas-box " + (drawing ? "drawing" : "")} ref={box}>

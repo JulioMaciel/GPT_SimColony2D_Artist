@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { studioProfilePath } from "../src/main/app-paths";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { LibraryStore, atomicJson, hash, migrate, now } from "../src/main/library";
@@ -8,7 +9,7 @@ import { correctionRequests } from "../src/main/prompts";
 import { DEFAULT_WEIGHTS, MAIN_MODEL, IMAGE_MODEL } from "../src/shared/art";
 import { renderBenchmark, validateRatings, summarizeBenchmark } from "./benchmark-report";
 import { EvaluationProvider, EVALUATION_RUNTIME, summarizeEvaluationCalls, assertEvaluationOutput, snapshotEvaluationLibrary } from "./evaluation-provider";
-import { validateArtConfiguration, conditionTargets, conditionPromptOptions, auditPreparedPrompt } from "./benchmark-preparation";
+import { validateArtConfiguration, conditionTargets, conditionPromptOptions, auditPreparedPrompt, measureWallPromptShare } from "./benchmark-preparation";
 import { loadHistoricalComposer } from "./historical-composer";
 
 const emit = (data: unknown) => process.stdout.write(JSON.stringify(data) + "\n");
@@ -19,11 +20,26 @@ export async function main({ app, safeStorage, nativeImage }: any) {
   const folder = path.resolve(outputIndex >= 0 ? args[outputIndex + 1] : "output/art-benchmark-2026-10-20");
   const configBytes = fs.readFileSync(configFile), config = JSON.parse(configBytes.toString());
   validateArtConfiguration(config);
-  const profile = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
+  const profile = studioProfilePath(app);
   const settings = JSON.parse(fs.readFileSync(path.join(profile, "settings.json"), "utf8"));
   const sourceFile = path.join(settings.libraryPath, "library.json"), sourceBytes = fs.readFileSync(sourceFile);
+  const sourceData = migrate(JSON.parse(sourceBytes.toString()));
+  const sourceGuide = [...sourceData.guides].reverse().find((g: any) => g.status === "applied" && g.scope === "global" && !g.scene_id);
+  const wallAnchor = sourceData.references.find((reference: any) => reference.role === "Style anchor" &&
+    reference.anchor_topic === "wall" && reference.active !== false);
   assertEvaluationOutput(settings.libraryPath, folder);
   const sourceHash = hash(sourceBytes), manifest = path.join(folder, "benchmark.json");
+  const existingRun = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, "utf8")) : undefined;
+  if (!existingRun && (config.comparison_type === "wall_learning" || config.comparison_type === "wall_learning_refinement") && !wallAnchor)
+    throw Error("Save your selected clean wall crop as the active wall style anchor before preparing Step 10 Part B.");
+  const historicalGuideIds = [...new Set<string>(config.conditions
+    .map((condition: any) => condition.guide_id)
+    .filter((id: unknown): id is string => typeof id === "string" && id.length > 0))];
+  const historicalGuides = existingRun?.historical_guides || Object.fromEntries(historicalGuideIds.map((id: string) => {
+    const guide = sourceData.guides.find((item: any) => item.id === id && item.status === "applied" && item.scope === "global" && !item.scene_id);
+    assert.ok(guide, `The configured historical guide ${id} is not an applied global guide in the source library.`);
+    return [id, { id, text: guide.text, sha256: hash(guide.text) }];
+  }));
   const root = path.join(folder, "library"); fs.mkdirSync(root, { recursive: true });
   if (!fs.existsSync(manifest)) {
     snapshotEvaluationLibrary(sourceBytes, settings.libraryPath, root);
@@ -31,7 +47,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
       config_sha256: hash(configBytes), source_manifest_sha256: sourceHash, main_model: MAIN_MODEL, image_model: IMAGE_MODEL,
       evaluation_version: 1, runtime: EVALUATION_RUNTIME,
       limits: { images: config.maximum_paid_image_calls ?? config.maximum_paid_images, text: config.maximum_paid_text_calls ?? 0 },
-      source_guide: [...JSON.parse(sourceBytes.toString()).guides].reverse().find((g: any) => g.status === "applied" && g.scope === "global" && !g.scene_id),
+      source_guide: sourceGuide, historical_guides: historicalGuides,
       jobs: [], blind_reviews: [], human_ratings: [],
       design: "Prepare paired conditions using only the inputs declared by the configuration. Alternating execution and blind-label order. No seed control. Same production composer/provider/medium image settings. Model assessments and actual human ratings are separate. No scores or Keep choices are written to the source library." });
   }
@@ -58,10 +74,20 @@ export async function main({ app, safeStorage, nativeImage }: any) {
         const scopes = new Set(run.jobs.filter((j: any) => j.condition === condition.id).map((j: any) => `generation:${j.id}`));
         const attempts = journal.attempts.filter((a: any) => scopes.has(a.scope));
         const complete = attempts.filter((a: any) => a.status === "completed");
+        const ordered = [...complete].sort((a: any, b: any) => Date.parse(a.created_at) - Date.parse(b.created_at));
+        const lastCompleted = complete.reduce((latest: number, attempt: any) => Math.max(latest, Date.parse(attempt.completed_at || attempt.created_at)), 0);
         return { condition: condition.id, accounting: summarizeEvaluationCalls({ ...journal, attempts }),
-          mean_request_seconds: complete.length ? complete.reduce((sum: number, a: any) => sum + (Date.parse(a.completed_at) - Date.parse(a.created_at)) / 1000, 0) / complete.length : null };
+          mean_request_seconds: complete.length ? complete.reduce((sum: number, a: any) => sum + (Date.parse(a.completed_at) - Date.parse(a.created_at)) / 1000, 0) / complete.length : null,
+          total_elapsed_seconds: ordered.length ? Math.max(0, lastCompleted - Date.parse(ordered[0].created_at)) / 1000 : null };
       });
     }
+    if (config.comparison_type === "wall_learning") run.revised_prompt_wall_share = config.conditions.map((condition: any) => {
+      const items = run.jobs.filter((item: any) => item.condition === condition.id && item.revised_prompt_wall_share);
+      const values = items.map((item: any) => item.revised_prompt_wall_share.share).filter((value: any) => Number.isFinite(value));
+      return { condition: condition.id, count: values.length,
+        mean_share: values.length ? values.reduce((sum: number, value: number) => sum + value, 0) / values.length : null,
+        items: items.map((item: any) => ({ case_id: item.case_id, measurement: item.revised_prompt_wall_share })) };
+    });
     for (const item of run.jobs) item.prompt_audit = auditPreparedPrompt(store.find("jobs", item.job_id));
     atomicJson(manifest, run); renderBenchmark(folder, run); summarizeBenchmark(folder, run);
   };
@@ -86,6 +112,9 @@ export async function main({ app, safeStorage, nativeImage }: any) {
     if (!fs.existsSync(path.join(folder, file))) store.exportRevision(revision.id, path.join(folder, file));
     Object.assign(item, { state: "complete", image_file: file, image_sha256: revision.sha256, revision_id: revision.id,
       usage: job.usage, image_usage: job.image_usage, response_id: job.response_id,
+      revised_prompt: job.revised_prompt,
+      ...(config.comparison_type === "wall_learning" ? { revised_prompt_wall_share: measureWallPromptShare(job.revised_prompt || "") } : {}),
+      checklist_size: (job.annotation_snapshots?.length || 0) + (job.control_requests?.length || 0),
       correction_review: job.correction_review,
       parent_file: job.parent_id ? `${item.case_id}-parent.png` : undefined });
     if (item.parent_file && !fs.existsSync(path.join(folder, item.parent_file))) fs.copyFileSync(job.references.find((r) => r.role === "Parent image")!.image_path, path.join(folder, item.parent_file));
@@ -129,18 +158,29 @@ export async function main({ app, safeStorage, nativeImage }: any) {
         const setup = run.setup_parents?.find((parent: any) => parent.case_id === c.id);
         const scene = setup ? store.scene(setup.scene_id) : c.scene_id ? store.scene(c.scene_id) : store.createScene({ title: c.title, brief: c.brief, tags: ["benchmark", c.id], aspect: c.aspect });
         for (let repetition = 1; repetition <= config.repetitions; repetition++) {
-          const order = (caseIndex + repetition) % 2 ? [...config.conditions] : [...config.conditions].reverse();
+          const order = config.conditions.length === 1 ? [...config.conditions]
+            : (caseIndex + repetition) % 2 ? [...config.conditions] : [...config.conditions].reverse();
           for (const condition of order) {
             const guideText = condition.guide_source === "active" ? run.source_guide?.text
+              : condition.guide_id ? run.historical_guides?.[condition.guide_id]?.text
               : fs.readFileSync(path.resolve(condition.guide_file), "utf8");
             assert.equal(typeof guideText, "string", "An applied source guide is required");
             store.saveGuide(guideText, "global", "", { benchmark_condition: condition.id });
+            if (condition.style_anchor_mode) {
+              const originalAnchorActivity = new Map(sourceData.references.filter((reference: any) => reference.role === "Style anchor")
+                .map((reference: any) => [reference.id, reference.active !== false]));
+              store.commit((data: any) => {
+                for (const reference of data.references) if (reference.role === "Style anchor")
+                  reference.active = condition.style_anchor_mode === "active" && originalAnchorActivity.get(reference.id) === true;
+              });
+            }
             const parent = setup ? store.revision(setup.revision_id) : c.parent_id ? store.revision(c.parent_id) : undefined;
             const targets = conditionTargets(c, condition, parent);
             const captured = historical.get(condition.id);
             const preparer: Studio = captured ? new captured.Studio(store, unavailable, () => {}, () => {}) : currentPreparer;
             const job = preparer.prepare({ sceneId: scene.id, parentId: parent?.id || "", targets,
-              note: "", annotationIds: [], focusAnnotationId: c.focus_annotation_id,
+              note: c.note || "", annotationIds: c.annotation_ids || [], focusAnnotationId: c.focus_annotation_id,
+              includeStyleChanges: c.include_style_changes === true,
               ...conditionPromptOptions(condition),
               ...(condition.image_treatment_experiment ? { imageTreatmentExperiment: condition.image_treatment_experiment } : {}) });
             if (captured && !job.prompt_structure && !job.generation_instructions)
@@ -153,15 +193,30 @@ export async function main({ app, safeStorage, nativeImage }: any) {
               guide_sha256: hash(guideText), prompt_sha256: hash(job.prompt),
               generation_strategy: job.generation_strategy || "edit",
               image_treatment_experiment: job.image_treatment_experiment || null,
+              correction_check_policy: job.correction_check_policy?.mode || "dual",
+              checklist_size: (job.annotation_snapshots?.length || 0) + (job.control_requests?.length || 0),
               composer_commit: captured?.provenance.commit || null,
               parent_targets: parent?.targets || null, effective_targets: job.targets,
               reference_hashes: job.references.map((r) => ({ role: r.role, sha256: r.sha256 })),
               correction_ids: job.annotation_snapshots?.map((a) => a.id), state: "prepared", human_rating: null });
           }
           const pair = run.jobs.filter((j: any) => j.case_id === c.id && j.repetition === repetition);
-          assert.deepEqual(pair[0].reference_hashes, pair[1].reference_hashes);
-          assert.deepEqual(pair[0].correction_ids, pair[1].correction_ids);
-          if (historical.size) {
+          if (config.comparison_type === "wall_learning") {
+            const before = pair.find((item: any) => config.conditions.find((condition: any) => condition.id === item.condition)?.style_anchor_mode === "none");
+            const after = pair.find((item: any) => config.conditions.find((condition: any) => condition.id === item.condition)?.style_anchor_mode === "active");
+            assert.ok(before && after, "Both frozen wall benchmark conditions must be prepared");
+            assert.deepEqual(before.reference_hashes.filter((reference: any) => reference.role !== "Style anchor"),
+              after.reference_hashes.filter((reference: any) => reference.role !== "Style anchor"), "Only the guide and wall anchor may change between arms");
+            assert.equal(before.reference_hashes.filter((reference: any) => reference.role === "Style anchor").length, 0,
+              "The pre-Step-5 condition must not use a style anchor");
+            assert.equal(after.reference_hashes.filter((reference: any) => reference.role === "Style anchor").length, 1,
+              "The post-Step-5 condition must use the selected wall anchor");
+            assert.deepEqual(before.correction_ids, after.correction_ids);
+          } else if (pair.length === 2) {
+            assert.deepEqual(pair[0].reference_hashes, pair[1].reference_hashes);
+            assert.deepEqual(pair[0].correction_ids, pair[1].correction_ids);
+          }
+          if (historical.size && pair.length === 2 && config.comparison_type !== "wall_learning") {
             assert.equal(pair[0].guide_sha256, pair[1].guide_sha256);
             assert.deepEqual(pair[0].effective_targets, pair[1].effective_targets, "Composer conditions must use identical targets");
           }

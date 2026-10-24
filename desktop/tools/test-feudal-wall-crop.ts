@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { studioProfilePath } from "../src/main/app-paths";
 import path from "node:path";
 import { chromium } from "playwright";
 import { atomicJson, hash, now } from "../src/main/library";
@@ -54,7 +55,7 @@ export async function main({ app, safeStorage, nativeImage }: any) {
   const command = process.argv.find((arg) => /^(prepare|plain|seeded|review-plain|review-seeded|compare|compose|board)$/.test(arg));
   if (!command) throw Error("Choose prepare, plain, seeded, review-plain, review-seeded, compare, compose or board. Each image command submits at most one paid image, without automatic retries.");
   const manifestFile = path.join(FOLDER, "experiment.json");
-  const dataRoot = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
+  const dataRoot = studioProfilePath(app);
   if (command === "prepare") {
     if (fs.existsSync(manifestFile)) throw Error("Inputs already frozen; inspect the existing experiment rather than replacing it.");
     const settings = JSON.parse(fs.readFileSync(path.join(dataRoot, "settings.json"), "utf8"));

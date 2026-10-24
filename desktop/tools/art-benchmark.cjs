@@ -1,12 +1,13 @@
 const { app, safeStorage, nativeImage } = require("electron");
 const { require: tsxRequire } = require("tsx/cjs/api");
+const { studioProfilePath } = tsxRequire("../src/main/app-paths.ts", __filename);
 const path = require("node:path");
 const fs = require("node:fs");
 const runtime = path.join(require("node:os").tmpdir(), `stronghold-evaluation-${require("node:crypto").randomUUID()}`);
 fs.mkdirSync(runtime, { recursive: true });
 // Windows safeStorage needs the same encrypted Chromium key. Copy only that
 // context, never the plaintext API key or the user's browsing/session profile.
-const profile = path.join(app.getPath("appData"), "Stronghold Art Studio Next");
+const profile = studioProfilePath(app);
 const paid = process.argv.some((arg) => ["--run-paid", "--review-paid", "--growth-paid", "--verify-key"].includes(arg));
 if (process.platform === "win32" && paid && !process.env.OPENAI_API_KEY?.trim()) {
   const state = JSON.parse(fs.readFileSync(path.join(profile, "Local State"), "utf8"));

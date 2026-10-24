@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { OpenAIProvider, type ProviderEvidence } from "../src/main/provider";
+import type { RequestActivity } from "../src/shared/types";
 
 const png = Buffer.from("a saved image");
 const completed = {
@@ -62,6 +63,63 @@ test("a dropped stream preserves the accepted response ID and makes no automatic
   assert.equal(evidence.length, 1);
   assert.equal(evidence[0].responseId, "response-dropped");
   assert.equal(evidence[0].status, "failed");
+});
+
+test("JSON correction checks stream acceptance and text while keeping their own deadline and final evidence", async (context) => {
+  let sent: any;
+  let finish!: () => void;
+  const response = { id: "response-check", status: "completed", output: [
+    { type: "message", content: [{ type: "output_text", text: '{"corrections":[]}' }] },
+  ], usage: { input_tokens: 19, output_tokens: 7 } };
+  context.mock.method(globalThis, "fetch", async (_url: unknown, init?: RequestInit) => {
+    sent = JSON.parse(String(init?.body));
+    return new Response(new ReadableStream({ start(controller) {
+      controller.enqueue(new TextEncoder().encode(frame("response.created", {
+        response: { id: response.id, status: "in_progress" },
+      })));
+      finish = () => {
+        controller.enqueue(new TextEncoder().encode(frame("response.output_text.delta", { delta: '{"corrections":[]}' }) +
+          frame("response.completed", { response })));
+      };
+    } }), { headers: { "Content-Type": "text/event-stream" } });
+  });
+  const progress: string[] = [], activity: RequestActivity[] = [], evidence: ProviderEvidence[] = [];
+  const pending = new OpenAIProvider(() => "test").request([], {
+    json: true, signal: new AbortController().signal,
+    onProgress: (message) => progress.push(message), onRequestStarted: (request) => activity.push(request),
+    onResponseEvidence: (value) => evidence.push(value),
+  });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(sent.stream, true);
+  assert.equal(sent.text.format.type, "json_object");
+  assert.equal(sent.tools, undefined);
+  assert.equal(activity[0].kind, "text");
+  assert.equal(activity[0].timeoutMs, 180_000);
+  assert.ok(progress.includes("OpenAI is processing the request…"));
+  assert.equal(evidence.length, 0);
+  finish();
+  const result = await pending;
+  assert.deepEqual(JSON.parse(result.text), { corrections: [] });
+  assert.ok(progress.includes("Receiving OpenAI's response…"));
+  assert.equal(evidence.length, 1);
+  assert.equal(evidence[0].responseId, response.id);
+  assert.equal(evidence[0].usage.output_tokens, 7);
+});
+
+test("a stalled text check stops at its own 180-second deadline, independently of the image limit", async (context) => {
+  context.mock.timers.enable({ apis: ["setTimeout"] });
+  let calls = 0;
+  context.mock.method(globalThis, "fetch", () => { calls++; return new Promise<Response>(() => {}); });
+  let settled = false;
+  const pending = new OpenAIProvider(() => "test").request([], { json: true, signal: new AbortController().signal });
+  void pending.then(() => { settled = true; }, () => { settled = true; });
+  const rejected = assert.rejects(pending, /within 180 seconds/);
+  context.mock.timers.tick(179_999);
+  await Promise.resolve();
+  assert.equal(settled, false);
+  context.mock.timers.tick(1);
+  await rejected;
+  assert.equal(calls, 1);
 });
 
 test("streamed provider failures retain errors and usage before rejecting", async (context) => {

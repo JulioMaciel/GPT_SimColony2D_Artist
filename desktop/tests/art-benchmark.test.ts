@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { renderBenchmark, summarizeBenchmark, summarizeControlMetric, validateRatings } from "../tools/benchmark-report";
+import { renderBenchmark, summarizeBenchmark, summarizeControlMetric, summarizeHumanRatings, validateRatings } from "../tools/benchmark-report";
 
 function controlRun() {
   const jobs = [
@@ -107,4 +107,70 @@ test("prepared shading benchmark varies only shading under one shared guide", ()
   assert.equal(config.automatic_corrections, 0);
   assert.deepEqual(config.conditions.map((condition: any) => condition.targets.shading), [15, 60]);
   assert.ok(config.conditions.every((condition: any) => Object.keys(condition.targets).length === 1));
+});
+
+function wallLearningRun() {
+  const conditions = [{ id: "before" }, { id: "after" }];
+  const cases = ["marsh", "tundra", "ruins"].map((id) => ({ id, title: id }));
+  const jobs = cases.flatMap((testCase) => conditions.map((condition) => ({
+    id: `${testCase.id}-${condition.id}`, case_id: testCase.id, title: testCase.title, repetition: 1, condition: condition.id,
+    image_file: `${testCase.id}-${condition.id}.png`, image_sha256: `${testCase.id}-${condition.id}-hash`, checklist_size: 0,
+  })));
+  const human_ratings = jobs.map((job: any) => ({ id: job.id, image_sha256: job.image_sha256,
+    both_sides_visible: job.condition === "before" ? 2 : 4, low_profile: 3, run_consistency: job.condition === "before" ? 2 : 5,
+    note: "", source: "human_gallery", imported_at: "2026-10-23T00:00:00.000Z" }));
+  const responseUsage = { inputTokens: 900, outputTokens: 60, cacheReadTokens: 100, cacheWriteTokens: 0, recordedRequests: 6, unavailableRequests: 0, requestCount: 6 };
+  const accounting = (image_calls: number) => ({ image_calls, text_calls: 0, totals: { responseUsage } });
+  return {
+    id: "wall-run", design: "Paired wall-learning benchmark.", config: { comparison_type: "wall_learning", maximum_paid_images: 6,
+      repetitions: 1, conditions, cases }, jobs, blind_reviews: [], human_ratings, request_accounting: { image_calls: 6, text_calls: 0,
+      totals: { responseUsage } }, condition_measurements: conditions.map((condition) => ({ condition: condition.id, accounting: accounting(3),
+        total_elapsed_seconds: 42, mean_request_seconds: 21 })),
+    revised_prompt_wall_share: conditions.map((condition) => ({ condition: condition.id, count: 3,
+      mean_share: condition.id === "before" ? 0.25 : 0.4, items: [] })), source_manifest_unchanged_since_preparation: true,
+  };
+}
+
+test("wall-learning gallery collects three 1–5 judgments per image and exports no overall score", () => {
+  const run = wallLearningRun();
+  const exported = { run_id: run.id, source: "human_gallery", human_confirmed: true, ratings: run.human_ratings };
+  const validated = validateRatings(exported, run);
+  assert.equal(validated.length, 6);
+  assert.equal(validated[0].both_sides_visible, 2);
+  assert.equal("score" in validated[0], false);
+  assert.throws(() => validateRatings({ ...exported, ratings: exported.ratings.slice(0, 5) }, run), /Rate every generated candidate/);
+  assert.throws(() => validateRatings({ ...exported, ratings: [{ ...exported.ratings[0], run_consistency: 6 }] }, run), /invalid image/);
+  assert.throws(() => validateRatings({ ...exported, ratings: [{ ...exported.ratings[0], low_profile: undefined }] }, run), /invalid image/);
+
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-wall-gallery-"));
+  try {
+    renderBenchmark(folder, run);
+    const gallery = fs.readFileSync(path.join(folder, "gallery.html"), "utf8");
+    assert.match(gallery, /Both left and right wall sides are visible/);
+    assert.match(gallery, /The wall stays low-profile/);
+    assert.match(gallery, /Wall construction stays consistent along the run/);
+    assert.match(gallery, /value="5">5\/5/);
+    assert.match(gallery, /both_sides_visible/);
+    assert.doesNotMatch(gallery, /Overall drawing-style fit/);
+  } finally { fs.rmSync(folder, { recursive: true, force: true }); }
+});
+
+test("wall-learning report compares the three human means and revised-prompt wall shares", () => {
+  const run = wallLearningRun();
+  const summary = summarizeHumanRatings(run);
+  assert.ok(summary.dimensions);
+  assert.equal(summary.dimensions[0].conditions[0].mean, 2);
+  assert.equal(summary.dimensions[0].conditions[1].mean, 4);
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-wall-report-"));
+  try {
+    summarizeBenchmark(folder, run);
+    const report = fs.readFileSync(path.join(folder, "report.md"), "utf8");
+    assert.match(report, /Both left and right wall sides visible \| 2\.00\/5 \| 4\.00\/5/);
+    assert.match(report, /25\.0%/);
+    assert.match(report, /40\.0%/);
+    assert.match(report, /Total elapsed seconds/);
+    const json = JSON.parse(fs.readFileSync(path.join(folder, "summary.json"), "utf8"));
+    assert.equal(json.human_evaluation.dimensions.length, 3);
+    assert.equal(json.revised_prompt_wall_share[1].mean_share, 0.4);
+  } finally { fs.rmSync(folder, { recursive: true, force: true }); }
 });

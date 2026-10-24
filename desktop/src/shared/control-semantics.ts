@@ -9,6 +9,22 @@ export interface ControlSemantic {
   scope: string;
 }
 
+/** Opt-in meanings for the two-face convention; legacy jobs keep their original directions. */
+export const TWO_FACE_WALL_CONTROL_SEMANTICS: Record<string, ControlSemantic> = {
+  wall_height: {
+    less: "a lower combined cap-and-faces height in cell units",
+    more: "a higher combined cap-and-faces height in cell units",
+    baseline: "the inherited combined projected wall height",
+    scope: "Set the combined projected height of the cap and both faces in cell units, consistently on every wall orientation.",
+  },
+  wall_faces: {
+    less: "less exposed but still readable opposite side faces within that combined height",
+    more: "more clearly exposed opposite side faces within that combined height",
+    baseline: "symmetric side-face exposure within the combined height",
+    scope: "Within that combined height, control how clearly both symmetric side faces are exposed while keeping their proportions balanced.",
+  },
+};
+
 /**
  * Semantic prompt language for the absolute legacy controls and the optional
  * outline hierarchy control. Numeric defaults remain owned by art.ts and

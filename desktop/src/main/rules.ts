@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { PREFERENCE_REVIEW_CONTRACT_VERSION, type GuideRule, type PreferenceReviewRequestV2 } from "../shared/types";
 import { CREATURE_RULES, type StudioModule } from "../shared/creatures";
-import { learnedRuleKey, readLearnedRules } from "../shared/learned-rules.ts";
+import { assertGuideRulesShareTopic, guideRulePieces, learnedRuleKey, readLearnedRules } from "../shared/learned-rules.ts";
 import { jsonObject } from "./provider";
 import { GENERATION_AUTHORITY_POLICY, LOCKED, SAFETY } from "./prompts";
 
@@ -9,7 +9,7 @@ const key = (text: string) => text.replace(/^[-*]\s+/, "").replace(/\s+/g, " ").
 const strings = (value: unknown): string[] => typeof value === "string" ? [value] : Array.isArray(value)
   ? value.flatMap(strings) : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
 export function preferences(text: string) {
-  return text.split(/\r?\n/).flatMap((line) => /^\s*[-*]\s/.test(line) ? [key(line)] : key(line).split(/(?<=[.!?])\s+(?=[A-Z])/)).filter(Boolean);
+  return text.split(/\r?\n/).flatMap((line) => /^\s*[-*]\s/.test(line) ? [key(line)] : guideRulePieces(key(line))).filter(Boolean);
 }
 export function catalogRules(text: string, previous: GuideRule[] = [], source: GuideRule["source"] = { kind: "seed", id: "" }, superseded: Record<string, string> = {}, scopes: Record<string, string> = {}) {
   const active: GuideRule[] = [];
@@ -24,7 +24,7 @@ export function catalogRules(text: string, previous: GuideRule[] = [], source: G
     if (line.includes("<!-- END")) { section = undefined; consolidated = false; heading = "General drawing style"; continue; }
     if (/^#+\s/.test(line)) { heading = line.replace(/^#+\s*/, ""); continue; }
     if (!line.trim() || line.includes("<!--")) continue;
-    for (const sentence of key(line).split(/(?<=[.!?])\s+(?=[A-Z])/)) {
+    for (const sentence of guideRulePieces(key(line))) {
       const text = sentence.trim(); if (!text) continue;
       const id = createHash("sha256").update(text.toLowerCase()).digest("hex").slice(0, 20);
       const old = previous.find((rule) => rule.id === id);
@@ -98,10 +98,34 @@ export function protectedRuleContext(scope: RuleReviewScope): ProtectedRule[] {
 }
 
 function normalized(text: string) { return text.replace(/\s+/g, " ").trim().toLowerCase(); }
-function protectedEditableRule(text: string, protectedRules: ProtectedRule[]) {
+export function protectedEditableRule(text: string, protectedRules: ProtectedRule[]) {
   const value = normalized(text);
   if (protectedRules.some((rule) => normalized(rule.text) === value)) return true;
-  return /\b(?:fixed camera|orthographic|isometric|axonometric|projection|construction grid|world grid|grid alignment|cell footprint|footprint|ground anchor|output format|exactly one png|transparent background|three views|north.*east.*south|identity|anatomy|no arms|no hands|no legs|no feet|no paws|no weapons|nudity|excluded?|text labels|character count|subject count)\b/i.test(text);
+  return /\b(?:fixed camera|orthographic|isometric|axonometric|projection|construction grid|world grid|grid alignment|cell footprints?|footprints?|ground anchor|output format|exactly one png|transparent background|three views|north.*east.*south|identity|anatomy|no arms|no hands|no legs|no feet|no paws|no weapons|nudity|excluded?|text labels|character count|subject count)\b/i.test(text);
+}
+
+export function mergeGuideRulesPrompt(rules: { text: string; applies_to: string }[]) {
+  if (rules.length < 2) throw Error("Select at least two active guide rules to merge.");
+  assertGuideRulesShareTopic(rules);
+  return `MERGE ACTIVE GUIDE RULES — TEXT ONLY
+Combine the selected guide rules into one concise, standalone sentence. Preserve their shared meaning, material scope and important qualifiers. Do not add a preference that is not present in the selected rules. If the rules cannot be combined without changing their meaning, return an empty merged_rule.
+Return only JSON with one string field: {"merged_rule":"..."}.
+SELECTED ACTIVE RULES
+${JSON.stringify(rules)}`;
+}
+
+export function validateMergedGuideRule(text: string) {
+  const rule = text.trim();
+  if (!rule || rule.length > 800 || rule.includes("<!--") || /^\s*(?:#|[-*]\s)/.test(rule) || preferences(rule).length !== 1)
+    throw Error("The merged rule must be one concise sentence without headings, bullets or markers.");
+  return rule;
+}
+
+export function parseMergedGuideRule(text: string) {
+  const value = jsonObject(text);
+  if (typeof value.merged_rule !== "string")
+    throw Error("The merge request did not return one merged guide rule.");
+  return validateMergedGuideRule(value.merged_rule);
 }
 
 export type RuleCitationOrigin = "editable_guide" | "protected_policy";
@@ -307,10 +331,16 @@ export function preferenceReviewRequestV2(catalog: FrozenRuleCatalog, proposal: 
 }
 
 export function preferenceReviewPromptV2(request: PreferenceReviewRequestV2) {
+  const explicitUserRequest = request.source_evidence && typeof request.source_evidence === "object" &&
+    !Array.isArray(request.source_evidence) &&
+    (request.source_evidence as { explicit_user_request?: unknown }).explicit_user_request === true;
+  const explicitUserInstruction = explicitUserRequest
+    ? " The user explicitly asked to remember this for all future scenes, so do not return local for scope alone; still return covered, replace, conflict or uncertain as the evidence requires."
+    : "";
   return `REVIEW REUSABLE GUIDE PREFERENCE — CONTRACT ${PREFERENCE_REVIEW_CONTRACT_VERSION}
 This text-only review concerns one proposed reusable rule. Compare meaning, including paraphrases, narrower restatements and examples. Use the complete editable_rules and protected_rules collections supplied below. These are separate collections: editable_rules may contain guide preferences; protected_rules are immutable application policy. Do not infer a rule's origin from its wording. Do not invent user scores or confirmation.
 Return JSON with contract_version, catalog_id, module, decision (add, covered, local, replace, conflict, uncertain), reason, citation_id, applies_to, replacement_quote. For covered, conflict or replace, citation_id must be copied exactly from the one cited entry in the supplied collections. For add, local or uncertain, citation_id must be empty. Do not return quoted rule text or a claimed origin; the application resolves both from citation_id. Include catalog_id and module exactly as given.
-Only add or a fully supported replace may change the guide. Replacement can cite only an active editable_rules entry whose eligible_for_replacement is true. A protected_rules entry cannot be replaced. A replacement requires explicit highlight/reference feedback that clearly changes the previous preference and replacement_quote must exactly match the user's words. Score-inferred proposals cannot replace a rule. When two adjustable style preferences conflict, do not choose one silently: use an explicitly supported replacement or return conflict/uncertain. Preserve material scope and qualifiers. A local edit alone does not establish a preference for future drawings. Reject overly broad asset bans or incidental scene content.
+Only add or a fully supported replace may change the guide. Replacement can cite only an active editable_rules entry whose eligible_for_replacement is true. A protected_rules entry cannot be replaced. A replacement requires explicit highlight/reference feedback that clearly changes the previous preference and replacement_quote must exactly match the user's words. Score-inferred proposals cannot replace a rule. When two adjustable style preferences conflict, do not choose one silently: use an explicitly supported replacement or return conflict/uncertain. Preserve material scope and qualifiers. A local edit alone does not establish a preference for future drawings. Reject overly broad asset bans or incidental scene content.${explicitUserInstruction}
 FROZEN REQUEST
 ${JSON.stringify(request)}`;
 }

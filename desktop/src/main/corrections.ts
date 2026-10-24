@@ -1,10 +1,11 @@
-import type { AnnotationSnapshot, CorrectionReview, CorrectionAssessment } from "../shared/types";
+import type { AnnotationSnapshot, CorrectionReview, CorrectionAssessment, CorrectionProgressV1 } from "../shared/types";
 import { jsonObject } from "./provider";
 import { shouldSkipCorrectionDetail, unresolvedCorrections } from "../shared/corrections";
 export { sameCorrection } from "../shared/corrections";
 
 // A partial, duplicated or malformed review cannot certify the whole request.
-export function parseCorrectionReview(text: string, annotations: AnnotationSnapshot[], targets: { annotation_id: string; required_features: string[] }[] = []) {
+export function parseCorrectionReview(text: string, annotations: AnnotationSnapshot[], targets: { annotation_id: string; required_features: string[] }[] = [],
+  options: { requireProgress?: boolean } = {}) {
   const value = jsonObject(text);
   if (!Array.isArray(value.corrections)) throw Error("The correction check returned no checklist.");
   const expected = new Set(annotations.map((annotation) => annotation.id));
@@ -18,6 +19,15 @@ export function parseCorrectionReview(text: string, annotations: AnnotationSnaps
       typeof item.repair_instruction !== "string" || (item.status === "unmet" && !item.repair_instruction.trim()) ||
       (item.visible_change !== undefined && !["changed", "unchanged", "uncertain"].includes(item.visible_change as string)))
       throw Error("The correction check returned an invalid or duplicate item.");
+    const rawProgress = item.progress;
+    if ((options.requireProgress && rawProgress === undefined) || rawProgress !== undefined &&
+      (!rawProgress || typeof rawProgress !== "object" || Array.isArray(rawProgress) ||
+        (rawProgress as Record<string, unknown>).version !== 1 ||
+        !["improved", "unchanged", "regressed", "uncertain"].includes(String((rawProgress as Record<string, unknown>).outcome)) ||
+        typeof (rawProgress as Record<string, unknown>).evidence !== "string" ||
+        !(rawProgress as Record<string, unknown>).evidence ||
+        !(rawProgress as Record<string, string>).evidence.trim()))
+      throw Error("The correction check returned missing or invalid progress evidence.");
     seen.add(item.annotation_id);
     const remaining = item.remaining_regions;
     if (remaining !== undefined && (!Array.isArray(remaining) || remaining.length > 16 || remaining.some((raw: unknown) => {
@@ -52,6 +62,7 @@ export function parseCorrectionReview(text: string, annotations: AnnotationSnaps
       evidence: item.evidence.trim(),
       repair_instruction: status === "unmet" ? item.repair_instruction.trim() || `Rebuild the wall planes to make these missing structural features visible: ${missing.map((feature) => `${feature.name.replaceAll("_", " ")} (${feature.evidence})`).join("; ")}.` : "",
       ...(item.visible_change !== undefined ? { visible_change: item.visible_change as "changed" | "unchanged" | "uncertain" } : {}),
+      ...(rawProgress !== undefined ? { progress: { ...(rawProgress as CorrectionProgressV1), evidence: (rawProgress as CorrectionProgressV1).evidence.trim() } } : {}),
       ...(Array.isArray(remaining) ? { remaining_regions: remaining.map((rect) => ({ x: rect.x, y: rect.y, width: rect.width, height: rect.height })) } : {}),
       ...(features ? { features } : {}),
     };
@@ -65,9 +76,11 @@ export function parseCorrectionReview(text: string, annotations: AnnotationSnaps
 export function reconcileCorrections(
   assessments: CorrectionAssessment[],
   annotations: AnnotationSnapshot[],
-  options: { conditionalOverviewOnly?: boolean } = {},
+  options: { conditionalOverviewOnly?: boolean; requireBothPasses?: boolean } = {},
 ) {
   const disagreements: string[] = [];
+  const requiredPassFailed = options.requireBothPasses && (assessments.length !== 2 || assessments.some((assessment) =>
+    assessment.status === "failed" || !!assessment.error));
   const onePassUnmet = options.conditionalOverviewOnly && assessments.length === 1 &&
     shouldSkipCorrectionDetail(assessments[0], annotations.map((annotation) => annotation.id), false);
   const observationsByCorrection: CorrectionReview["corrections"] = annotations.map((annotation) => {
@@ -75,6 +88,14 @@ export function reconcileCorrections(
     const agree = observations.length === 2 && observations.every(Boolean) && observations[0]!.status === observations[1]!.status ||
       !!onePassUnmet && observations.length === 1 && observations[0]?.status === "unmet";
     if (assessments.length === 2 && !agree) disagreements.push(annotation.id);
+    const passProgress = observations.map((observation) => observation?.progress);
+    const hasProgress = passProgress.some(Boolean);
+    const progress = hasProgress ? {
+      version: 1 as const,
+      outcome: passProgress.length === 2 && passProgress.every(Boolean) && passProgress[0]!.outcome === passProgress[1]!.outcome
+        ? passProgress[0]!.outcome : passProgress.length === 1 && passProgress[0] ? passProgress[0].outcome : "uncertain" as const,
+      evidence: assessments.map((pass, index) => `${pass.pass}: ${passProgress[index]?.evidence || "No progress evidence."}`).join("\n"),
+    } : undefined;
     const featureNames = [...new Set(observations.flatMap((observation) => observation?.features?.map((feature) => feature.name) || []))];
     const features = featureNames.map((name) => {
       const pairs = observations.map((observation) => observation?.features?.find((feature) => feature.name === name));
@@ -85,6 +106,7 @@ export function reconcileCorrections(
       evidence: assessments.map((pass, index) => `${pass.pass}: ${observations[index]?.evidence || pass.error || "No usable assessment."}`).join("\n"),
       visible_change: assessments.length === 2 && agree && observations[0]!.visible_change && observations[0]!.visible_change === observations[1]!.visible_change
         ? observations[0]!.visible_change : "uncertain",
+      ...(progress ? { progress } : {}),
       ...(features.length ? { features } : {}),
       remaining_regions: observations.flatMap((observation) => observation?.remaining_regions || []),
       repair_instruction: agree && observations[0]!.status === "unmet" ? observations[0]!.repair_instruction : "" };
@@ -92,7 +114,7 @@ export function reconcileCorrections(
   const pending = unresolvedCorrections({ corrections: observationsByCorrection, assessments });
   const corrections = observationsByCorrection.map((correction) =>
     pending.find((item) => item.annotation_id === correction.annotation_id) || correction);
-  const status: CorrectionReview["status"] = assessments.every((a) => a.status === "failed") ? "failed"
+  const status: CorrectionReview["status"] = requiredPassFailed || assessments.every((a) => a.status === "failed") ? "failed"
     : corrections.some((c) => c.status === "unmet") ? "needs_changes"
     : corrections.some((c) => c.status === "uncertain") ? "uncertain" : "passed";
   return { status, corrections, disagreements };

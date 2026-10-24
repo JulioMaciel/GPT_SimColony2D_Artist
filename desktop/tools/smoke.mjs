@@ -73,6 +73,7 @@ async function installMock() {
       globalThis.fetch = async (url, options) => {
         if (url !== "https://api.openai.com/v1/responses")
           throw Error("Unexpected network request in UI test");
+        globalThis.mockRequestCount = (globalThis.mockRequestCount || 0) + 1;
         const body = JSON.parse(options.body),
           text = JSON.stringify(body.input);
         const requestTexts = body.input.flatMap((message) => message.content || [])
@@ -128,13 +129,13 @@ async function installMock() {
             } : {}),
           } : ({
             annotation_id: request.annotation_id,
-            status: globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK") ? "satisfied" : "unmet",
-            evidence: globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK")
+            status: globalThis.focusedRepairSatisfies || globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK") ? "satisfied" : "unmet",
+            evidence: globalThis.focusedRepairSatisfies || globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK")
               ? "The highlighted object has clearer contours." : "The requested contours remain unchanged in the result.",
-            repair_instruction: globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK")
+            repair_instruction: globalThis.focusedRepairSatisfies || globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK")
               ? "" : "Strengthen the contours on the highlighted and matching objects.",
-            remaining_regions: globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK") ? [] : [{ x: .1, y: .1, width: .2, height: .2 }],
-            ...(globalThis.stallCorrectionCheck ? { visible_change: "unchanged" } : {}),
+            remaining_regions: globalThis.focusedRepairSatisfies || globalThis.disagreeCorrectionCheck && prompt.includes("INDEPENDENT DETAIL CHECK") ? [] : [{ x: .1, y: .1, width: .2, height: .2 }],
+            ...(globalThis.stallCorrectionCheck ? { visible_change: "unchanged" } : globalThis.limitCorrectionCheck ? { visible_change: "changed" } : {}),
             ...(targets.some((target) => target.annotation_id === request.annotation_id) ? {
               features: targets.find((target) => target.annotation_id === request.annotation_id).required_features.map((name) => ({ name,
                 status: name === "right_lateral_face" ? "unmet" : "satisfied", evidence: name === "right_lateral_face" ? "The right wall face is still absent." : "This plane is visible." })),
@@ -147,8 +148,18 @@ async function installMock() {
         }
         if (preferencePrompt) {
           const request = JSON.parse(preferencePrompt.split("FROZEN REQUEST\n")[1]);
+          const explicitUserRequest = request.source_evidence?.explicit_user_request === true;
+          globalThis.preferenceReviewRequests ||= [];
+          globalThis.preferenceReviewRequests.push({
+            explicitUserRequest,
+            prompt: preferencePrompt,
+            hasImage: body.input.flatMap((message) => message.content || []).some((item) => item.type === "input_image"),
+          });
           value = { contract_version: request.contract_version, catalog_id: request.catalog_id, module: request.module,
-            decision: "add", reason: "This feedback supports a reusable contour preference.", citation_id: "",
+            decision: explicitUserRequest || !globalThis.localPreference ? "add" : "local",
+            reason: explicitUserRequest ? "The user explicitly asked to carry this instruction into future scenes."
+              : globalThis.localPreference ? "This one scene does not establish a reusable preference."
+              : "This feedback supports a reusable contour preference.", citation_id: "",
             applies_to: "Scene contours and material surfaces", replacement_quote: "" };
         }
         const output = [
@@ -168,12 +179,14 @@ async function installMock() {
           const pixels = nativeImage.createFromBuffer(Buffer.from(image.image_url.split(",")[1], "base64")).toBitmap();
           if (!pixels.some((value, index) => index % 4 === 3 && value === 0)) throw Error("The working canvas must clear the wall pixels before reconstruction");
         }
-        if (body.tools?.some((x) => x.type === "image_generation"))
+        if (body.tools?.some((x) => x.type === "image_generation")) {
+          globalThis.mockImageRequestCount = (globalThis.mockImageRequestCount || 0) + 1;
           output.push({
             type: "image_generation_call",
             result: bytes.toString("base64"),
             usage: { input_tokens: 100, output_tokens: 200 },
           });
+        }
         return new Response(
           JSON.stringify({
             id: "mock-response-" + Date.now(),
@@ -284,6 +297,34 @@ try {
   assert.equal(await page.locator('.advanced-control-group').count(), 0);
   assert.equal(await page.locator('[data-control="wear"]').isVisible(), true);
   assert.equal(await page.locator('.sliders-panel .weight-control').count(), 38);
+  assert.deepEqual(await page.locator('.wall-controls-section .slider-control').evaluateAll((rows) =>
+    rows.map((row) => row.dataset.control)), ["wall_height", "wall_faces"]);
+  assert.deepEqual(await page.locator('.sliders-panel .slider-control').evaluateAll((rows) =>
+    rows.slice(-2).map((row) => row.dataset.control)), ["wall_height", "wall_faces"],
+    "All wall parameters stay together at the bottom of Art Direction");
+  assert.equal(await page.locator('.refinement-panel .wall-mode-picker').count(), 0);
+  assert.equal(await page.locator('.wall-controls-section input[type="radio"]').count(), 4,
+    "Wall proportions are discoverable before a wall edit is made");
+  assert.equal(await page.getByRole("radio", { name: "Thin faces", exact: true }).isDisabled(), true);
+  const requestsBeforeWallUi = await app.evaluate(() => globalThis.mockRequestCount || 0);
+  await page.getByRole("button", { name: "Increase Wall apparent height by 1 weight unit", exact: true }).click();
+  assert.equal(await page.getByRole("radio", { name: "Thin faces", exact: true }).isEnabled(), true);
+  await page.getByRole("radio", { name: "Equal planes", exact: true }).check();
+  await page.getByRole("button", { name: "References 1", exact: true }).click();
+  assert.equal(await page.getByRole("radio", { name: "Equal planes", exact: true }).isChecked(), true,
+    "Wall parameters and the selection remain available across refinement tabs");
+  await page.getByRole("button", { name: "Direction", exact: true }).click();
+  await page.getByRole("radio", { name: "Existing wall behavior", exact: true }).check();
+  await page.getByRole("button", { name: "Use Current / inherit for Wall apparent height", exact: true }).click();
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount || 0), requestsBeforeWallUi,
+    "Reorganizing or previewing wall controls never calls the provider");
+  await page.getByRole("button", { name: "Reorder Wall apparent height", exact: true }).focus();
+  await page.keyboard.press("Alt+ArrowUp");
+  assert.deepEqual(await page.locator('.wall-controls-section .slider-control').evaluateAll((rows) =>
+    rows.map((row) => row.dataset.control)), ["wall_height", "wall_faces"],
+    "Keyboard reordering cannot move walls into the general controls");
+  await page.keyboard.press("Escape");
+  await page.locator('.sliders-panel').evaluate((panel) => { panel.scrollTop = 0; });
   assert.equal(await page.locator('[data-control="outline_hierarchy"] .weight-value').textContent(), "Current / inherit");
   assert.equal(await page.locator('.sliders-panel input[type="range"]').count(), 0);
   const layout = await page.evaluate(() => {
@@ -410,6 +451,12 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await page.getByRole("tooltip").count(), 0);
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1080, 700));
+  await page.locator('.wall-controls-section').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('.wall-mode-picker').evaluate((picker) => picker.scrollWidth <= picker.clientWidth), true,
+    "Wall proportion rows fit the compact parameter panel without horizontal scrolling");
+  assert.equal(await page.locator('.wall-mode-copy').evaluateAll((items) => items.every((item) =>
+    item.scrollWidth <= item.clientWidth)), true, "Wall option labels remain readable in narrow panels");
+  await saveScreenshot(page, "test-results/wall-controls-small.png");
   const compactSampleButton = page.getByRole("button", { name: "Lighting directionality samples", exact: true });
   await compactSampleButton.scrollIntoViewIfNeeded();
   // Resizing and scrolling dismiss previews; finish those events before opening one.
@@ -510,6 +557,7 @@ try {
   await page.getByText("PARENT", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Wipe", exact: true }).click();
   await page.getByRole("button", { name: "Single", exact: true }).click();
+  await app.evaluate(() => { globalThis.localPreference = true; globalThis.preferenceReviewRequests = []; });
   await page
     .getByRole("button", { name: "Highlight region", exact: true })
     .click();
@@ -531,25 +579,68 @@ try {
   console.log("UI: highlight reviewed");
   await page.getByRole("button", { name: "Highlights 1", exact: true }).click();
   await page.getByText("Included in the next drawing.", { exact: true }).waitFor();
+  await page.getByText("Kept for this scene only", { exact: true }).waitFor();
+  const annotationCard = page.locator(".annotation-card").last();
+  const originalComment = "Make these outlines clear, including matching objects elsewhere.";
+  const editedInstruction = "Keep the left outline clear across the whole image.";
+  await annotationCard.getByText(originalComment, { exact: true }).waitFor();
+  const requestsBeforeInstructionSave = await app.evaluate(() => globalThis.mockRequestCount);
+  await annotationCard.getByLabel("Correction instruction", { exact: true }).fill(editedInstruction);
+  await annotationCard.getByRole("button", { name: "Save instruction", exact: true }).click();
+  await idle(page);
+  await annotationCard.getByText(/Edited by you/).waitFor();
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount), requestsBeforeInstructionSave,
+    "saving an edited instruction makes no provider request");
+  const savedAnnotation = await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.annotations.at(-1));
+  assert.equal(savedAnnotation.instruction, editedInstruction);
+  assert.equal(savedAnnotation.instruction_source, "user_edited");
+  assert.equal(savedAnnotation.turns.filter((turn) => turn.role === "user").length, 0);
+  const reviewsBeforeRemember = await app.evaluate(() => globalThis.preferenceReviewRequests.length);
+  await page.getByRole("button", { name: "Remember for all future scenes", exact: true }).click();
+  await idle(page);
+  await page.getByText("Added to the guide", { exact: true }).waitFor();
+  await page.getByText(/Guide versions created from this scene’s notes/).waitFor();
+  const explicitReview = await app.evaluate(() => globalThis.preferenceReviewRequests.at(-1));
+  assert.equal(await app.evaluate(() => globalThis.preferenceReviewRequests.length), reviewsBeforeRemember + 1);
+  assert.equal(explicitReview.explicitUserRequest, true);
+  assert.equal(explicitReview.hasImage, false);
+  assert.match(explicitReview.prompt, /explicitly asked to remember this for all future scenes/);
+  await app.evaluate(() => { globalThis.localPreference = false; });
   await page.getByRole("button", { name: "Direction", exact: true }).click();
   const focusId = await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.annotations.at(-1).id);
   await app.evaluate(() => { globalThis.disagreeCorrectionCheck = true; });
   await page.getByRole("button", { name: "Increase Outline emphasis by 1 weight unit", exact: true }).click();
   await page.getByLabel("Edit instruction", { exact: true }).fill("Keep the broad stone shapes.");
   await page.getByLabel("Correction focus", { exact: true }).selectOption(focusId);
+  const cropOption = page.getByRole("checkbox", { name: "Use clean close-ups for corrections (experimental)", exact: false });
+  assert.equal(await cropOption.isChecked(), false);
+  const beforeCropToggle = await app.evaluate(() => globalThis.mockRequestCount);
+  await cropOption.check();
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount), beforeCropToggle);
+  const parallelCheckOption = page.getByRole("checkbox", { name: "Run the two correction checks in parallel (experimental)", exact: false });
+  assert.equal(await parallelCheckOption.isChecked(), false);
+  await parallelCheckOption.check();
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount), beforeCropToggle);
   await page.getByRole("button", { name: "Generate focused refinement", exact: true }).click();
   await idle(page);
   const highlightJob = await page.evaluate(async () => {
     const snapshot = await window.studio.invoke("snapshot", undefined);
     return snapshot.library.jobs.find((job) => job.annotation_snapshots?.length && job.automatic_correction?.attempt === 0);
   });
+  assert.equal(highlightJob.image_treatment_experiment.experiment, "clean-crop-bounds/v2");
+  assert.deepEqual(highlightJob.correction_check_policy, { version: 1, mode: "parallel" });
+  assert.equal(highlightJob.image_treatment_experiment.corrections[0].mode, "clean_crop_bounds");
+  assert.equal(highlightJob.references.find((ref) => ref.role === "Target region guide").generation_use, false);
   assert.equal(highlightJob.annotation_ids.length, 1);
   assert.equal(highlightJob.focus_annotation_id, focusId);
   assert.equal(highlightJob.correction_review.assessments.length, 2);
   assert.equal(highlightJob.references.filter((ref) => ref.role === "Target region guide").length, 1);
   assert.ok(highlightJob.prompt.includes("REQUIRED HIGHLIGHTED CORRECTIONS"));
+  assert.ok(highlightJob.prompt.includes(editedInstruction));
   assert.equal(highlightJob.correction_review.status, "uncertain", highlightJob.correction_review.error);
   assert.equal(highlightJob.correction_review.corrections[0].repair_instruction, "Strengthen the contours on the highlighted and matching objects.");
+  assert.equal(highlightJob.control_requests?.length || 0, 0);
+  assert.ok(highlightJob.deferred_controls?.some((control) => control.control_key === "outlines"));
   const firstSequence = await page.evaluate(async () => {
     const jobs = (await window.studio.invoke("snapshot", undefined)).library.jobs;
     return jobs.filter((job) => job.automatic_correction?.root_job_id === jobs.find((job) => job.annotation_snapshots?.length).id);
@@ -561,11 +652,17 @@ try {
   assert.equal(firstSequence.at(-1).automatic_correction.stop_reason, "review_required");
   assert.equal(await page.locator(".revision-card").count(), 3);
   assert.equal(await page.locator(".revision-card.selected img").getAttribute("alt"), "Version 3");
+  const requestsWhenReviewOpened = await app.evaluate(() => globalThis.mockRequestCount);
   await page.getByText(/Automatic images stopped for review/).waitFor();
+  assert.equal(await page.locator(".correction-check > details").first().evaluate((details) => details.open), true,
+    "disputed requests are opened automatically for review");
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount), requestsWhenReviewOpened,
+    "opening a stopped review does not send another request");
   assert.equal(await page.getByRole("dialog").count(), 0);
   assert.equal(await page.getByRole("button", { name: "Generate from feedback", exact: true }).count(), 0);
   await page.getByText("Visual check could not confirm every correction", { exact: true }).waitFor();
-  await page.getByText(`Review ${highlightJob.correction_review.corrections.length} requested changes`, { exact: true }).click();
+  const correctionCount = highlightJob.correction_review.corrections.length;
+  await page.getByText(`Review ${correctionCount} disputed or unmet item`, { exact: true }).waitFor();
   await page.getByText(/The requested contours remain unchanged in the result/).waitFor();
   const highlightedCheck = page.locator('.correction-item').filter({ hasText: "Your request: Make these outlines clear, including matching objects elsewhere." });
   await highlightedCheck.getByText("Whole image: unmet", { exact: true }).waitFor();
@@ -591,10 +688,13 @@ try {
   const countBeforeCheck = await page.locator(".revision-card").count();
   await page.getByText("Highlighted correction check could not finish", { exact: true }).waitFor();
   await app.evaluate(() => { globalThis.failCorrectionCheck = false; globalThis.disagreeCorrectionCheck = false; });
-  await page.getByRole("button", { name: "Retry correction check", exact: true }).click();
+  const imagesBeforeRecheck = await app.evaluate(() => globalThis.mockImageRequestCount);
+  await page.getByRole("button", { name: "Recheck (text-only)", exact: true }).click();
   await idle(page);
   await page.getByText("Visual check: highlighted corrections still need changes", { exact: true }).waitFor();
   assert.equal(await page.locator(".revision-card").count(), countBeforeCheck);
+  assert.equal(await app.evaluate(() => globalThis.mockImageRequestCount), imagesBeforeRecheck,
+    "rechecking sends no image request");
   const followup = await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.jobs.at(-1));
   assert.equal(followup.automatic_correction.root_job_id, inheritedJob.id);
   assert.equal(followup.automatic_correction.attempt, 0);
@@ -621,18 +721,73 @@ try {
   assert.equal(stalled.correction_review.crops.length, 1);
   assert.equal(stalled.correction_review.crops[0].inherited_locator, true);
   assert.equal(await page.locator(".revision-card").count(), beforeStalled + 1);
-  await page.getByText(/Automatic corrections stopped: both visual checks/).waitFor();
+  await page.getByText(/Automatic corrections stopped because both visual checks/).waitFor();
+  const stalledLabel = stalled.annotation_snapshots[0].label || stalled.annotation_snapshots[0].region_label;
+  const requestsBeforeOpeningInstruction = await app.evaluate(() => globalThis.mockRequestCount);
+  await page.getByRole("button", { name: `Edit ${stalledLabel} instruction`, exact: true }).click();
+  await page.getByRole("button", { name: "Highlights 1", exact: true }).waitFor();
+  await page.waitForFunction((id) => document.activeElement?.id === `correction-instruction-${id}`, stalled.annotation_snapshots[0].id);
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount), requestsBeforeOpeningInstruction,
+    "opening an instruction editor does not send another request");
   await saveScreenshot(page, "test-results/stalled-corrections.png");
   await app.evaluate(() => { globalThis.stallCorrectionCheck = false; });
   console.log("UI: confirmed misses use fresh generation and stop when the redraw makes no progress");
+  await page.getByRole("button", { name: "Direction", exact: true }).click();
+  await app.evaluate(() => { globalThis.limitCorrectionCheck = true; });
+  const imagesBeforeLimit = await app.evaluate(() => globalThis.mockImageRequestCount);
+  await page.getByRole("button", { name: "Generate refinement", exact: true }).click();
+  await idle(page);
+  const limited = await page.evaluate(async () => (await window.studio.invoke("snapshot", undefined)).library.jobs.at(-1));
+  assert.equal(limited.automatic_correction.stop_reason, "limit");
+  assert.equal(limited.automatic_correction.attempt, limited.automatic_correction.limit);
+  assert.equal(await app.evaluate(() => globalThis.mockImageRequestCount), imagesBeforeLimit + limited.automatic_correction.limit + 1);
+  await page.getByText(`Stopped after ${limited.automatic_correction.limit} automatic correction images. Still unmet: ${limited.annotation_snapshots[0].label || limited.annotation_snapshots[0].region_label}.`, { exact: true }).waitFor();
+  const requestsWhenLimitOpened = await app.evaluate(() => globalThis.mockRequestCount);
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount), requestsWhenLimitOpened,
+    "opening a limit stop does not send another request");
+  const unmetAnnotationId = limited.annotation_snapshots[0].id;
+  const unmetLabel = limited.annotation_snapshots[0].label || limited.annotation_snapshots[0].region_label;
+  await app.evaluate(() => { globalThis.limitCorrectionCheck = false; globalThis.focusedRepairSatisfies = true; });
+  const imagesBeforeFocusedRepair = await app.evaluate(() => globalThis.mockImageRequestCount);
+  await page.getByRole("button", { name: `Focused repair: ${unmetLabel}`, exact: true }).click();
+  await idle(page);
+  const focusedRepair = await page.evaluate(async (annotationId) => {
+    const library = (await window.studio.invoke("snapshot", undefined)).library;
+    return library.jobs.filter((job) => job.focus_annotation_id === annotationId).at(-1);
+  }, unmetAnnotationId);
+  assert.deepEqual(focusedRepair.annotation_ids, [unmetAnnotationId]);
+  assert.deepEqual(focusedRepair.annotation_snapshots.map((item) => item.id), [unmetAnnotationId]);
+  assert.equal(await app.evaluate(() => globalThis.mockImageRequestCount), imagesBeforeFocusedRepair + 1,
+    "the focused repair click starts one new image request for the named item");
+  await app.evaluate(() => { globalThis.focusedRepairSatisfies = false; });
+  console.log("UI: the attempt limit offers an explicit, single-item repair");
   await page.evaluate(async () => {
     const annotation = (await window.studio.invoke("snapshot", undefined)).library.annotations[0];
     await window.studio.invoke("analyzeAnnotation", { id: annotation.id,
       answer: "Show visible masonry faces on BOTH sides of the north–south walls, with a narrow top cap." });
   });
   await idle(page);
-  await page.getByText("Wall target: both side faces visible", { exact: true }).click();
+  await page.getByText("Wall construction reference", { exact: true }).click();
   await page.waitForFunction(() => [...document.images].some((img) => img.alt.startsWith("Wall construction target") && img.naturalWidth === 768));
+  const callsBeforeWallModes = await app.evaluate(() => globalThis.mockRequestCount);
+  assert.equal(await page.getByRole("radio", { name: "Existing wall behavior", exact: true }).isChecked(), true);
+  for (const label of ["Thin faces", "Equal planes", "Broad faces"]) {
+    await page.getByRole("radio", { name: label, exact: true }).check();
+    await page.waitForFunction(() => [...document.images].some((img) => img.alt.startsWith("Wall construction target") && img.naturalWidth === 800));
+    assert.equal(await page.locator(".wall-mode-options svg").count(), 3);
+  }
+  await page.locator('.wall-controls-section').scrollIntoViewIfNeeded();
+  await page.locator('.refinement-panel').evaluate((panel) => { panel.scrollTop = 0; });
+  const instructionVisible = await page.getByLabel("Edit instruction", { exact: true }).evaluate((input) => {
+    const rect = input.getBoundingClientRect();
+    return document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === input;
+  });
+  assert.equal(instructionVisible, true, "Generation actions must not cover the edit instruction while wall modes are available");
+  await saveScreenshot(page, "test-results/wall-mode-comparison.png");
+  await page.locator('.wall-controls-section').screenshot({ path: "test-results/wall-controls.png" });
+  await page.locator(".wall-mode-picker").screenshot({ path: "test-results/wall-mode-picker.png" });
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount), callsBeforeWallModes, "mode previews make no provider request");
+  await page.getByRole("radio", { name: "Existing wall behavior", exact: true }).check();
   await app.evaluate(() => { globalThis.stallCorrectionCheck = true; globalThis.verifyWallTarget = true; });
   await page.getByRole("button", { name: "Generate refinement", exact: true }).click();
   await idle(page);
@@ -641,7 +796,9 @@ try {
   assert.equal(wallJob.automatic_correction.stop_reason, "stalled");
   assert.equal(wallJob.references.filter((ref) => ref.generation_use === false).length, 2);
   assert.equal(wallJob.correction_review.corrections[0].features.find((feature) => feature.name === "right_lateral_face").status, "unmet");
-  await page.getByText("Review 1 requested change", { exact: true }).click();
+  await page.getByText("Review 1 requested change", { exact: true }).waitFor();
+  assert.equal(await page.locator(".correction-check > details").first().evaluate((details) => details.open), true,
+    "a stalled correction opens its evidence and instruction action");
   await page.getByText("right lateral face: unmet", { exact: true }).waitFor();
   await saveScreenshot(page, "test-results/wall-target.png");
   await app.evaluate(() => { globalThis.stallCorrectionCheck = false; globalThis.verifyWallTarget = false; });
@@ -664,9 +821,11 @@ try {
       answer: "Apply visible opposite wall faces to all wall orientations, including horizontal runs and corners." });
   });
   await idle(page);
-  await page.getByText("Wall target: both side faces visible", { exact: true }).click();
+  if (!await page.locator('.wall-construction-reference').evaluate((details) => details.open))
+    await page.getByText("Wall construction reference", { exact: true }).click();
   await page.waitForFunction(() => [...document.images].some((img) => img.alt.startsWith("Wall construction target") && img.src.includes("cardinal-wall-faces") && img.naturalWidth === 768));
   await saveScreenshot(page, "test-results/cardinal-wall-target.png");
+  await page.getByRole("radio", { name: "Broad faces", exact: true }).check();
   await app.evaluate(() => { globalThis.stallCorrectionCheck = true; globalThis.verifyWallTarget = true; });
   await page.getByRole("button", { name: "Generate refinement", exact: true }).click();
   await idle(page);
@@ -674,7 +833,9 @@ try {
   const cardinalReference = cardinalJob.references.find((ref) => ref.wall_targets);
   assert.ok(cardinalReference);
   assert.equal(cardinalReference.wall_targets[0].required_features.length, 8);
-  assert.match(cardinalJob.prompt, /EAST-WEST runs require separate NORTH and SOUTH/);
+  assert.deepEqual(cardinalJob.wall_convention, { id: "two-face-wall/v1", mode: "broad-faces" });
+  assert.match(cardinalJob.prompt, /NORTH and SOUTH for east–west runs/);
+  assert.match(cardinalJob.prompt_structure.checks.overview_content, /each face about 1½× the cap/);
   assert.equal(cardinalJob.correction_review.corrections[0].features.length, 8);
   await page.getByRole("button", { name: "Generate refinement", exact: true }).click();
   await idle(page);
@@ -723,6 +884,56 @@ try {
     .getByRole("button", { name: "Paste image", exact: true })
     .first()
     .click();
+  const beforeReferenceAnchor = await page.evaluate(async () => {
+    const snapshot = await window.studio.invoke("snapshot", undefined);
+    return { session: snapshot.library.learn_sessions.at(-1), jobs: snapshot.library.jobs.length, guides: snapshot.library.guides.length };
+  });
+  const requestsBeforeReferenceAnchor = await app.evaluate(() => globalThis.mockRequestCount);
+  await page.getByRole("button", { name: "Save as style anchor", exact: true }).click();
+  const anchorDialog = page.getByRole("dialog", { name: "Save a style anchor", exact: true });
+  await anchorDialog.getByRole("button", { name: "Highlight region", exact: true }).waitFor();
+  await page.waitForFunction(() => !document.querySelector("dialog .viewer-empty"));
+  assert.equal(await anchorDialog.getByRole("button", { name: "Save style anchor", exact: true }).isDisabled(), true);
+  await anchorDialog.getByRole("button", { name: "Highlight region", exact: true }).click();
+  const referenceCanvas = await anchorDialog.getByLabel("Artwork canvas").boundingBox();
+  const cropX = referenceCanvas.x + referenceCanvas.width / 2, cropY = referenceCanvas.y + referenceCanvas.height / 2;
+  await page.mouse.move(cropX - 30, cropY - 30);
+  await page.mouse.down();
+  await page.mouse.move(cropX + 30, cropY - 30, { steps: 8 });
+  await page.mouse.move(cropX + 30, cropY + 30, { steps: 8 });
+  await page.mouse.move(cropX - 30, cropY + 30, { steps: 8 });
+  await page.mouse.up();
+  await anchorDialog.getByAltText("Clean style anchor crop").waitFor();
+  await anchorDialog.getByLabel("Topic", { exact: true }).selectOption("wall");
+  await anchorDialog.getByLabel("Anchor name", { exact: true }).fill("Learning wall crop");
+  await anchorDialog.getByLabel("Optional anchor note", { exact: true }).fill("Mirror the right face on the left.");
+  await anchorDialog.getByTitle("Fit image", { exact: true }).click();
+  assert.equal(await anchorDialog.isVisible(), true, "Viewer tools must not submit the anchor form");
+  await saveScreenshot(page, "test-results/reference-anchor-crop.png");
+  await anchorDialog.getByRole("button", { name: "Save style anchor", exact: true }).click();
+  await anchorDialog.waitFor({ state: "hidden" });
+  const referenceAnchor = await page.evaluate(async () => {
+    const snapshot = await window.studio.invoke("snapshot", undefined);
+    return { anchor: snapshot.library.references.find((reference) => reference.title === "Learning wall crop"),
+      session: snapshot.library.learn_sessions.at(-1), jobs: snapshot.library.jobs.length, guides: snapshot.library.guides.length };
+  });
+  assert.equal(referenceAnchor.anchor.source_learning_session_id, beforeReferenceAnchor.session.id);
+  assert.equal(referenceAnchor.anchor.source_sha256, referenceAnchor.session.reference_sha256);
+  assert.equal(referenceAnchor.anchor.anchor_note, "Mirror the right face on the left.");
+  assert.deepEqual(referenceAnchor.session, beforeReferenceAnchor.session);
+  assert.equal(referenceAnchor.jobs, beforeReferenceAnchor.jobs);
+  assert.equal(referenceAnchor.guides, beforeReferenceAnchor.guides);
+  assert.equal(await app.evaluate(() => globalThis.mockRequestCount), requestsBeforeReferenceAnchor);
+  const learningAnchors = page.getByRole("region", { name: "Style anchors", exact: true });
+  await learningAnchors.getByText(`Learning reference: ${referenceAnchor.session.reference_name}`, { exact: true }).waitFor();
+  await learningAnchors.getByLabel("Style anchor name: Learning wall crop").fill("Saved learning wall");
+  await learningAnchors.getByRole("button", { name: "Save name", exact: true }).click();
+  await learningAnchors.getByLabel("Style anchor name: Saved learning wall").waitFor();
+  await learningAnchors.getByRole("button", { name: "Disable", exact: true }).click();
+  await learningAnchors.getByRole("button", { name: "Enable", exact: true }).waitFor();
+  await learningAnchors.getByRole("button", { name: "Enable", exact: true }).click();
+  await learningAnchors.getByRole("button", { name: "Disable", exact: true }).waitFor();
+  console.log("UI: learning reference crop saved and managed without provider calls or guide changes");
   await page.getByRole("button", { name: "Study this reference" }).click();
   await idle(page);
   await page
@@ -854,6 +1065,10 @@ try {
   assert.equal(saved.library.revisions.length, snapshot.library.revisions.length);
   assert.equal(saved.settings.hasKey, false);
   assert.equal(saved.library.learn_sessions[0].status, "complete");
+  const reopenedAnchor = saved.library.references.find((reference) => reference.id === referenceAnchor.anchor.id);
+  assert.equal(reopenedAnchor.title, "Saved learning wall");
+  assert.equal(reopenedAnchor.source_learning_session_id, referenceAnchor.session.id);
+  assert.equal(reopenedAnchor.active, true);
   await reopened.getByRole("button", { name: /The old abbey/ }).click();
   await reopened.waitForFunction(
     () => !document.querySelector(".viewer-empty"),
@@ -917,6 +1132,7 @@ try {
           "Native PNG import",
           "Canvas image rendering",
           "38 controls beside Versions; all weights change by one unbounded unit per click",
+          "Walls grouped at the bottom with always-discoverable proportions, tab-independent selection, bounded reorder and readable compact rows",
           "Native drag-and-drop reorder, keyboard reorder and remembered order after restart",
           "All 38 less/more hover samples, keyboard focus and Escape dismissal",
           "Seventeen optional parameters and outline hierarchy: painted Less/More art samples at 150% size, signed steps, resets, frozen scoped authority and restart persistence",

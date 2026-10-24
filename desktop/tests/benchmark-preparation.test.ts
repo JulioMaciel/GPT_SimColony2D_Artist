@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { validateArtConfiguration, conditionTargets, conditionPromptOptions, directionConditions, auditPreparedPrompt } from "../tools/benchmark-preparation";
+import { validateArtConfiguration, conditionTargets, conditionPromptOptions, directionConditions, auditPreparedPrompt, measureWallPromptShare } from "../tools/benchmark-preparation";
 import { loadHistoricalComposer } from "../tools/historical-composer";
 import { LibraryStore, pngHeader } from "../src/main/library";
 import { DEFAULT_WEIGHTS } from "../src/shared/art";
@@ -51,6 +51,62 @@ test("correction-fidelity mode freezes the four-image pair and bounded text sche
   const changedTreatment = structuredClone(config);
   changedTreatment.conditions[1].image_treatment_experiment = "other-treatment/v1";
   assert.throws(() => validateArtConfiguration(changedTreatment), /one IMG-02 clean-crop\/bounds treatment/);
+});
+
+test("wall-learning configurations freeze three user briefs, historical guide, active anchor and six image calls", () => {
+  const config = {
+    comparison_type: "wall_learning", repetitions: 1, maximum_paid_images: 6, maximum_paid_image_calls: 6,
+    maximum_paid_text_calls: 0, automatic_corrections: 0,
+    conditions: [
+      { id: "before", guide_id: "537628a3733649fca54cd8feb9945437", style_anchor_mode: "none" },
+      { id: "after", guide_source: "active", style_anchor_mode: "active" },
+    ],
+    cases: ["a", "b", "c"].map((id) => ({ id, title: id, aspect: "1536x1024", brief: `Distinct wall scene ${id}` })),
+  };
+  assert.doesNotThrow(() => validateArtConfiguration(config));
+  const tooManyCalls = structuredClone(config); tooManyCalls.maximum_paid_text_calls = 1;
+  assert.throws(() => validateArtConfiguration(tooManyCalls), /does not allocate correction or review calls/);
+  const missingAnchor = structuredClone(config); missingAnchor.conditions[1].style_anchor_mode = "none";
+  assert.throws(() => validateArtConfiguration(missingAnchor), /active post-rule guide and selected wall anchor/);
+  const duplicateBrief = structuredClone(config); duplicateBrief.cases[2].brief = duplicateBrief.cases[1].brief;
+  assert.throws(() => validateArtConfiguration(duplicateBrief), /must be distinct/);
+});
+
+test("wall refinement freezes one V1-parent image, three notes, V2 wall controls and two parallel checks", () => {
+  const config = {
+    comparison_type: "wall_learning_refinement", repetitions: 1, maximum_paid_images: 1, maximum_paid_image_calls: 1,
+    maximum_paid_text_calls: 2, automatic_corrections: 0,
+    paid_call_schedule: { image_calls: 1, correction_check_text_calls: 2, text_calls_planned: 2, text_call_cap: 2,
+      automatic_image_follow_ups: 0, additional_localization_calls: 0 },
+    conditions: [{ id: "v2-parallel", guide_source: "active", style_anchor_mode: "active", correction_check_policy: "parallel",
+      image_treatment_experiment: "clean-crop-bounds/v2" }],
+    cases: [{ id: "v1-refinement", scene_id: "scene", parent_id: "parent", annotation_ids: ["one", "two", "three"],
+      targets: { ...DEFAULT_WEIGHTS, wall_height: 60, wall_faces: 70 } }],
+  };
+  assert.deepEqual(conditionPromptOptions(config.conditions[0]), { correctionCheckPolicy: "parallel" });
+  assert.doesNotThrow(() => validateArtConfiguration(config));
+  const textBudget = structuredClone(config); textBudget.maximum_paid_text_calls = 3;
+  assert.throws(() => validateArtConfiguration(textBudget), /capped at two text calls/);
+  const notes = structuredClone(config); notes.cases[0].annotation_ids.pop();
+  assert.throws(() => validateArtConfiguration(notes), /same three V2 notes/);
+});
+
+test("saved V1-parent refinement config uses the recorded Cathedral 30 ids and V2 slider state", () => {
+  const config = JSON.parse(fs.readFileSync(path.resolve("tools/art-benchmark-wall-learning-refinement.config.json"), "utf8"));
+  validateArtConfiguration(config);
+  assert.equal(config.cases[0].scene_id, "ded1ec6f455f469ebcc653a3c52e33cf");
+  assert.equal(config.cases[0].parent_id, "0e05f1bb1ee24f6fa7bb08ba637114fb");
+  assert.equal(config.cases[0].targets.wall_height, -8);
+  assert.equal(config.cases[0].targets.wall_faces, 20);
+  assert.deepEqual(config.cases[0].annotation_ids, [
+    "30af0c3da8444be18547094a9dc8c654", "6e1d16fd42fc4cf4ba22f08aa262d8bf", "e3e51dea410249a981272efe8500f0e0",
+  ]);
+});
+
+test("wall-prompt share counts characters in wall-related sentences only", () => {
+  assert.deepEqual(measureWallPromptShare("Walls show masonry courses. Keep the grass restrained. A narrow capstone tops the run."), {
+    total_sentences: 3, wall_sentences: 2, total_characters: 84, wall_characters: 58, share: 58 / 84,
+  });
 });
 
 test("parent pilots budget genuine setup images and express both directions relative to the saved parent", () => {
