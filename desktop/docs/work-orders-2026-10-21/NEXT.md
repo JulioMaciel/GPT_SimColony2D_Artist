@@ -8,7 +8,7 @@ Or invoke the installed skill:
 
 > Use $simcolony-next-task to continue one work order and leave a handoff.
 
-The agent reads saved progress, resumes unfinished work first, or claims the first ready card in priority order. It completes that one card, records what changed and the exact remaining steps, packages the desktop app and portable executable, then stops. It does not execute the backlog.
+The agent reads saved progress, resumes unfinished work first, or claims the first ready card in priority order. It completes that one card, records what changed and the exact remaining steps, rebuilds the unpacked desktop app, then stops. It does not execute the backlog.
 
 ## Shared records
 

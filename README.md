@@ -2,12 +2,22 @@
 
 A desktop art studio built with **Electron, React, and TypeScript**. The app, shared art resources, tests, and Windows packaging are in [`desktop/`](desktop/README.md).
 
-The active image library is stored in the repository's `data/library` folder. Local artwork data is excluded from Git.
+This is a local app for this PC. Double-click **Start Studio.cmd** to open the built app immediately, without recompiling or unpacking an executable. Close the app and double-click **Rebuild Studio.cmd** after code changes.
 
-To start the app on Windows, install Node.js 24 or later and run:
+All persistent data stays in the repository, outside the rebuild folders:
+
+- `data/library/`: artwork, guides, generation history and recovery files.
+- `data/profile/`: settings, encrypted API key, UI preferences and application caches.
+- `build/win-unpacked/`: replaceable Windows app files.
+- `desktop/`: source code, bundled resources, tests and build tools. `desktop/dist/` is intermediate output.
+
+The entire `data/` directory is excluded from Git and preserved by rebuilds. On the first launch with this layout, the previous AppData profile is copied into `data/profile/`; the original remains as a migration backup.
+
+Node.js 24 or later is needed to rebuild or develop the app. From the repository root, these commands also work:
 
 ```powershell
 .\tools\start-desktop.ps1
+.\tools\start-desktop.ps1 -Rebuild
 ```
 
-For development, run `npm run dev` from `desktop/`. Build the portable Windows app with `npm run package`. See [the desktop guide](desktop/README.md) for workflows, library migration, packaging, and security details.
+For development, run `npm run dev` from `desktop/`. `npm run package` builds only the unpacked Windows app. See [the desktop guide](desktop/README.md) for workflows, library migration, rebuilding, and security details.

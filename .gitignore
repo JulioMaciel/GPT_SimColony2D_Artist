@@ -1,9 +1,12 @@
 .DS_Store
 *.tmp
 *.log
-# Active artwork, generation history, recovery files, and library locks.
-/data/library/
+# Local artwork, preferences, encrypted credentials, caches, backups, and library locks.
+/data/
+# Replaceable Windows application; persistent data belongs in data/.
+/build/
 desktop/node_modules/
 desktop/dist/
 desktop/release/
 desktop/test-results/
+/Start Studio.lnk

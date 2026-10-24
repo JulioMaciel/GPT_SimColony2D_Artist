@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "node tools/dev.mjs",
     "build": "tsc --noEmit && node tools/build.mjs",
-    "start": "npm run build && electron .",
+    "start": "node tools/launch.mjs",
     "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
     "test:ui": "node tools/smoke.mjs",
     "test:generation": "node tools/generation-smoke.mjs",
@@ -18,6 +18,7 @@
     "test:terrain": "node tools/terrain-smoke.mjs",
     "test:paths": "node tools/paths-smoke.mjs",
     "test:walls": "node tools/paths-smoke.mjs --walls",
+    "learning:report": "tsx tools/learning-report.ts",
     "usage:report": "tsx tools/usage-report.ts",
     "rules:report": "tsx tools/rule-render-report.ts",
     "corrections:replay": "tsx tools/correction-replay-report.ts",
@@ -25,12 +26,7 @@
     "work:next": "node tools/work-order.mjs next",
     "work:status": "node tools/work-order.mjs status",
     "test:work-orders": "node --test tests/work-order.test.mjs",
-    "package": "npm run build && electron-builder --win portable --publish never"
-  },
-  "dependencies": {
-    "lucide-react": "^0.468.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "package": "npm run build && electron-builder --win --dir --publish never"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -40,7 +36,10 @@
     "electron": "^44.9.0",
     "electron-builder": "^26.0.0",
     "esbuild": "latest",
+    "lucide-react": "^0.468.0",
     "playwright": "latest",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsx": "latest",
     "typescript": "latest",
     "vite": "latest"
@@ -49,7 +48,7 @@
     "appId": "com.stronghold.artstudio.electron",
     "productName": "Stronghold Art Studio Next",
     "directories": {
-      "output": "release"
+      "output": "../build"
     },
     "files": [
       "dist/**/*",
@@ -65,7 +64,9 @@
         "to": "references",
         "filter": [
           "**/*.png",
-          "**/*.txt"
+          "**/*.txt",
+          "!property_samples{,/**/*}",
+          "!creature_property_samples{,/**/*}"
         ]
       },
       {
@@ -74,10 +75,8 @@
       }
     ],
     "win": {
-      "target": "portable",
       "icon": "assets/icon.ico",
       "signExecutable": false
-    },
-    "artifactName": "Stronghold-Art-Studio-Next.${ext}"
+    }
   }
 }

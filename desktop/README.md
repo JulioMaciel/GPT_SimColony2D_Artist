@@ -4,10 +4,13 @@ Stronghold Art Studio is an Electron desktop app built with React and TypeScript
 
 ## Run
 
-Install Node.js 24 or later. From this folder:
+For everyday use, double-click **Start Studio.cmd** in the repository root. This opens the existing unpacked app without compiling. Close it before rebuilding with **Rebuild Studio.cmd**.
+
+For the first build, install Node.js 24 or later. From this folder:
 
 ```powershell
 npm ci
+npm run package
 npm start
 ```
 
@@ -17,15 +20,15 @@ For interface development with automatic refresh:
 npm run dev
 ```
 
-From the project root, `tools/start-desktop.ps1` installs dependencies if needed and starts the app. Pass `-Dev` for development mode.
+From the project root, `tools/start-desktop.ps1` opens the built app. Pass `-Rebuild` to install dependencies if needed and rebuild, or `-Dev` for development mode. `npm start` also opens the built app without rebuilding.
 
 ## Bring over existing work
 
 To bring in an older Godot library, open **Settings → Copy a Godot library** and select the folder containing `library.json`. The app copies it into a new folder, remaps image paths, and opens the copy. The original folder is left unchanged.
 
-The active image library defaults to the repository's `data/library` folder, so artwork stays beside the app project and remains available to development and portable builds. The app's settings and encrypted API key remain under `%APPDATA%/Stronghold Art Studio Next`, separately from Godot. A key is never returned to the React interface or stored in artwork records. An `OPENAI_API_KEY` environment variable can supply a session key. Settings can remember a key with Electron's OS-backed encryption, or keep it only for the current session.
+The active image library defaults to the repository's `data/library` folder. Settings, the encrypted API key, UI preferences and application caches live in `data/profile/`. Development and unpacked builds use the same repository paths, independent of the working directory. The first launch copies the previous `%APPDATA%/Stronghold Art Studio Next` profile, including its encryption context, into `data/profile/` and retains the original as a migration backup. A key is never returned to the React interface or stored in artwork records. An `OPENAI_API_KEY` environment variable can supply a session key. Settings can remember a key with Electron's OS-backed encryption, or keep it only for the current session.
 
-`data/library/` is local runtime data excluded from Git, including generated images, manifests, recovery backups, request history and lock files. Back up the folder separately. A fresh checkout creates a new library on first launch; use **Open or create library** to select an existing library. Bundled art resources in `desktop/resources/` remain versioned with the app.
+The entire `data/` directory is local runtime data excluded from Git. Back it up separately; rebuilding never deletes it. A fresh checkout creates a new library on first launch; **Open or create library** still honors a deliberately selected library location. Bundled art resources in `desktop/resources/` remain versioned with the app. `STUDIO_DATA_DIR` gives automated checks a separate temporary profile and library and never copies the real profile.
 
 **Open or create library** can also open a schema 1–4 Godot library directly. Use one application at a time for that folder. An exclusive Electron lock and an on-disk fingerprint prevent competing writes; Godot itself does not honor the Electron lock. Copies are the recommended transition workflow.
 
@@ -41,8 +44,16 @@ Creature artwork has nine **Per-art experiments** controls: nose, mouth, teeth a
 
 ## Available workflows
 
-- Scene creation, search, tags, and kept-scene filters. New random scenes favor settings with fewer saved drawings in the active library, including older Godot random scenes and drawing-style practice. Each setting's weight is `1 / (1 + saved drawings)`, so unused settings have the best odds and every setting remains eligible. Empty scenes and failed requests do not count as drawings. Drawing-style practice retains its setting cycle.
-- Random Scenes and drawing-style practice share 40 settings: the original 20 plus five variations each inspired by The Witcher, Skyrim, Baldur's Gate 3, and Diablo. New settings include specific terrain, architecture and prop cues, retain the locked studio drawing style, and receive searchable `inspired-by-...` tags. Each scene keeps its selected setting and brief through refinements.
+### Customize random generation
+
+Open **New random scene**, **New random creature**, or the gallery's Random button. These now open a free preview before any image request. Choose **Edit option lists** to add, rename, describe, disable or remove scene settings, pawn races, wild species, monster archetypes and professions. Families and genders have fixed identities and can be enabled, disabled or weighted. Frequency is relative: 2 is twice as likely as 1. Scene selection can additionally favor settings with fewer saved drawings. **Restore this list** resets only the current list, and **Undo remove** recovers the last removed entry.
+
+In **Preview & draw**, choose values to pin them, reroll individual fields or all unpinned choices, inspect the drawing brief, and set the module's remembered output size and design notes. **Draw this preview** saves pending option changes and draws the displayed combination. A pinned species or profession also pins its family. Options are also available in **Settings → Your option lists** and are stored in `data/profile/settings.json`. Existing scenes and creatures retain their original brief and identity when lists change. Drawing-style practice keeps its original built-in setting cycle.
+
+Run `node tools/random-options-smoke.mjs` after building for isolated interface checks with simulated image responses.
+
+- Scene creation, search, tags, and kept-scene filters. By default, new random scenes favor settings with fewer saved drawings in the active library, including older Godot random scenes and drawing-style practice. Each enabled setting's weight is `frequency / (1 + saved drawings)`. Empty scenes and failed requests do not count as drawings. Drawing-style practice retains its setting cycle.
+- Random Scenes start with 40 editable settings: the original 20 plus five variations each inspired by The Witcher, Skyrim, Baldur's Gate 3, and Diablo. These include specific terrain, architecture and prop cues, retain the locked studio drawing style, and receive searchable `inspired-by-...` tags. Each scene keeps its selected setting and brief through refinements. Drawing-style practice continues using these 40 built-in settings.
 - Main-process Responses API requests, frozen prompts, frozen reference PNGs, saved failures, explicit retry, and cancellation.
 - Image requests stream real drawing stages and show elapsed time, with a reminder of the limit after 30 seconds. Cancel is available beside the request. A hard 60-second image deadline (three minutes for text) releases the app even if the transport ignores cancellation; a dropped stream saves a retryable failure and the response ID when available. These failures never resend automatically. Reopening after an interrupted request preserves its frozen scene and references for an explicit retry. `npm run test:generation` checks these UI paths with an isolated library and simulated responses.
 - Immutable PNG versions, refinement from earlier branches, Keep/Discard, style scoring, and automatic versioned style learning.
@@ -56,7 +67,7 @@ Creature artwork has nine **Per-art experiments** controls: nose, mouth, teeth a
 - **Automatic visual corrections** generate and recheck up to three follow-up images per request, stopping sooner when checks pass. Each image starts from the preceding result, keeps the submitted art-direction controls, user note and correction focus, and includes the latest relevant feedback. Every image remains in version history. Unconfirmed suggestions stay conditional; feedback for edited or excluded highlights is left out. Cancel stops the whole sequence; generation/check errors stop it with saved work preserved. Opening a saved review alone does not start requests, and rechecking an ancestor does not duplicate its existing automatic follow-up.
 - A confirmed missed correction switches the next request from editing to a fresh reconstruction using the current scene as its reference. Targeted forms can be rebuilt while preserving scene identity and unrelated features. This also applies when continuing older saved checks. Inherited highlights receive clean detail crops from the current parent and result, labeled as approximate locations if the subject has moved. Both checks assess completion separately from visible progress; if a redraw still leaves every unresolved request unmet and both checks see no relevant change, automatic generation stops with an explicit notice. Disagreement, missing progress metadata, and partial progress do not trigger this stop.
 - North–south wall-side corrections include a visible construction reference showing both masonry side faces around a narrow top cap. Each check must assess all three planes separately; a general success claim cannot hide a missing face. Reconstruction requests archive old defect locators without sending them back as competing drawing references. Continuing a stalled wall redraw uses one recorded text-only localization request, a saved alpha repaint mask, and a temporary canvas with wall pixels cleared before image editing. The clean parent is retained for comparison and saved history. Planned regions are visible in the workspace; masks and working canvases have content hashes and survive retries. This adds localization API usage only for that targeted repaint path.
-- The 38 compact scene art-direction controls sit in their own column immediately to the right of Versions, with persistent global weights and saved per-image drafts. All buttons add or subtract one unbounded absolute weight unit, including negative values. Drag the grip handles to reorder controls; the order is remembered across restarts. Keyboard users can focus a grip and press Alt + Up/Down. Hover, focus or click a sample button for a less/more visual comparison. Original controls retain their existing images; SVG drawing style, Gradient colors and optional controls have schematic examples. Output remains PNG. Drafts are flushed before a normal window close.
+- The 38 compact scene art-direction controls sit in their own column immediately to the right of Versions, with persistent global weights and saved per-image drafts. All buttons add or subtract one unbounded absolute weight unit, including negative values; hold Shift while clicking to change by five units. Creature weight buttons use the same steps, respecting feature minimums. Drag the grip handles to reorder controls; the order is remembered across restarts. Keyboard users can focus a grip and press Alt + Up/Down. Hover, focus or click a sample button for a less/more visual comparison. Original controls retain their existing images; SVG drawing style, Gradient colors and optional controls have schematic examples. Output remains PNG. Drafts are flushed before a normal window close.
 - **Outline hierarchy** is optional and applies only to Scenes. **Current / inherit** (zero, including older settings and drafts) adds no hierarchy instruction. Positive values favor clearer gameplay-object contours against quieter backgrounds; negative values favor more even contour prominence. Click an adjusted value's reset icon to return to inherit. Overall Outline emphasis remains independent. No fixed pixel width, mandatory outline color, blanket removal of plant outlines or camera change is introduced.
 - The first eight optional scene controls are **Interior-line emphasis**, **Contact-shadow strength**, **Accent-color amount**, **Ground tonal variation**, **Rock facet complexity**, **Water surface detail**, **Foliage variety** and **Shape abstraction**. All default to Current / inherit, have signed one-unit steps, one-click inherit and distinct less/more schematic hover samples. Older settings, drafts and parents inherit automatically. The original baseline prompt text is preserved when all optional offsets inherit and existing controls use their defaults. Interior-line emphasis and Accent-color amount also appear in Creatures; its existing Silhouette simplicity covers body-shape abstraction. Scene-only controls never enter creature requests.
 - Nine further optional scene controls cover wall apparent height, natural-boundary squareness, ground detail density, water depth readability, terrain overlay amount, wall face prominence, prop isolation, tree crown exposure and lighting directionality. A shared compass-direction selector accompanies directional shading. Wall corrections support both cardinal orientations, per-orientation planes, corners and door gaps. The viewer adds display-only sampling choices and per-drawing manual grid calibration. [Behavior, constraints and validation limits](docs/geometry-controls.md).
@@ -95,11 +106,11 @@ npm run package
 
 `test:ui` launches real Electron windows with an isolated temporary library and a mocked provider. It does not use a real API key or make billable API requests. It checks generation/refinement, comparison, annotation, export, practice, clipboard reference learning, guide updates, library copying, draft flushing, and persistence after restart. Screenshots are written to `test-results/`.
 
-The Windows portable executable is written to `release/`. Packaging does not publish or install anything. The executable is unsigned.
+The unpacked Windows app is written to the repository's `build/win-unpacked/` folder. Packaging does not create a portable executable, publish or install anything. The executable is unsigned. Keep the complete folder together; use the repository-root launcher to open it. Only `build/` and `desktop/dist/` are replaceable output; `data/` must be preserved.
 
 Live billable generation has not been exercised by these automated checks. Model access and provider behavior still depend on the user's API account. A cancelled or interrupted request may already have been processed and billed by the provider; retries are explicit. A PNG already saved before an import failure is reused on retry.
 
-The original Godot library remains in AppData with 14 scenes and 29 versions. Its active app copy is stored in the repository's `data/library` folder with 18 scenes, 39 versions, and 317 PNGs. SHA-256 checks confirmed every copied PNG matches the previous active copy, and the manifest paths now point into the repository library. The app settings and encrypted API key remain in AppData.
+The original Godot library remains in AppData. Its active app copy is stored in the repository's `data/library` folder; the existing artwork is not moved by the profile migration. Settings and the encrypted API key now use `data/profile/`.
 
 ## Source layout
 

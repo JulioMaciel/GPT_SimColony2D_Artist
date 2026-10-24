@@ -15,7 +15,7 @@ Assign **exactly one ID to one agent/chat**. Give the agent this contract and th
 - Preparation, offline investigation, implementation, paid validation and production application are separate cards. A zero-call card may not spend on live tests. Paid-call caps apply to the entire selected assignment, counting every attempted request, check, localization and follow-up; unknown sends remain reserved/unknown.
 - The user has authorized paid evaluation in this conversation. The caps are scope limits, not a request for repeated payment permission. Do not retry ambiguous paid sends automatically or exceed a selected cap to obtain a pass.
 - A gated rollout/migration card requires the exact candidate or library and its stated evidence. Selecting an earlier preparation card does not authorize the later application.
-- After any workspace edit, including documentation, rebuild the app and Windows portable executable with npm.cmd run package from desktop/. Wait for completion and report any failure. This comes from the workspace AGENTS.md.
+- After any workspace edit, including documentation, rebuild the unpacked Windows app with npm.cmd run package from desktop/. Wait for completion and report any failure. This comes from the workspace AGENTS.md.
 - After the selected checks and required packaging, hand off results and STOP. Suggesting a next ID does not authorize executing it.
 
 ## Suggested first assignment
@@ -24,7 +24,7 @@ Assign [RUN-01](C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work
 
 Copyable handoff prompt:
 
-> Complete RUN-01 only. Read C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/README.md and its RUN-01 card. Follow the one-task scope, exclusions, zero-call budget and stop point. Preserve existing changes. Run focused checks and the required desktop/portable packaging. Report the result and stop; do not start another work order.
+> Complete RUN-01 only. Read C:/Users/User/Documents/GPT_SimColony2D_Artist/desktop/docs/work-orders-2026-10-21/README.md and its RUN-01 card. Follow the one-task scope, exclusions, zero-call budget and stop point. Preserve existing changes. Run focused checks and the required unpacked desktop packaging. Report the result and stop; do not start another work order.
 
 Replace RUN-01 and the card path with the one selected ID for later assignments. A downstream card's readiness may still depend on human judgments or explicit artifact selection; the index alone does not make it ready.
 

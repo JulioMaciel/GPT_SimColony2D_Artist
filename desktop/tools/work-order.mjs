@@ -198,7 +198,7 @@ export function createController(options = {}) {
           "## Changed files", "", ...(files.length ? files.map((value) => "- " + value) : ["No source files recorded; see the artifact/check outcomes."]), "",
           "## Checks and evidence", "", ...checks.map((value) => "- " + value), "",
           "Paid attempts: " + textCalls + " text; " + imageCalls + " image. Counts include downstream/unknown attempts.", "",
-          "## Required final packaging", "", "This handoff and progress were written before the final desktop/portable rebuild. Its authoritative result is saved outside the workspace:",
+          "## Required final packaging", "", "This handoff and progress were written before the final unpacked desktop rebuild. Its authoritative result is saved outside the workspace:",
           "", "- Receipt: " + task.completion.receipt, "- Log: " + path.join(receiptDir, attempt + ".log"), "",
           "A missing, mismatched or failed receipt prevents this task from being treated as complete.", ""];
         fs.mkdirSync(path.dirname(handoff), { recursive: true });
@@ -288,7 +288,7 @@ function parseArguments(args) {
 function main() {
   const [command = "next", ...args] = process.argv.slice(2);
   if (command === "help" || command === "--help") {
-    console.log("work-order commands:\nnext | status\nstart --owner TOKEN [--id ID] [--takeover]\ncheckpoint --owner TOKEN --summary TEXT --next STEP [--next STEP]\nfinish --owner TOKEN --result complete|paused|blocked --summary TEXT --check OUTCOME [--next STEP] [--file PATH] [--text-calls N] [--image-calls N]\ndiscard --id ID --summary REASON\npackage\nunblock --id ID --evidence FILE --summary TEXT\nunlock\n\nfinish writes the handoff, then runs the required desktop/portable package. Paid counts are cumulative for the card, including earlier sessions. next/status are read-only. --takeover requires user confirmation that the previous agent stopped. Discard only unclaimed work with no dependents. unlock only clears a dead operation's external lock.");
+    console.log("work-order commands:\nnext | status\nstart --owner TOKEN [--id ID] [--takeover]\ncheckpoint --owner TOKEN --summary TEXT --next STEP [--next STEP]\nfinish --owner TOKEN --result complete|paused|blocked --summary TEXT --check OUTCOME [--next STEP] [--file PATH] [--text-calls N] [--image-calls N]\ndiscard --id ID --summary REASON\npackage\nunblock --id ID --evidence FILE --summary TEXT\nunlock\n\nfinish writes the handoff, then runs the required unpacked desktop package. Paid counts are cumulative for the card, including earlier sessions. next/status are read-only. --takeover requires user confirmation that the previous agent stopped. Discard only unclaimed work with no dependents. unlock only clears a dead operation's external lock.");
     return;
   }
   const flags = parseArguments(args);
