@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0b9969302e385d10016adcae051c9c87d2b696952c6d1d888d",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7268,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 405,
+    "output_tokens_details": {
+      "reasoning_tokens": 17
+    },
+    "total_tokens": 7673
+  },
+  "image_usage": {
+    "input_tokens": 2762,
+    "input_tokens_details": {
+      "image_tokens": 2349,
+      "text_tokens": 413
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3105
+  },
+  "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background, no visible cell borders. Exactly one adult female human blacksmith pawn identity shown in three equal horizontal cells, left to right: NORTH back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Match the parent image design precisely: compact readable stylized medieval character, rounded human head, dark brown hair in a tidy bun with loose side locks, warm light skin, soot-dark charcoal tunic, thick worn brown leather apron with shoulder straps, plain broad belt and simple rectangular buckle. Same proportions, outfit, colors, scale, and anchor across all three views. Clean dark contours, earthy palette, selective interior lines, modest matte cel shading, detailed but not overly busy, adult restrained expression. Full figure silhouette contained with even transparent margins in each cell. No arms, forearms, sleeves implying limbs, hands, legs, feet, weapons, props, scenery, ground, cast shadow, labels, text, UI, or guides. Features exactly absent in every view: nose, mouth, teeth, separate eyebrows, ears, hands, scars, tattoos. Preserve eyes and human identity despite absent nose/mouth/ears/brows. Waist definition zero: apron/tunic cover the entire compact body; no visible waist or lower abdomen/pelvis. Refine the requested garment detail: soften and reduce the visible separation between the torso and adjacent arm-region garment panels, especially at the front-view side. Apply equivalent subtle treatment in back and profile views: make internal boundary between tunic torso and side/arm-region panels less distinct, without changing garment construction, overall silhouette, or outer contours. Retain the apron and shoulder straps. The north is a real back view, not mirrored front; east is side profile facing right. Keep all views aligned.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\d22e3c379bed4decb03d8ef443030854\\f6b32df5a8e348a588500bb0df2f27e6.json",
+  "generated_at": "2026-10-24T13:08:11Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

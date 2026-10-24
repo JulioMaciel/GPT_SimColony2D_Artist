@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_023feee467099f69016adcae58755487d291d4034b019766f9",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7893,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 725,
+    "output_tokens_details": {
+      "reasoning_tokens": 200
+    },
+    "total_tokens": 8618
+  },
+  "image_usage": {
+    "input_tokens": 2891,
+    "input_tokens_details": {
+      "image_tokens": 2349,
+      "text_tokens": 542
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3234
+  },
+  "revised_prompt": "Generate exactly one PNG, transparent background, 768x512 canvas. A clean polished 2D fantasy-game character sheet, one adult female human blacksmith identity in exactly three equal-width vertical cells in one horizontal row, left to right: NORTH true rear view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Reconstruct from identity reference, same compact body scale, centered anchors, head size and outfit across views. Use warm earthy palette, crisp dark contours, restrained interior lines, modest matte cel shading, textured brown leather and soot-charcoal cloth. She has a rounded human head, warm light skin, dark brown hair gathered in a low bun, loose framing locks; no hat. Outfit is a soot-dark high-collared tunic, thick brown leather blacksmith apron with shoulder straps, simple broad plain belt with modest buckle. No tools or props.\n\nCritical edit: soften the internal boundaries between charcoal shoulder/side garment panels and the central torso/apron panels in ALL views, especially the front-view sides and matching back/profile separations. Make these internal boundary lines low-contrast, thin, partially lost in soft shading, not dark crisp outlines. Preserve garment construction, existing compact silhouette, shoulder coverage, apron, strap and belt details, and outer contours. Do not draw arms or imply arms: no arms, forearms, hands, gloves, cuffs, legs, feet, or paws. The round shoulder/side garment masses are simply garment panels integrated into the torso silhouette, with no limb anatomy. Garments fully cover the compact body; no visible waist division below belt, no separate pelvis.\n\nApply per-art feature targets on every view: omit nose completely; omit mouth completely; no teeth; no separate eyebrow marks; omit ears completely; no hands; no scars; no tattoos; no visible waist definition. Preserve human identity through rounded head, skin, hair and eyes. Keep simple dark eyes, restrained expression. No genitals, nipples, breasts or anatomical nudity.\n\nShow complete figures with even transparent margins, aligned and similarly scaled, occupying each cell without touching edges. North must be a real rear view showing bun and back of tunic/apron, not mirrored front; east a right-facing profile; south front. No scenery, ground, cast shadow, props, labels, text, cell borders, guides, or background fill. Absolutely transparent background. Do not copy multiple subjects from style references; use only their clean illustrated drawing language.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\14daab5c0db540c6a422faa57c61a5a5\\92ef0d20a32b46ce8d4a58cc84191cf1.json",
+  "generated_at": "2026-10-24T13:09:39Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

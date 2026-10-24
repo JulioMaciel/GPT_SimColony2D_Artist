@@ -1,0 +1,27 @@
+{
+  "response_id": "resp_08107dbcc145add0016ada49523c2087d2a8d08fd08f945cab",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 13558,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1097
+    },
+    "output_tokens": 574,
+    "output_tokens_details": {
+      "reasoning_tokens": 77
+    },
+    "total_tokens": 14132
+  },
+  "image_usage": {},
+  "revised_prompt": "REQUIRED REDRAW: Freshly reconstruct the complete 1536×1024 Graveyard Vale scene from the current Parent reference, not by tracing or preserving its defective pixels. The concrete unmet outcome is that faint square cell/grid lines remain visible on natural grass and soil; remove every such line across the entire environment, including around graves, beside paths, and in all perimeter terrain. Make the world grid fully invisible. Rebuild the natural ground as continuous, quiet olive-brown terrain with subtle irregular tonal variation only. Keep genuine constructed seams in the stone paving paths, the crypt floor, walls, and masonry. Do not put square boundaries, checkerboard patches, footprint boxes, or grid-like seams on grass or soil. This is the primary correction.\n\nUse the first supplied image as the sole scene/composition reference: preserve its graveyard vale identity and recognizable arrangement—central roofless rectangular stone crypt/chapel with front arched wooden door, banners, altar and candelabras; branching connected tan stone paths; surrounding headstones and crosses, chest, well, rocks, shrubs and perimeter trees. Reconstruct all these scene elements with crisp art assets. Preserve unrelated scene features and the existing palette and layout, but do not preserve natural-ground grid marks. Do not reproduce locator overlays, orange markings, image guides, labels or annotation marks. No characters, creatures, UI or text.\n\nFixed orthographic mostly top-down colony-simulator camera, square terrain tiles, north–south vertical and east–west horizontal, cardinal architecture, no isometric projection, no horizon, no vanishing point. Shared square construction grid is invisible and used only to align objects; anchors and footprints stay snapped. Architecture follows image axes. Keep graveyard paths connected and constructed paving seams legible. Maintain quiet natural terrain without repeated square patches or seams.\n\nRestrained dark medieval fantasy game illustration, matching the supplied master style's clean dark silhouettes, muted earthy palette, selective fine interior lines, crisp broad color shapes and modest matte cel shading. Strong clean outlines, charcoal stone, weathered warm timber, subdued olive greens, clear readable midtones, quiet surface texture. Retain readable stone block divisions only on constructed masonry and actual paving, and subtle plank joints only on wood. Keep the scene at gameplay scale legible. Exactly one finished PNG, 1536×1024.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\1b92123105424b51976b458198c3e856\\209407dfd9f54ac1bce28f19f3c7f075.json",
+  "generated_at": "2026-10-22T17:34:13Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

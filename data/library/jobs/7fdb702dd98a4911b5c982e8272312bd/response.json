@@ -1,0 +1,20 @@
+{
+  "response_id": "resp_0fcfd38f82d48ab7016ad63790740887d2ae50320d63914f30",
+  "usage": {
+    "input_tokens": 16313,
+    "input_tokens_details": {
+      "cache_write_tokens": 13608,
+      "cached_tokens": 0
+    },
+    "output_tokens": 723,
+    "output_tokens_details": {
+      "reasoning_tokens": 267
+    },
+    "total_tokens": 17036
+  },
+  "image_usage": {},
+  "revised_prompt": "Edit the supplied Feudal Village parent image as the sole starting canvas. Return one 1536x1024 PNG. This is a targeted refinement, not a redesign.\n\nPRIMARY REQUIRED CHANGE — WALLS: Across the entire village, redraw every north–south (vertical-oriented) stone wall run so it has clearly readable, restrained lateral side faces that visibly extend along the wall’s full top-to-bottom length, RimWorld-like. The side planes must be distinct from the stacked front block faces, crisp and continuous where appropriate, with consistent dark stone shading and block construction. Include the highlighted lower-left house’s left and right vertical walls and all matching vertical wall runs elsewhere, including workshop and perimeter walls. Redraw wall geometry, side faces, and silhouette as needed to achieve this. Keep walls low-profile: narrow lateral faces, modest depth, caps still dominant and visible; do not make exaggerated tall faces, cover neighboring cells, or leave these walls reading as flat single rows of blocks.\n\nPRIMARY REQUIRED CHANGE — DOORS: Make the upper-right dwelling’s entrance door at its south/bottom wall unmistakably visible, and make every other building entrance door in the scene clearly distinguishable wherever missing or hard to see. Draw a readable wooden door panel in the wall opening with a dark frame and simple hardware, aligned to the grid and cardinal axes; doors replace wall cells. Do not confuse entrances with dark floor gaps.\n\nPreserve the parent’s recognizable Feudal Village layout, orthographic mostly top-down camera, square ground tiles, paths, buildings, furnishings, well, garden, river, bridges, trees, and muted earthy palette. Keep all architecture aligned to the image axes and snapped to the shared square grid. Maintain the restrained hand-inked dark medieval game illustration style: clean dark silhouettes, crisp stone block seams, warm timber, modest matte stepped cel shading, quiet terrain texture, readable midtones. Keep environment only—no characters, creatures, UI, text, labels, guide marks, or selection outlines. Preserve unrelated scene details while prioritizing the explicit wall-face and door corrections. Do not add grid lines, new structures, or decorative clutter.",
+  "generated_at": "2026-10-19T15:29:40Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

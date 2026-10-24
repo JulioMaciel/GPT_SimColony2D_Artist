@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0f0097bda78419df016ada7039c46c87d28c7f113e5c3f9d6e",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7701,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1097
+    },
+    "output_tokens": 1020,
+    "output_tokens_details": {
+      "reasoning_tokens": 186
+    },
+    "total_tokens": 8721
+  },
+  "imageUsage": {
+    "input_tokens": 1713,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 817
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2056
+  },
+  "revisedPrompt": "Generate exactly one PNG image, 1536x1024. Environment-only paused 2D dark medieval fantasy colony-simulator scene titled “Desecrated Cathedral Close.” Use the attached master character sheet only as drawing-language reference: muted earthy colors, clean dark silhouettes, crisp vector-like contours, selectively fine interior seams, broad matte color planes, restrained stepped shading. No characters, creatures, UI, text, labels, selection markers.\n\nFixed camera: orthographic mostly top-down, square world cells, north–south vertical and east–west horizontal, no isometric view, horizon, vanishing point, tilted map, or diagonal architecture. Use one invisible shared square construction grid and consistent origin/cell size. All buildings, walls, paths, props, trees, shrubs, rocks, rubble and perimeter vegetation have whole-cell footprints and snapped anchors. No visible grid lines or footprint boxes.\n\nCompose a clear, coherent cathedral precinct extending outward from the center, with perimeter breathing room and no crowding. A roofless ruined nave occupies the central area, a walled burial garden nearby, and distinctive pointed-arch gateways. Build masonry on aligned cell rows/columns; doors replace wall cells and entrances are unmistakably visible. Use connected, clear flagstone walking paths with whole-cell widths and right-angle intersections, linking the gateway, nave and burial garden. The architectural forms should read distinctly at gameplay scale.\n\nWall geometry is a priority: redraw wall planes as needed. All matching walls share one consistent low-profile apparent height. Show a narrow top cap and clearly wide visible masonry side faces, with BOTH opposite lateral faces genuinely visible on every wall orientation, including north–south runs. These are distinct actual wall planes, not just dark edges, seams, or shadows. Keep cap-to-face balance consistent in both horizontal and vertical runs; preserve wall footprints, corners, intersections and entrances. No exaggerated tall faces, but side planes must be clear and broad enough to read at gameplay scale. Masonry uses simple interlocking blocks and restrained joints.\n\nThe burial garden and nave contain only a small, readable group of functional props: a cracked stone font, a few iron votive stands, and sealed stone tombs. Place them separately on snapped cells and leave open walking space; avoid purely decorative clutter. Add sparse dead cypress trees, placed top-down, compact and correctly scaled to their grid footprints, plus a few compact intentional rubble clusters. Natural silhouettes stay inside assigned footprints. Use fewer, clearer plant groupings with gaps; modestly varied suitable non-crop plant types only among existing vegetation clusters, without increasing total vegetation, density, count or footprint. Keep crop tiles unobstructed; no crops are needed here.\n\nArt and material treatment: restrained hand-inked dark medieval fantasy game illustration but with pronounced clean vector-like paths and consistent crisp contours. Slightly broader simplified shape masses, modest construction detail while retaining meaningful masonry, timber joints, object identity and gameplay function. Quiet sparse low-contrast surface marks; fewer small natural-ground marks; no noise, grain, stippling or weathering blanket. Brighter readable midtones under even ambient illumination, dark moody palette of charcoal stone, weathered warm wood, subdued olive and forest green, restrained burgundy and dull ochre. Clearer tonal separation between adjacent materials without harsh contrast. Clean, intact edges with selective restrained wear only. Matte, flatter, clearly stepped color fills and shallow form shadows; keep contact shadows subtle. Fainter selective interior seams, while retaining crisp outlines and necessary construction joints. Natural rocks have only a few large crisp facets. Foliage uses broad simpler leaf masses. No blur, smear, gloss, glow, bloom, cast light, local light pools, vignette, or elaborate gradients. Keep terrain continuous and quiet, no checkerboard patches, grid seams, random clutter, puddles or moss props. Roofless single-level cutaway, no roof transparency, no upper floors or unnecessary supports. Ensure scene reads clearly at reduced gameplay scale.",
+  "imageToolCallIds": [
+    "ig_0f0097bda78419df016ada703c7b0887d28dd5948a6b886287"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0f0097bda78419df016ada703c7b0887d28dd5948a6b886287",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG image, 1536x1024. Environment-only paused 2D dark medieval fantasy colony-simulator scene titled “Desecrated Cathedral Close.” Use the attached master character sheet only as drawing-language reference: muted earthy colors, clean dark silhouettes, crisp vector-like contours, selectively fine interior seams, broad matte color planes, restrained stepped shading. No characters, creatures, UI, text, labels, selection markers.\n\nFixed camera: orthographic mostly top-down, square world cells, north–south vertical and east–west horizontal, no isometric view, horizon, vanishing point, tilted map, or diagonal architecture. Use one invisible shared square construction grid and consistent origin/cell size. All buildings, walls, paths, props, trees, shrubs, rocks, rubble and perimeter vegetation have whole-cell footprints and snapped anchors. No visible grid lines or footprint boxes.\n\nCompose a clear, coherent cathedral precinct extending outward from the center, with perimeter breathing room and no crowding. A roofless ruined nave occupies the central area, a walled burial garden nearby, and distinctive pointed-arch gateways. Build masonry on aligned cell rows/columns; doors replace wall cells and entrances are unmistakably visible. Use connected, clear flagstone walking paths with whole-cell widths and right-angle intersections, linking the gateway, nave and burial garden. The architectural forms should read distinctly at gameplay scale.\n\nWall geometry is a priority: redraw wall planes as needed. All matching walls share one consistent low-profile apparent height. Show a narrow top cap and clearly wide visible masonry side faces, with BOTH opposite lateral faces genuinely visible on every wall orientation, including north–south runs. These are distinct actual wall planes, not just dark edges, seams, or shadows. Keep cap-to-face balance consistent in both horizontal and vertical runs; preserve wall footprints, corners, intersections and entrances. No exaggerated tall faces, but side planes must be clear and broad enough to read at gameplay scale. Masonry uses simple interlocking blocks and restrained joints.\n\nThe burial garden and nave contain only a small, readable group of functional props: a cracked stone font, a few iron votive stands, and sealed stone tombs. Place them separately on snapped cells and leave open walking space; avoid purely decorative clutter. Add sparse dead cypress trees, placed top-down, compact and correctly scaled to their grid footprints, plus a few compact intentional rubble clusters. Natural silhouettes stay inside assigned footprints. Use fewer, clearer plant groupings with gaps; modestly varied suitable non-crop plant types only among existing vegetation clusters, without increasing total vegetation, density, count or footprint. Keep crop tiles unobstructed; no crops are needed here.\n\nArt and material treatment: restrained hand-inked dark medieval fantasy game illustration but with pronounced clean vector-like paths and consistent crisp contours. Slightly broader simplified shape masses, modest construction detail while retaining meaningful masonry, timber joints, object identity and gameplay function. Quiet sparse low-contrast surface marks; fewer small natural-ground marks; no noise, grain, stippling or weathering blanket. Brighter readable midtones under even ambient illumination, dark moody palette of charcoal stone, weathered warm wood, subdued olive and forest green, restrained burgundy and dull ochre. Clearer tonal separation between adjacent materials without harsh contrast. Clean, intact edges with selective restrained wear only. Matte, flatter, clearly stepped color fills and shallow form shadows; keep contact shadows subtle. Fainter selective interior seams, while retaining crisp outlines and necessary construction joints. Natural rocks have only a few large crisp facets. Foliage uses broad simpler leaf masses. No blur, smear, gloss, glow, bloom, cast light, local light pools, vignette, or elaborate gradients. Keep terrain continuous and quiet, no checkerboard patches, grid seams, random clutter, puddles or moss props. Roofless single-level cutaway, no roof transparency, no upper floors or unnecessary supports. Ensure scene reads clearly at reduced gameplay scale.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0f0097bda78419df016ada7039c46c87d28c7f113e5c3f9d6e",
+    "object": "response",
+    "created_at": 1792700473,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792700505,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0f0097bda78419df016ada703b076c87d286ebf354649d9899",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2nBZ9QyitDIXg2MIYqKX60wPhf4osFFQKY-wwJc5N1d9Qh5S3_YbiekGm1jAKD1bXdpGzvLYZOT_FsCz4JRjs6qdlDDQ77Wq8wgjzp1EaxyQ1wRbV1XZPpZb1_Ekd63Bg7z5LsPuQiFc0QnBOXkb8ZyEFaeyyVmDqGXrNiOmGmCVsuQfDjGg5Rc4R9bpLZVg-T_0NEGvkbRSizBBBgi-ot5MmM-WH98HgPIFiHnEy79x8x27KdKxDTU47orW54o9kJkPs1K4x8D48z-CTCE8f9by-chJBoKmIpovo8K1EQCDBnFZVjUNFdNedC2HrIck4IZWnUIKB7s0_cE-myNResU4ZJk72Wwd-75sevYtuI6eyrESZ_nnyaWNj-KXOFeLQe1GFt0W0vLNRcbQfAbaMZNw0v0BJfopVnFHNgXFXidHulFJ8mT-IpGCJMcQgxg3PzBzcffkBM7ozejhCgHXKGSR-Qwzb9PBbECEBHlaD4XoaUxvy1Ku4fgKmOj9Aymd16EwZI4PwqYGaOSJaLhLm3-uxxnQyBQYGUyYCUWDrO4pTtfKDpUCdkDKl7W0Mxlwr9RBEVuqA85vnxg93QrrhXDkUzirIK2Tm1kfai0cudAVbtU5m7DwQd83D5kdTCrTyDroswgaF5dyjyiKn9uOx8jRDraEf0JBJzyTYhxCMNQUoDvYBWMH_LP-Rsomjqib1RAAAqwxR_szsGfluyPVs9yk3Kd1mMrV8F0rpu2rzLUlR2aAp1K8vzOhKlCJhCCNsmE0i__ez2o01CAZ4pcQ1NjM8pD2unuWV_K-jxN4PT0GyB9Ck6C0HgLDM7-j7Kol084D1vckHCJX0dm0-ugFF_PwJMCIApLzYuKyfGxWOcgyU1_11tk_M-iB4XR3PuKmMtlcNyimgyjZPJp5D8aoNNJwDtZMzjiq0zal-_-no2NVJWbZ05HX6ZQMYZxY_OZlZ16hkXev0q6xJHPz_K7fce8e_OKHdt7IFH480PcMtnb5FaSNWo9Km_sJBGHr0_errGrudMxHjRW9X9Z59a-w37D2MWyoEQmeQ9SXWk4ZDNIMw6AQ8Wpyy0XEQt3jGwAbXo677ptforoYXh7aDkx8-mFD_IiQ7TO5Z1m_2b1gYZDp_HN-xTTFKI56BYq4gMHC8iJu7SV8fkaoYcEF8UHXsaObnQsGC3_byEjQ9-8YtEV0a_GpfVlnDTjW1Ua-hwUfa_0qlt6lPazT4WPANPP1UqGp-pYJtM3ubE1GFUx3npMCNeV9iNzHRtPSxhg9WW0nRs8URhdKZaM_Ix8Ketk0ADJp4DZggj1i7lt_HNZ6Be4GARBezuaPmNwjfbGlD67iWI1EEgFOKArKEmTyA99XKlVMy9KvkvbkkrDrPpxNnTJDCd56GQJTr6HVBOdUFQRWF-7KD7i-hvw2kXoJ1XCzDqxZU2w3Qkc6w7tz-gHDHl51O7sMbedqFsPuXUyDVAGUmz1iYIXMs0eg1FwGWA7UW_sKnLfZ_uqQ65-XzEye-NBfpiDfbjX3gDivwjLCjqPCYHVE80Wcyfrr7kpfTKwvcf7ynl3iQNVJFS04u8HwFmtTX8EiNo-3P1a5pPQtESfo9rRnLNimLRslWHethRJRFtmC8OKAMcTtDL0dl51CQ4Np7Xc7kCPGtTCnGoIhanRIycXgUDOBsil64xA-CKNyXtQqqTU-yhAxnGko78jF27XPwZgaSVStRtDxPCYjnfD0P1gbIjRJCdRYXVBlcljrQgD5ZyiSS7e0-VEqHdrEiZFEsdemlL5c7EOm1-gWs58NGcsGXZAYoBjtW8diXqHIFRPh989QntB30uHX5WPNKaR3fu_4R-hLokJrXxQegOBQ0VzwwpWNRDGJrZQ9Cm4tYnmv2v7dwFOQA6_AlsZYSf4AjaL3Fyt5wYNuvtDP7zL-XaSRrBjFraXPAB8WWsognWPER0tZ4eFVJHTgbpbP0x9YPle_RkRYQhGDRZEIv5nBoj0TYOREfUOvim-RQ01N6hzRX4hl9nkeeGuj0X5_MHABAphbGy6Jb_c9W3k6Gws3XIjfZL_pkT2B9Ul3vI3NkoSM3u2Nd7mI4ch_neowxW-B0650t8djYMfB3bVm4VwZepYbpEirgfZpoHMmHfdjMp1tvpPjPUOZ5m_-RVp1kYF2rC9VhMpuVIqDBIJXYOR4aKHJ96JzWVVHfqc_y0JQD9NPDZM3NlTZsOJuUZUlxK9sbPu_8NoOhrk8_drTRjd4dfsZQnGPs0Lc17ZapFeJR7RkOqJATiEfGDHm9NVYuPY03Iv0Uiw2hY-Wivf4dWmuftwliXuJAEO5ZwtSjuOy5ZbBO9tm2KdvSOZZp37VzjJgIqND7dNijnC050fGhuIs2mS12h6uavvYe2MCGbIRlE2OiPegf2KuKbcCaf3_T-HMUVbxErLLY4ksec6I9riYa7ns5nPhTa-9iYYQCnEcbV03Exuv0QS3SZ8jDf-kVeJHrjiFeNKCvPHqTXjoHalc7qjz9qkgU0JceDDI3zoltYzso2druaFkCuMEohzQGYaKAo681REn5USHgmaGmWSrufePpq3tg5FY0UoBDwxPX4hbd55mwTcaMw4OXAv6h4FglO-Tbyvh287TVEir8fFH-L_g-9ldMWp9Gk-cjAdRnpT5hP1Kqy0FlqKEK6-H4jtbfQ7sQ0tgfL6PtiSLMk-jS2qLwRWVSD30izXkI6gyzYqdq1YaBYKV-8_RENNonlMRJd65O3rHlM5dtH9TeN2Q5bwGxvxoR6lScp02_t-n75o4xVUj4IYUQHeBUHdPYSTI1_gPSaFO7Abw0oP-LuQO1mZR5apBAEC0b9E1kL78IZC6cThLdNPrhEoO0CsPEnxBLoTeMQ0zzykA8SpzFaAvHEje0415RX1XBX9KhnGfRtrb7znrtvpY9N9RjWB14_Jdx5t4YLuFyXCYPXJPEJyz-Ia9X1mhK6f89d0C3CT8okvf3FhcvMfR7iqrsuaiYJG5-g8INEO0grKd-qv2jk0IRttpIjtkosoZ078BMY3y25dSKGznJF3YTGvpTONaNqYZFjkOGsvB719XczgGP92I-Loi_6uRkEr56FcVQ7ZJjXIeDCJK3gFdCXjZelgWhMahAJWx2p8bTFvfkkC3N5CtsiwMSKB0YH9GguojCflmOAx27nQmg3x3hoitlSfvB-69YJNrJjNDi_H6-uZqoI6PA4I8sRURV9iuNCSVQxLW67wGrFxKg8HbJcGZiln62UI9vCroSxGJ3J3n66d77yHjjeTjeeO9blrtZ2LSpgWrPCXd23hw8nkhI_3J0-Qb8xfCmJVhyPNrZpp4TwvnlhQrEj15jVVgjQEg5mPdbSnZIkPP_wZvylfFiOGY4aEUifDPYCg=",
+        "summary": []
+      },
+      {
+        "id": "ig_0f0097bda78419df016ada703c7b0887d28dd5948a6b886287",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG image, 1536x1024. Environment-only paused 2D dark medieval fantasy colony-simulator scene titled “Desecrated Cathedral Close.” Use the attached master character sheet only as drawing-language reference: muted earthy colors, clean dark silhouettes, crisp vector-like contours, selectively fine interior seams, broad matte color planes, restrained stepped shading. No characters, creatures, UI, text, labels, selection markers.\n\nFixed camera: orthographic mostly top-down, square world cells, north–south vertical and east–west horizontal, no isometric view, horizon, vanishing point, tilted map, or diagonal architecture. Use one invisible shared square construction grid and consistent origin/cell size. All buildings, walls, paths, props, trees, shrubs, rocks, rubble and perimeter vegetation have whole-cell footprints and snapped anchors. No visible grid lines or footprint boxes.\n\nCompose a clear, coherent cathedral precinct extending outward from the center, with perimeter breathing room and no crowding. A roofless ruined nave occupies the central area, a walled burial garden nearby, and distinctive pointed-arch gateways. Build masonry on aligned cell rows/columns; doors replace wall cells and entrances are unmistakably visible. Use connected, clear flagstone walking paths with whole-cell widths and right-angle intersections, linking the gateway, nave and burial garden. The architectural forms should read distinctly at gameplay scale.\n\nWall geometry is a priority: redraw wall planes as needed. All matching walls share one consistent low-profile apparent height. Show a narrow top cap and clearly wide visible masonry side faces, with BOTH opposite lateral faces genuinely visible on every wall orientation, including north–south runs. These are distinct actual wall planes, not just dark edges, seams, or shadows. Keep cap-to-face balance consistent in both horizontal and vertical runs; preserve wall footprints, corners, intersections and entrances. No exaggerated tall faces, but side planes must be clear and broad enough to read at gameplay scale. Masonry uses simple interlocking blocks and restrained joints.\n\nThe burial garden and nave contain only a small, readable group of functional props: a cracked stone font, a few iron votive stands, and sealed stone tombs. Place them separately on snapped cells and leave open walking space; avoid purely decorative clutter. Add sparse dead cypress trees, placed top-down, compact and correctly scaled to their grid footprints, plus a few compact intentional rubble clusters. Natural silhouettes stay inside assigned footprints. Use fewer, clearer plant groupings with gaps; modestly varied suitable non-crop plant types only among existing vegetation clusters, without increasing total vegetation, density, count or footprint. Keep crop tiles unobstructed; no crops are needed here.\n\nArt and material treatment: restrained hand-inked dark medieval fantasy game illustration but with pronounced clean vector-like paths and consistent crisp contours. Slightly broader simplified shape masses, modest construction detail while retaining meaningful masonry, timber joints, object identity and gameplay function. Quiet sparse low-contrast surface marks; fewer small natural-ground marks; no noise, grain, stippling or weathering blanket. Brighter readable midtones under even ambient illumination, dark moody palette of charcoal stone, weathered warm wood, subdued olive and forest green, restrained burgundy and dull ochre. Clearer tonal separation between adjacent materials without harsh contrast. Clean, intact edges with selective restrained wear only. Matte, flatter, clearly stepped color fills and shallow form shadows; keep contact shadows subtle. Fainter selective interior seams, while retaining crisp outlines and necessary construction joints. Natural rocks have only a few large crisp facets. Foliage uses broad simpler leaf masses. No blur, smear, gloss, glow, bloom, cast light, local light pools, vignette, or elaborate gradients. Keep terrain continuous and quiet, no checkerboard patches, grid seams, random clutter, puddles or moss props. Roofless single-level cutaway, no roof transparency, no upper floors or unnecessary supports. Ensure scene reads clearly at reduced gameplay scale.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0f0097bda78419df016ada70593fc887d2ac9fbfee0d5bff00",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2nBZdQQo9CWcvMLLOIky9yVnYFTAB917rW-y2ZiSurW0xoHX8xgVRh90ls2n90cD-o6P6TJug1L1M_GQI0FnaJS-PBWhI3xf2rwtEtOoEpPGT5ghFCdeb2r0lI9iE2iqlEsvsFHkLpdZEEGlVT7K-1iMKEud0JfRK3bSIZJza-jwtg4YOfDxJuGkS_fUJtIAlTq6R7lZjbUId1mM4T67_BCTaLZETl0kIr1oKe4YFbXFw55d7KYcJ87vourWCYFc_GLm7OTtogu2aEM1crQyQXUVTmsZTN2bb-UwMGMrp3HRAtZyFIEgk8ImXnc8MWmB35NtblbY8pKeNKoVPupnFrZcKI_NOq5rIWQyTrX50mce8znkAUO8DI_cIM4vjtsNpGYeyff6We8P8c0ZnkuUorEBYCY1kJ-vIvRhBwanUTqYxX9sZSVBWZ6IDt9Zgz3PvZuef8l7tDt59aPM6Tq6IZomFneWe3Rogjx1vJtqD7KrmoUS3iFH1AqfxY-oAUXLGUjW5g0A9L8UROQrjzbmwmogedMO2R0ndjv8BTXH1uLvWDtf44EFGciUqrE9iETaD3ccqvz8hj2a5IB0oLTX7InNI4YGBFiApeDKLkJCdAMmR2inq6XVw0244fM6ZQIM8YpQ9m4RuKkSkWO0-xjGRomSQNXhTanRpDdl0I6djuAf7AlQb49-R7gFYREILWV2u1KtXMf-a4lKI2W-5rJctsKbddTnacE21ZbTdOk-BmJSVJOZaQ76cG_bFKp2ten_z2aqEr9NCSN8t0Cc7NOOYZggP3jKPXH0cQgyXlUCS6nQIzc1pfBYb8CNEcuufolA8xwKMmVrOLxw0YU3QpMyMP62jz7EvpSrb8ogMPvO5WHvDpoe9FGCNCNxCFg-1PDVTdoQddx-Z4a0S2J1ZKBv6xg6DrObWaBugEZ5XrRraZ2LOgFaqmhofuuH83248j52LdxpYUM3cd4TTNkLwJf_tT-FyPWs-Bm8yL4mCBO377uyte6IqDti4yLlo8aKE45ktzRELgQIIOyzG9U_cMrD9PKrKxKo93IDCPTzuZ5JGm2nN_Swod2QsNM_oPv4rzWoickcbEzlfFxEv8vKyAAYCIShGxuMy0vWm8OZrtqozvudRd3pMzIeUsfa6-YDdryPH05aRfyPGdYCebglMsP_hyvnnvtS_sCfTrPhuBH3Kq7LgD4PZzcenlCpZ5NdxqO061NPNTBGuccr3gj7pH90UPB-j0BQZJUTO6ibc1Cri37F-pMo8Su2fB3JEQqfOk7z52Jp5K_f2kv7moczVXqHrU67Vb0BiqqO7Uqso0yn0IHeTNe6xO9NXyRyBZp5rPq_WRmB5rHRS9vz2JDFcMKZTJoBJUWV1mH2YmbYSkIgWxKr-eMVyIlchucSnH3WMdf0JfRHfRhR8CS8VtwGIy62vn9cfOY2cjH6TT-Ve__IQiaPq_7K7-MtlbT9OHm545BislVm182FRbuar4TG4VAmunbAH0Jb0cr3xxqGt8vhu2COhbe7n8MQMA1T_CQ9HaxRubEJci5ungTmGGqN3LnLKAmRVahItjv_ar7chi8pYMjaebqQ9SuDDL68Xmg59cFCSuwCuk9hF14jN4Fx_C2IuvabufprhVkZq_9oJLJzP7MtTRDLhtprV2nXSytByCWP4AK16DQblBJ9f5SnMyJU0JILxkUWfbp1GP-A7eT4k1xqs5Ut10d-O7XSVajhQInHg1YudvnvDoKTwOG8PSSvu-levOhD-LBX2T61euiTJ3JcFEHAhp1yoXT0cKqeB3LIusP9AxpNXPKf1kJLIJg-UZD_Fu_gYnF9zpkfI5sQFzghxTUyaoEu9SWWyF-FEBOq1P2ox6qx_7WMlrlZumuWG3RjFAF9g4EaxowoNGvmxcDSw32S32X8U8jyGoJMuixv2uR93RibaCk0pklBbABeO524mSjKf8Gybez_gi8lNi1oRk6djZ-i8cIeZYoXix5MupJd",
+        "summary": []
+      },
+      {
+        "id": "msg_0f0097bda78419df016ada7059a89087d2a8f4061656792469",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1713,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 817
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2056
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7701,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1097
+      },
+      "output_tokens": 1020,
+      "output_tokens_details": {
+        "reasoning_tokens": 186
+      },
+      "total_tokens": 8721
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

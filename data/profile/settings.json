@@ -1,0 +1,1051 @@
+{
+  "libraryPath": "data/library",
+  "rememberKey": true,
+  "weights": {
+    "saturation": 30,
+    "structure": 72,
+    "texture": 12,
+    "regularity": 73,
+    "density": 40,
+    "brightness": 32,
+    "variation": 35,
+    "outlines": 54,
+    "outline_hierarchy": 0,
+    "shading": 44,
+    "warmth": 50,
+    "material_contrast": 45,
+    "wear": 20,
+    "hardware": 36,
+    "ornament": 25,
+    "foliage": 50,
+    "tile_pattern": 40,
+    "prop_variation": 35,
+    "shadow_softness": 23,
+    "svg_style": 35,
+    "gradient_colors": 20,
+    "interior_lines": 0,
+    "accent_colors": 0,
+    "contact_shadows": 0,
+    "ground_variation": 0,
+    "rock_facets": 0,
+    "water_detail": 0,
+    "foliage_variety": 0,
+    "shape_abstraction": 0,
+    "wall_height": 0,
+    "natural_boundaries": 0,
+    "ground_detail": 0,
+    "water_depth": 0,
+    "terrain_overlays": 0,
+    "wall_faces": 0,
+    "prop_isolation": 0,
+    "tree_crown": 0,
+    "lighting_directionality": 0,
+    "lighting_direction": 0
+  },
+  "creatureWeights": {
+    "silhouette": 70,
+    "head_body_ratio": 40,
+    "face": 25,
+    "expression_intensity": 30,
+    "facial_angularity": 25,
+    "eye_treatment": 0,
+    "outlines": 75,
+    "shading": 40,
+    "saturation": 30,
+    "texture": 5,
+    "covering_structure": 20,
+    "natural_markings": 10,
+    "creature_wear": 10,
+    "layering": 40,
+    "ornament": 20,
+    "interior_lines": -10,
+    "accent_colors": 10,
+    "line_cleanliness": 1,
+    "matte_transitions": -5,
+    "nose": 0,
+    "mouth": 0,
+    "teeth": 0,
+    "eyebrow": 0,
+    "ears": 0,
+    "hands": 0,
+    "scar": 0,
+    "tattoo": 0,
+    "waist": 0
+  },
+  "randomOptions": {
+    "version": 1,
+    "scenes": {
+      "options": [
+        {
+          "id": "scene-0",
+          "name": "Forest",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-1",
+          "name": "Jungle",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-2",
+          "name": "Tundra",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-3",
+          "name": "Marsh",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-4",
+          "name": "Desert",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-5",
+          "name": "Mountain",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-6",
+          "name": "Coastal",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-7",
+          "name": "Haunted Moor",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-8",
+          "name": "Cursed Woodland",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-9",
+          "name": "Ashen Wastes",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-10",
+          "name": "Volcanic Crags",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-11",
+          "name": "Glacial Ruins",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-12",
+          "name": "Fungal Caverns",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-13",
+          "name": "Crystal Caverns",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-14",
+          "name": "Sunken Ruins",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-15",
+          "name": "Storm Coast",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-16",
+          "name": "Blighted Farmland",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-17",
+          "name": "Graveyard Vale",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-18",
+          "name": "Ruined Highlands",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-19",
+          "name": "Catacombs",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scene-20",
+          "name": "Bogside Herbalist Hamlet",
+          "description": "A peat-bog hamlet with reed beds, shallow dark pools, a roofless timber herbalist cottage and connected plank walkways. Use drying-herb racks, wicker baskets and a small wayside shrine as the focal props.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "The Witcher"
+        },
+        {
+          "id": "scene-21",
+          "name": "Orchard Border Village",
+          "description": "A war-worn border village among muted apple orchards, with a roofless half-timber cottage, low fieldstone fences and a muddy cart lane. A cider press, harvest baskets and a broken cart establish the abandoned rural setting.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "The Witcher"
+        },
+        {
+          "id": "scene-22",
+          "name": "Rainworn Trade Quarter",
+          "description": "A rain-soaked riverside trading quarter with brick-and-timber warehouse cutaways, narrow stone lanes and a stepped canal bank. Group cargo crates, mooring posts and folded market awnings around one small loading court.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "The Witcher"
+        },
+        {
+          "id": "scene-23",
+          "name": "Windswept Island Sanctuary",
+          "description": "A rugged island sanctuary on a heather-covered shore, with a roofless timber hall, dry-stone enclosures and a weathered standing-stone shrine. Connect the shrine and a small boat landing with clear paths between individual shoreline rocks.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "The Witcher"
+        },
+        {
+          "id": "scene-24",
+          "name": "Abandoned Vineyard Estate",
+          "description": "An abandoned vineyard with orderly vine rows, a roofless pale-limestone estate courtyard and subdued ochre soil. Place a wine press, casks and a neglected stone fountain around connected garden paths; keep the mood somber and the foliage muted.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "The Witcher"
+        },
+        {
+          "id": "scene-25",
+          "name": "Pinewood Logging Camp",
+          "description": "A cold pine-forest logging camp beside a narrow stream, with a roofless heavy-timber lodge and a timber mill yard. Stacked cut logs, a saw frame and woodcutting blocks border a clear packed-earth hauling path.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Skyrim"
+        },
+        {
+          "id": "scene-26",
+          "name": "Snowbound Barrow Approach",
+          "description": "A snowbound burial-mound entrance framed by weathered stone pillars and low snow-covered pines. Connect a small offering court to the barrow doorway with worn paving, using sealed burial urns and unlettered carved stones as sparse focal details.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Skyrim"
+        },
+        {
+          "id": "scene-27",
+          "name": "Geothermal Tundra Shrine",
+          "description": "An open tundra shrine among shallow mineral pools, pale mineral crusts and muted yellow grasses. Low stone causeways link a simple standing-stone enclosure and an abandoned timber shelter; use offering bowls and stacked firewood sparingly.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Skyrim"
+        },
+        {
+          "id": "scene-29",
+          "name": "Frostbound Mountain Monastery",
+          "description": "A frostbound mountain monastery represented by a single-level roofless stone cloister, a sheltered practice court and snow-dusted rock formations. Connect a plain altar, wooden benches and stacked provisions with worn flagstone paths through sparse juniper.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Skyrim"
+        },
+        {
+          "id": "scene-30",
+          "name": "Overgrown Sacred Grove",
+          "description": "A secluded sacred grove with broad-rooted trees, a low circular stone sanctuary and a roofless herb-tending alcove. Clear earthen paths link a carved stone basin, medicinal planting beds and a few woven supply baskets among layered foliage.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Baldur's Gate 3"
+        },
+        {
+          "id": "scene-31",
+          "name": "Deep Mushroom Crossing",
+          "description": "A subterranean crossing over a shallow dark stream, with giant shelf fungi, mineral columns and muted violet mushroom beds. A cardinally aligned stone bridge connects a small abandoned supply camp to a ruined gateway; fungi use matte local color without emitted light.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Baldur's Gate 3"
+        },
+        {
+          "id": "scene-32",
+          "name": "Shadowcursed Tollhouse",
+          "description": "An abandoned tollhouse cutaway beside a broken road through dead woodland and gray reed beds. Keep a connected route through the gate and counting room, with a coin chest, overturned desks and a few compact masonry fragments in a desaturated palette.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Baldur's Gate 3"
+        },
+        {
+          "id": "scene-33",
+          "name": "Rivergate Merchant Ward",
+          "description": "A fortified riverside merchant ward with roofless stone shopfronts, a gate court and a small public well. Orthogonal cobbled lanes connect restrained burgundy market awnings, produce baskets and an enclosed apothecary garden beside the river wall.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Baldur's Gate 3"
+        },
+        {
+          "id": "scene-34",
+          "name": "Forgotten Temple Cistern",
+          "description": "A forgotten temple cistern with dark stone chambers, shallow still-water basins and broken colonnade sections. Broad paved causeways connect a plain ritual platform, sealed reliquary chests and a pump alcove; use restrained amethyst stone inlays as material accents.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Baldur's Gate 3"
+        },
+        {
+          "id": "scene-35",
+          "name": "Desecrated Cathedral Close",
+          "description": "A ruined cathedral precinct with a roofless nave, pointed-arch gateways and a walled burial garden. Clear flagstone paths connect a cracked font, iron votive stands and sealed stone tombs among sparse dead cypress trees and compact rubble.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Diablo"
+        },
+        {
+          "id": "scene-36",
+          "name": "Plague-Stricken Town Square",
+          "description": "An abandoned plague-stricken town square with boarded timber-and-stone shop cutaways and a dry central fountain. Leave a connected passage through quarantine barricades, with shuttered market stalls, medicine crates and abandoned handcarts as the main props.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Diablo"
+        },
+        {
+          "id": "scene-37",
+          "name": "Bloodthorn Badlands Shrine",
+          "description": "A desolate red-earth badlands shrine enclosed by separate dark sandstone rocks and dusty burgundy thorn shrubs. Connect a weathered sacrificial stone, empty iron cages and a ruined gate with quiet dusty paths; keep the ritual site unoccupied.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Diablo"
+        },
+        {
+          "id": "scene-38",
+          "name": "Cinderbound Infernal Forge",
+          "description": "An infernal forge ruin built from black basalt and blackened iron amid ash and cooled slag channels. Broad stone walkways link an extinguished furnace, a heavy anvil and a few chain winches; use dull rust-red mineral accents with readable charcoal midtones.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Diablo"
+        },
+        {
+          "id": "scene-39",
+          "name": "Buried Desert Necropolis",
+          "description": "A half-buried sandstone necropolis with roofless tomb chambers, heavy burial gateways and windblown sand encroaching on paved courts. Connected paths pass sealed sarcophagi, grouped funerary urns and a dry oasis well with sparse withered palms.",
+          "enabled": true,
+          "weight": 1,
+          "inspiration": "Diablo"
+        }
+      ],
+      "selection": "balanced",
+      "aspect": "1536x1024",
+      "notes": ""
+    },
+    "creatures": {
+      "aspect": "768x512",
+      "notes": "",
+      "families": [
+        {
+          "id": "pawn",
+          "name": "Humanoid pawn",
+          "description": "",
+          "enabled": true,
+          "weight": 10
+        },
+        {
+          "id": "wild",
+          "name": "Wild creature",
+          "description": "",
+          "enabled": true,
+          "weight": 2
+        },
+        {
+          "id": "monster",
+          "name": "Monster",
+          "description": "",
+          "enabled": true,
+          "weight": 3
+        }
+      ],
+      "genders": [
+        {
+          "id": "male",
+          "name": "Male",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "female",
+          "name": "Female",
+          "description": "",
+          "enabled": true,
+          "weight": 1
+        }
+      ],
+      "pawn": [
+        {
+          "id": "human",
+          "name": "Human",
+          "description": "Rounded human head, varied hair and skin tones; adaptable medieval clothing.",
+          "enabled": true,
+          "weight": 5
+        },
+        {
+          "id": "high-elf",
+          "name": "High elf",
+          "description": "Long pointed ears, narrow face, swept hair and restrained elegant trim.",
+          "enabled": true,
+          "weight": 3
+        },
+        {
+          "id": "wood-elf",
+          "name": "Wood elf",
+          "description": "Leaf-shaped ears, earthy coloring, braided hair and woodland cloth.",
+          "enabled": true,
+          "weight": 2
+        },
+        {
+          "id": "dwarf",
+          "name": "Dwarf",
+          "description": "Broad face, heavy brows, compact barrel body and optional substantial beard.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "halfling",
+          "name": "Halfling",
+          "description": "Small rounded silhouette, curly hair, warm face and practical homespun layers.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "gnome",
+          "name": "Gnome",
+          "description": "Small narrow body, prominent nose and ears, expressive brows and intricate cloth.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "orc",
+          "name": "Orc",
+          "description": "Broad jaw, small lower tusks, olive skin and a sturdy compact body.",
+          "enabled": true,
+          "weight": 2
+        },
+        {
+          "id": "goblin",
+          "name": "Goblin",
+          "description": "Large pointed ears, sharp nose, green skin and a small tapered body.",
+          "enabled": true,
+          "weight": 2
+        },
+        {
+          "id": "beastfolk",
+          "name": "Beastfolk",
+          "description": "Feline muzzle, upright ears, tawny fur, mane-like hair and a pawn-shaped torso.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "lizardfolk",
+          "name": "Lizardfolk",
+          "description": "Scaled head, short muzzle, small crest, earthy scales and a tapered torso.",
+          "enabled": true,
+          "weight": 1
+        }
+      ],
+      "wild": [
+        {
+          "id": "wolf",
+          "name": "Grey wolf",
+          "description": "Tapered canine muzzle, pointed ears, grey coat and a compact fur body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "dire-wolf",
+          "name": "Dire wolf",
+          "description": "Broad lupine skull, heavy neck ruff and charcoal fur.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "fox",
+          "name": "Red fox",
+          "description": "Narrow muzzle, large triangular ears and russet-and-cream fur.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "bear",
+          "name": "Brown bear",
+          "description": "Rounded ears, broad snout, heavy brown fur and a bulky oval body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "cave-bear",
+          "name": "Cave bear",
+          "description": "Massive brow, small ears, dark shaggy pelt and a heavy body mass.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "boar",
+          "name": "Wild boar",
+          "description": "Blunt snout, short curved tusks and a bristled brown back ridge.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "stag",
+          "name": "Red stag",
+          "description": "Long deer muzzle, branching antlers, pointed ears and chestnut coat.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "elk",
+          "name": "Great elk",
+          "description": "Broad antlers, long face, pale neck ruff and a heavy compact body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "goat",
+          "name": "Mountain goat",
+          "description": "Backward horns, narrow face, short beard and shaggy pale coat.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "horse",
+          "name": "Wild horse",
+          "description": "Long equine head, upright ears, dark mane and a compact chestnut body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "aurochs",
+          "name": "Aurochs",
+          "description": "Heavy bovine head, sweeping horns and a dark shoulder hump.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "sheep",
+          "name": "Woolly ram",
+          "description": "Spiral horns, blunt muzzle and a round cream wool mass.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "rabbit",
+          "name": "Hare",
+          "description": "Long upright ears, small muzzle and a soft brown oval body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "badger",
+          "name": "Badger",
+          "description": "Black-and-white striped face, small ears and a dense grey coat.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "rat",
+          "name": "Giant rat",
+          "description": "Round ears, pointed muzzle, whiskers and a hunched brown body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "bat",
+          "name": "Cave bat",
+          "description": "Large ears, small face and a compact body; folded wing shapes merge into the body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "raven",
+          "name": "Raven",
+          "description": "Heavy black beak, glossy-matte dark feather masses and folded wings within the body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "owl",
+          "name": "Great owl",
+          "description": "Round facial disc, small hooked beak, ear tufts and layered brown feathers.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "eagle",
+          "name": "Mountain eagle",
+          "description": "Hooked beak, pale brow, ochre feathers and folded wings within the body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "vulture",
+          "name": "Vulture",
+          "description": "Bare angular head, hooked beak, pale neck ruff and dark folded feathers.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "toad",
+          "name": "Giant toad",
+          "description": "Wide mouth, high-set eyes and a squat mottled olive body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "snake",
+          "name": "Adder",
+          "description": "Broad triangular head and a compact coiled body with muted diamond markings.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "crocodile",
+          "name": "Marsh crocodile",
+          "description": "Long toothed snout, raised eyes and a compact armored body ridge.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "tortoise",
+          "name": "Ancient tortoise",
+          "description": "Blunt beaked head and a domed weathered shell.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "salamander",
+          "name": "Fire salamander",
+          "description": "Broad smooth head, black-and-ochre skin and a compact rounded body; no flames.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "drake",
+          "name": "Drake",
+          "description": "Horned reptile head, heavy neck scales and folded leathery wing masses.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "wyvern",
+          "name": "Wyvern",
+          "description": "Long narrow dragon muzzle, backward horns and a compact folded-wing silhouette.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "griffin",
+          "name": "Griffin",
+          "description": "Eagle beak and brow, tawny neck ruff and folded feather masses.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "hippogriff",
+          "name": "Hippogriff",
+          "description": "Equine ears blended with an avian beak and a feathered brown body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "owlbear",
+          "name": "Owlbear",
+          "description": "Owl facial disc and beak above a bulky shaggy bear-shaped body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "basilisk",
+          "name": "Basilisk",
+          "description": "Broad reptile head, stone-colored scales, short crown spines and alert eyes.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "cockatrice",
+          "name": "Cockatrice",
+          "description": "Chicken-like beak and comb with a scaled neck and folded ragged feathers.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "manticore",
+          "name": "Manticore",
+          "description": "Broad leonine face, dark mane, small horns and a compact tawny body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "unicorn",
+          "name": "Unicorn",
+          "description": "Pale equine head, one spiral horn and a softly flowing mane.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "warg",
+          "name": "Warg",
+          "description": "Heavy canine jaw, short ears, coarse black fur and a hunched neck ridge.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "slime",
+          "name": "Slime",
+          "description": "Simple translucent-looking olive blob with a clean outer contour and matte shading.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "mushroom-beast",
+          "name": "Mushroom beast",
+          "description": "Broad mushroom cap above a compact stalk-like body and simple face.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "thorn-beast",
+          "name": "Thorn beast",
+          "description": "Animal-like bark face, short thorn crown and a compact layered woody body.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "stone-beast",
+          "name": "Stone beast",
+          "description": "Broad animal-like stone head and an oval body of a few interlocking rock planes.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "spectral-hound",
+          "name": "Spectral hound",
+          "description": "Canine silhouette with pale grey fur and hollow dark eyes; matte, without glow.",
+          "enabled": true,
+          "weight": 1
+        }
+      ],
+      "monster": [
+        {
+          "id": "revenant",
+          "name": "Revenant",
+          "description": "Weathered skull face, pale loose hair, aged iron helmet and a simple worn leather-and-fur torso.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "ghoul",
+          "name": "Ghoul",
+          "description": "Gaunt pale head, pointed ears, sunken eyes and a ragged charcoal collar over a compact leathery torso.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "skeleton-warrior",
+          "name": "Skeleton warrior",
+          "description": "Simple bone skull, hollow eye sockets and a compact torso under a battered iron helmet and faded mail tabard; no exposed limb bones.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "zombie",
+          "name": "Zombie",
+          "description": "Dull olive-grey skin, clouded eyes, uneven teeth and a worn brown tunic; communicate undeath without gore.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "lich",
+          "name": "Lich",
+          "description": "Pale angular face, hollow eyes, swept silver hair and a dark robe with a few bone clasps; keep the face and robe silhouette readable.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "wraith",
+          "name": "Crowned wraith",
+          "description": "Empty dark hood beneath a narrow aged-metal crown, a few chains and a compact layered charcoal shroud; no visible body or glow.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "vampire",
+          "name": "Vampire",
+          "description": "Pale adult face, small fangs, swept dark hair and a high-collared wine-and-charcoal mantle with one muted metal clasp.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "death-knight",
+          "name": "Death knight",
+          "description": "Skull-like face beneath a plain closed-back iron crown-helmet, broad dark torso armor and a short torn mantle.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "orc-marauder",
+          "name": "Orc marauder",
+          "description": "Broad olive face, short tusks, a coarse dark hair ridge and worn iron-and-leather torso armor with restrained shoulder plates.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "cave-goblin",
+          "name": "Cave goblin",
+          "description": "Large pointed ears, bald speckled grey-green head, broad dark eyes and a simple diagonal hide wrap around a small tapered torso.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "troll",
+          "name": "Troll",
+          "description": "Heavy moss-green head, blunt tusks, amber eyes and a bulky rounded hide body with a few large stone-like warts; no clothing.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "ogre",
+          "name": "Ogre",
+          "description": "Oversized heavy brow, blunt nose, small ears and a broad ochre-grey body under a plain rough hide vest.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "horned-demon",
+          "name": "Horned demon",
+          "description": "Swept ridged horns, rust-red face, angular ears and a compact dark hooded robe with a few bone fastenings; no flames.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "imp",
+          "name": "Imp",
+          "description": "Small adult rust-red face, short curved horns, pointed ears and a ragged brown hood and tunic; compact and sly, with no childlike proportions.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "beast-demon",
+          "name": "Beast demon",
+          "description": "Long goat-like skull face, two curled ram horns, dark heavy mane and a compact shaggy torso with a worn leather mantle.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "forest-spirit",
+          "name": "Forest spirit",
+          "description": "Carved bark face, short branch antlers, quiet green eyes and layered leaf-and-wood body masses; natural foliage, no garments or glow.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "treant",
+          "name": "Treant",
+          "description": "Broad weathered wood face, branching antler crown, dark knot eyes and a compact layered moss-and-leaf torso; no clothing.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "masked-horror",
+          "name": "Masked horror",
+          "description": "Long aged-brass face mask, small backward crown horns and a tattered charcoal feather mantle with two plain round clasps.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "gargoyle",
+          "name": "Gargoyle",
+          "description": "Short swept stone horns, broad bat-like ears, blunt snout and a squat grey stone torso; folded wing masses stay within the body outline.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "fungal-horror",
+          "name": "Fungal horror",
+          "description": "Split ochre mushroom crown, recessed dark face and a compact woody stalk torso with a few broad shelf fungi; no clothing or spores in the air.",
+          "enabled": true,
+          "weight": 1
+        }
+      ],
+      "professions": [
+        {
+          "id": "guard",
+          "name": "Town guard",
+          "description": "Padded gambeson, simple mail collar, plain cap and leather belt.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "knight",
+          "name": "Knight",
+          "description": "Layered plate torso, heraldic cloth and a simple open helmet.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "ranger",
+          "name": "Ranger",
+          "description": "Hooded green cloak, leather jerkin and travel belt; no quiver.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scout",
+          "name": "Scout",
+          "description": "Light leather vest, short earth-toned cloak and a practical belt.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "battlemage",
+          "name": "Battlemage",
+          "description": "Layered dark robes, reinforced collar and restrained arcane embroidery.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "cleric",
+          "name": "Cleric",
+          "description": "Heavy cream robes, small unlettered medallion and a broad cloth collar.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "rogue",
+          "name": "Rogue",
+          "description": "Close dark hood, leather tunic and a simple utility belt.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "barbarian",
+          "name": "Barbarian",
+          "description": "Fur mantle, rough leather torso covering and a broad belt.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "farmer",
+          "name": "Farmer",
+          "description": "Homespun tunic, straw hat and a plain work belt.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "blacksmith",
+          "name": "Blacksmith",
+          "description": "Soot-dark tunic, thick leather apron and a plain belt.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "herbalist",
+          "name": "Herbalist",
+          "description": "Muted green robe, small cloth hood and herb-colored trim.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "merchant",
+          "name": "Merchant",
+          "description": "Layered wool tunic, soft cap and a tidy belt pouch.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "innkeeper",
+          "name": "Innkeeper",
+          "description": "Warm brown waistcoat, plain shirt and linen apron.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "scholar",
+          "name": "Scholar",
+          "description": "Simple long robe, soft cap and a narrow embroidered collar.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "miner",
+          "name": "Miner",
+          "description": "Dusty work tunic, plain leather cap and reinforced apron.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "tailor",
+          "name": "Tailor",
+          "description": "Well-cut cloth tunic, short vest and a neat belt.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "baker",
+          "name": "Baker",
+          "description": "Cream linen cap, flour-dusted tunic and a short apron.",
+          "enabled": true,
+          "weight": 1
+        },
+        {
+          "id": "noble",
+          "name": "Noble",
+          "description": "Rich muted wool, decorative collar and restrained metal fastenings.",
+          "enabled": true,
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "windowBounds": {
+    "x": 269,
+    "y": 195,
+    "width": 2275,
+    "height": 1238
+  },
+  "windowMaximized": false
+}

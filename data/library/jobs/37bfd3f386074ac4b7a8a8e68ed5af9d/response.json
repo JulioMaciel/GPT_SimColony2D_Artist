@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_04a27485f2d1bc9e016adbc832509087d1b378666f0cac1d33",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 11294,
+    "input_tokens_details": {
+      "cache_write_tokens": 1294,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1294
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1189,
+    "output_tokens_details": {
+      "reasoning_tokens": 388
+    },
+    "total_tokens": 12483
+  },
+  "image_usage": {
+    "input_tokens": 4006,
+    "input_tokens_details": {
+      "image_tokens": 3200,
+      "text_tokens": 806
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 4349
+  },
+  "revised_prompt": "Refine the supplied Parent image Orchard Border Village · 31 as the exact starting canvas. Generate one 1536×1024 PNG, environment-only. Keep the established orthographic mostly top-down camera, square ground tiles, cardinal alignment, shared invisible square grid, snapped anchors and footprints, asset identities/counts, and overall village layout: orchard rows, left rocky boundary, roofless half-timber cottage, fieldstone fences, muddy connected cart lane, cider press, harvest baskets and broken cart. Preserve unrelated scene features and their placement. No characters, creatures, UI, text, labels, markers, grid lines, or footprint boxes.\n\nPrimary visible construction correction: rebuild the existing fieldstone fence wall runs and cottage stone wall/foundation runs as actual two-face masonry, not merely shading or edge bevels. For EVERY corresponding vertical north–south run, show a separate continuous cap plane between two distinct, symmetric, readable masonry faces on LEFT and RIGHT; for EVERY corresponding horizontal east–west run, show a separate continuous cap plane between distinct symmetric readable NORTH and SOUTH masonry faces. Each face must have visible stone block courses. Cap and each face should be about equal in projected width/height proportion; make the combined cap-plus-faces height clearly greater than in the Parent and consistent across both orientations. Construct coherent exposed planes through corners, ends and junctions. Keep walls on existing cell rows/columns and within the existing wall footprints; preserve door openings, cardinal axes, anchors, and walking path. Do not replace a face with a dark line, shadow, bevel, seam, or narrow edge. Walls only use the explicit two-face wall perspective; all ground, props, roofs and paths stay orthographic top-down. Do not let low-profile styling erase the two faces.\n\nApply the requested refinement controls relative to the Parent while preserving their independent scopes: flatten matte form shading clearly, with shallower form shadows, no gloss/glow/blur; increase tonal separation between adjacent materials while keeping palette relationships muted; reduce visible small hinges, bolts and fittings on existing built objects only; simplify existing decoration/trim without changing construction; simplify foliage into broader leaf masses while retaining species, count, density, occupied cells and footprints; soften shadow edges only, with compact contact shadows and no long cast shadows or halos; make natural ground within each existing material more uniform, with fewer broad tonal fluctuations, no tiled patches or new surface elements; reduce fine natural-ground marks and secondary ground-cover patches while retaining continuous terrain and all existing terrain types, paths, floors and paving; give each existing prop more visual breathing room inside its same assigned footprint, without changing anchors/counts/scale or interrupting connected paths; increase crown exposure and reduce visible trunk exposure consistently on all existing orchard/perimeter trees while retaining top-down presentation, tree scale, species and footprints. Slightly increase shape abstraction, using bolder clearer masses but preserving identities, functions, construction topology and meaningful joints.\n\nNatural rock correction: on the existing left-edge rock/cliff formation only, simplify interior facet subdivision to fewer, larger crisp natural-rock planes. Preserve its silhouette, locations, snapped whole-cell footprints and overall form; keep masonry joints and required wall faces intact. No added rocks or rearrangement.\n\nStyle: restrained hand-inked dark medieval fantasy game illustration informed by the master character sheet: crisp dark brown outlines, muted earthy palette, broad clean color shapes, selective fine construction lines, modest matte stepped shading and readable midtones. Make structural construction legible; keep surface texture quiet and crisp, never use noise or blur to imply detail. Maintain dark medieval atmosphere with even ambient illumination. Preserve clear gameplay readability, connected walking space and the abandoned orchard border village mood. Do not add, remove, fuse, or rearrange existing gameplay props or orchard plants; keep the scene's visual layout recognizable as the Parent.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\37bfd3f386074ac4b7a8a8e68ed5af9d\\32f6e1eb730d4c82b38c1a87cfce9ec1.json",
+  "generated_at": "2026-10-23T20:47:51Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -1,8 +1,10 @@
 .DS_Store
 *.tmp
 *.log
-# Local artwork, preferences, encrypted credentials, caches, backups, and library locks.
-/data/
+# Store persistent artwork and generation history with the repository; PNGs use Git LFS.
+# Keep local runtime profile files private except for synchronized application settings.
+/data/profile/*
+!/data/profile/settings.json
 # Replaceable Windows application; persistent data belongs in data/.
 /build/
 desktop/node_modules/

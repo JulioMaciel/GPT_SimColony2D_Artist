@@ -35,7 +35,7 @@ import { WALL_GENERATION_SIZE, WALL_SHEET_SIZE } from "../shared/walls";
 import { DEFAULT_WEIGHTS, normalizeWeights } from "../shared/art";
 import { CREATURE_WEIGHTS, isCreature, normalizeCreatureWeights } from "../shared/creatures";
 import type { Command, CommandMap, Settings, Weights } from "../shared/types";
-import { prepareRuntimeProfile, resolveRuntimePaths } from "./app-paths";
+import { persistedLibraryPath, prepareRuntimeProfile, resolveLibraryPath, resolveRuntimePaths } from "./app-paths";
 import { defaultRandomOptions, loadRandomOptions, validateRandomOptions, type RandomOptions } from "../shared/random-options";
 const windowsAppId = "com.stronghold.artstudio.electron";
 if (process.platform === "win32") app.setAppUserModelId(windowsAppId);
@@ -104,9 +104,7 @@ try {
     const loaded = JSON.parse(fs.readFileSync(configPath, "utf8"));
     config = {
       libraryPath:
-        typeof loaded.libraryPath === "string"
-          ? loaded.libraryPath
-          : config.libraryPath,
+        resolveLibraryPath(loaded.libraryPath, runtimePaths.repositoryRoot, defaultLibraryPath),
       rememberKey: loaded.rememberKey !== false,
       weights: normalizeWeights(loaded.weights),
       creatureWeights: normalizeCreatureWeights(loaded.creatureWeights),
@@ -129,7 +127,10 @@ const secure = () =>
   (process.platform !== "linux" ||
     safeStorage.getSelectedStorageBackend() !== "basic_text");
 function saveConfig() {
-  atomicJson(configPath, config);
+  atomicJson(configPath, {
+    ...config,
+    libraryPath: persistedLibraryPath(config.libraryPath, runtimePaths.repositoryRoot),
+  });
 }
 function restoredWindowBounds(): WindowBounds | undefined {
   const bounds = validWindowBounds(config.windowBounds);

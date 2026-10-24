@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0ad8b0d96b24eb66016adc047a8cfc87d2a114ff02a01874c0",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 5845,
+    "input_tokens_details": {
+      "cache_write_tokens": 1191,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1191
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 440,
+    "output_tokens_details": {
+      "reasoning_tokens": 16
+    },
+    "total_tokens": 6285
+  },
+  "image_usage": {
+    "input_tokens": 1315,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 419
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1658
+  },
+  "revised_prompt": "Generate exactly one PNG: a polished creature sheet, intended final 768x512, transparent background, no text, no cell lines. Exactly one adult female lizardfolk pawn identity shown in one horizontal row of three equal-width cells in strict order: NORTH back view facing away | EAST true right-facing profile | SOUTH front view facing viewer. Same individual, outfit, colors, proportions, scale, pose, and normalized alignment in all three views. Full figure, compact upright tapered torso, centered in each cell with even clear transparent margin. Lizardfolk miner: scaled reptilian head, short lizard muzzle form but NO visible nose or snout detail at all, small low crest, earthy olive and ochre scales, restrained species-appropriate scale markings. Eyes visible and consistent. Feature absences are strict: no nose, no mouth line or opening, no teeth/fangs/tusks, no separate eyebrow marks, no ears, no hands, no scars, no tattoos, no visible waist division, lower abdomen or pelvis. No arms, legs, feet, paws, weapons or tools. Outfit fully covers compact body: dusty work tunic, plain leather miner cap, reinforced leather apron, cohesive all-view construction. No sleeves suggesting hidden arms, no dangling cuffs; garments wrap the continuous compact body silhouette and do not imply limbs. Back view shows the rear of the leather cap, crest and scales, plus rear tunic/apron construction, not mirrored front. Profile faces to the right. Front is centered and symmetrical. Maintain identical head-to-body ratio, head anchor and body anchor across cells. Style: clean dark contours, earthy palette, selective interior lines, modest matte cel shading, compact readable forms, refined high detail, drawing language of a dark fantasy character-sheet illustration, understated worn leather and dusty fabric. Transparent background only; no scenery, floor, cast shadows, props, labels, UI, borders, visible guides or extra characters. Image should read as three separate complete views, consistently scaled and aligned.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\0bd7e5a3181649b58fd9e9acf1db2be3\\0b946e1d6c9b456c8eda7b519e95fb0a.json",
+  "generated_at": "2026-10-24T01:04:53Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

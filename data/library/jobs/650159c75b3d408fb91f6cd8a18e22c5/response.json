@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0f0097bda78419df016ada7039c46c87d28c7f113e5c3f9d6e",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7701,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1097
+    },
+    "output_tokens": 1020,
+    "output_tokens_details": {
+      "reasoning_tokens": 186
+    },
+    "total_tokens": 8721
+  },
+  "image_usage": {
+    "input_tokens": 1713,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 817
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2056
+  },
+  "revised_prompt": "Generate exactly one PNG image, 1536x1024. Environment-only paused 2D dark medieval fantasy colony-simulator scene titled “Desecrated Cathedral Close.” Use the attached master character sheet only as drawing-language reference: muted earthy colors, clean dark silhouettes, crisp vector-like contours, selectively fine interior seams, broad matte color planes, restrained stepped shading. No characters, creatures, UI, text, labels, selection markers.\n\nFixed camera: orthographic mostly top-down, square world cells, north–south vertical and east–west horizontal, no isometric view, horizon, vanishing point, tilted map, or diagonal architecture. Use one invisible shared square construction grid and consistent origin/cell size. All buildings, walls, paths, props, trees, shrubs, rocks, rubble and perimeter vegetation have whole-cell footprints and snapped anchors. No visible grid lines or footprint boxes.\n\nCompose a clear, coherent cathedral precinct extending outward from the center, with perimeter breathing room and no crowding. A roofless ruined nave occupies the central area, a walled burial garden nearby, and distinctive pointed-arch gateways. Build masonry on aligned cell rows/columns; doors replace wall cells and entrances are unmistakably visible. Use connected, clear flagstone walking paths with whole-cell widths and right-angle intersections, linking the gateway, nave and burial garden. The architectural forms should read distinctly at gameplay scale.\n\nWall geometry is a priority: redraw wall planes as needed. All matching walls share one consistent low-profile apparent height. Show a narrow top cap and clearly wide visible masonry side faces, with BOTH opposite lateral faces genuinely visible on every wall orientation, including north–south runs. These are distinct actual wall planes, not just dark edges, seams, or shadows. Keep cap-to-face balance consistent in both horizontal and vertical runs; preserve wall footprints, corners, intersections and entrances. No exaggerated tall faces, but side planes must be clear and broad enough to read at gameplay scale. Masonry uses simple interlocking blocks and restrained joints.\n\nThe burial garden and nave contain only a small, readable group of functional props: a cracked stone font, a few iron votive stands, and sealed stone tombs. Place them separately on snapped cells and leave open walking space; avoid purely decorative clutter. Add sparse dead cypress trees, placed top-down, compact and correctly scaled to their grid footprints, plus a few compact intentional rubble clusters. Natural silhouettes stay inside assigned footprints. Use fewer, clearer plant groupings with gaps; modestly varied suitable non-crop plant types only among existing vegetation clusters, without increasing total vegetation, density, count or footprint. Keep crop tiles unobstructed; no crops are needed here.\n\nArt and material treatment: restrained hand-inked dark medieval fantasy game illustration but with pronounced clean vector-like paths and consistent crisp contours. Slightly broader simplified shape masses, modest construction detail while retaining meaningful masonry, timber joints, object identity and gameplay function. Quiet sparse low-contrast surface marks; fewer small natural-ground marks; no noise, grain, stippling or weathering blanket. Brighter readable midtones under even ambient illumination, dark moody palette of charcoal stone, weathered warm wood, subdued olive and forest green, restrained burgundy and dull ochre. Clearer tonal separation between adjacent materials without harsh contrast. Clean, intact edges with selective restrained wear only. Matte, flatter, clearly stepped color fills and shallow form shadows; keep contact shadows subtle. Fainter selective interior seams, while retaining crisp outlines and necessary construction joints. Natural rocks have only a few large crisp facets. Foliage uses broad simpler leaf masses. No blur, smear, gloss, glow, bloom, cast light, local light pools, vignette, or elaborate gradients. Keep terrain continuous and quiet, no checkerboard patches, grid seams, random clutter, puddles or moss props. Roofless single-level cutaway, no roof transparency, no upper floors or unnecessary supports. Ensure scene reads clearly at reduced gameplay scale.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\650159c75b3d408fb91f6cd8a18e22c5\\54385d16edb244f8b015944bfc1b4c3f.json",
+  "generated_at": "2026-10-22T20:20:15Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -4,7 +4,7 @@ After every change anywhere in this workspace, including documentation, tests, a
 
 Run `npm.cmd run package` from `desktop/`. This command rebuilds the app into `build/win-unpacked/`; it does not create a portable executable. Wait for it to finish successfully; report any packaging failure clearly.
 
-This app is used locally from `Start Studio.cmd` in the repository root. Normal launch must not compile or package. Keep all persistent artwork in `data/library/` and the app profile (settings, encrypted API key, UI preferences and caches) in `data/profile/`. Both are ignored by Git. Never delete or overwrite `data/` when rebuilding. `desktop/dist/` and `build/` are replaceable build output. Historical references to mandatory portable packaging are superseded by this unpacked-only workflow.
+This app is used locally from `Start Studio.cmd` in the repository root. Normal launch must not compile or package. Persistent artwork and generation history in `data/library/` are versioned with Git; PNG files use Git LFS. The portable UI and generation preferences in `data/profile/settings.json` are versioned too. Keep the encrypted API key and all other profile files local and ignored. Never delete or overwrite `data/` when rebuilding. `desktop/dist/` and `build/` are replaceable build output. Historical references to mandatory portable packaging are superseded by this unpacked-only workflow.
 
 ## Continue one scoped work order
 

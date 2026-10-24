@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0dfd1b8d6154566d016adc0aaeb69487d2bdd4eefdcd4872db",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7593,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 1002,
+    "output_tokens_details": {
+      "reasoning_tokens": 544
+    },
+    "total_tokens": 8595
+  },
+  "imageUsage": {
+    "input_tokens": 1341,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 445
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1684
+  },
+  "revisedPrompt": "Generate exactly one PNG creature sheet, 768x512, transparent background. One adult female giant rat identity shown in exactly THREE equal-width cells in one horizontal row, order left-to-right: NORTH back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Same animal, identical compact proportions, scale, fur colors, head/body ratio and vertical alignment in every view. Full figures centered within each cell with even transparent margins. No cell borders, scenery, ground, cast shadow, props, labels, text, UI or visible guides.\n\nWild rat, unclothed and without equipment. Compact hunched brown body, broad smooth natural fur groupings, rounded large head relative to short compact body, pointed muzzle shape, fine whiskers, natural long slender rat tail. Adult identity, subtly female only through neutral body cues, not sexualized. Recognizable giant rat through rat-like head and muzzle shape, whiskers, fur, hunched body and tail. Use simple readable dark eyes with restrained expression.\n\nSTRICT FEATURE ABSENCES on all views: NO nose or visible nose/snout tip detail; NO mouth line or opening; NO teeth or fangs; NO separate eyebrow marks; NO ears whatsoever; NO hands; NO arms; NO legs; NO feet; NO paws; NO scars; NO tattoos; NO waist division or separate pelvis. Do not imply concealed limbs or add dangling parts. Keep the muzzle form but omit any nose feature. No weapons.\n\nDrawing language: clean dark outer contours, earthy warm brown fur with restrained natural variation, broad smooth fur masses and selective edge tufts; compact readable forms, slightly stronger clear outer contours, very faint sparse interior seams, simplified facial marks, softer rounded facial planes, sparse quiet biological markings, cleaner intact natural materials. Matte flat color fills with clear cel-shading steps, minimal surface marks, crisp smooth contours, hand-rendered character-sheet illustration. Preserve the exact same creature identity and alignment across all three views. NORTH is a true back view showing the back of the head and hunched back, not a mirrored front. EAST is a true right-facing profile. SOUTH is frontal.",
+  "imageToolCallIds": [
+    "ig_0dfd1b8d6154566d016adc0ab8225c87d2ae7ce89c924dd72f"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0dfd1b8d6154566d016adc0ab8225c87d2ae7ce89c924dd72f",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background. One adult female giant rat identity shown in exactly THREE equal-width cells in one horizontal row, order left-to-right: NORTH back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Same animal, identical compact proportions, scale, fur colors, head/body ratio and vertical alignment in every view. Full figures centered within each cell with even transparent margins. No cell borders, scenery, ground, cast shadow, props, labels, text, UI or visible guides.\n\nWild rat, unclothed and without equipment. Compact hunched brown body, broad smooth natural fur groupings, rounded large head relative to short compact body, pointed muzzle shape, fine whiskers, natural long slender rat tail. Adult identity, subtly female only through neutral body cues, not sexualized. Recognizable giant rat through rat-like head and muzzle shape, whiskers, fur, hunched body and tail. Use simple readable dark eyes with restrained expression.\n\nSTRICT FEATURE ABSENCES on all views: NO nose or visible nose/snout tip detail; NO mouth line or opening; NO teeth or fangs; NO separate eyebrow marks; NO ears whatsoever; NO hands; NO arms; NO legs; NO feet; NO paws; NO scars; NO tattoos; NO waist division or separate pelvis. Do not imply concealed limbs or add dangling parts. Keep the muzzle form but omit any nose feature. No weapons.\n\nDrawing language: clean dark outer contours, earthy warm brown fur with restrained natural variation, broad smooth fur masses and selective edge tufts; compact readable forms, slightly stronger clear outer contours, very faint sparse interior seams, simplified facial marks, softer rounded facial planes, sparse quiet biological markings, cleaner intact natural materials. Matte flat color fills with clear cel-shading steps, minimal surface marks, crisp smooth contours, hand-rendered character-sheet illustration. Preserve the exact same creature identity and alignment across all three views. NORTH is a true back view showing the back of the head and hunched back, not a mirrored front. EAST is a true right-facing profile. SOUTH is frontal.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0dfd1b8d6154566d016adc0aaeb69487d2bdd4eefdcd4872db",
+    "object": "response",
+    "created_at": 1792805550,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792805581,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0dfd1b8d6154566d016adc0ab1cc9487d28b0fc29b1778e582",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3ArNLO_cmJ2f7oZVvJrVc-_2pTNnlO0Ci2jtsievkGYONz6x1agKGPxB0mXnM62cl5OKoolnJtSDbyBXsvkWFQygBrjehbiP1oKXynGZ1wdEv9gErcVD3CBWHCfe8QauIBnL_Y_F2y44aQjZa-p9PIFpSGlaaG_rQZoljRGl5_Gzzmnuy1vdezWu-BdEfz3dKMWi25pl0MWGBf-ig-EneTc6ZNvFjHhfHPbKJypqD09nv8sjLEZA-fv-rC5Qd1Jhazqajb4tDyGv06D1Icdw783yYDeFNpWVdKiAU0D7XwKwj-FlNmlY2d88_J9kTp5LB_U5jEse9uFHXMA8hYSJJr1j6qxt4Zdpul7Le5s1qrHCOXeZuT4xDuGb3CUnuxiRBnAMS2h3McYqRFo9wpmNpEAW3Uata3dCAwDmTTt5x26rq3ElYc1SGteMNmgAjCVm55JEJNOCABZ_soYj9dTMHuYxJ_izhbslw8rH2m-cQJgze38HyZU-MYWgcPhO1iA7SNheFI_bLQMg7P2qbDMqkf4A8qzh4abZXVjOwA8xSki9O5PCD6dBwxQyFCnzaE25-IA1c6X5WyQB-YfLAYM7KDz0MyVLl1pW9SKl_k_GDzQIsmP2fH0OU9vqHmoq1XxOgjhjBlh6aayNga5vyk-KH-8ho7tzAGQ76T4RLMM_7XpZA7VAJz4LC-qTay0HJFrTMc9ZvWepnUsugKJ7nrfzzFCGGUlYRBwjlcKKNW2k6fuHYAMCFNroXorCOcAXhJZUa2acVaLifQ_IDGCmOJjibYXqySrbpatN5_aNFp-EfkyVrJxfOLuuLS6EdlmZsjYY5PjNqXVhsucQaaH8HR2qgoQiFQ1wDuRRLRQJvtJ3gYNpMSYzZaa1H1WCVtzsxAYDH2w1PsYL-6UBl4iAd9b1b6BHHvjjUWcACis8aSckeGwS7DEXrwazN6oXWblZrcogKDFDHUOcRF0i8gnKOLpSQzZowIw_MhjYHjUicAe_Le5ItIr6goHeGDdxIsfyaZrd-J_BIS1XK8Wn25moMDgwMdTIjkklIb9VgnwxvEbEMGeihs5DvwbaY4IDVFDf5lrnZ5V1LHzvYPEO0REetMRGDDLzYM_4EJD52bobuU69NYc81lbDAA4CnjR5nGnakvKuI_3Cvri5ww8IguVl5vtLbUquxHY9jUXd-PvSAN_Wpq8Yv4Wc9lfXxJ-FQ9059E0GUao6cRQxIUFwutUw95OrdWMeVX3mZD_qLQBypoJtd4dUvcPzsosE6yOs_k4Wo0MJw4F7p5XXjOWCcJGQqwP-AIBR0Fp626ChvsqQrfrguW5VPXclU7HxwWaiaRd0t98KrPvkvjHtlMOBfbOCrYeXaWZUTrEzYeIj7dLF19CuoAlJ57-NxmDV61WrAqkCFtHIcVVscgD7-aTa51jKYhNgRYTLCcaAFQ4YJ3a59P8vxeHl7fw1irO9TsD_A2A1p6MHa2INIml452wDw1RIS4D2TsjjaxP-8PZhKNogS_iRe9qX6pa3t92lHWHi4Z-82XysfRB8s9a_BrmyLbWlEzXXk6nlsbLucwtTqf7nZlOScMgbtVDNUdmH9et2CDSqQpRykbjTnCwU9jqpL_e5aGDMXwiVtUuiNpXyLL321-QoFaNTTSJidh0EEI67PYXnrKeAtnr0uP1kxuRgLWT8eTYt3IioIT4EORAR9XZTu2JuXnxoHFYRGojBepFKPurlFMnX0QI4GJcqTPri6hjJNXNuRtQjB60XAxeXVNsjHaBYsW6RodwKjdGoDyGUSJQPhejw4hzsSaHpoCoEcQ5dkga0H4SYe7ZqkmSnm45LzPiEeoOG0ecq59JfnusROQvgbDHn2qBL8deNMbhMl23AQoyijalSbTWo8FjnRIcqhMIHXAAr2XDwjwXUpVH0dEgXQGM7-iTxwALNUkgVwgyyVEO8QRKHBudpJ95x8HeHFWiWsfg12_2RQdTxoXjta9pcArEsif8R1nyGBpb_M9-ZAG0RYLncdLw6tI0cWvxp_kgqWQXN3Lvs2UN3bPXnxHLMcDFgrvKFA5VyjRzUrH8_Vew7hQ0LmAOBiLrZyHefD1-RX4Z_UiHOvJp2qe4VaxXRWkME4CkpcpxjzUvn_mSP7cTQmAixCgu3dnk0gxaZw4lh1-rv-TcaHKfHDO9qeIFoaa5P8T7kcMg3yqhJpPuLm1Iy643gzT95QJGrXRS1uJ6U1vVT5Q4_SV-aHqanPhebORh-dklxTGCI8qo4bXc1pETgpZRQjgAZ_6xxBmZPyVN-3IllqhNXd1-eH7e5zLec0tbSVEFblbrV32TMc8-KEYGiiw_-kl6IQnmk1FsEWp30AhmNCJLVv0rbiLm9Jl8PzODc61D-TJZiSkQzvP1V74SkLa_YPz1TGIt9SlkWtVp-IkRaSbuQypBDjOg-j01XatUq7Kubn8dxC8zuZuQuE3j9fvwP8yIaLlqI5R-ilyUCPIS8qanqk2mTsSzKp5R0CfJXZBB9l8-H2OZMoR80nTGU-Y3fQcSTAm8eifeMdeS5-OZMAMThcyZYgXvDI43qA6ZrcpWLrnGXI8U7VmmQQ_yUQS2_P8kXpE_MWkM00k5Fp846fjlrbobGVRBmc1qVXxjvZaNSBGEPGN7aAib48_UWRtVI0L1we4mjRBf0JVlfSpa4i0j8Vp1r5UGxo-BFTGY-4oyEhOf2HtAnqNUPe3LtRYp32q9yGCZ34nZuWZKqw1e7hWxdU8tiXngkNI6q6RuNiwcrME6zKP3NZTP1GJVKwPGyE4rNuYDBeqWkp8ZKvCx1n3ZStn3HnW_Mw8dfqqQFd7OB57uXbcXdfDq8W4hzA80Bjj-aahD-STL32O_ZvvMlMrgEVbg6I8ZF3EpFXSHhll-PEi-56lJht1y4ngh6gxYiK0zYsrTvr9OzR76xf4Cz06kNpFCZ_QZqGOvmt-AjNoCvSFDTtPyaTCGUEGTxyPkD64rWROPN3-G4I6mHtyA7tgUeqqcCmp2gjtgAZ4B7bUpQqm7KLhoVYh2rmPQ8Mcbl4S15xq6_Uh-MEmGyCgU00d5tI5ciGOhoZCfjjn6SrKujLpNhJfgi0N4pdD_vUARlFp2VTyLdZ2EZ6xkbkfuOFsHT9dPDnq3Ppb3nN6WHRAmuHGUMMLHUnvQwrQWrwcX8OO2GTlCfSqnMEiV5bZXhZEGcSToW9B5CmP9yKhrs2afnc7OcD2gnZmG6bqVlFv-VC8-Owq1wfilC_I-558HQtTlkmiXdU5Xei6T4y2C5BFtfoYOyFu_Gvz2xqKdbJpQ_6OAAY4yHvx5iXqBI65WL7f_lG7SNDn19W1dFPDhs4uDgdrTzgHpMR91nFdeWkWFPe8aDmydCbeLXwLmlZ3yTZRUZVuRwPu_dYZo2zbJO1UgcDTs4ixdOpf-PiL3x0jR1TelrFmUPLP5u7lperJUSOgPjYiQ6zaMGHZd4cmCqfELTld9M7mPYkmkD6V6mZ_7dE-rReLWK97cBYC4gorknW-GjvZDkwVPH00eOzYx8P87_U7JvG7NSEZfkxhb1obyvxvP-aon86iTD9Ch0dkrZOReCNbMzuYo8bvQ1TW19Am4ilYiX07BPvLOb5HkWPc57u9hjusinh9PX_NGufBGzqD2xfbU09SZETtgOAsI5WfsV_Y8zikKj0HjKc_jbNPno67vK0uOocnMwo0paKgCni5TwfkvOGZEdWPNHtormjtwhSfiaCmRnzAFz8x3JJzZYZXZTrAe-Vm6sRC2F_nesJ0hoJDbgu3RNltwnT9YmNJk7_5nIZkiS1_08Kn3wXmi8UcovcOvUbBOAyAW-pnr0-43NBghgVdz93vUglfHjQubwrXIhqWauplSyr1RvyZR42kRx0tu1mHmEYcmGI0W3Svv97azBe8Pii4BlEjQ7ZyXwDCkK8p1iqh9T-am_GN_nGsLJQyL8WCU6SgULdWqEziIQWWKSquuWwZau3yeyVLwILO7xyC1zHfoPs2EqzAnA_dRaJU1CXYE4roH4vmCMbFF91NfGqg0aL0Dqh2xnT92W1mpwnsbKBN5T34Uq6HCSFcGhlitCCErqf-K7-Xm_ewlez_ZbDwngZfGH2VUm8YNVI9RiGpkw9Ko1m0HW-N22bl79Y1rSLA2O2kJ3eWnohHf1QRKAtqpyNAE3wbsnI6tWRffTReU7S5wis-35s4pPMkmqa2ZoHudqYjAROLPJ7bw4759ib1ttFqcsxU-7dbusSSxP91UMy7UljXxkIecIi_JRlLHTLAUgGwqjxCyLbkpN99WAuwSRKRrjx09NczyJbBpBVbAeDCvZkNUewz3acbMU-KLkuflvGmMdGPcld-TYiPC6cw4Y3OhMWECXCvMNR8VIi09FmtBE28D1ktQpcR1TXR8vez1VM1VeEnw-LVGZE7iME2kGTRirYemKMw5xqvBL-6KE6PeEb7NNdB9zFQtypab-8AgPUBsWey-Gohr0NRFUfvbYyQrj4-NLmNScYBZKbeN3fO6L_nWhe1erKTCqZJc-ReiCIf1reTFYlwsRpkfh2_fFHmYXfZXOK3QNX-7NLArzpz1KghQwbLRuXM5GJjnq3jbDiDP0boIkRuGJLs3eDkrw4Pfio5ibPZMPYxE37_1shMGKwSbXH9TOLplHi9ZPvccy3tg-muZoMShebb4v-kDRukQfMQW0XJ1eRKNIMrG_CR8nTQYxDkfK3WwNBJMGaAuoT14L7EDoGh8XaRYJ6QPIZWWsza3tWXlgUxhq9M3hzCnqFblqlsooQ629jM-HKNUXpJ8umIOMjvBlnh82z-cImsOUCSxh4XjAsEF20gBANdWU9-974ANsDmcSHsY97p_6sXfK1LUJ6lf2w_bMo4q32JG0wBmDZf9Du8g9TwOz_duHQ3bo4krfxJeF19pxtH6Hhve07hFYqktunKnWCdcPI9Ee3BVcFzvXB2W7WIhd-c0ZYD4Sr2X9YoMThZikaydTcOGPSg2LTMLg-HQ3at5Duv3XPFT__dko6jCj1vcLQpuBcN0zRB1r5B88u6BdVL9A5wd4oDc8uhjYBswhQZGazomTwCPnCYglcTteATW-Q8Ly8pXS1zXUfsaWZgUmTspJag_jneM8GZtnnZITgK3e5QLfqQ7fDGaIN0s219JxK8Gi5ZKZdM_0Lg4I-qGQqfVNq9a2qfgDZQJw-Xs2ho-0Ifs0M_O24I3WGmt9BSDUKTSe8L5mj4Hu7Mi64pdinU9ZsQwK7DSbpdZsOiXN7_i2JTfp_jShhK7Ahc7EQqar10GpCjHtbYT-BxDiA5nXisMaDEi8g5bUgjiNw8Qo3y-1-5AdGuv02G8apbZw0GCWWqtcgkF-brTCWmCSpB2Yj71iHACJi9HaZYu8hX-qy1UVWnFlUoshD0uwTPq9qGHGY_xlEJHpWZYoPCVf-mVSuueAKwcVx6OLG8R0biX7ujjeNp550aDLBpvNRdVINF5x8u8FmnuDbghUZ56XQ3QtPZdF3VJzScVOlr3iEhLgP9nv-tlb_SYVC4oW1iYiBCs5j0XCrSpV8FVxxhlzh9o6JT16WqSfMpSd--ZvTKtCvahsvybqDYedQvrPZBRKaFBNj-3-IcHJgnqR1-h1VIRdfsqs9YhFiapP9-m4H8JONi-qIMlQwOFNmc9ZTtUrwvC7AswRu0nAz88-pxuELZjtykKygsalovrVLMeYvq8SP7VuQHw9sAqM2MWecbKkcHOGJ1ZOph_qzfW-v07dmMo43w-nD2sYftg-rQA1ilfcvZ5yONSKCpMfTpFmAat1GgPRkDaTDHXg-iNq4dKaunfqXdyGGMnVJZNAb2c-3TkiX7w5j3Jbyj1LB8xqnVPZp03Kqaf3ilzivZPx4KwSG2hTsf6iAFN8L678xFu7Qbg6EQSfu0zNbSVcHJ3jmVRMDhFyAp4NYb6zCnRglilzOFXwz1_7ZGU99p4Yqx10n0ke2q3xv0ScYqA3j76lyscOWwVkp5K4EIPdD4Iq644ag6i9ljw5dauNtkqey4EvHCLOvlRCMtEKIxlwyv8XB5Rr_3qTkwX-oLIPa03gBcZYr7MZo85U8_Gbmn2k3_whASay_L-tw8wBY10Y6oRb10IYsAthc3DUITiq0Xs6NnDsPwqNN5hO4rhLwGJzrXWXsk5FNi7iNTX_D3S8wB8bUCy8ZwWd51GcFns4dVx6dzHpPTO7M07m6Cb2AvX785Js2rD8FehPQYya337CN54SoAz0gWiFEUC9nBb1MsIPcrmbiGFqia--Vr2_as--nZUBL4HOpJqAxUy0MNq1_lcPdoAxEM8s4nbMu2itTaiyWw4kTDMI04-lnFJuw3MuFN-0hLcTImFt1NhKTZjWkNLxFjvG2Eg4TWbvwBVTR37LdRAE1ICExzeQ-cAySLw6M__Bx6jAZWflm2b0tkOnT2CWgWVFiQa5FFghpPQEH1yeYV7AQQ2ZSih8uNo2Kjk1fTR3DDkpV3x5bBDoRZr4UGIS3op8UlP7gFXiwPZkMJ1ja6lR_A5ZIgBgs9Lk34tEBEH2B5oQ0PzfF4xqkX8twlJn3ir9usLwUrvwijMSWWfVenNgsbANinJoZZ4OEuMxVGwryBK--96_3dNrwL0uZiAowhnQ83j76eFmrvozDNuz9Zl7fSph_AJA_KSabnTBhgvprMIg0AxwQUyPhyzb-6yzUFuN-PCVgcfE4mKkbl5Iv95kIxHhrkXrYE39j1adeRtjB2vPPFNTCHY4nWdzL3UxTfEhm622x06-kltugScjXwXovcI9HLy9aIgQZru1CML7cw7fgZ06Tevwq550Z3mg0g-6RFsz951Xlu-JGKpVJhHf6UM8jdiY7Akqfxu4_XpAl8r1alDTzzguBDlYY7XfQsoVoVaX9I_leiKApsgZGcZuj9EANnb7QBPJJVNUhWl-7BsgyrxWBoLgnEoHYLNEf49PrqizZpLb2lLowfGzWe0ZHeVC_tiuUtZHgfupzPocV8cqRQEv0ac4vV-NKygH3601j2VaX77cK7RzoRqW9rzE-QpPgwUohUY28YJ9IjgsMGbIeCBGiKkTH8Yv3KKKWNajNAo1OWF6QSjebQNct7FUsjdgFq3T1gR5KF6Yif1-aVzExjlPVUnpxkhYpyhKHaLT51fv924X69A2RS3Ah_u_s0ONgpymYBLhIyX1GhUlCiKLq20QWWsrPKaW20wG_GZ-5gXLBEciLu8Hz1zzaCIgrcPpoND_Ebgfipfn5ZC_GtQBZjlPmY3WuKgHfrUIgHPa8aQzc-PitEp9_HYL4Dq3hj0YE0Y8He6pagzvqBTnEOzxpaHY0AoXasvVAMvAkP8ndD_rpzGc43R3WZVRFjcKUez6WqsEU85zvEwOVYnM_1jg8JaTts1VZ2vWehR0gGjLQJeGXYsvoyCzfVztAPDp9O_Q2V2vS7rI7mgBTPN3SAM3bXoqdKg1A5a03w9w6TA-rNS4LZXWxzBRtQ9v03G-JwVhzYujKqlK6CpMmzkK9MpHLAZKS5xZi3WanOxHXAmWz8vjFjc1CcbmWn1o7sRDo6vedo7X2ew9u0-hKEYvSfJ69fCRnWwjQtWe2g3ys7YRfmULuliTVips-HJ_uqdKZXZ17QCuv7DGyS8tqCvX3P9qIwDeyneBAhV3nzO3Fiho22PNDJiXzKfbPjyOvjfk_1BtL1aQoHdWRl0yb4MxWGz4hllSDc3VjzC8NgP8dM-KfUe8DJ9vlEyq3OsWqighCG2DmNo-kLAOKYqzlva0hAP9xpuiUaG3A5sbx6ZY0pop_lAgQkz5zJqKP5wL0_w0IxuZThmTjZnUHIW7ulA=",
+        "summary": []
+      },
+      {
+        "id": "ig_0dfd1b8d6154566d016adc0ab8225c87d2ae7ce89c924dd72f",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background. One adult female giant rat identity shown in exactly THREE equal-width cells in one horizontal row, order left-to-right: NORTH back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Same animal, identical compact proportions, scale, fur colors, head/body ratio and vertical alignment in every view. Full figures centered within each cell with even transparent margins. No cell borders, scenery, ground, cast shadow, props, labels, text, UI or visible guides.\n\nWild rat, unclothed and without equipment. Compact hunched brown body, broad smooth natural fur groupings, rounded large head relative to short compact body, pointed muzzle shape, fine whiskers, natural long slender rat tail. Adult identity, subtly female only through neutral body cues, not sexualized. Recognizable giant rat through rat-like head and muzzle shape, whiskers, fur, hunched body and tail. Use simple readable dark eyes with restrained expression.\n\nSTRICT FEATURE ABSENCES on all views: NO nose or visible nose/snout tip detail; NO mouth line or opening; NO teeth or fangs; NO separate eyebrow marks; NO ears whatsoever; NO hands; NO arms; NO legs; NO feet; NO paws; NO scars; NO tattoos; NO waist division or separate pelvis. Do not imply concealed limbs or add dangling parts. Keep the muzzle form but omit any nose feature. No weapons.\n\nDrawing language: clean dark outer contours, earthy warm brown fur with restrained natural variation, broad smooth fur masses and selective edge tufts; compact readable forms, slightly stronger clear outer contours, very faint sparse interior seams, simplified facial marks, softer rounded facial planes, sparse quiet biological markings, cleaner intact natural materials. Matte flat color fills with clear cel-shading steps, minimal surface marks, crisp smooth contours, hand-rendered character-sheet illustration. Preserve the exact same creature identity and alignment across all three views. NORTH is a true back view showing the back of the head and hunched back, not a mirrored front. EAST is a true right-facing profile. SOUTH is frontal.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0dfd1b8d6154566d016adc0accffe087d2b2a40a8ce7be5755",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3ArNBKQtr9PpeGslrQKpC8MAqJ7WEeK3NFlIUrQeVeXrfB00BzrEV1IK1qGK7hNaNCyCM2_qoZ_4DTS5UEfudonHzQKYf1_HUo2XvG5aMkk3X7FspuVzCM7cvC3zZB8PMHE-AOxxqF_qF1utxALTY-zk0FXkUNiVInGCNtXEmsIcDWiabb6Y_AHUUud7fY6cJH8qK8xAqfXNhDl_qjb5jZHZU0g-6Q2hdLJbD_UlV2H5LMMpk7FA7jvIW9xor2l3HJcqb7o06aVtMGYUwkcK2x04zGpnKXp1MOXxxoF9s6qEt8jvEhr8fo5dAjJ7hgFubEiEEO7e_BQYYm9fF-KdxvoVDcdpp4mHhZY4IPAdmblu4gu3eoGWXN21lyJ2EKk_pbIKUjm7YAEcrBbxUYgd441P4V90Oftl4h4hOalB8W8Mo6NHXSn_HcbwOaTHYh7t6fff0Fc93BdhXC8DSRfQMIMx2y8hPxvgphfWsfCOkAPvDmzVtbY8h9vIM_qPIF0_JXEQY2_oP9XCwk2ouv8ILOzAlpjP2zrWjg9d3jamulfKo68BVDSJt_wTjkOc5xKP7Zy-d43_J3NKohUEhH-nV9gbpo_dvX0U1n4qIP6VGbbgVm3pAPLoJdPUAYDGM-5IlDlOhp78JIitjo-dfhmCVFUNZs7xKbRuzNtO7EOwFf0pCk-Biiyt5U85CzhuN3yrdEi8ITRFv1T6Vwdhl8kcAgaxeBjbUGLFsC_XorpHjdhMHgkvx6-NXDSmia1EjwtfMYAd3tRuk_vGHKzt-ZMT7w0Jc_Hqs8MiRKgU48vAfWCIUa7yCtktUpplXkkYou7pvhBT3KAU-vvwDK9apQMSyU1dCZXptpczEuMGDsmz5RQ-ywOxtucTrlybpIOnlTcki4AC4462bvKT-2qiZPjuspf3cZtrrVI5XsuQQcihzHq2bF235WwLrY3LTAHPriljvUTMPS3lEH8dmFbti2JteWHYNdE_2WENFdxrZpwGvgZHrfacTAa9B6QmH4fWKI2xM61fyOEh1ZEUDvylyLyj4U7bXsBr3BF0O6UOZD3-Ho2MjLiZ-EFUeuWEKQdWeaeOwWLy9vgsb_QAtWPDEUpdZPdl4uyfBdC3PSbpJy3lOfyWrg2hrCLd_WsGXaXIDo6mCGr-ITAe56cXxIzo_zpA6R9HVc0j79UXFGSLV6KTkLUr3G4PMSXKctwgTyFGhfHYHmuCFxTZI1MeJCUq2hIwt78Y1znu7OLcew_gd5PgEQrdx_jrtCzmR3b_8PPedq8AkCZzaFOrsntbKgHmVYds5ltQpdEP3Wf-435EpxPxD64Zk9ehxg5_MjIRsaYKS-tYlXqWgfOEmbCdymjf6lx5y2rHhd7Fd_Nxx9vXwqcEjf4Bf8__GAawtov-_57p3KHMRnYxFTWK734giLu1maG_GzJbTmMR6BFA6AuRLn74iZYApunm0u8isaBG1l3BUawPFeazlsXqj4NaP44iC6LH_3NvRr245HK3hs_VPIScUjHkjQejZOlXuKzWuu3l6N9BZ95Ns5OR57kqWsrJVb3aLRenVPyX5I8M-OZx9mM4WSPn2rSuCKf6K_iio78ZZ5lsQy_kG-FPVTIWeAz544XH5LFzOpABFhtLS3OjoXMdhSUuCPBjM7M85LroKWYnFFq8i-BJ0pduNLElgAMWMMThL0omLiafUYeWcHCgtgocSOnudI-Y9gNjLuuXQNBoRgOAPgnE_RxAtbM1S81RcxyPqn47u8F7WoO7aC9UNyY8VYMoSstR2fBPwtj_agdh4yZqOLHC3xP6xuxOonu_QmoUHoZDGVqikzTI8AjV1nGoQzhYqEHFvmbGB1WAnUyDdkJdcACjtCO9974-fP7Bk7O_yO2kerxKVQzWkA878zN4thXZusFgvIoGGJv_rK6m1J4IAnBCw0DK8iKIUEST3WjLsIIk0gVZ1qBABF3kMCiJvuxrNTkWvk50laYfp5HV92qtc2BBPSft3YZ7pWjiHxz0PY3YFw5URqE1CXpVxyR8YxUCBq-UPD0rvKmKF3JoCfbjWlK2_baYW207I4VRsUYLZ9sDY37hXLHh-2POkxzqLeHFdPA=",
+        "summary": []
+      },
+      {
+        "id": "msg_0dfd1b8d6154566d016adc0acdaa6487d2a4b14aa9df18506e",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1341,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 445
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1684
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7593,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1191
+      },
+      "output_tokens": 1002,
+      "output_tokens_details": {
+        "reasoning_tokens": 544
+      },
+      "total_tokens": 8595
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

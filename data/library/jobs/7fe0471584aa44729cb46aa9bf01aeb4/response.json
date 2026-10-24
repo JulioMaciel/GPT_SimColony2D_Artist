@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0f2823a3ea99e90e016adcaeb4174c87d28890187591f99134",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8186,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 1061,
+    "output_tokens_details": {
+      "reasoning_tokens": 505
+    },
+    "total_tokens": 9247
+  },
+  "image_usage": {
+    "input_tokens": 2920,
+    "input_tokens_details": {
+      "image_tokens": 2349,
+      "text_tokens": 571
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3263
+  },
+  "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent alpha background. One adult female human pawn, blacksmith, same identity in exactly three views in one horizontal row of three equal cells, left to right: NORTH (true rear/back view, facing away), EAST (true right-facing profile), SOUTH (front facing viewer). Match the supplied parent character's identity, proportions, scale, alignment, brown braided/coiled bun with loose side tendrils, soot-dark high-collared tunic, thick worn brown leather apron with brass strap buckles, and simple plain belt. Keep full compact outfit visible with even transparent margins. Same character, outfit, colors and head/body ratio in all views.\n\nArt style: clean dark contours, earthy colors, selective interior lines, modest matte cel shading, compact readable forms, high-quality detailed hand-drawn fantasy game character sheet. No scenery, ground, cast shadow, props, weapons, text, labels, borders, guides or UI. Transparent background.\n\nImportant anatomy: NO arms, forearms, hands, legs, feet or paws; no sleeves, gloves, cuffs, dangling garment forms or limb-like appendages. Keep a compact continuous outfit/body silhouette. Outfit ends in a simple flared apron/tunic hem, not legs. No breasts or sexualized anatomy. Exactly one character identity depicted three times.\n\nPer-art features are all zero and must be absent on every relevant view: no nose or nose detail, no mouth line/opening, no teeth/fangs, no separate eyebrow marks, no ears, no detached hands, no scars, no tattoos, no visible waist division/lower abdomen/separate pelvis. Preserve the human identity through the rounded head, hairstyle, skin, eyes, clothing and silhouette. Keep eyes as simple readable eyes; smooth featureless lower face. Do not draw brows. No independent body waist segmentation. Retain the specified plain belt as a costume element only, with no exposed anatomy or separate lower-body/pelvis.\n\nRequired correction across all three views: soften the internal boundary between the torso and adjacent arm-region garment panels. Especially reduce the strong dark contour at both sides of the front-view torso; make the adjoining dark tunic side areas blend into the central torso with subtle low-contrast shading and only faint seam cues. Apply corresponding softened internal boundaries in rear and profile. Preserve the current garment construction and the outer silhouette, apron, straps, buckles, collar, and overall alignment; change only the internal panel separation. Do not trace or reproduce the prominent dark torso-to-side-panel contours from the parent. Fully redraw the three views consistently.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\7fe0471584aa44729cb46aa9bf01aeb4\\3ab5307c532346a98ccfb47c97dd453c.json",
+  "generated_at": "2026-10-24T13:11:13Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

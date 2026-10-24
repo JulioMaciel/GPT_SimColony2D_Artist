@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0dfd1b8d6154566d016adc0aaeb69487d2bdd4eefdcd4872db",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7593,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 1002,
+    "output_tokens_details": {
+      "reasoning_tokens": 544
+    },
+    "total_tokens": 8595
+  },
+  "image_usage": {
+    "input_tokens": 1341,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 445
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1684
+  },
+  "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background. One adult female giant rat identity shown in exactly THREE equal-width cells in one horizontal row, order left-to-right: NORTH back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Same animal, identical compact proportions, scale, fur colors, head/body ratio and vertical alignment in every view. Full figures centered within each cell with even transparent margins. No cell borders, scenery, ground, cast shadow, props, labels, text, UI or visible guides.\n\nWild rat, unclothed and without equipment. Compact hunched brown body, broad smooth natural fur groupings, rounded large head relative to short compact body, pointed muzzle shape, fine whiskers, natural long slender rat tail. Adult identity, subtly female only through neutral body cues, not sexualized. Recognizable giant rat through rat-like head and muzzle shape, whiskers, fur, hunched body and tail. Use simple readable dark eyes with restrained expression.\n\nSTRICT FEATURE ABSENCES on all views: NO nose or visible nose/snout tip detail; NO mouth line or opening; NO teeth or fangs; NO separate eyebrow marks; NO ears whatsoever; NO hands; NO arms; NO legs; NO feet; NO paws; NO scars; NO tattoos; NO waist division or separate pelvis. Do not imply concealed limbs or add dangling parts. Keep the muzzle form but omit any nose feature. No weapons.\n\nDrawing language: clean dark outer contours, earthy warm brown fur with restrained natural variation, broad smooth fur masses and selective edge tufts; compact readable forms, slightly stronger clear outer contours, very faint sparse interior seams, simplified facial marks, softer rounded facial planes, sparse quiet biological markings, cleaner intact natural materials. Matte flat color fills with clear cel-shading steps, minimal surface marks, crisp smooth contours, hand-rendered character-sheet illustration. Preserve the exact same creature identity and alignment across all three views. NORTH is a true back view showing the back of the head and hunched back, not a mirrored front. EAST is a true right-facing profile. SOUTH is frontal.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\c7334f6def064eb097f6a693d4f8158e\\c506513a1cac464084d9a356857f610e.json",
+  "generated_at": "2026-10-24T01:31:24Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -1,0 +1,183 @@
+{
+  "responseId": "resp_0b9969302e385d10016adcae051c9c87d2b696952c6d1d888d",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7268,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 405,
+    "output_tokens_details": {
+      "reasoning_tokens": 17
+    },
+    "total_tokens": 7673
+  },
+  "imageUsage": {
+    "input_tokens": 2762,
+    "input_tokens_details": {
+      "image_tokens": 2349,
+      "text_tokens": 413
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3105
+  },
+  "revisedPrompt": "Generate exactly one PNG creature sheet, 768x512, transparent background, no visible cell borders. Exactly one adult female human blacksmith pawn identity shown in three equal horizontal cells, left to right: NORTH back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Match the parent image design precisely: compact readable stylized medieval character, rounded human head, dark brown hair in a tidy bun with loose side locks, warm light skin, soot-dark charcoal tunic, thick worn brown leather apron with shoulder straps, plain broad belt and simple rectangular buckle. Same proportions, outfit, colors, scale, and anchor across all three views. Clean dark contours, earthy palette, selective interior lines, modest matte cel shading, detailed but not overly busy, adult restrained expression. Full figure silhouette contained with even transparent margins in each cell. No arms, forearms, sleeves implying limbs, hands, legs, feet, weapons, props, scenery, ground, cast shadow, labels, text, UI, or guides. Features exactly absent in every view: nose, mouth, teeth, separate eyebrows, ears, hands, scars, tattoos. Preserve eyes and human identity despite absent nose/mouth/ears/brows. Waist definition zero: apron/tunic cover the entire compact body; no visible waist or lower abdomen/pelvis. Refine the requested garment detail: soften and reduce the visible separation between the torso and adjacent arm-region garment panels, especially at the front-view side. Apply equivalent subtle treatment in back and profile views: make internal boundary between tunic torso and side/arm-region panels less distinct, without changing garment construction, overall silhouette, or outer contours. Retain the apron and shoulder straps. The north is a real back view, not mirrored front; east is side profile facing right. Keep all views aligned.",
+  "imageToolCallIds": [
+    "ig_0b9969302e385d10016adcae07855087d29b45e1a14d037a5a"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0b9969302e385d10016adcae07855087d29b45e1a14d037a5a",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background, no visible cell borders. Exactly one adult female human blacksmith pawn identity shown in three equal horizontal cells, left to right: NORTH back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Match the parent image design precisely: compact readable stylized medieval character, rounded human head, dark brown hair in a tidy bun with loose side locks, warm light skin, soot-dark charcoal tunic, thick worn brown leather apron with shoulder straps, plain broad belt and simple rectangular buckle. Same proportions, outfit, colors, scale, and anchor across all three views. Clean dark contours, earthy palette, selective interior lines, modest matte cel shading, detailed but not overly busy, adult restrained expression. Full figure silhouette contained with even transparent margins in each cell. No arms, forearms, sleeves implying limbs, hands, legs, feet, weapons, props, scenery, ground, cast shadow, labels, text, UI, or guides. Features exactly absent in every view: nose, mouth, teeth, separate eyebrows, ears, hands, scars, tattoos. Preserve eyes and human identity despite absent nose/mouth/ears/brows. Waist definition zero: apron/tunic cover the entire compact body; no visible waist or lower abdomen/pelvis. Refine the requested garment detail: soften and reduce the visible separation between the torso and adjacent arm-region garment panels, especially at the front-view side. Apply equivalent subtle treatment in back and profile views: make internal boundary between tunic torso and side/arm-region panels less distinct, without changing garment construction, overall silhouette, or outer contours. Retain the apron and shoulder straps. The north is a real back view, not mirrored front; east is side profile facing right. Keep all views aligned.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0b9969302e385d10016adcae051c9c87d2b696952c6d1d888d",
+    "object": "response",
+    "created_at": 1792847365,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792847390,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "ig_0b9969302e385d10016adcae07855087d29b45e1a14d037a5a",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background, no visible cell borders. Exactly one adult female human blacksmith pawn identity shown in three equal horizontal cells, left to right: NORTH back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Match the parent image design precisely: compact readable stylized medieval character, rounded human head, dark brown hair in a tidy bun with loose side locks, warm light skin, soot-dark charcoal tunic, thick worn brown leather apron with shoulder straps, plain broad belt and simple rectangular buckle. Same proportions, outfit, colors, scale, and anchor across all three views. Clean dark contours, earthy palette, selective interior lines, modest matte cel shading, detailed but not overly busy, adult restrained expression. Full figure silhouette contained with even transparent margins in each cell. No arms, forearms, sleeves implying limbs, hands, legs, feet, weapons, props, scenery, ground, cast shadow, labels, text, UI, or guides. Features exactly absent in every view: nose, mouth, teeth, separate eyebrows, ears, hands, scars, tattoos. Preserve eyes and human identity despite absent nose/mouth/ears/brows. Waist definition zero: apron/tunic cover the entire compact body; no visible waist or lower abdomen/pelvis. Refine the requested garment detail: soften and reduce the visible separation between the torso and adjacent arm-region garment panels, especially at the front-view side. Apply equivalent subtle treatment in back and profile views: make internal boundary between tunic torso and side/arm-region panels less distinct, without changing garment construction, overall silhouette, or outer contours. Retain the apron and shoulder straps. The north is a real back view, not mirrored front; east is side profile facing right. Keep all views aligned.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0b9969302e385d10016adcae1e1b6087d284b709733da2223f",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3K4eMvZBUAZNqGHpn9D_wYzxr2MdowCeqA1WzHlccQpFiqIAYjwbTkJW2c9RqvybvkdcU1ZzA2ugTjw7ISGiujdqOODfVmYcClqlGVyjVHv_8qb36q3TEj-nRDt6wYfprsVA2aFTQx8XVT12bcYUuaWS_rE_ydVucHOM_dsSe6ntD5Er5L8pqMxbJUpauqclbapthJvWl3UdfEa9EDBgLztAmOISQe5AcxaJisCfD3Y2MCUjP9pJ4T5ZxW6pWnM0auSaZ3QmgwmUrDOQCYITHFTDLBLEP7hPGmZEcs5cXG6kdoS4-7XY_ohSn87_vQAiuJ7WyzrPsyCvC8F0MF3CcvaTKWoyY4zn-gtVxRNMxXyrVc-Yj-1Wv3E9uDoHy1dv13iujFBEnrDGFgqp-GY0mVovjzy3t_JM7_cpNens1N6qzdH1-J5Vg-2fiGGMX-qLihLn1Fij6XPkcsf_hUmovQb_M2-jLgIgk1It0rP4JP9Pdh2Kjbk0BeLcqtyLYTX7N7BLZpBzOMJw7atzBPi6hEB8TPPDNvKqDsuNhYcett3Y0y0xv34-n_iOcG8umnZ4nz49vMpM6hTOLN8vbwnI_y6XapMFsL_XzicpmjGo3N0au712iIhihJJURWOyPV6WS1Dhl_p9KzJgCDTAhfI-Cknr0-dOa9UZWBtvcR-cXjZKuOWrjk2QXpSlcJ0EBvnt3eWlhDtTEGtQogGwsshsgoza2OALgC8aowWyWBp5GzjKch1CZRRwnFEyTvOkxr4b2IBIENwywv7r2Db8wG95KKbm4Yeqr_ZCdqihPNPwXXi79XMK7n4ds_9X_PvOV5YjvRtePb22ldCwPi-pHrmhS4L9kLB2g9YqwBI0_LOC0mgy6AkmKytfRih88qlJViiUgR9xM9T0PdChEX_m2Zh2_m08BTgl5SDRUfjFwP1K7EPnO8L5PuI8HgWnTuaOIwe-VXpOiQjHqgHJKdp6-ndS9Rej7jPT7Bfq7GecPIUrFu1X4Vb4TPzz6yzzGAP4MBvYGJI_nBk4ivqklPyO73ipm1fuQTVJW0SK0TEVJrXFhJDdW7F9hWRxNx7weM5RZWwxvsx9ooAkzk_LPpX3GsOpBG6i0y2EMSvKSZ-9GE80PwYK2yfduo7Ol5HAmyTz9IgdZJOpI3TEhWtBtzmT86oN5LM-bytnuzB2szc3wI7-R8XBys7L4x1nTTU-btrEh0H-TO9y1tYUGRyzZ9LzEqnKElMRBCw6vhrWZTaezayvz4Bad-rak_AtCaMFyaSIiVrA-PQqUOnH2bG5wZ7YeBjrk7SEeZm3uME4jXqUPOinKV-rsgfvCM71kOkZi-gAmv6D8hB0DYVsXesSMZIjy8tL6WAM1ev1s2_tlOYmeArxAJx3CWiP67rtYW7eW4wJKDrMoTECb8d2VsiTbvqIKQ8oB6U3vsMTfIZnayzhk9ZY0RMS_tE8mxQ4I3ThGnP6_mGFBWhuEiZCkC7oe4R3UJWHzqgZEznE9g6cDNaqi_AklGjAUNEvC8tin84nVKE5tvWj05yOMCyEBIdmftUGD9d3Cpq4VThU31_cKzXRUTXuU6NZ2ghL_067DNXo1CS8bZeybUeoIKEkxLCjqkwCSn1PdtzkCE-ugqpFdddISUqRtZhKlC8=",
+        "summary": []
+      },
+      {
+        "id": "msg_0b9969302e385d10016adcae1e633887d29e9271fc611e50a1",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2762,
+        "input_tokens_details": {
+          "image_tokens": 2349,
+          "text_tokens": 413
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 3105
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7268,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1191
+      },
+      "output_tokens": 405,
+      "output_tokens_details": {
+        "reasoning_tokens": 17
+      },
+      "total_tokens": 7673
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

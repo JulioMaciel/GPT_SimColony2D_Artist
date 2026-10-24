@@ -1,0 +1,210 @@
+{
+  "id": "e196c667e2c7452da9726cc62ef6e697",
+  "created_at": "2026-10-19T18:27:32Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "9568ab4bbc8a459681f0ba2fe9959ea3",
+      "status": "unmet",
+      "evidence": "overview: The generated cliffs remain substantially the same as in the parent: for example, the large formations along the left edge and the stepped cliffs beside the lava are still broad, irregular blocks rather than sections visibly confined to assigned whole-tile footprints. No clear grid-bounded structural redraw is visible.\ndetail: Across the result, cliff silhouettes remain broad and irregular rather than clearly rebuilt as grid-aligned, stepped sections contained within whole-tile footprints. For example, the rocky outcrops along the left edge and lower-left still form contiguous uneven masses. The matching crop shows no clear structural change from the parent.",
+      "visible_change": "unchanged",
+      "repair_instruction": "Redraw all cliff formations across the image as grid-aligned stepped sections, keeping each section within its assigned whole-tile footprint while preserving the rocky appearance."
+    },
+    {
+      "annotation_id": "513668c2cecb4ab88b4243de030f5165",
+      "status": "unmet",
+      "evidence": "overview: Across the result, cliff forms still show substantial vertical side faces beneath their tops; the tall block formations at the left and lower edges and along the lava banks remain comparable to those in the parent. Their top surfaces have not visibly become more prominent relative to the sides.\ndetail: Cliffs across the result still show substantial dark vertical side faces beneath their top surfaces. This is visible on the large outcrops along the left and lower edges, including in the matching lower-left crop. Their top surfaces have not become clearly more prominent relative to the sides, and the crop shows no structural change from the parent.",
+      "visible_change": "unchanged",
+      "repair_instruction": "Adjust all matching cliff formations across the image toward a more directly overhead appearance, increasing visible top surfaces and reducing dominant side faces.\nAdjust all matching cliff formations across the image to read more directly overhead: enlarge the visible top surfaces and reduce the dominance of the vertical side faces."
+    },
+    {
+      "annotation_id": "28912666f01d4d748c1b7ea66494514e",
+      "status": "unmet",
+      "evidence": "overview: The north–south wall segments, including the stone boundary beside the wooden room, remain essentially unchanged from the parent. They show block tops and dark edge/shadow lines, but not distinct left and right masonry side planes flanking a separate narrow central cap.\ndetail: On the north–south wall beside the wooden room, the result still shows a narrow column of top-facing masonry blocks, not two masonry side faces flanking a separate narrow cap. The other north–south wall runs likewise do not visibly establish the required three-plane construction.",
+      "visible_change": "unchanged",
+      "features": [
+        {
+          "name": "left_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: No distinct left masonry side face with visible surface area and courses is apparent on the affected north–south wall segments; dark edges and shadows do not form such a face.\ndetail: No readable left masonry side plane with surface area and courses is visible on the highlighted wall beside the wooden room; the result shows top-facing blocks instead."
+        },
+        {
+          "name": "right_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: No distinct right masonry side face with visible surface area and courses is apparent; the wall segments remain represented mainly by top-facing blocks and edge shading.\ndetail: No readable right masonry side plane with surface area and courses is visible on the highlighted wall beside the wooden room; the result shows top-facing blocks instead."
+        },
+        {
+          "name": "narrow_top_cap",
+          "status": "unmet",
+          "evidence": "overview: The wall tops do not read as a narrow central cap distinct from two flanking lateral planes; the visible block tops remain broad top-facing surfaces.\ndetail: The wall remains a column of full-width top-facing blocks rather than a distinct narrow central cap between two side faces."
+        }
+      ],
+      "repair_instruction": "Rebuild the north–south wall segments throughout the image with visible masonry courses on both lateral faces and a separate narrow top cap, including the wall beside the wooden room.\nRebuild each affected north–south wall segment with visible left and right lateral masonry faces, each showing masonry courses, flanking a distinct narrower top cap; preserve the grid anchors and cardinal orientation."
+    }
+  ],
+  "assessments": [
+    {
+      "pass": "overview",
+      "prompt": "\nINDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), and visible_change (changed, unchanged, or uncertain). visible_change compares the requested feature's geometry/material in the clean parent and result: changed requires a visible relevant alteration, unchanged means the feature remains substantially the same, and uncertain means the comparison cannot establish it. Unrelated texture or color variation is not evidence of the requested structural change. Completion status and visible change are separate: a changed feature can still be unmet, and an already correct feature can be satisfied and unchanged.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently across the requested scope. A single visible face cannot satisfy both. The narrow top cap must remain a separate third plane. If either face is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"9568ab4bbc8a459681f0ba2fe9959ea3\",\"required_features\":[]},{\"annotation_id\":\"513668c2cecb4ab88b4243de030f5165\",\"required_features\":[]},{\"annotation_id\":\"28912666f01d4d748c1b7ea66494514e\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"9568ab4bbc8a459681f0ba2fe9959ea3\",\"source_revision_id\":\"6494ba89951c4ee79c926ddbc3deb1d6\",\"locator\":\"Region 01 [9568ab4bbc8a459681f0ba2fe9959ea3]\",\"original_user_comment\":\"adjust the cliffs to also be drawn and limited to the world grid tiles rule\",\"user_clarifications\":[],\"reviewed_instruction\":\"Adjust all cliff formations across the image, not only the highlighted upper-left area. Redraw the oversized cliff edges as grid-aligned, stepped formations whose individual sections stay within their assigned whole-tile footprints. Preserve their rocky cliff appearance while keeping each silhouette within the world-grid bounds. Leave the fortress, terrain, river, and unrelated rocks unchanged.\",\"locator_bounds\":{\"x\":0,\"y\":0,\"width\":0.28759793274985845,\"height\":0.5004193277853042,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":2,\"annotation_id\":\"513668c2cecb4ab88b4243de030f5165\",\"source_revision_id\":\"6494ba89951c4ee79c926ddbc3deb1d6\",\"locator\":\"Region 02 [513668c2cecb4ab88b4243de030f5165]\",\"original_user_comment\":\"the cliffs angle is not as from the top view as it should\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, adjust all matching cliff formations—including the highlighted lower-left cliffs and other natural cliff edges—to read from a more directly overhead view. Make their top surfaces more prominent and their visible side faces less dominant, changing the cliff shapes and angles as needed. Leave unrelated features unchanged.\",\"locator_bounds\":{\"x\":0,\"y\":0.5782109225246586,\"width\":0.3409337518447845,\"height\":0.42178907747534145,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":3,\"annotation_id\":\"28912666f01d4d748c1b7ea66494514e\",\"source_revision_id\":\"6494ba89951c4ee79c926ddbc3deb1d6\",\"locator\":\"Region 03 [28912666f01d4d748c1b7ea66494514e]\",\"original_user_comment\":\"draw the sides from vertical oriented walls\",\"user_clarifications\":[],\"reviewed_instruction\":\"Add clearly readable lateral masonry sides to the north–south-oriented stone wall segments throughout the image, including the highlighted wall beside the wooden room. Keep the sides restrained and consistent with the existing wall style; leave horizontal wall runs and unrelated scene elements unchanged.\",\"locator_bounds\":{\"x\":0.722699610193674,\"y\":0.319747651517434,\"width\":0.03371578892768379,\"height\":0.11208221724608369,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "9568ab4bbc8a459681f0ba2fe9959ea3",
+          "status": "unmet",
+          "evidence": "The generated cliffs remain substantially the same as in the parent: for example, the large formations along the left edge and the stepped cliffs beside the lava are still broad, irregular blocks rather than sections visibly confined to assigned whole-tile footprints. No clear grid-bounded structural redraw is visible.",
+          "repair_instruction": "Redraw all cliff formations across the image as grid-aligned stepped sections, keeping each section within its assigned whole-tile footprint while preserving the rocky appearance.",
+          "visible_change": "unchanged"
+        },
+        {
+          "annotation_id": "513668c2cecb4ab88b4243de030f5165",
+          "status": "unmet",
+          "evidence": "Across the result, cliff forms still show substantial vertical side faces beneath their tops; the tall block formations at the left and lower edges and along the lava banks remain comparable to those in the parent. Their top surfaces have not visibly become more prominent relative to the sides.",
+          "repair_instruction": "Adjust all matching cliff formations across the image toward a more directly overhead appearance, increasing visible top surfaces and reducing dominant side faces.",
+          "visible_change": "unchanged"
+        },
+        {
+          "annotation_id": "28912666f01d4d748c1b7ea66494514e",
+          "status": "unmet",
+          "evidence": "The north–south wall segments, including the stone boundary beside the wooden room, remain essentially unchanged from the parent. They show block tops and dark edge/shadow lines, but not distinct left and right masonry side planes flanking a separate narrow central cap.",
+          "repair_instruction": "Rebuild the north–south wall segments throughout the image with visible masonry courses on both lateral faces and a separate narrow top cap, including the wall beside the wooden room.",
+          "visible_change": "unchanged",
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "No distinct left masonry side face with visible surface area and courses is apparent on the affected north–south wall segments; dark edges and shadows do not form such a face."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "No distinct right masonry side face with visible surface area and courses is apparent; the wall segments remain represented mainly by top-facing blocks and edge shading."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The wall tops do not read as a narrow central cap distinct from two flanking lateral planes; the visible block tops remain broad top-facing surfaces."
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "input_tokens": 11559,
+        "input_tokens_details": {
+          "cache_write_tokens": 11556,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1101,
+        "output_tokens_details": {
+          "reasoning_tokens": 464
+        },
+        "total_tokens": 12660
+      },
+      "response_id": "resp_027936f906b39715016ad66168430887d28c3c93e94e4228b1",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"9568ab4bbc8a459681f0ba2fe9959ea3\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The generated cliffs remain substantially the same as in the parent: for example, the large formations along the left edge and the stepped cliffs beside the lava are still broad, irregular blocks rather than sections visibly confined to assigned whole-tile footprints. No clear grid-bounded structural redraw is visible.\",\n      \"repair_instruction\": \"Redraw all cliff formations across the image as grid-aligned stepped sections, keeping each section within its assigned whole-tile footprint while preserving the rocky appearance.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"513668c2cecb4ab88b4243de030f5165\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across the result, cliff forms still show substantial vertical side faces beneath their tops; the tall block formations at the left and lower edges and along the lava banks remain comparable to those in the parent. Their top surfaces have not visibly become more prominent relative to the sides.\",\n      \"repair_instruction\": \"Adjust all matching cliff formations across the image toward a more directly overhead appearance, increasing visible top surfaces and reducing dominant side faces.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"28912666f01d4d748c1b7ea66494514e\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The north–south wall segments, including the stone boundary beside the wooden room, remain essentially unchanged from the parent. They show block tops and dark edge/shadow lines, but not distinct left and right masonry side planes flanking a separate narrow central cap.\",\n      \"repair_instruction\": \"Rebuild the north–south wall segments throughout the image with visible masonry courses on both lateral faces and a separate narrow top cap, including the wall beside the wooden room.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct left masonry side face with visible surface area and courses is apparent on the affected north–south wall segments; dark edges and shadows do not form such a face.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct right masonry side face with visible surface area and courses is apparent; the wall segments remain represented mainly by top-facing blocks and edge shading.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The wall tops do not read as a narrow central cap distinct from two flanking lateral planes; the visible block tops remain broad top-facing surfaces.\"\n        }\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "pass": "detail",
+      "prompt": "\nINDEPENDENT DETAIL CHECK: Inspect the clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nReturn JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), and visible_change (changed, unchanged, or uncertain). visible_change compares the requested feature's geometry/material in the clean parent and result: changed requires a visible relevant alteration, unchanged means the feature remains substantially the same, and uncertain means the comparison cannot establish it. Unrelated texture or color variation is not evidence of the requested structural change. Completion status and visible change are separate: a changed feature can still be unmet, and an already correct feature can be satisfied and unchanged.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently across the requested scope. A single visible face cannot satisfy both. The narrow top cap must remain a separate third plane. If either face is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"9568ab4bbc8a459681f0ba2fe9959ea3\",\"required_features\":[]},{\"annotation_id\":\"513668c2cecb4ab88b4243de030f5165\",\"required_features\":[]},{\"annotation_id\":\"28912666f01d4d748c1b7ea66494514e\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"9568ab4bbc8a459681f0ba2fe9959ea3\",\"source_revision_id\":\"6494ba89951c4ee79c926ddbc3deb1d6\",\"locator\":\"Region 01 [9568ab4bbc8a459681f0ba2fe9959ea3]\",\"original_user_comment\":\"adjust the cliffs to also be drawn and limited to the world grid tiles rule\",\"user_clarifications\":[],\"reviewed_instruction\":\"Adjust all cliff formations across the image, not only the highlighted upper-left area. Redraw the oversized cliff edges as grid-aligned, stepped formations whose individual sections stay within their assigned whole-tile footprints. Preserve their rocky cliff appearance while keeping each silhouette within the world-grid bounds. Leave the fortress, terrain, river, and unrelated rocks unchanged.\",\"locator_bounds\":{\"x\":0,\"y\":0,\"width\":0.28759793274985845,\"height\":0.5004193277853042,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":2,\"annotation_id\":\"513668c2cecb4ab88b4243de030f5165\",\"source_revision_id\":\"6494ba89951c4ee79c926ddbc3deb1d6\",\"locator\":\"Region 02 [513668c2cecb4ab88b4243de030f5165]\",\"original_user_comment\":\"the cliffs angle is not as from the top view as it should\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the image, adjust all matching cliff formations—including the highlighted lower-left cliffs and other natural cliff edges—to read from a more directly overhead view. Make their top surfaces more prominent and their visible side faces less dominant, changing the cliff shapes and angles as needed. Leave unrelated features unchanged.\",\"locator_bounds\":{\"x\":0,\"y\":0.5782109225246586,\"width\":0.3409337518447845,\"height\":0.42178907747534145,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}\n{\"correction\":3,\"annotation_id\":\"28912666f01d4d748c1b7ea66494514e\",\"source_revision_id\":\"6494ba89951c4ee79c926ddbc3deb1d6\",\"locator\":\"Region 03 [28912666f01d4d748c1b7ea66494514e]\",\"original_user_comment\":\"draw the sides from vertical oriented walls\",\"user_clarifications\":[],\"reviewed_instruction\":\"Add clearly readable lateral masonry sides to the north–south-oriented stone wall segments throughout the image, including the highlighted wall beside the wooden room. Keep the sides restrained and consistent with the existing wall style; leave horizontal wall runs and unrelated scene elements unchanged.\",\"locator_bounds\":{\"x\":0.722699610193674,\"y\":0.319747651517434,\"width\":0.03371578892768379,\"height\":0.11208221724608369,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"}}",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "9568ab4bbc8a459681f0ba2fe9959ea3",
+          "status": "unmet",
+          "evidence": "Across the result, cliff silhouettes remain broad and irregular rather than clearly rebuilt as grid-aligned, stepped sections contained within whole-tile footprints. For example, the rocky outcrops along the left edge and lower-left still form contiguous uneven masses. The matching crop shows no clear structural change from the parent.",
+          "repair_instruction": "Redraw all cliff formations across the image as grid-aligned stepped sections, keeping each section within its assigned whole-tile footprint while preserving the rocky appearance.",
+          "visible_change": "unchanged"
+        },
+        {
+          "annotation_id": "513668c2cecb4ab88b4243de030f5165",
+          "status": "unmet",
+          "evidence": "Cliffs across the result still show substantial dark vertical side faces beneath their top surfaces. This is visible on the large outcrops along the left and lower edges, including in the matching lower-left crop. Their top surfaces have not become clearly more prominent relative to the sides, and the crop shows no structural change from the parent.",
+          "repair_instruction": "Adjust all matching cliff formations across the image to read more directly overhead: enlarge the visible top surfaces and reduce the dominance of the vertical side faces.",
+          "visible_change": "unchanged"
+        },
+        {
+          "annotation_id": "28912666f01d4d748c1b7ea66494514e",
+          "status": "unmet",
+          "evidence": "On the north–south wall beside the wooden room, the result still shows a narrow column of top-facing masonry blocks, not two masonry side faces flanking a separate narrow cap. The other north–south wall runs likewise do not visibly establish the required three-plane construction.",
+          "repair_instruction": "Rebuild each affected north–south wall segment with visible left and right lateral masonry faces, each showing masonry courses, flanking a distinct narrower top cap; preserve the grid anchors and cardinal orientation.",
+          "visible_change": "unchanged",
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "No readable left masonry side plane with surface area and courses is visible on the highlighted wall beside the wooden room; the result shows top-facing blocks instead."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "No readable right masonry side plane with surface area and courses is visible on the highlighted wall beside the wooden room; the result shows top-facing blocks instead."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The wall remains a column of full-width top-facing blocks rather than a distinct narrow central cap between two side faces."
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "input_tokens": 13850,
+        "input_tokens_details": {
+          "cache_write_tokens": 13847,
+          "cached_tokens": 0
+        },
+        "output_tokens": 1673,
+        "output_tokens_details": {
+          "reasoning_tokens": 1016
+        },
+        "total_tokens": 15523
+      },
+      "response_id": "resp_099896f05042e2a2016ad6617bd66c87d2911ca5c72333ffcd",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"9568ab4bbc8a459681f0ba2fe9959ea3\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across the result, cliff silhouettes remain broad and irregular rather than clearly rebuilt as grid-aligned, stepped sections contained within whole-tile footprints. For example, the rocky outcrops along the left edge and lower-left still form contiguous uneven masses. The matching crop shows no clear structural change from the parent.\",\n      \"repair_instruction\": \"Redraw all cliff formations across the image as grid-aligned stepped sections, keeping each section within its assigned whole-tile footprint while preserving the rocky appearance.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"513668c2cecb4ab88b4243de030f5165\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Cliffs across the result still show substantial dark vertical side faces beneath their top surfaces. This is visible on the large outcrops along the left and lower edges, including in the matching lower-left crop. Their top surfaces have not become clearly more prominent relative to the sides, and the crop shows no structural change from the parent.\",\n      \"repair_instruction\": \"Adjust all matching cliff formations across the image to read more directly overhead: enlarge the visible top surfaces and reduce the dominance of the vertical side faces.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"28912666f01d4d748c1b7ea66494514e\",\n      \"status\": \"unmet\",\n      \"evidence\": \"On the north–south wall beside the wooden room, the result still shows a narrow column of top-facing masonry blocks, not two masonry side faces flanking a separate narrow cap. The other north–south wall runs likewise do not visibly establish the required three-plane construction.\",\n      \"repair_instruction\": \"Rebuild each affected north–south wall segment with visible left and right lateral masonry faces, each showing masonry courses, flanking a distinct narrower top cap; preserve the grid anchors and cardinal orientation.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No readable left masonry side plane with surface area and courses is visible on the highlighted wall beside the wooden room; the result shows top-facing blocks instead.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No readable right masonry side plane with surface area and courses is visible on the highlighted wall beside the wooden room; the result shows top-facing blocks instead.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The wall remains a column of full-width top-facing blocks rather than a distinct narrow central cap between two side faces.\"\n        }\n      ]\n    }\n  ]\n}"
+    }
+  ],
+  "crops": [
+    {
+      "annotation_id": "9568ab4bbc8a459681f0ba2fe9959ea3",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 555,
+        "height": 626
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ad8ec3d5c6014a37ba5c9ff954c32356\\checks\\e196c667e2c7452da9726cc62ef6e697\\9568ab4bbc8a459681f0ba2fe9959ea3-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ad8ec3d5c6014a37ba5c9ff954c32356\\checks\\e196c667e2c7452da9726cc62ef6e697\\9568ab4bbc8a459681f0ba2fe9959ea3-result.png",
+      "parent_sha256": "074de4f6a21b688ac963d7ebc32df2b0786deb81b50488e9f114e0e80b0717fa",
+      "result_sha256": "ef88169c437d183c1493850e65cbc87a57cac38a5ef8f5b61b03a547a7d6b152",
+      "inherited_locator": true
+    },
+    {
+      "annotation_id": "513668c2cecb4ab88b4243de030f5165",
+      "rect": {
+        "x": 0,
+        "y": 476,
+        "width": 639,
+        "height": 548
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ad8ec3d5c6014a37ba5c9ff954c32356\\checks\\e196c667e2c7452da9726cc62ef6e697\\513668c2cecb4ab88b4243de030f5165-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ad8ec3d5c6014a37ba5c9ff954c32356\\checks\\e196c667e2c7452da9726cc62ef6e697\\513668c2cecb4ab88b4243de030f5165-result.png",
+      "parent_sha256": "09de79ab531e2e696ca30df6fec10da1db9750e60503a53727ad8bdf64dfd52a",
+      "result_sha256": "c2543fdfde4b01e35fcb8022b2b7de5d572875b4fabdc3e5b1fd4dab7672b817",
+      "inherited_locator": true
+    },
+    {
+      "annotation_id": "28912666f01d4d748c1b7ea66494514e",
+      "rect": {
+        "x": 1084,
+        "y": 302,
+        "width": 104,
+        "height": 166
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ad8ec3d5c6014a37ba5c9ff954c32356\\checks\\e196c667e2c7452da9726cc62ef6e697\\28912666f01d4d748c1b7ea66494514e-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\ad8ec3d5c6014a37ba5c9ff954c32356\\checks\\e196c667e2c7452da9726cc62ef6e697\\28912666f01d4d748c1b7ea66494514e-result.png",
+      "parent_sha256": "6b74258bc51bfa6ee257b3e342b3a7a97a6b7f348548ca914056b6fd26104c89",
+      "result_sha256": "9e4390eed860e73a04db388438b0f4e96f8ca5c4f56d04824fc93c59c52892c5",
+      "inherited_locator": true
+    }
+  ],
+  "disagreements": []
+}

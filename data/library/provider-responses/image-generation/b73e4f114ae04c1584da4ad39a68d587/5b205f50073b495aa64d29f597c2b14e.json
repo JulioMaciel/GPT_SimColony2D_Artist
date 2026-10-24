@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_003a0e7dbe90f7b7016adcac4391a487d2bd5750ac26385606",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7667,
+    "input_tokens_details": {
+      "cache_write_tokens": 1191,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1191
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1006,
+    "output_tokens_details": {
+      "reasoning_tokens": 427
+    },
+    "total_tokens": 8673
+  },
+  "imageUsage": {
+    "input_tokens": 1464,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 568
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1807
+  },
+  "revisedPrompt": "Generate exactly one PNG creature sheet, 768×512 aspect ratio (3:2), transparent background. A single adult female HUMAN blacksmith identity shown in exactly three equal-width cells arranged in one horizontal row, left to right: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front view facing viewer. Same woman, same proportions, scale, outfit, colors and alignment in all views. Each complete compact pawn silhouette centered in its cell with even transparent margins. No cell borders, guides, text, labels, shadows, scenery, props, weapons or tools.\n\nCharacter: adult human woman with rounded human head, warm medium skin, dark brown hair gathered into a practical broad low bun with a few smooth grouped locks, subtle feminine adult facial shape, neutral calm expression. Outfit is a soot-dark charcoal tunic completely covering a compact limbless body, a thick warm-brown leather blacksmith apron with broad simple panels, and a plain understated brown belt. Keep apron, tunic, belt and clothing consistently constructed across the three views; show sensible back construction in NORTH, right-facing side construction in EAST, front apron in SOUTH. Subtle wear only, clean intact materials. Earthy colors, modest matte cel shading with flatter fills and clear cel steps; clean smooth strong dark outer contours, very faint sparse interior seams, broader areas of existing muted leather/ochre accents, simple bold readable masses. Compact pawn-like silhouette, clearly larger head relative to a shorter compact adult body, but unmistakably adult, not childlike. Same head position and body anchor across views.\n\nStrict exclusions and feature targets: NO arms, forearms, sleeves implying limbs, hands, fingers, legs, feet, paws, dangling cuffs, or any limb-like protrusions. No nose, no mouth, no teeth, no separate eyebrows, no ears, no scars, no tattoos. Preserve the eyes only as small restrained human eyes; do not remove or alter hair identity. No facial marks in place of omitted features. No visible waist division, lower abdomen, separate pelvis, or anatomy; clothing covers the entire compact body. The plain belt is part of the requested outfit but keep it visually understated and integrated into the apron, without creating a body/waist division. No breasts or sexualized anatomy. Hair broad grouped shapes, not strand-heavy. The NORTH view is a genuine back view, EAST a true right-facing profile, SOUTH a front view; not repeated fronts or mirrored views. A clean hand-drawn 2D fantasy pawn-sheet illustration, inspired only by the reference collage's earthy palette, dark inked contours and restrained cel-shaded rendering; do not copy any of its characters, clothes, weapons, or layout. Transparent background.",
+  "imageToolCallIds": [
+    "ig_003a0e7dbe90f7b7016adcac4aa4d087d2930f26a038cbbcb9"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_003a0e7dbe90f7b7016adcac4aa4d087d2930f26a038cbbcb9",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG creature sheet, 768×512 aspect ratio (3:2), transparent background. A single adult female HUMAN blacksmith identity shown in exactly three equal-width cells arranged in one horizontal row, left to right: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front view facing viewer. Same woman, same proportions, scale, outfit, colors and alignment in all views. Each complete compact pawn silhouette centered in its cell with even transparent margins. No cell borders, guides, text, labels, shadows, scenery, props, weapons or tools.\n\nCharacter: adult human woman with rounded human head, warm medium skin, dark brown hair gathered into a practical broad low bun with a few smooth grouped locks, subtle feminine adult facial shape, neutral calm expression. Outfit is a soot-dark charcoal tunic completely covering a compact limbless body, a thick warm-brown leather blacksmith apron with broad simple panels, and a plain understated brown belt. Keep apron, tunic, belt and clothing consistently constructed across the three views; show sensible back construction in NORTH, right-facing side construction in EAST, front apron in SOUTH. Subtle wear only, clean intact materials. Earthy colors, modest matte cel shading with flatter fills and clear cel steps; clean smooth strong dark outer contours, very faint sparse interior seams, broader areas of existing muted leather/ochre accents, simple bold readable masses. Compact pawn-like silhouette, clearly larger head relative to a shorter compact adult body, but unmistakably adult, not childlike. Same head position and body anchor across views.\n\nStrict exclusions and feature targets: NO arms, forearms, sleeves implying limbs, hands, fingers, legs, feet, paws, dangling cuffs, or any limb-like protrusions. No nose, no mouth, no teeth, no separate eyebrows, no ears, no scars, no tattoos. Preserve the eyes only as small restrained human eyes; do not remove or alter hair identity. No facial marks in place of omitted features. No visible waist division, lower abdomen, separate pelvis, or anatomy; clothing covers the entire compact body. The plain belt is part of the requested outfit but keep it visually understated and integrated into the apron, without creating a body/waist division. No breasts or sexualized anatomy. Hair broad grouped shapes, not strand-heavy. The NORTH view is a genuine back view, EAST a true right-facing profile, SOUTH a front view; not repeated fronts or mirrored views. A clean hand-drawn 2D fantasy pawn-sheet illustration, inspired only by the reference collage's earthy palette, dark inked contours and restrained cel-shaded rendering; do not copy any of its characters, clothes, weapons, or layout. Transparent background.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_003a0e7dbe90f7b7016adcac4391a487d2bd5750ac26385606",
+    "object": "response",
+    "created_at": 1792846915,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792846950,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_003a0e7dbe90f7b7016adcac45ccc887d2bc90936a66ba30f0",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3KxmlmBNh-M_K4_Ke0ICWq6hQm-1lf1-dOHqCxbeoVS6wFWEBd-5MZFCvb2UQ3m8-6wW3OctIt7I2fqxf6M-DB1blSVZJk3U7PsNiTf3Q3hINQWz4Rpn-0rRI7_JL2B6WmbktLUAVvgCqgnrA6Oa1kJ0po5xoNkzADkxbRK7ESShbqsRNuRwxVxD5OX0FEr3Lt08wdfGIYWJ5piqmjHLdH7u7nuqtjnx9sriZrRZ_V4-NPGDXvTjcizA4wD2uQPMyw6jet3mUg3blXOcUjOs-7a8zCaJKQ4pZriBGF7Qq62G84w6qjewAUY4AgzV9Il0tr0sOq5MtwVufdnZm3WWcfxMUgpEwQ62NR9_qFO8uFAb7ngfnJcji6i_xavid7GPOdx-wnxg6NGv4CbW4peabckoTt5pj2uwL4-7zhKNAkjWxvJMWh1mZPJdwFaVta5RJCUnF8GjMQmwR47xPcuvI1DNrmZCFa9cWRgt7WSJsT7pfCAJwMbiZ3WmlnWUfd1vLMAXcuuH66C4SMXYGlVwLUbTzSn7MMiCzv-Ol3X2RITnwLnHpImap_7fdU0L1IBdcHU71JTd23y8DQKOJfW0h5YTG8w1LGIjoZWdPWyKL2UNwBBJzcRjM61brqlk2bgLwQtK2hQFrHPHDq5CDfRhkTHRlyp47-vwT2EhZVuRZeuOrVPM9LSaFhdzwG7tVEPeiq4dUuFS7Yvmiu6KBhH2QD2y0qVWk22LyOSXdJgYBSnQki54OtNiWDTOLEUXo7mcGGmNPpgnjHuhu6DorRNIw-XKZtu8B8uAlDOpjrxGwO_wgXuuu41RxZ2N19Y1iD1SEWEszm9NcFMq-pOy-PyRw09KY1mcCZtJzzMEOmmVL8ZxZSGl7KY0F4oMYzBJWcdAU45_4MHxtkkRW-EGVezPyisTn_jR8JowY98SiRUqg4YIQaUDsrlGA0JJqeJ9K1AhRQFSTTWOFj2KKw1FCKhNFU3W3rlOf6GikivdOCrRKp4vnAOX4k5qjZq_x4q2MmWo0YtPPuk-AEXio7za-TS2GcJ1vXpNaDfj2yfmndw90k3xQ_XCXNrKCUIqaNGO4ZCDNJrQZgIZrx7O6tzH-bgINPu5pLD8lghn6IPyOHVGuRnIUHFjiJKcZ2TjKKHbQ34mqXOt9-_0u48fq3lANKAEynkilAE-1VNtO-xCNTmICinbLMxSa3XY275WDuvYDq7fq0ierMc-cW_cdWLTOCGs8QMcPXhIIAisEFCFUk8r4FdellOdCttvRhC7TzxysoRWEE4FeD_dw-wl8DMMUiCnND9P9e-RfPAXAyWtq_B3Sg_R9NbaMbVzJNGChd4w-wHvPj8UuYoyL2k3QH0xcptBkdtkppKYgs0rMteLMld6WxmAPLlC18rt81Sqlvu5RGmXeq_aJDFW82qm9eJzDnyxaoAAwUzFotbKxmOZJvt-CBJ2eSrx2Dfty0d4yjw14MkN41QNQ2x25UowXPiBFsseLLBlJK83b_oI-XptJ5OGPhADX8SOaTGl6qVwJO-1S8U8QjanxdCWc2NOpJIFz0xJgOFJW6PhcgyWhZXyGla9EiYCfujiRY2lZdAAx62o3G6VUn_iNzzO2cW1LsmDTtffOKLLpKT5jBaBz3SVOwgEHjHrXzs2Pf_VajqqUSqhDXwU5m97rpU9oJaBLpedj1bjhvlx6rSzsa0Yf-1Yq3kHaaPykIqq0sxUb6OXzqyM65i-ECjgWrhSsFE2OlzdDnXHhlGtGwqLzwRods_JMzXXONt6gLQGilMFR3MYgTjXmpCtIYBYTU5o2yBibWP8kqD5bAtaITEV-fHo7ApHQrnN6hz6yGrNmzbJKNoKQeslh45IDg-E2cVDlAqLRREbdLf-_WrhtTWiVp-CRfxiQ0m-aH3WlKuTo5HGI9I9XVcAVp96M2im4JnplUrN2IgSqnorM3ZJ4XZu4ydM8LlGkKiiAurRDdUfX66GAZRaVWy0VWXEWYXJ5baoq16bdEMjrDPra-Nev5V4Dm6xoAqaisP0krwLInUcTYKN9YcoQpCoKNdXpi1NQKFIexOuML6uWBUSjtusFsM6zOYNiYnrCTAP6Rm0h62fFmQlAHJ0yhWJieBjU1slDObfToMHK5KYVOtdtseQ3NlnQ0GzzEJ6JCtYCRsfX4HqkxepWas34Wonig2aQ0c37V9yi07Nx_zyp1L17q56sCfsfM6ZWzJSiqUuamPMaBBaTQ3JTMFVbsGhf3NmMB8JdhHLLQn3VVKJzaR_aFlUB-Pk4e1Nd3fLCtxS3Vh88cKo2t07entnuod3DZtexapSw6xZizABFqzAjHTXBO0vxRmDKuipyIp2a9nOMvV0YalKSvQwelKNmh0PEgr9YQ0T3Z3SrkcLS4RBwvE7RzWpfq9B0h3Sb9QYrtQ9_AzoKhhcZ1mnZcm98k-tk4OziQ71N075avy-P90n-a9KpgH_rJO0rL3thmsbIQIb4jXUpgoX2pP8SW-IwzZSe40UwwgdX202FDE43Dk7A5Rp_LAai1FTUv2tNcQt_9Wh44KB9-6SJ_kCthmly-BWXV305lBksrDihReGjf__SHR_x6m31wzicVCP1V4RzOKub7xnEdabDS1ElM2ZCQVlEjO279wX2YgpS1Psl_Y13UiSvu_W64GFcegbIErudGTC3Wd5W6i-ymWuvANPsuobIV2JH6L2Ix4VCmhvU7tERUlNCJktQVnTJ3DXUjB1tyDhdmnIQo1n75Kf_7GDiABmu0qtQWz3DcT1yAzbiX4qXVLBO_M-QnDZmXp5fdQ_gApDdpq_uCkh4RiLmjhSe3zGnonNG-Tja-wZlcqNXFCxwo-Rgwr2DwPhg0W0F7ASFSihUkWD3Jau4AS6jHoR79V9rr_swESomBavSeJAkau_i1FKJbDE00qV4ahNhkA5ysnbim7f2g6BzU-hkL9lXhR8tz1AP1TsWH2yCl3hAD-tN-bsbpoN8IeQF6uuinj4TXgbFyWWojBasHCQvBVoggvSqD3llmHWncCX3jK1pkl-WNSGV9n76vlv-6XuHPZjSWMhtUFMHuiCGsfoT_LqYvm17TdfysTbvPIWi_tzZiVcs0SoLYmP-iBwdwgSUYw3YUfMt4HxM7sMfCQ8fAZ0DmuzVI_vJ7F73FN4eHE-VcUILNBVN-YJCLkk3-vWAbCdbU89MckpD0oVPzFi0iVqe34hgKR3F4Ux6MQLOVhIacnw2QuVRJDdCiiKrKm4bUgmvCu8cQ0tWZmE2NmWXzdDs6OT-GdmSajahOEC-Qn4GHaaGduFALCdwOnk67aC7qTKmGV5AgMuK3mNQKWNXS6ReW-HTF-B6CBjDRlGBl2dDV-xgtR0f-Q4pLwM1woKB5tQmZqMSnvuanMSuInFs1X_oDE2MB8PZHSuzxQHRm6fA2XldB-hC4io4dCY50Agllr5ge3IMSpX0mxSl4GeFSSud2Vc1iwlx8LAljXFBXWj37t9yf0uUSyJK8GQmo4jjs5_slMfu8jIPd-2dAYMblXuSFE2jEL04JH4PwCziIQ3Ubdq0DFD0BPewG9eD8schxfs3eTDY03qhFHFvPgiOAUIdR5nYCgy660CTIZbsFXO63Cif2K2yEPMG06uotNxRVeV-OXmlZ6TP9BtsSW9bYK5wUmngvB8AfN2CbQt37g1Kz8qQqpEld7flTATmcwi7aRM3HWPfjhrqKKh_Gv5CaOZ5zHb55jUyNEHhZDzV83mvzrOKu2dIUMJcCmE9Q3eqx7sjMFY2iKCGfqRfbaUTH3ts_U6R18LtAaTm2RCB6t-Ojpi1E1zkyfiVVFaK2IGL-foouOJXgs8mdOoY6mV8A9pEO4rpO3HUvrZU61KJUX-jKsccQ1Xgf88eHfkgMg8KXqzgJpr05eKycS8yeg18EAY95Q-kWeU0vVEC_lib-yKawiGeyi0I_8H7JsTjYYic_Q6Vf-CyeQU6jWEuL8oeWn6yKk_FmDwPb9EAtDlaX8Rviv1XEsPifV8S98K8ep7y4KrNqia39SfW8B8a3Ed_X7YKWmDFzsyNs0xDGbTmEe2LG0t7Gip75E_fHjsCVkOEtG_pLXKT6IO0q0QFI6CD1KJuWewRsfsjCyYEFSAx30IRI6H83LaKIoFvdaqKqPzbIaO9CYgHkoLnMuRPTTEVlLrgaj2Va5oxA_lnsXSBLTHLTxeaG5MpXODJY3m_FgbTVo3IWVd_hiZGSTrygU7yy_KcIMnIqjtdgJo95jzOyj4Y8DkjOp6LR2xdmRgi-PZrzZWcKQ2ICChJGv214JCz3TgvLSOrzlFmynf9WlUcO96H2h7kGApOzPwGztf5yM2d5fGfOidlWN5GZUnp6kRPELSfHKaPgJPKf-iobb7g5Y5qe1oq5HlLBw51y0aZ6Fj6z4zM4bKyxNR87TLIQu6lADj3ofFNBfh_hUM_rAqfisASxt0eabZvfXfZ2yPl1ldz5LiiveHW8N63AMkA4-Lm_-HHBsUdhOXV4fu7hxcvT_BP7Vhaha6BrO9qqXGMW5eJOriYVkvQXn2CfhQnU92jsYCcGg85bDH_ywfA85pVWBJbVQN3oc-NoMM_j75bzcqqPLAIWFqXKS9ITVg-OLReAx7mpN6PdCxDE_3br1m077r6GgPjdEko5PJzOInkbAj3GUaEQqMGbkt_M2Z9NJ1VGfUXiVOcvYJcZ5ZjkrrK3P2JAIeIE6gui5v5qao-pJ2WYDaO14oh-AM1jgvEB52n9toKUXr2qFrpnRNeb-dPwOp3EWcsgsToWgHExhbsRLmSvmfTw-bWN2-H5veZWMW7j4fGU71wS3-AE0CvdiSyM4QtTx7EwFDIV78Jz39cET52B2RIqzXoqocGSmgzTu-L5vo5IqgD73KU4ab1pDiICvcMfYS433QKygXzQLlTNHz3L1sHOfnw4Hgb6O0Vph24huHoiWirqd7TXaZC4yoQMEcfVT1M46g1HF8yl9l0o4FEPn9emV9I9XzuvbIhetInEzG7ibXWFSfZZMKuf_grUy3a_XAj8Yeuk-wdGafiN5UjfoqJVgUYfk7C7OVFoDs3xyRe1XYQ7LHtsTaNnfpp_bheX79FkAkDPte5KJoyvHLqdc8nKq7z6VXBPi33XRKypB8cCpco2YRMY6x_Tywr3fj2yRYdVtMGZEcJbjnGorxgozSSVZM-vVR-SRLKIBZpe1OKyledm9h2OBESuDRaMK-k35jkRQ1o2PwNP6fkYP9LLK07lRT0CiscNK4TLc595YoQFsJw8fzdHktlxkBtLIJzm-ZXlJ5kwhPvcZglzmbfz2KQo-_na37I8Gmn5yGL0GbtLJA8vscVW6RNv5uNhdV8lsNC1XtolpoPGmOgNuwWxA5mP3ZjfbY5vTMO3XFt5RDc1WYhdP29bM-H-NEV26f_Mp_CEbvjOgF8WdV2R2Y04TNzn0gzgLJTIdPMqh-UKHnBBw2xNeFu2AwIeYvuZuWfcSW958K7N1G78UpHnlmI5Lg_0HepZRUaOMUcl8l5fFf2lq4sb6-ZPsbdw5m6_ZYl4cxkEKLKIl8GE3tFZ57CSxxmvMEq4TpBFiCGajJ1NphgZgZb7iOVF2CBakMgIM9WlkEiDRc3yYeK2WQDSegIDUAxHkwsgpoF1RBBj8cos8VNldV51LZo4xeY0LQlmhlRQC8pQL766j2N16yTXtGBeYf2WvRn-Rnhs_T5Gd-ntZ8X_74wGxhMXgpUkFwV4eVFddhbVR4ng9QZFYYdmV6i9Kez6krhN0vykJQi74JnPJW-BwfJS_7PWP4qfU8srY7QrMELHJm4-cmnTbn8RJRjFrWWy7TyQpk3LGQLMQ-erfhUNbzM3AjqX9Ksd6SjHlmsYOKJz9_VjxcfYP4_sgfnBT27yplmZZzLWi6tfhdD2XV7ovm1wl17Pu5w10JYwMtmbiAYwasAWGfVxUP0WEdHi-YRGep3GYBh959fk5twFUodj2LdRMkOndtP2NjWnNHXhILwQyL79QTh6Uw7Ta9c68Vxyq_Rc0b_FST9C7u0FBPyAbkOB8WgwOFIB7o5F85YHrtmxAX6ZWh1dBMiIIOK8bvBcwdocAhYYO3HEWoIsq52T54NwmimKlDwAdiahVai4CJjYkNYQlFXlTzyBx2AMB-vCruMN7E4UH-t65qeWYCPFYTQT3aPz3LM_lssCBtWZMKtN2o1YC8z_C7RuJsaoe8vHOjqgepXGbwce3QR3wk3C43Oe74-86sTW_knKL_0aXTAQiQPdkLsLNKDknH8k9i4ySsyRqgHaNC9YA498FhXwIce0bsJaiY19tTsRm1lL-qy-pZTHmVBNFObCuDYCA3VGVpz7mG6zomeHPl-lUuMiX07755J7npfQ6xp5MOLBHTLMf3yvO8rI2JAXjw9TU1hEaUeRujqXnaAmErA2m1jWl276fd7bUaW2OchJXD9kD8HFlJmDvXyT69jo6pgO1j-Vut8nNeaX08VpX4wbzztNZ6fdykbARJ2wbC7Aye7JAmWt85p7p4rMoK6Ur8NTvOdYukYptLONfjcF-0dnnFiThHygjsSQglMVfs71IKV4lVwz9r6au_ANelAjnu19n6UmnlPYU7-IeMEc_-JWb2TnPvLsdheMnaZj261u_NnnIc2T5kcxhEbJ8SSEpjvrNU5LISOAaTqF2G1lBL4zF_WdcVKx0ieoUrUuHdzmKt6GCJQAZofqiVzLMM0-r5VXUgh38pcOXz0rQ=",
+        "summary": []
+      },
+      {
+        "id": "ig_003a0e7dbe90f7b7016adcac4aa4d087d2930f26a038cbbcb9",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG creature sheet, 768×512 aspect ratio (3:2), transparent background. A single adult female HUMAN blacksmith identity shown in exactly three equal-width cells arranged in one horizontal row, left to right: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front view facing viewer. Same woman, same proportions, scale, outfit, colors and alignment in all views. Each complete compact pawn silhouette centered in its cell with even transparent margins. No cell borders, guides, text, labels, shadows, scenery, props, weapons or tools.\n\nCharacter: adult human woman with rounded human head, warm medium skin, dark brown hair gathered into a practical broad low bun with a few smooth grouped locks, subtle feminine adult facial shape, neutral calm expression. Outfit is a soot-dark charcoal tunic completely covering a compact limbless body, a thick warm-brown leather blacksmith apron with broad simple panels, and a plain understated brown belt. Keep apron, tunic, belt and clothing consistently constructed across the three views; show sensible back construction in NORTH, right-facing side construction in EAST, front apron in SOUTH. Subtle wear only, clean intact materials. Earthy colors, modest matte cel shading with flatter fills and clear cel steps; clean smooth strong dark outer contours, very faint sparse interior seams, broader areas of existing muted leather/ochre accents, simple bold readable masses. Compact pawn-like silhouette, clearly larger head relative to a shorter compact adult body, but unmistakably adult, not childlike. Same head position and body anchor across views.\n\nStrict exclusions and feature targets: NO arms, forearms, sleeves implying limbs, hands, fingers, legs, feet, paws, dangling cuffs, or any limb-like protrusions. No nose, no mouth, no teeth, no separate eyebrows, no ears, no scars, no tattoos. Preserve the eyes only as small restrained human eyes; do not remove or alter hair identity. No facial marks in place of omitted features. No visible waist division, lower abdomen, separate pelvis, or anatomy; clothing covers the entire compact body. The plain belt is part of the requested outfit but keep it visually understated and integrated into the apron, without creating a body/waist division. No breasts or sexualized anatomy. Hair broad grouped shapes, not strand-heavy. The NORTH view is a genuine back view, EAST a true right-facing profile, SOUTH a front view; not repeated fronts or mirrored views. A clean hand-drawn 2D fantasy pawn-sheet illustration, inspired only by the reference collage's earthy palette, dark inked contours and restrained cel-shaded rendering; do not copy any of its characters, clothes, weapons, or layout. Transparent background.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_003a0e7dbe90f7b7016adcac663c9887d2a3f3cc1de1824c7a",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3Kxmlr3kXvNcodaO5-ZWQoQp0scHcWYbCoyKSRocIQYFsgrw8Epiw4sUi-Adv5X-7NjUwQZuuPkQcgAsnSfGlXUexxwbPlZKZq_7RVw9uDcQdlyYqeTmv7QQkfuJ_j6CZ_pBlUBeQNbEXAoOuv8k-ZJ256qxr6p_rcIqXnn-5clYTgr5abHQmOAqE4_THYu1vjtJzySkqyAZjXd5C8XuGl78TILFZc_D-4hJ0fCYDHXvy5PNJ2xkhQAVp1VyS6Ime4RHlk_oNx17j8sR-ybICO6bhMql1OwDPAzE9Iq1ZUJdVejs2HMfO2sL3-qJd6A7NASMkj7-14rRE_jhCh8S6QUWbQ2EMDT1Ad872LQwuwI8V89jElOv7bVISuLkY4pWBIxZBhAWRzXCIzQhmURxv32cbImGwAphkrzEw83_puroj0ApuJHkbVWi-ke2HwR_r82x3bbEwrkA7kzhkYPEbgufdvEmxiYc_cXz-9ooNX_A-vA_BVYfN45rbQ6pk_e6mUOxUGCdFP1nCfEjfxkJK1p-9uE_Ry8bN9Ynff23pcia8uJ8QD3InqaN6GoVdyz0iiMQOsHcJhkWhlNe2_CD4HCh4H09ThqyH0-M18KZ0MJP2pi-GQSNF4OHHBpoiEI1uTfrmQI1zDe5RrUIZkxDR8jzXhLRdvciYWuIByMJJ6ogisa1El602tLHIF0A1Lh0kvG0AI2rydE8uCf_a8iRGwkwm1J5nrbNycZT01ttBccQkDuegMHRmAyhpsEpI6p7zNAN68PTU_0Om8OGsTYvUfmk6OSab4aIvg1oOVfQkAmf5fo5tqoSHpAw1zXt3h-0AyfmlSAsEUqZXMQhbsqcJAXt648jQJxsoX66yO5B2ph6886hhN2QeuxHNNkMCawImfZj3OCNnlkiUEXJYtoYm6-Px4t851gG9irNbN3TmFrTCTcJN8jPhf2-iHw201F_X5H-uAMY5RHWCdn8LPHnlMzy3eeMQxHR6KP-AJHXSKvG9hAq16tfYEEtloAGEz9DeMO7UDqDbEIsb9-Co0AeIhXQeL9-ibFat_aQJDN5bNI_08chV-Sc-a99WXzVCg_he1yK6rU8RlMiSw9HO-vlDO3qrDGCyenoDtgDXxegEIIg6uQjMd9wtI-OS0-eeN5CdJQegBJJKjssgoJirsG2cgUS70fh-BPg3lO5aChZy6lhgbKmVhNhLkbK202CzpEB9gYZQt_1Pq-KfK6znBtRS3WFEZdzJyz71-GUzI2jtOdWIvoe5HljklymBHmd4_3qZ3pMU3UUxfrV_BXEmH0UYaBpTwxLVlcxiez7z0rksMpeejnBv8THTHc60KR2jmkDP6-u66LK8ChGzjUd4DzYEjbWEnmwJ2_3AO78tZwycOWji2YDuQMxVum3lyjwENEgVmWHBRDuci3GCfRG0Ai3WVpjGEXyRrMBJNO5FsNQYLYxo_TSTHdnWDHKKzlH2w_E93ETTS7qLypnD-eJPeTbCBxtILVVIefd5_WbvPqRcHEiFT_qqMiVlGYn-07nWI4TEk56fs2ZDPhy-RyuaFZxLF9louxFWCkoXjfXX_p42vYX9qujkKS4kD_F3DQX6zPxKDFnxtdtssNEX4C_hZGuT-SddJujPj6vbD5hvDDq_IjN1rqrCo8gc413hMz5uv-o0TzjcUqJF4ZCzycYGllFnKAu7Y7xBnJK2IjtvVVgwVJqlsMLhOAH6xFax4SIIEFe8EoBB3jhkkd9USlHIKdSy-YnMuB26TciYuzxOupF-hpVqDQnQk9-Iox184WgiIGlQHmkaWLoAWdIpHwGs35SJJQgXuwcu5lpg17KAFl1anBXmG86Mu2hwyTZ4HOmN1AcH-oNlnjljGlyRl8xRI_vMyQsZw==",
+        "summary": []
+      },
+      {
+        "id": "msg_003a0e7dbe90f7b7016adcac66a29887d295fcf457dffa5853",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1464,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 568
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1807
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7667,
+      "input_tokens_details": {
+        "cache_write_tokens": 1191,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1191
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1006,
+      "output_tokens_details": {
+        "reasoning_tokens": 427
+      },
+      "total_tokens": 8673
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

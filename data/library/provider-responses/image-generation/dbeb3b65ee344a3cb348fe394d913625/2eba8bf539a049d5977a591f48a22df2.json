@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_087ed0b2e2ba3de0016ada6bee6b1087d2b99ba81b42cf8ab4",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 12591,
+    "input_tokens_details": {
+      "cache_write_tokens": 1097,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1097
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 856,
+    "output_tokens_details": {
+      "reasoning_tokens": 223
+    },
+    "total_tokens": 13447
+  },
+  "imageUsage": {
+    "input_tokens": 5730,
+    "input_tokens_details": {
+      "image_tokens": 5072,
+      "text_tokens": 658
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 6073
+  },
+  "revisedPrompt": "Edit the supplied Parent image as the sole starting canvas. Re-render the same Graveyard Vale · 29 scene at 1536x1024 in the same fixed orthographic mostly top-down gameplay camera, same square invisible world grid, same cardinal alignment, same composition and placement. Preserve the chapel, its open doorway, grave markers, path layout, well, chest, trees, rocks and all unrelated features. Environment only, no characters, UI, text or labels.\n\nPRIMARY CORRECTION: Remove the faint square/grid-like cell lines and seams from all natural ground throughout the entire image, including the highlighted grass patch beside the right path. The world grid must remain invisible and only guide alignment of terrain, walls and objects. Natural grass and soil should read as continuous quiet terrain with subtle tonal variation, not tiled squares or checkerboard. Keep actual construction seams in the stone paving and masonry intact; do not erase path paver joints.\n\nWALL GEOMETRY: Rebuild the chapel’s masonry wall planes as needed while preserving wall footprint, run lengths, corners, intersections, doorway opening, camera and grid anchors. Make the capstones visibly narrower and expose wider actual wall-height lateral masonry faces on BOTH sides of every affected wall run. North–south runs must show distinct left and right masonry faces plus their own narrow cap; east–west runs must show distinct north and south masonry faces plus their own narrow cap. Each side must be a real plane with visible masonry courses, not a stripe, bevel, dark edge or shadow. Keep both opposite faces visible, coherent through corners and ends, and stop wall planes at the open door; never block the doorway. Use one consistent apparent wall height, slightly lower than in the Parent, for every horizontal and vertical wall run, without changing the camera or independently stretching one orientation. Preserve wall width and footprints.\n\nSTYLE ADJUSTMENTS RELATIVE TO PARENT: Slightly reduce the prominence of existing fine interior lines and seams while retaining their construction and count; outer contours remain crisp. On natural rocks only, simplify facet subdivisions slightly toward fewer, broader crisp rock planes, keeping silhouettes, footprints, camera and masonry unchanged. Within only the already occupied vegetation clusters/cells, slightly increase the variety of suitable non-crop plant types without adding plants, changing counts, density, gaps, footprints or crowding. Slightly increase bold shape abstraction for existing assets only, retaining their identities, gameplay function, construction topology, meaningful joints and required wall planes. Slightly reduce small surface marks on natural ground only, with open readable ground; add no physical clutter, moss props, puddles or grid seams.\n\nKeep the original restrained hand-inked dark medieval fantasy game illustration, muted earthy olive and charcoal palette, clean dark silhouettes, selective fine interior lines, modest matte cel shading, distinct graveyard architecture, connected walking paths and readable gameplay scale. Keep quiet restrained texture and crisp construction detail; do not blur or add noisy texture. Preserve the overall graveyard arrangement and all unrelated details.",
+  "imageToolCallIds": [
+    "ig_087ed0b2e2ba3de0016ada6bf3290c87d2a6aad9c8dee109dd"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_087ed0b2e2ba3de0016ada6bf3290c87d2a6aad9c8dee109dd",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Edit the supplied Parent image as the sole starting canvas. Re-render the same Graveyard Vale · 29 scene at 1536x1024 in the same fixed orthographic mostly top-down gameplay camera, same square invisible world grid, same cardinal alignment, same composition and placement. Preserve the chapel, its open doorway, grave markers, path layout, well, chest, trees, rocks and all unrelated features. Environment only, no characters, UI, text or labels.\n\nPRIMARY CORRECTION: Remove the faint square/grid-like cell lines and seams from all natural ground throughout the entire image, including the highlighted grass patch beside the right path. The world grid must remain invisible and only guide alignment of terrain, walls and objects. Natural grass and soil should read as continuous quiet terrain with subtle tonal variation, not tiled squares or checkerboard. Keep actual construction seams in the stone paving and masonry intact; do not erase path paver joints.\n\nWALL GEOMETRY: Rebuild the chapel’s masonry wall planes as needed while preserving wall footprint, run lengths, corners, intersections, doorway opening, camera and grid anchors. Make the capstones visibly narrower and expose wider actual wall-height lateral masonry faces on BOTH sides of every affected wall run. North–south runs must show distinct left and right masonry faces plus their own narrow cap; east–west runs must show distinct north and south masonry faces plus their own narrow cap. Each side must be a real plane with visible masonry courses, not a stripe, bevel, dark edge or shadow. Keep both opposite faces visible, coherent through corners and ends, and stop wall planes at the open door; never block the doorway. Use one consistent apparent wall height, slightly lower than in the Parent, for every horizontal and vertical wall run, without changing the camera or independently stretching one orientation. Preserve wall width and footprints.\n\nSTYLE ADJUSTMENTS RELATIVE TO PARENT: Slightly reduce the prominence of existing fine interior lines and seams while retaining their construction and count; outer contours remain crisp. On natural rocks only, simplify facet subdivisions slightly toward fewer, broader crisp rock planes, keeping silhouettes, footprints, camera and masonry unchanged. Within only the already occupied vegetation clusters/cells, slightly increase the variety of suitable non-crop plant types without adding plants, changing counts, density, gaps, footprints or crowding. Slightly increase bold shape abstraction for existing assets only, retaining their identities, gameplay function, construction topology, meaningful joints and required wall planes. Slightly reduce small surface marks on natural ground only, with open readable ground; add no physical clutter, moss props, puddles or grid seams.\n\nKeep the original restrained hand-inked dark medieval fantasy game illustration, muted earthy olive and charcoal palette, clean dark silhouettes, selective fine interior lines, modest matte cel shading, distinct graveyard architecture, connected walking paths and readable gameplay scale. Keep quiet restrained texture and crisp construction detail; do not blur or add noisy texture. Preserve the overall graveyard arrangement and all unrelated details.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_087ed0b2e2ba3de0016ada6bee6b1087d2b99ba81b42cf8ab4",
+    "object": "response",
+    "created_at": 1792699374,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792699410,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_087ed0b2e2ba3de0016ada6bf0d3bc87d280ae2b019eac3838",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2mwSA9cYQ6tTCPf4oYulW9a3dMaCkJ0RmpwOoC9AMuZl9pPDs1eIQ3ZILKMK4LuA9pLsdNkM2i3JG0xDUn4-w9X_d2xpEILhH5Xj5vCawvwSbWbD2xWLJJvPODMGs9WHzqS0RgEv_gurBtMVnhZUXMAMn4aA3OlzuqTX4vv9bPs6Epup1BWaJrXvokkxhZhIsgp43wj0cXmld5CiHCMg3035zX3stWEZO75s99oncZyO31zRuO_qfkWKDqwQjUfsIBEkFrCapAcacLNuZ3u3Uz1yud0uZjNeCRYNYH_hPhsjVtSNz0mbcn8tfqgYDRpe1y3AhL9c0CPO2OD5rFsdnPG-8XaE-ft8uNYZduU3vN5OCgs_F-2pBCZmb9cvX7QSP5skIx5Mnxbse05DpFziNna-jdRJuhMBmHKeRkisXHGsJ64hb_HhiYdYfAWURQ6ZpqkZMbkWEPIFqnRYCoQ0gvpjHCUXKfnxVaGCtTrMrXCSEkNf8xvJ_O5oCvfesJfNkIlAjd2zzpiRCb3nlNXVF8_bmm8D-J2frDB2bluMrFXyVm4Q_yxyA9Y-t36tQNshW3vBIHGF0bHWYSwPa4jWmeK_mBSDUQ8J7SZw5yCBCnQ4iQ5tJm8blmjdyE_pfpJvaWrjIzJRCCkysKtHaQaxSlK0vyPJMdiXKvB7BZo6Z47-hkdvyBZgukrUp1J3WsOhDAXui7BTTfHMMZTe_6Tab2b6HPj8OVzQHhQxJDD7yu1PO-aaKzRpop8bQtGMeSY02XpSIW_WGqvBglAEbBIwzZe2i95EnzbMP-foChSIqApbNe8E-tX6kXHETjaPv0QMXvlmnLN17TVMxxTWs4aX3btOh7tzF2onSCI6cZfgkFGO68xpPpZgr4lZV-kU5R2cS2waeUyFk299pFJRXEavI4o_cBSNMWGeIwsXM_ommBsNEWl70JDUSMgJalEK6Yc0v7gP1kdqaX8vEjk0ub5L9OEukHKpTa4JzI30QflI2yaNP1wft9kEjRcqiKMXJA2WXzn5LkCWQpbzjBL_py2yg5aWk18IW0ssqkpY50ZYTEKzp-Cdo5BYNeRGY85Cg413g5GRQlSkjCUOghr-nbqMAeoacKwpEF8ORF--fqz_qAkVnMUbqWQ9wYC5PlDE1OLGc5OEoqem8ALR8vsfg0JaIRHidB45b7blQg1VvvyS1I1fk0INmOKPNB5w5BxQVcfRFwG9HiQCCc0QsnrZXrYGPW7vib8dwrRmFfENBM07QiKn4Ag5c6hbWryfx_YJLtojBCMzf8ysNxcnFTKSKpZUOxbL3A7IKWAJ6PefNUVo2edfrPt8s_JjbH2p11gmkl-zSwSK5Mw3XfxL4eMnllPbU5e_GU5bXV6U2vr2lBxcq4zvVX2l7ECBMLyub0VJ04tG4kvVOPsKKN8708cwpRzjDPxCAgvDj9FMJ8UIsQC2qrNNXaNTki2ucGThqPNdSa8P4Y7dek6aVshw5Y_0pVCuQHUooidymvt7vuhSPHLrYinyRxH21-pvRpmxuHazizcGIM0tmnpTMIdvQus38Aey0LXu5e0w1ymXlO24W0QDL-ZbqtVK-d7ZiTTfmTK6BhXAG0FsdNk8UfFIVneFM6sD1KqGxA8Ct9KN3v9X8nrrOVpn9nkuF0aZvUHqR8Uug12gJoOe2ElFWz5HA0TOaLO1UhXcB9T36l5_120_AOKYioYT4D9SWkSenrBlmjkki8_xD15d1MXEKFP_o1-RC3ToAhUab1JtP0y5XvuHN5RjiNnYvJne0JiLoj8ligWoPCnC8Y0isICZ2qeOp54LX9KpZ3NXLsj7yApwKdDJZKmNfnOC6ewkNUIqvfMw9u0DHw3BVdCTrkAFqiqnSH3oEBX5jUWnLLf1brgGsd9u9_1-WZ-sqZ0wdEH8rYE7574pKCQeICUXRurdHgQtThoFenDkel5hN07fne9BKJlRTxWB0grlLPaYwkEn7mktATuujM5aJIH8Dn2qfAdA6vheGUV4fDr3iHznB07muhFnP9mMkm67Y-mZjS77MFQce9nuGhkUrL2HRy5ktvWvw6yCSnR2A-jFgVjtF8Yv0X539DXauDtyl2T35oR_x1U_Z2EFMXsiNiYCqubyJFj1GtJfceuNPoMzaC8UhC31Y1-LVPVI9diJjSIAwmLGN2M1UiYR0WRZr3km4wiAN9xH5RYwJ90_p_yv0rDWIKJvv5l0SdaUIzs6QDVTiWHBub1vjnTJaop5EfI_iojb1OwWEMD51ad2eJMpmm1kcZwhoJSXyhwyygxqzJ1tOid7UWA-fLL5XblkLC7VTrfyKxFwAQs08-_aRRWSAXDk-9IcK2nJW1YydbCEfNoQ5YPCkuA6i0HMxH-NsYJFJifSj5J0G1h3nPQ2y9R84i10B30BTT2OfzGdbHPcW3lqNbv_OQ8FnqhXd6k5Lh0Fdijcx7i9-Nhh7fEgNTNLwXmwrMqm1M8c8X01CyPAEQqJ_OgDBij7WKq6F118LXIWbo44zAcQOqN-5sDYpMixAzQNhd0uEyvrbPhvL27zJFZ2hN5aeXKuyHXprWnElfhIAPYtMFoGQLn07B10kZy_KZ23Gz2mo_WOPngd1CuVgg-oBuZ21A9Wps_jw53AJTGUr8ctLhb_FW6gU710TPuMvfb6gT8Cnp0z-MPgUYcj4jI4SOq8CyU3pu_wSuGOzc069gqDimSnfTmsPdSa6syc_TQu5eovomSDUuE47qs4yjeo7OEZcH3OJCufUXDcBDCNrUXj65bc8TbUr5m9Bhn_o76uFcaeVFryWhrFC0GCa8koFerNsEkBgF4HRH5ePl3LkP7hlLE9VpM87Yig_h8VdYxnbSdt9SNG_Y8PqmSKBb3YTqhF5OGkHAco7NZPT-DLAsMkAQ62_g5BXB2hyvVxqoTwsaqZoqWc8GU4bJiTJP7ZgIFdeEgdJ8q13TCNBAXaaU7MgcZgY1NkVAAfWtk1d-qFjDtmxiXdYHiEjWoHCoehib_PKNQBIRAfSf8I_-3Bo-ZSfQLPMEvo_qsu0FWuDF8QGoRTFYdkHu5lXAQm8paoOQ4S6_MFgCzH1_hefaOV9r3XSF3OWfLmkWqMsV8vx5GTbNflkXFKIGtPk_K6LaL8O92Jyr8CBWqXhu6b9S2BNieWe-ZF9xUdGfuVb8trIYU46RwNMZMBP1JPN657vw5EkRuabYuP9IYP93u42vgPhw0cQTCXCfGYBzYr0AWH2-7y4uP_UDqRkL2IN9zmeL_o9Gr59bhu4YQ_FHNSBzzhdcTMtNT5N3qRtqHW0APnDCvT8FnUhLfIyEI8kIqVs_CQBSjNqRyJXhzuAu5E-TzXDRat73n8vu8GyxG2y6dKX3Sg1E0ewGriAM1n0Al1FSqv2Bxef4tZVPsfFA5heLuPX2qVQsMSlK4GWfe0NU39Qu2mxs8uN_ZFBvRsqO6AvlhSJ2GCdWnSxgxmgarFjPjbaPb3nvvw5tLiC5dXMyKi6LrVzEft1kPSGGst5OFNAOKVzuX0nQHxgmzUMyUFauWKWCDkeqOOjZLzHFSNCHVzn-v8zm-VxcAYG8wCB-ZMbbWUSKfqdQ1Xywobt-PFuWGS44zyL7yVo7zgHvX5bWqU1agktbrbsqKgJpIbV4U1jOqrgXGmmwdm167QuoSA48kpnj65-HGveI24MNlQvpvhNUZDpx2zOjRRwzjML1IPwtxlqgZLvJyk5-7ZXFrQi0FGNf7GspRJAsMjW-21pO0cg9hhERWX6RM3DAb-NxlI-9I-4GswfROwJt_fD032D3_UEyzO_EYDrcfrojEnRZNQ6DSxKv2wdy7NXpNJ79kKHIn8b2fYtefSrEvg5Wq6BzVtSkzxL8d6DCiWTaQQcLeUUPYacHU-ojQtAx_CStCxYMh-Dl4rlA4UeCRbkDyy4JHU6SNznUiDvU9KXXG5RKNfJFkcalcXAygHMTIZlZEZDOQRHO8gGnRxmxJ-9rM1rboiPhAFGRJFX6jpnvALOlMYKzDy2gBuxWzX0otfYKvib4xFfJ9CfUep_lHwcQs_G62e7A4snL3-c70JjH01m248zrs2D4GYVs5xc4nm4wTCTRaukYC0a_LjgUOFIZrAkej0ZrpNSOCK57ZzCKj9uz1f2lAcWyCYN-Ff9v6frREDMp6DaM3W8UPRdgb3xaUsoxoiDleW5EIYVok2z_zQ8QlgL8xAzHD3AoIG7qThsjEJtgXUZykMOva_zdd2vV9EbrnWt357gypq4gu9j3CX-p0_94uSJmGWiR21OcXz07nWv-zeOAKGPP8_4uOkp2EIIDJSjs_ub6BcYBbknVml3W66zjrsohRA4zp0eTAZjBZ7f64qKu-wesjQDK265SsskN7EEmNcg4O8MYZO9Ygf88mnsipOGWDJYUjotOXJ9C6NoDBw4FjoRp5-9RXRiru1-UHZaBDMvwFg9PPYXNrBkkznnQ==",
+        "summary": []
+      },
+      {
+        "id": "ig_087ed0b2e2ba3de0016ada6bf3290c87d2a6aad9c8dee109dd",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Edit the supplied Parent image as the sole starting canvas. Re-render the same Graveyard Vale · 29 scene at 1536x1024 in the same fixed orthographic mostly top-down gameplay camera, same square invisible world grid, same cardinal alignment, same composition and placement. Preserve the chapel, its open doorway, grave markers, path layout, well, chest, trees, rocks and all unrelated features. Environment only, no characters, UI, text or labels.\n\nPRIMARY CORRECTION: Remove the faint square/grid-like cell lines and seams from all natural ground throughout the entire image, including the highlighted grass patch beside the right path. The world grid must remain invisible and only guide alignment of terrain, walls and objects. Natural grass and soil should read as continuous quiet terrain with subtle tonal variation, not tiled squares or checkerboard. Keep actual construction seams in the stone paving and masonry intact; do not erase path paver joints.\n\nWALL GEOMETRY: Rebuild the chapel’s masonry wall planes as needed while preserving wall footprint, run lengths, corners, intersections, doorway opening, camera and grid anchors. Make the capstones visibly narrower and expose wider actual wall-height lateral masonry faces on BOTH sides of every affected wall run. North–south runs must show distinct left and right masonry faces plus their own narrow cap; east–west runs must show distinct north and south masonry faces plus their own narrow cap. Each side must be a real plane with visible masonry courses, not a stripe, bevel, dark edge or shadow. Keep both opposite faces visible, coherent through corners and ends, and stop wall planes at the open door; never block the doorway. Use one consistent apparent wall height, slightly lower than in the Parent, for every horizontal and vertical wall run, without changing the camera or independently stretching one orientation. Preserve wall width and footprints.\n\nSTYLE ADJUSTMENTS RELATIVE TO PARENT: Slightly reduce the prominence of existing fine interior lines and seams while retaining their construction and count; outer contours remain crisp. On natural rocks only, simplify facet subdivisions slightly toward fewer, broader crisp rock planes, keeping silhouettes, footprints, camera and masonry unchanged. Within only the already occupied vegetation clusters/cells, slightly increase the variety of suitable non-crop plant types without adding plants, changing counts, density, gaps, footprints or crowding. Slightly increase bold shape abstraction for existing assets only, retaining their identities, gameplay function, construction topology, meaningful joints and required wall planes. Slightly reduce small surface marks on natural ground only, with open readable ground; add no physical clutter, moss props, puddles or grid seams.\n\nKeep the original restrained hand-inked dark medieval fantasy game illustration, muted earthy olive and charcoal palette, clean dark silhouettes, selective fine interior lines, modest matte cel shading, distinct graveyard architecture, connected walking paths and readable gameplay scale. Keep quiet restrained texture and crisp construction detail; do not blur or add noisy texture. Preserve the overall graveyard arrangement and all unrelated details.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_087ed0b2e2ba3de0016ada6c12281c87d2b536f8a65fde6b24",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2mwSb-1pl4hwS74pnMD9qnAQLCnKus3acAMK8632aYLAsBN_gimD1Pd0TkWC7ZohO_Au_Gzo4Egzlx81zDkF-OlQlihYLRmp48VzqyqkvNH3bcCZgpsGcjpemJD_PWKvQM5iAWOmcKVt_lm7XMmM31y1YmB2sPsALbf4Oazt7UvOhLMADPPFYccEezuaQyT1IMhPa1B0rxeXlsWX7TAd2FG-5kT-11FMsd44ztlUAiaFCELdFTeqnfS4pyM92exnIz3hGDjpp54gGGVH8Uwjzw3Hf1OzcQ-lz3Dr_hK02NcdwWIgM_pcTwDE4-bFVus6pIGnG3mYA0SBbMJO2dHdgQXxIp1XluiQo8VorTZ9wKLCs-6uWeJP9aVzqHVQIii6hCcZ16r2wxaOA9Jqc2xKylMPb3mOO4zoM2w1TAFn8Ir6n2c1CiIvKgzUSS-tJ4POR8odpSRWSJQ1LEahNoS9P5yRwHYsnAGJXC3TH8Yz5nRpG2-o345gy2Is15XahlRjvXEoSrk7nupEo200qKOBBhYJyA_ZTVCzvoYo2Gr5yDOM5uVd3aHuEx1QTKp0YrtbZBp5yQbY0dqxJMK1EpJst8N6amTmHWDkMVl9ytIP9RuESM9eIs6oHP3ipk9Mu3t9ATj39wZByiYr9C6fVP9KZJaJ9YqLLd4H2LUJH43uaGXEQWCT3-KZumqFC7sCAAtzXVN5cncfe_hmWIltEL73mRaPGoAAbk90EdgfGDCHpQ7GKaloWkOMIJDCO4vDhXnuYTQENf30nsxcC5VWKYuEsssTIDljJYTSo-6rKK_7A9nJvPTlO2ROvO3netdmovjSP5M_Hj9IrcIKwGb9xWTX0RmMbcdqYGKIzpiMBpv2YJ1M4gfdZvPBcpfkRGr1z6-kWn9IEE-LjJ8IkhqGi7dsJUI-_tVLAeAK48aMAKTyiUAT3P6bA4kTS33PRC7hetnWbWsX6wHD3TU25KDUG8x55fD2_Shn6b2Hy0sN7gEB3rTdZwDp4D0QwZHm8TO5PWAeVdIwJ5mNMc_aUjReVIhgx85gwQVm8NOLEKpCeWrSbeXSQajT6x-sP-AbydRB79VkJGHZjkzHQbTNuuM8u3I6RARYuWgRZOIeTGn7aGysrEeEzNgOE76XDedsMlOTHw0AXctVnGOqw-IpxFHq4YP5p_uU3pDwXvZjEliKjpoNe_MRd7w1zi2FNJy0kGlGQ7TqgJMxKGiVVqut5f0K-BlTFh2sB2W5az-tp0-pDeu7hYWQrNDdgy6XgaUQ-KHAeHhWCGoTrRo8PhvP3yTroTMi-xPVZKItvLfpmR0anq_oatvJ6goQw5hvF29s4yYAX44cZAhx7-wvPECXo7hW7yGjqWVGqKM5YE94sflutC1Kkt8uEkbxoXv_TXA_uQx0d8YprUX1MufSmUiEWthuMGQi7pr3WjdvoWPq3ARJs4jdI6ZG7MmQZjDcGXz1VMh9fGa9C3kVj6QTqPIC9aooZ0u6V21IqXpsG1jq06DXTewa_B3ke3QndeoTSn000--W6gp7FKdf9bsbYFF34ZDg0q5aNAE3cMRyFVl_4cTMo_pnl1HZLMg=",
+        "summary": []
+      },
+      {
+        "id": "msg_087ed0b2e2ba3de0016ada6c1246c087d2b1ca235770656a9b",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 5730,
+        "input_tokens_details": {
+          "image_tokens": 5072,
+          "text_tokens": 658
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 6073
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 12591,
+      "input_tokens_details": {
+        "cache_write_tokens": 1097,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1097
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 856,
+      "output_tokens_details": {
+        "reasoning_tokens": 223
+      },
+      "total_tokens": 13447
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

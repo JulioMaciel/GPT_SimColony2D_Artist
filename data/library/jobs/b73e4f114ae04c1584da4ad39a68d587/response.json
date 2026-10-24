@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_003a0e7dbe90f7b7016adcac4391a487d2bd5750ac26385606",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7667,
+    "input_tokens_details": {
+      "cache_write_tokens": 1191,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1191
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1006,
+    "output_tokens_details": {
+      "reasoning_tokens": 427
+    },
+    "total_tokens": 8673
+  },
+  "image_usage": {
+    "input_tokens": 1464,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 568
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1807
+  },
+  "revised_prompt": "Generate exactly one PNG creature sheet, 768×512 aspect ratio (3:2), transparent background. A single adult female HUMAN blacksmith identity shown in exactly three equal-width cells arranged in one horizontal row, left to right: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front view facing viewer. Same woman, same proportions, scale, outfit, colors and alignment in all views. Each complete compact pawn silhouette centered in its cell with even transparent margins. No cell borders, guides, text, labels, shadows, scenery, props, weapons or tools.\n\nCharacter: adult human woman with rounded human head, warm medium skin, dark brown hair gathered into a practical broad low bun with a few smooth grouped locks, subtle feminine adult facial shape, neutral calm expression. Outfit is a soot-dark charcoal tunic completely covering a compact limbless body, a thick warm-brown leather blacksmith apron with broad simple panels, and a plain understated brown belt. Keep apron, tunic, belt and clothing consistently constructed across the three views; show sensible back construction in NORTH, right-facing side construction in EAST, front apron in SOUTH. Subtle wear only, clean intact materials. Earthy colors, modest matte cel shading with flatter fills and clear cel steps; clean smooth strong dark outer contours, very faint sparse interior seams, broader areas of existing muted leather/ochre accents, simple bold readable masses. Compact pawn-like silhouette, clearly larger head relative to a shorter compact adult body, but unmistakably adult, not childlike. Same head position and body anchor across views.\n\nStrict exclusions and feature targets: NO arms, forearms, sleeves implying limbs, hands, fingers, legs, feet, paws, dangling cuffs, or any limb-like protrusions. No nose, no mouth, no teeth, no separate eyebrows, no ears, no scars, no tattoos. Preserve the eyes only as small restrained human eyes; do not remove or alter hair identity. No facial marks in place of omitted features. No visible waist division, lower abdomen, separate pelvis, or anatomy; clothing covers the entire compact body. The plain belt is part of the requested outfit but keep it visually understated and integrated into the apron, without creating a body/waist division. No breasts or sexualized anatomy. Hair broad grouped shapes, not strand-heavy. The NORTH view is a genuine back view, EAST a true right-facing profile, SOUTH a front view; not repeated fronts or mirrored views. A clean hand-drawn 2D fantasy pawn-sheet illustration, inspired only by the reference collage's earthy palette, dark inked contours and restrained cel-shaded rendering; do not copy any of its characters, clothes, weapons, or layout. Transparent background.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\b73e4f114ae04c1584da4ad39a68d587\\5b205f50073b495aa64d29f597c2b14e.json",
+  "generated_at": "2026-10-24T13:00:51Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

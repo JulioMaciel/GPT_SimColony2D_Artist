@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0319c67a327ab12d016adcaf0d686487d2ae2121145272c1ff",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8107,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 942,
+    "output_tokens_details": {
+      "reasoning_tokens": 441
+    },
+    "total_tokens": 9049
+  },
+  "image_usage": {
+    "input_tokens": 2873,
+    "input_tokens_details": {
+      "image_tokens": 2349,
+      "text_tokens": 524
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3216
+  },
+  "revised_prompt": "Generate exactly one PNG creature sheet, 768x512 composition, transparent background. Use the provided Parent image as the exact identity/design/alignment reference and the style collage only as drawing-language reference. Draw exactly one adult female human blacksmith pawn in three equal horizontal cells, left to right: NORTH = genuine back view facing away, EAST = true right-facing profile, SOUTH = front facing viewer. Same woman, same scale, anchor, head position, proportions, hairstyle, colors, and outfit in all views. Full figure with even clear transparent margins. Chibi/compact readable medieval character sheet, clean dark earthy contours, textured brown hair in the same gathered low bun and loose locks, soot-dark high-collar tunic, thick worn brown leather apron with brass suspender clasps, plain leather belt and buckle. Preserve the parent's exact overall garment construction and silhouette: broad rounded shoulder/upper-side garment mass and apron panels in each view, but these are purely garment shapes, NOT limbs. No arms, forearms, hands, legs, feet, paws, sleeves that imply limbs, cuffs, weapons, props or extra characters. The critical correction: soften/remove the dark continuous internal boundary separating torso from adjacent rounded arm-region/shoulder garment panels in ALL three views, especially both sides in the front view. Merge these adjoining garment areas tonally with a subtle low-contrast seam/shading only; no heavy outline, no strong panel split. Keep the existing outer silhouette, garment construction, apron and belt intact. Render the back/profile/front consistently with the same understated boundary treatment. Face features controls: nose absent entirely (even in profile); mouth absent; teeth absent; separate eyebrow marks absent; ears absent; hands absent; scars absent; tattoos absent. Keep eyes and hair. Use a smooth simple face with eyes only, no nose projection at all, no mouth line, no brow strokes. Human identity clear through rounded head, skin, hair, eyes, clothing. Keep belt/outfit as specified but do not expose body or create a separate abdomen/pelvis/waist mass; garment fully covers compact body. No breasts or sexualized anatomy. Matte restrained cel shading and fine selective material texture. Crisp clean illustrated character-sheet rendering, visually matching the Parent. Background must be truly transparent. No scenery, ground, cast shadow, text, labels, UI, cell borders or guides.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\9ec08bb9b30f4e70aa4e287abad1ef0e\\11bc60c045ad4e9d8d65e6e49dafe871.json",
+  "generated_at": "2026-10-24T13:12:40Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_023feee467099f69016adcae58755487d291d4034b019766f9",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7893,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 725,
+    "output_tokens_details": {
+      "reasoning_tokens": 200
+    },
+    "total_tokens": 8618
+  },
+  "imageUsage": {
+    "input_tokens": 2891,
+    "input_tokens_details": {
+      "image_tokens": 2349,
+      "text_tokens": 542
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3234
+  },
+  "revisedPrompt": "Generate exactly one PNG, transparent background, 768x512 canvas. A clean polished 2D fantasy-game character sheet, one adult female human blacksmith identity in exactly three equal-width vertical cells in one horizontal row, left to right: NORTH true rear view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Reconstruct from identity reference, same compact body scale, centered anchors, head size and outfit across views. Use warm earthy palette, crisp dark contours, restrained interior lines, modest matte cel shading, textured brown leather and soot-charcoal cloth. She has a rounded human head, warm light skin, dark brown hair gathered in a low bun, loose framing locks; no hat. Outfit is a soot-dark high-collared tunic, thick brown leather blacksmith apron with shoulder straps, simple broad plain belt with modest buckle. No tools or props.\n\nCritical edit: soften the internal boundaries between charcoal shoulder/side garment panels and the central torso/apron panels in ALL views, especially the front-view sides and matching back/profile separations. Make these internal boundary lines low-contrast, thin, partially lost in soft shading, not dark crisp outlines. Preserve garment construction, existing compact silhouette, shoulder coverage, apron, strap and belt details, and outer contours. Do not draw arms or imply arms: no arms, forearms, hands, gloves, cuffs, legs, feet, or paws. The round shoulder/side garment masses are simply garment panels integrated into the torso silhouette, with no limb anatomy. Garments fully cover the compact body; no visible waist division below belt, no separate pelvis.\n\nApply per-art feature targets on every view: omit nose completely; omit mouth completely; no teeth; no separate eyebrow marks; omit ears completely; no hands; no scars; no tattoos; no visible waist definition. Preserve human identity through rounded head, skin, hair and eyes. Keep simple dark eyes, restrained expression. No genitals, nipples, breasts or anatomical nudity.\n\nShow complete figures with even transparent margins, aligned and similarly scaled, occupying each cell without touching edges. North must be a real rear view showing bun and back of tunic/apron, not mirrored front; east a right-facing profile; south front. No scenery, ground, cast shadow, props, labels, text, cell borders, guides, or background fill. Absolutely transparent background. Do not copy multiple subjects from style references; use only their clean illustrated drawing language.",
+  "imageToolCallIds": [
+    "ig_023feee467099f69016adcae5c02e887d29884b97979bfe3b1"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_023feee467099f69016adcae5c02e887d29884b97979bfe3b1",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG, transparent background, 768x512 canvas. A clean polished 2D fantasy-game character sheet, one adult female human blacksmith identity in exactly three equal-width vertical cells in one horizontal row, left to right: NORTH true rear view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Reconstruct from identity reference, same compact body scale, centered anchors, head size and outfit across views. Use warm earthy palette, crisp dark contours, restrained interior lines, modest matte cel shading, textured brown leather and soot-charcoal cloth. She has a rounded human head, warm light skin, dark brown hair gathered in a low bun, loose framing locks; no hat. Outfit is a soot-dark high-collared tunic, thick brown leather blacksmith apron with shoulder straps, simple broad plain belt with modest buckle. No tools or props.\n\nCritical edit: soften the internal boundaries between charcoal shoulder/side garment panels and the central torso/apron panels in ALL views, especially the front-view sides and matching back/profile separations. Make these internal boundary lines low-contrast, thin, partially lost in soft shading, not dark crisp outlines. Preserve garment construction, existing compact silhouette, shoulder coverage, apron, strap and belt details, and outer contours. Do not draw arms or imply arms: no arms, forearms, hands, gloves, cuffs, legs, feet, or paws. The round shoulder/side garment masses are simply garment panels integrated into the torso silhouette, with no limb anatomy. Garments fully cover the compact body; no visible waist division below belt, no separate pelvis.\n\nApply per-art feature targets on every view: omit nose completely; omit mouth completely; no teeth; no separate eyebrow marks; omit ears completely; no hands; no scars; no tattoos; no visible waist definition. Preserve human identity through rounded head, skin, hair and eyes. Keep simple dark eyes, restrained expression. No genitals, nipples, breasts or anatomical nudity.\n\nShow complete figures with even transparent margins, aligned and similarly scaled, occupying each cell without touching edges. North must be a real rear view showing bun and back of tunic/apron, not mirrored front; east a right-facing profile; south front. No scenery, ground, cast shadow, props, labels, text, cell borders, guides, or background fill. Absolutely transparent background. Do not copy multiple subjects from style references; use only their clean illustrated drawing language.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_023feee467099f69016adcae58755487d291d4034b019766f9",
+    "object": "response",
+    "created_at": 1792847448,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792847478,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_023feee467099f69016adcae59947c87d2bd6d662ec379a56c",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3K52Kp2XVBzgLO3urrsKdVTew1luidIXjV5AIJLsdyIw5zfQxokLzKXhzMbKfKMcvp9gAOXh5y2T8UmQq1ddpBZ4JQkfyaH-0P_d8XUPiIBtIQHSe-vW4bKf-H7USqQViCJHLUYlYJarUMBPjY3TSAy-ea7cTqfiKb5qNQFnsBmDZoRuncBciXQbCWd-zhUAYayC7ybyC4Etyg1PI9wVRPj9PZQLMW8xaMxe_cM6hTxxJ7Y8Y5Y9Qs-EKuRVNqqlQB3czN1mysau4dBFdBm4ioos9b6S9CujDEwuch0vabf__RZVpGXjVMzhDZ-yOOSjx54puuk-Xc1dNJIw0L66MCGmKjRDN7f2P268oX9_fNUledshSWGaQYQVaQy9nUOHVjA5_VaIFQXeVrriC4Aiy840sWPaWrriRZu8fgokdn9shOPiB5fJ5-7eIWPXgGYrWojhDqpBVHeKeRppw2ZI4JDL6Q_0mLUddDFf3PCZG_0GbUpCahcw6sIZbfcdWDvTfmYWtYmicSaKlF8DJHvNmJkfO3ANMNj-uYTAMhk4FpVUkkya6FN3bcEwItJ1iJR6RskuAnSoNpgaW4ofUQslgG5hEHC-F9POFjEe47-Bo5i7JYkpi6dhWbZSAvj8LJIETQnMMAO9w7nGxSl1KC3seX8zwPQ4_MijQuDgLQ-Be6AcX7HYPXoY8HpyBI_k-selUAPj78sUVEnMPZd9Rnm4oEVa2UMtXezx_N-a-7gfW8k1j0A9lEAj1we7Xsm2Q6Yb6WNicBn0Ofn9lVEg1EukHgxsDCQPGr_Pq3eIKsU-EdeJrACfYUaVyI5PO359UJLynZFzIdw7Lrx5GPYIAl72GNqfgXtxbjDlM-qOMeQq_86t3cSYLGz8eHPqgw0AsfCGushsrQWNkwgKRW1Ra6S1n3_uGPGzwpxt3wwlXq6w8eazbqACRu5o6W9FvvG3HTFBI5ro6gULonRnCW_XFI0enrTI1wZ-t4SFChz4n7d1T9TkCoZIeH_E5DmAtCbITqd1uv8mdMDrRq9FctgY9zqwyp1tmiT9xpbAFTbIUSb5Y9Rx5NYJj1sObffhddCuGx_1n892l3BUJ85fgqswc6IWp3JmS9d50Wm3VNGzYd7GkppLI7sHiOSLZ3hOaGVhhQi9sJoahr3777oMnZ0p-s3sYBOCbAfQvO3YS3OzFZy2ISnNFNjrb83qmH0utB499E2y1oNTHECMrLkqbj8hpmhd96YsQ44NQ4f1XzxB6X_Kw1IZcFv1btlGTpqoontpk_i6nX6E98f7LhtdTALBrBUE-kowkoXZij3qSbbusZOcqKgQWcT-jFJtmEq3UqeFhVbp9RXlx3SAyVzLI6b9h8_d0Lt4xnkApyj2fhs4WqLAsiQyBPSkH0ATe7XQxdPLHTUcuicQK35EyqQKBgRNNx-4S84Q4mZfZ_bkvGoO3jHJbWUxT7KMkNl0jc3S3MYvvkY8B74PAPK02vrcUC8hrW31LGzT-ylJhYNNNY24sD2GwoOUYJ7_AoYEULv_R0uhDpQ16m3-skCLFqX7DhwL9FhE7MvUii7UNagJYWY32Mo21H0OCmSd6GTJHry4mkgVzYF0tN6MR7CTUvPm264Ur93P46_iD1U22MJDp60qZzZaQRko-rpB1qj0D1NT_XliYjdK5z-JIiA7n7hU4A5_qoXPsDG7sXuuCBW2nvqtknqXsy5LO8coMYKEl-Ov_X5euW33eyanY9wl6CiQu5UoEPUNa_N_1U4i_YCB8B7klJb3u9LoskvnGUHEN2i9MCGhTHZUdmXM-314p5o2Tj9fPM6li8FVBcO1zj3DgoeXoDnYFQ1QtlKJ_q60B34azk7tAeEwYgBrr_WsMfngDGWwOvvSSAr98gr9-UrCf9LbrFpW5duDaEumnWw4Ef5E58Icxa5Ci_aDDVEjjP2hVwtLXeJrLQvvaRhBREjMWM17G6oKwxKpyNnrOk0Lv1-hEoghoY9PmUJ-ZVjPkxWrLCz0n1fDxvuNWqcvu0vh_gUwzVM_yRrzCKytkM-fPNLxbAV8E7WwPxtk8gd9E5ZXVoW_AxHC7Grqbv_0-8KPXd708YuWUeJV1Ej-QmpajV6Uh5fJQ2PC_Ii_VN0IaAqT2io4LHX1OEchsBs5eRu-hqyJj_YjpaZ3B2505qC4d1rqrkfw2pe3aUoDnxj02vFS0KAMuCbeO94o6lCHgV29w29ik_ahmoaWLE6z_oStam6fqboErTtGM4DeFABvDEizF2wxfEabrEzMjcxY2jew1Ah0B3lBuDqcj8MRZ04S8po1Bbpadp7g10KTgFkjo3Ug4SVccAAFa_STz4IIL2LdoVHewScW19pWBlA7Y9KGRyWxq7YubjtSvwjwZ818q3f2ABJi7W8evmFkKTNB156FS9CHtv0cyjzwHWAxv6uVyb6_cT36umiLDnSuG0M1plrju4kB0Fa9apg5nE9ZoYcvK6PUlJci9C043xrYENFwA3XvoG9hySNhp3UZ2l6GUr8mmrg275ZRtPH-5nSx8LcY1FOlD7Yaj5jtAOTiq2Cfp3BBDwUd-uSegrcuCPCzD4uprOXoKZsMHqq8iFv0fYt4LsVyXS2vyfZqaQ6IvVZcZshBwresfrOZniVVnOXaljM5lnPUnfZjpRv58h2TgNsvwULldr1h7BPHOJm-T8ZtsTj-A5zN760yfZMjd8Y6vFSJzzjQtdoVm9qqc7qM1et-xruSG99_IjgZnJVcidh5lZSAdLWBmbUd7F3XQvL4xfOfAQ0TO3mWlU6mLXLnueyxfIIJlqVMQ_a48RFVUh-VJ3ZRdn0HZWNmdK18k6Nmb2knIQ-XaajXAiajFm0-Bo-OFxH16gMqUaBqTcuvOWb2nFi5JVyiV0mCBqdJ1SlY56hfsT42Oz3sTfrLNUmJZ8Vz84SBI-czan3G5L4tF99N7_AqqdLajyfzvJy5Hke6wD8KcXq7_JMFmnyNTcMfErpCkkPHTyDF_ludAKhqs7VBPAmbXJzYV3kKBiq01uRQWFmI5_NBGKq75hLpLsKEqdlvJVJC4I6rGr-JvWbRaBiQamljPUH7WvbO_vxXyGnHe8O5-yqtR0S0DFAj9Hnv8FsBpRLvXIV-0cNgCP9oyPQZYQpspYBqHgLX0FbwDWoVOPsq8QAdPtqII8gJmKGF3bo-RH_z-TB3VXBNv3FrKCEqJWs1tSRMuO5CJ_wBSsK3iEzDTP942jn9xjsHN7jYQkNz9r5H5O7JwzGtTHzvwb7qKNlT6_j8FTUdVQP4NMuhdFYRO7kyl0eHfmrqzJvxKTUqpyw4hEVlT4RWvKvZFYYpzBlHW-jrRGnpoohItpH87pmUs5V8FMPVcjk1Aen_ZH6qSCwyLt8PVWvkdcRl55vPNF33nppvtVLm9UVJylIgqnjH0WFAwlOYNSu0GnI3jiZGLzHQ0cFe7QKrF24cIYVEMK-IlzcSFE2Naq-AL_rXOp1fgBWVFhJJT_2aTUpu3O2J5wFbeZ74wjKXBc3_uK_nbfqLEaesTGAb4sUMImKiiH15gITTsc20hHiMo9zC8_PEdpvQ8gUis7qvEd1T9HE2FZN68JkpdG03Dk1JldgxMZPS4KwnE8BdiyGMPuiFrsRS906mW40bWq1QWt5vijRwzDaefrRuola2ilCqV3iKLHNdkffucOmfqo0Jw2gMy0DLVJpdbn4PsF7vilTJH4uwKjebbynpQ8fyEcfxzjQUFIDTxob0pvFXP22yYaAxXm02q7SMx146v_NViJ1gCulwCgr_ybhhJayKu2ZnoNTFGf-y_md8r0YuSyNrItDWjOCX1fc0XEp8VeBeen4WeEDOfWm7NhMIcthJTdWy6yDGusbx9J-41cEmczdg9ALiozMK94TQibIG0bW6Vwhk9ywKtFv1CasQMI171Wed8pz8XCHFbJKu5d4cE6NLjEkhh09q1Oe2Y0yH89Kxdaupgr3TXy-dBnspYgXxZkmF",
+        "summary": []
+      },
+      {
+        "id": "ig_023feee467099f69016adcae5c02e887d29884b97979bfe3b1",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG, transparent background, 768x512 canvas. A clean polished 2D fantasy-game character sheet, one adult female human blacksmith identity in exactly three equal-width vertical cells in one horizontal row, left to right: NORTH true rear view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Reconstruct from identity reference, same compact body scale, centered anchors, head size and outfit across views. Use warm earthy palette, crisp dark contours, restrained interior lines, modest matte cel shading, textured brown leather and soot-charcoal cloth. She has a rounded human head, warm light skin, dark brown hair gathered in a low bun, loose framing locks; no hat. Outfit is a soot-dark high-collared tunic, thick brown leather blacksmith apron with shoulder straps, simple broad plain belt with modest buckle. No tools or props.\n\nCritical edit: soften the internal boundaries between charcoal shoulder/side garment panels and the central torso/apron panels in ALL views, especially the front-view sides and matching back/profile separations. Make these internal boundary lines low-contrast, thin, partially lost in soft shading, not dark crisp outlines. Preserve garment construction, existing compact silhouette, shoulder coverage, apron, strap and belt details, and outer contours. Do not draw arms or imply arms: no arms, forearms, hands, gloves, cuffs, legs, feet, or paws. The round shoulder/side garment masses are simply garment panels integrated into the torso silhouette, with no limb anatomy. Garments fully cover the compact body; no visible waist division below belt, no separate pelvis.\n\nApply per-art feature targets on every view: omit nose completely; omit mouth completely; no teeth; no separate eyebrow marks; omit ears completely; no hands; no scars; no tattoos; no visible waist definition. Preserve human identity through rounded head, skin, hair and eyes. Keep simple dark eyes, restrained expression. No genitals, nipples, breasts or anatomical nudity.\n\nShow complete figures with even transparent margins, aligned and similarly scaled, occupying each cell without touching edges. North must be a real rear view showing bun and back of tunic/apron, not mirrored front; east a right-facing profile; south front. No scenery, ground, cast shadow, props, labels, text, cell borders, guides, or background fill. Absolutely transparent background. Do not copy multiple subjects from style references; use only their clean illustrated drawing language.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_023feee467099f69016adcae7655d487d2bb98eac5489c5d5a",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3K52t0C0c-iPxQAy-zyOppt1pE8B5Gg4mtEKtnZaIQ6eKeBrmnlhRDslmskGDFQ1pQkXtHETiryvp2T4DqL04ECke3SwBOwHL3sP_FyMHXxssieJyRwis6yPfZ-MAN-bYms7aqtQAwTfWCqFXzUOQq8m1L1Z5Gj-sIRzTG8sqKMxdA5RsWQ97Vy3qiHb3wEnbtNvTeNaqBRVmCOU8wTb90DLcH_ZainaHxX9tNVwp2ovaLD03KQ9BAiEyo2_D_ngwgdtqBdZIVXuXKOvUpxZw44EacEYbdtRrdYZj81bkSlmwsmVdlUxwNkmK9lbVkrJxrkKxYIRASqz62tNAbFJzxGw9JGOqeKj3dX0ADGlUpgMLaSQzEl8DEZ9hezsBvY-7cYFOGlUft6ykGJYIQukXVt7vUMTh2zaWlAZWB2ViFJWfk-gWs6zWwQf_edFExT0Ctlkjh4HjYA2MagY2k9knzzi9FQHumjt08UsDQ_OBO1s_7HrcwZbLSusDmjTKbZ6E9OrsDsxpuKCUQkF6ya2GckXRPOQ7aP1ZgHTWKiLR_YQIPatePmjne5yvZPHmQf7qmjxIi3XvgyxCYjLDz0-JGKVb1t7_73OoMx-5HdOxfNLqJXUNT4WuCFdyJc-szQJbe2Rry9fT8GYSaaQgrsoJMd5CGnk-HlG6tal1j0RTq029Fvg2OZaZEUOpTDgGJ2BII0hUKwhZhPH4ljIEogVUJ9AOFQEFO-yEKxzDy1BYgQpCLLB4dRdsXaQc7S1fxVdTFdT8_s4uk_rStVZSKNivnkI2T20-N9916OTMJc0gdWgve0F6iY-kjLlHPxL3cdMf1o9j21cABvN0si3Q5lyM9U4d0toUeCNyx_f0Khnoa3p2Ge2Llm6ORmT3UiKzCYM_eiH11cdS_rapzfZutWAujLAGcz6ZSTyvP-FeEkXtTQcLTQKDAEUNEzv_T76iDRfrFEniXRI1tbp8qTMDo4j4SFZJEJcmLazB5lmzhCR0IQnLT5GlRU19upZ8z-Wu6GZS62Y_kBpsnRWvf1mve3y8vPc5xU9yYAO_n_kjCoG2IcUWrOFwsBolpEnr-XtK4rIcQziTznD390uN-zCSwt6-5Zz7QoGK6yRBZ91-VRlIa5kts6dzhKLs3fKWcFOV2aA-L107kwlE1PoOgb_nSKdSnfBFGW4MOItZBHrFWKtLUJicLlNVKRoUqx4lKz67whVy8753AyqJjRw78CMgrbFWjVwMaVUpzSEGLOZTMHk3nnTUsGts3PX1UAlA7-RCKe08jD3fhIzfzy4J5jw-Z1oFJ6-6tcR-RKz_VYX-sOY5nalRhPmEJ03gCOkMWLZpbsdY-n2c0YpFG0OPNnHKVSaj8GZKrCCNH2qzy5oEWwLusUsSxwY6HwtUC-C1J1CIqI7g06OkJPVOYukOv1rNFmROMBERYcA1bTh4usKIDZakJ55FsEgrYfehdqGPkJJvrJYuegafpMMe727jb9LOdivFg1SmiDnKVJbQOJ_JHr9aVZzl3FiIh8x9kH_jS9gfYXRjdJDuXgd57sx1yM39zwGgBdjfQ==",
+        "summary": []
+      },
+      {
+        "id": "msg_023feee467099f69016adcae767f5487d280e856731dbdba4a",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2891,
+        "input_tokens_details": {
+          "image_tokens": 2349,
+          "text_tokens": 542
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 3234
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7893,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1191
+      },
+      "output_tokens": 725,
+      "output_tokens_details": {
+        "reasoning_tokens": 200
+      },
+      "total_tokens": 8618
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

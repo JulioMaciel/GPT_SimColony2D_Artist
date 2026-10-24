@@ -1,0 +1,171 @@
+{
+  "responseId": "resp_082335420a761b3f016ada43839aec87d2ae2886e85af920d6",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 6626,
+    "input_tokens_details": {
+      "cache_write_tokens": 1097,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1097
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 701,
+    "output_tokens_details": {
+      "reasoning_tokens": 16
+    },
+    "total_tokens": 7327
+  },
+  "imageUsage": {},
+  "revisedPrompt": "Generate exactly one PNG, 1536x1024 landscape. New environment scene: “Graveyard Vale · 29”, dark medieval fantasy colony-simulator game environment. Use the supplied master character sheet strictly as drawing-language reference: muted earthy palette, clean dark strong contours, crisp vector-like shapes, broad matte color planes, selective fine construction lines, modest stepped cel shading. No characters or creatures, no UI, text, labels, markers.\n\nFixed camera and construction: orthographic mostly top-down gameplay view, perfectly axis-aligned map, north-south vertical and east-west horizontal, square ground tiles, no isometric perspective, horizon, vanishing point, or tilted camera. Use one invisible consistent square grid with whole-cell snapped footprints and anchors for all architecture, paths, props, vegetation, rocks and grave markers. Do not draw grid lines or checkerboard terrain. Paths are connected, clear, whole-cell widths and right-angle turns. Arrange the composition to expand outward from the center without nature crowding the perimeter. All built shapes follow image axes.\n\nCompose a coherent, readable graveyard vale: central modest roofless stone burial chapel/crypt with low profile charcoal masonry, an obvious clear wooden entrance door, narrow continuous top capstones and two distinct readable lateral masonry faces on vertical wall runs (top-down view: thin cap, sides visible down to ground; side planes distinct, not just dark seams or shadows; keep within footprint). Keep structural detail slightly simplified with broad forms and only necessary joints. Include a connected pale worn stone/dirt path linking entrance to a compact group of gravestones and outward to the scene edge. Gravestones are individually legible, subdued and gameplay-functional, snapped to tiles, arranged with deliberate space between them. Include a few clear interaction props only: perhaps a small wooden offering chest and a plain water well/cistern, each distinct footprint, cardinally aligned. Avoid decorative clutter.\n\nSurrounding environment: quiet dark muted olive grass and restrained terrain variation, a few individual rocks in snapped tile footprints, a small number of compact top-down trees fitting tile footprints, and sparse simple plant groupings with obvious gaps. No huge sprawling trees, no perimeter wall of nature, no packed mixed foliage, no crops. Keep plants inside their assigned footprints. Graveyard architecture and arrangement should be distinctive, atmospheric, dark and legible at reduced gameplay scale.\n\nStyle controls: pronounced reduction of surface marks: sparse low-contrast marks, no grain, stippling, photographic texture, or noise. Brighter readable midtones overall but still dark medieval atmosphere; even ambient illumination, no glow, local light pools, or cast illumination. Pronounced flatter matte stepped fills and shallower form shadows; crisp silhouettes. Clearer separation between adjacent material tones without exaggerated contrast. Cleaner, more intact material edges, minimal selective wear. Slightly broader simpler foliage masses. Strong defined outlines. Clean vector-like paths and consistent contours with slight restrained irregularity. Use broad matte color fills, no elaborate gradients, blur, gloss or bloom. Restrained hand-inked medieval fantasy game illustration, not sterile iconography.\n\nMaintain gameplay clarity, ample open walking space, snapped anchors for perimeter vegetation and natural objects, and the specified fixed orthographic camera. Output only the single image.",
+  "imageToolCallIds": [
+    "ig_082335420a761b3f016ada4384e1e487d28bab7d66812aacf9"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_082335420a761b3f016ada4384e1e487d28bab7d66812aacf9",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG, 1536x1024 landscape. New environment scene: “Graveyard Vale · 29”, dark medieval fantasy colony-simulator game environment. Use the supplied master character sheet strictly as drawing-language reference: muted earthy palette, clean dark strong contours, crisp vector-like shapes, broad matte color planes, selective fine construction lines, modest stepped cel shading. No characters or creatures, no UI, text, labels, markers.\n\nFixed camera and construction: orthographic mostly top-down gameplay view, perfectly axis-aligned map, north-south vertical and east-west horizontal, square ground tiles, no isometric perspective, horizon, vanishing point, or tilted camera. Use one invisible consistent square grid with whole-cell snapped footprints and anchors for all architecture, paths, props, vegetation, rocks and grave markers. Do not draw grid lines or checkerboard terrain. Paths are connected, clear, whole-cell widths and right-angle turns. Arrange the composition to expand outward from the center without nature crowding the perimeter. All built shapes follow image axes.\n\nCompose a coherent, readable graveyard vale: central modest roofless stone burial chapel/crypt with low profile charcoal masonry, an obvious clear wooden entrance door, narrow continuous top capstones and two distinct readable lateral masonry faces on vertical wall runs (top-down view: thin cap, sides visible down to ground; side planes distinct, not just dark seams or shadows; keep within footprint). Keep structural detail slightly simplified with broad forms and only necessary joints. Include a connected pale worn stone/dirt path linking entrance to a compact group of gravestones and outward to the scene edge. Gravestones are individually legible, subdued and gameplay-functional, snapped to tiles, arranged with deliberate space between them. Include a few clear interaction props only: perhaps a small wooden offering chest and a plain water well/cistern, each distinct footprint, cardinally aligned. Avoid decorative clutter.\n\nSurrounding environment: quiet dark muted olive grass and restrained terrain variation, a few individual rocks in snapped tile footprints, a small number of compact top-down trees fitting tile footprints, and sparse simple plant groupings with obvious gaps. No huge sprawling trees, no perimeter wall of nature, no packed mixed foliage, no crops. Keep plants inside their assigned footprints. Graveyard architecture and arrangement should be distinctive, atmospheric, dark and legible at reduced gameplay scale.\n\nStyle controls: pronounced reduction of surface marks: sparse low-contrast marks, no grain, stippling, photographic texture, or noise. Brighter readable midtones overall but still dark medieval atmosphere; even ambient illumination, no glow, local light pools, or cast illumination. Pronounced flatter matte stepped fills and shallower form shadows; crisp silhouettes. Clearer separation between adjacent material tones without exaggerated contrast. Cleaner, more intact material edges, minimal selective wear. Slightly broader simpler foliage masses. Strong defined outlines. Clean vector-like paths and consistent contours with slight restrained irregularity. Use broad matte color fills, no elaborate gradients, blur, gloss or bloom. Restrained hand-inked medieval fantasy game illustration, not sterile iconography.\n\nMaintain gameplay clarity, ample open walking space, snapped anchors for perimeter vegetation and natural objects, and the specified fixed orthographic camera. Output only the single image.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_082335420a761b3f016ada43839aec87d2ae2886e85af920d6",
+    "object": "response",
+    "created_at": 1792689027,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792689067,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "ig_082335420a761b3f016ada4384e1e487d28bab7d66812aacf9",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG, 1536x1024 landscape. New environment scene: “Graveyard Vale · 29”, dark medieval fantasy colony-simulator game environment. Use the supplied master character sheet strictly as drawing-language reference: muted earthy palette, clean dark strong contours, crisp vector-like shapes, broad matte color planes, selective fine construction lines, modest stepped cel shading. No characters or creatures, no UI, text, labels, markers.\n\nFixed camera and construction: orthographic mostly top-down gameplay view, perfectly axis-aligned map, north-south vertical and east-west horizontal, square ground tiles, no isometric perspective, horizon, vanishing point, or tilted camera. Use one invisible consistent square grid with whole-cell snapped footprints and anchors for all architecture, paths, props, vegetation, rocks and grave markers. Do not draw grid lines or checkerboard terrain. Paths are connected, clear, whole-cell widths and right-angle turns. Arrange the composition to expand outward from the center without nature crowding the perimeter. All built shapes follow image axes.\n\nCompose a coherent, readable graveyard vale: central modest roofless stone burial chapel/crypt with low profile charcoal masonry, an obvious clear wooden entrance door, narrow continuous top capstones and two distinct readable lateral masonry faces on vertical wall runs (top-down view: thin cap, sides visible down to ground; side planes distinct, not just dark seams or shadows; keep within footprint). Keep structural detail slightly simplified with broad forms and only necessary joints. Include a connected pale worn stone/dirt path linking entrance to a compact group of gravestones and outward to the scene edge. Gravestones are individually legible, subdued and gameplay-functional, snapped to tiles, arranged with deliberate space between them. Include a few clear interaction props only: perhaps a small wooden offering chest and a plain water well/cistern, each distinct footprint, cardinally aligned. Avoid decorative clutter.\n\nSurrounding environment: quiet dark muted olive grass and restrained terrain variation, a few individual rocks in snapped tile footprints, a small number of compact top-down trees fitting tile footprints, and sparse simple plant groupings with obvious gaps. No huge sprawling trees, no perimeter wall of nature, no packed mixed foliage, no crops. Keep plants inside their assigned footprints. Graveyard architecture and arrangement should be distinctive, atmospheric, dark and legible at reduced gameplay scale.\n\nStyle controls: pronounced reduction of surface marks: sparse low-contrast marks, no grain, stippling, photographic texture, or noise. Brighter readable midtones overall but still dark medieval atmosphere; even ambient illumination, no glow, local light pools, or cast illumination. Pronounced flatter matte stepped fills and shallower form shadows; crisp silhouettes. Clearer separation between adjacent material tones without exaggerated contrast. Cleaner, more intact material edges, minimal selective wear. Slightly broader simpler foliage masses. Strong defined outlines. Clean vector-like paths and consistent contours with slight restrained irregularity. Use broad matte color fills, no elaborate gradients, blur, gloss or bloom. Restrained hand-inked medieval fantasy game illustration, not sterile iconography.\n\nMaintain gameplay clarity, ample open walking space, snapped anchors for perimeter vegetation and natural objects, and the specified fixed orthographic camera. Output only the single image.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_082335420a761b3f016ada43ab4ddc87d28d33b20ad72f566e",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2kOrh_x8ha8ve-CTRQ2b7ulhmqYoCzTbGdcv1S8-nc7RHRKoXYd72mHfiNUdqRyZgcLsrZfpFwM0JuhV6Y5DAMk5fDL_9dxhSWz_PK5ZTCrBu4ei5JDYdwB9itmVJc5Cz_C_5T-adQbBvsdf2ZznXxAq_jtezGp3mmScBY9OSt-Qq4Ic3EOOBQeF70CnN83U8VcHyCo_Uy5cpQ_CexUwxlcOfgUrYm9VEgAo2PbULzhr3ku65Vvrg_wkbLrUMF3ZwHp13FzSSnH-sqE71Yh0tzHwoPBLctbbe5_sIQ84mCNJA_CxLApimR8R_Q4x_-czzJOZYsYY81xCFfTlCX_q7ophLhqVwUl9ZIAI7BQCLZODortXh4BgeDBbADXBiLz9Au7M-OgyAXDGVoHadk0STSxQ_Hs6RJj-Lb8GVB6QYVNAzWcLI8HchZaikxYrRYMXelwe2xXg7NUup9gFsHRFhSXKkDg0AmcXT4z-PbztY78i1Ngl7EsToOZizGGZeOUhp4HmfVTLsjdN2vrXzdvCeEWS2y07y7EoGNFUzPogKemLqW7cmUd1T6mHzFF9KmwSHUn5hVc1G-JqyMRAWPz-hLs5BCDTQxf3QbcuOvrqOKLZYo9cUBdC1LYIT2cqY15S9AJs7OrRSdHtYI7sstYJmZuFU1GBTtPDl0v1ePPjqMQqGhoLV4mehLH5Cipaj351R3MD3Em2jGfUnzicVWiTHzh0VMufttSIGOwYsJJYcgk8NGp-bRNgEUrjoJmdkq6gqkZjamwNfjKk-1vObDT-5d_EUiEhvAZQqblu0VgWt3EeDg-RSAtpxyDR-xaGviLYA9b2BeCrkE_N67F13QefXAgrOF_TQHtsEYaNZxJ6e8fFPBsF2iqSqEgpCPTTOgNv1KNDJimElYtWiAxX5NTrl2E83ZuHhs5EPlokZ1h88-kIoCMuN0mkrXHz7sdNSnK8GYEFRdp8Emgy25rNf6qZZkI5oH3pQQ4l0W37RLQemXayZSWbabdpRk1KBgDKnZx7yVIZ1a03MmmjopjngiN9VSCLoKMEecVV0GcQNLWp9g4z7dhWzSQEElYJ9tV3tV4Wubu-cNTzGGbMDsce4iPn4YzuBZVLMcnMCM5-MsJGgwDQnfABOJq5s6zahZDr_8bK-ABABLXSzC_0mHMSe8leBSCym2dpJIrZHAuzrsEwPCh9H4_1wnr0RX4opACZW76XeE5sxM8XCRaSquJ_RRJvO_7zG6cKjGkzf1NBHiEH-x9UApBkeDGjd7wYEp6EClZb7nPcDf7M7mXTq-EEA2I7MzLwP__ASY_f4QyrOxHoxDeG1mRgOKpxlHUmBiYDdk9FiEZNQ0pHFy09uYUkU8wA7ePdKVhv0JwD9GL0pyPAqj7yvlFa6sE_LPppNtTSeSu8H7d41eWp1ZjeU8srWcp6pJ9TLNPekJIjU0jmR2nsNTjsVYnD-ZAsDnUyJp_j6uUCRmmT_j3VkfLynZCJJLdhdK5SLUf6foxgkiWamSAwP0hve9o-FRoPFKP6vWs6iJ-3ejA47C4hA27BjmTlSstdrs5JtUZwc30BKzGv5c85b9Fc5CbmmFfD1vqGg0mDNcGKFRRty3Nm5sb3LHuFWovWBjQi9Q==",
+        "summary": []
+      },
+      {
+        "id": "msg_082335420a761b3f016ada43aba06887d2b57015f539b9d9b3",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1566,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 670
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1909
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 6626,
+      "input_tokens_details": {
+        "cache_write_tokens": 1097,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1097
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 701,
+      "output_tokens_details": {
+        "reasoning_tokens": 16
+      },
+      "total_tokens": 7327
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

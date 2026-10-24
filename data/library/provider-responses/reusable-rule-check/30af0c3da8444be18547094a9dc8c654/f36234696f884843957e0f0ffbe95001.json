@@ -1,0 +1,132 @@
+{
+  "responseId": "resp_0e80b786714c110a016ada716471a087d2817645a45ebae4d7",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 15887,
+    "input_tokens_details": {
+      "cache_write_tokens": 15884,
+      "cached_tokens": 0
+    },
+    "output_tokens": 361,
+    "output_tokens_details": {
+      "reasoning_tokens": 225
+    },
+    "total_tokens": 16248
+  },
+  "imageUsage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "total_tokens": 0
+  },
+  "revisedPrompt": "",
+  "imageToolCallIds": [],
+  "imageToolCalls": [],
+  "envelope": {
+    "id": "resp_0e80b786714c110a016ada716471a087d2817645a45ebae4d7",
+    "object": "response",
+    "created_at": 1792700772,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792700775,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0e80b786714c110a016ada71653ff887d2902f7c56d406375c",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2nFnPCg-j2hgN_6PGBkqVq0gbIFviZYGifqa6Nb3EOXmlp9Vf7OSwWTmRu9KyE8JEipjiaKTxMO-ARDaXbGNmVJIbsqkOxr-KxuwkM4CxqIpY6uy1DgU0trEmv2Bhh1OgAYtJyTIU1CHnaTadXBXzJnPXCFKVwrrH_SH9kxsa374BaNGIpcjnYl7fFmYXIHv5Ig84gi27dVazkZcuT84DV43-N5fEukUp17Q_3wfzFqwvnHHVMjBR1qFGWQIabR5eo4VgIS6s6Fk1gqMmbQoz0VjpVsbCNqEjhBCHvyiQOjNYN4M5_PKKAykT1-78zOONJNsElRKLk_DUIUA-zhqAmV2FdxsynVhqokoOlvpEKrYQaI3NvIqeJc239fjS_j4oBWPFL4v1y0Dew5kcqu58WNTSJGfYCAZj1d1Sr9iYvvwwBqJUcWrcRKVwfdKPjeBAkEueCzmQu1v_Ny0MTw8FQOKq3HAb7TJJ_z_TwjCmxpzIh_WLYJaMNHDbbsKo0aZv1pZJ4F7QinjS2gQwvUdiiHSG43lhhuDeac5748dG7YJt7wRkhci1kelKzHnd7JDkYaO-PA2n-z-iSzoktuFXIRyJMOfoYaLatZeDDSXJ9VfxhiUsOegmzl4PXdo9tMkAoNZANonEkE_QHgHV6j5wUcHF7V5MUj8gPG7nCznzwwFcPltwsP30_QYS5n9UvIPJh3ulIDAWW84pAltVpTcmDFSJVZatUOreLba5ckJ6N5JIbOzchPkPJBPNcGFvlfBqajjvNmOD1YSWbN45DBJuPzOhvD_BJJF6cOuXydYx3u647fpCaWU2WT4N-AB5Ds_ozhcQCHCRLq4N0O5fbvAlqItUShi7GPGG_9lFZu00OUgXnCb4FsdDSfgac_mhOThDf0TdLnb6sjjmbLSLTMtvqoAgJMn6WBLB6nLxGiBZPOEmjehPXJJfmVKBEq-9B4-KGK9EkzVfBLcoqVk0Nbqxw2uEzqCeB9_UIqO0nVUYoLW7fu14pK-bQqIinzBvx-OxFQUYaCzdTsM92enI4H1vujqTpIfI7Pz1XDFNRO_x6HEQJeOzZmXc9p_8l1K6i4mosV9OyBPD75zgLGZvJhwj9ayAZszP9mXt28EgHxnu2dsC7OGHLkPoMeBqIa45Gn3CqmezZsRebBvEC0kQVuE6iuYHw-VmdizGJZSqWSzZj3sS_WcZHRdnOHImjUhB5UKsgITJpYPXH3BtTK2Bbkvkrs37TZR2dc4SEZa_VaP9_vi7l7zawW2mA-Jglasf_zlJgxwGRjq2q4bjSkZc8f4w__1gZUIZq2hrRZMf42RiLuyy7DKbbWNEkZU50NqqX3_8zrylxXqQ-oZpLo8TRn8kv3jxaRXSqQSfA5tgGDSU82QMaraaIkfCnRIHgtOSEvegNn0iZ_pbLeh2YP_2iBXhd5GkRdNPHeE7SpL-IXU1MFFWF6vWzOYDq7gLVnQd2SOIftd3JI53fc1VkQ8Pz6vAvIzjXig48F6DY8HeBZcUvtBwvaa9Vtp_DCVYX5uSCaS9Sa__Xiv_GhZZJS7YZBLQOPHRkm7R_miov7j5tbfVR5bOYrcIf9kwjQKTjd1UkbmYPLtMYlDbDdMCw-8dIx4qQaXdB6BgrYfFrrnez0c4nUmUDNvTzItdiTQJ8UKwFXE8a6RdBYxsxZGEaXJKG1voHY95USioUSTrk3GkDgfzWS0mxIm2HyWAhduw2IlfI064H3SnJ8HAG7NbTGJU6xbTn_1UgTysgEi7uAF9EPqp1GcHXQWAAnXYbvZ95LxfecfT9blE7rQ-Z1n-Kxqdct1rQH563HKQZnP_LVtxG5H_yglqMDzPm3NWRm9HwzxvP4eDnEoSISCJ80x7_qwGw9UWeDbc1spNvqg5PYkGF8vFxPyKRU7uKM_ptcJcjxmpeLjy3ye2E-1PsWP6A0eOU2ZXKxHWLfXV9wgF8Vksqs-eWnnLKzobk64EsCDQDN1JyNuLahQplWW8x5AXrv_d3gZOMOW1dqvNUpQjKsUCVzvlkDG_zJZ-jjvb2gqoV3z_qbt4-2VUV95SHhsUgrksjuZ-L9QRXOGgAAe9EWQ5pZjUORSRnT0_yM01P_MQZeZL6kMOneV1smq6XFGBPQarrx7hhSOyiC1Ib-VuWxbSkJPLdFEiNoSweciuTYew-SBya2nf3LzxEZmFmby5CGrdBQopvkZu94LmQMaeRRd-gFrJwim68C6_pTc-O1TGnusVMp0KoQcNhLvkChdu8QhXnPyDtfB8VvJeML-1K1JRu7Og50kz__3o3c0eH-SDamBZuOTCnI2W_zNYDQgBMEZUDISWfFoL0arBxXJTOMihMpChD0Oa0WYaA6uDAFnCKhPRW3RxeHWQXU3Jk7A5Ktx3Bjn4gL-o-_fbgokSIjeOlIFWuafRxvLfMF3eDy10mhyPg6um4GeUxxuHfwgzvxuenXWdlosI4Q_cciZWjoPUjSHOzc30wQMlD9rVHUaUJTue8VFGjpy_fmPOvnIJNUN74XRH_e4SE6keV7-PW8AG25UJFd_4KaCKWFDDEdB6N5szxzVGfO7icRnhzRaquEWpFYvOnR-U9oYcTPhlkxn3aDessofm56urhae5pdHMnpnXzIaeIdDf7HM9TD9_7w1F_nqovoqEqdkLgrMw8_v3pRLWiTQrgtVc3ovcQWfEKsl6cGj7WxSeUjdf1GQaA62CC1jiFkHGcbkMcAz-jIKNwdCpv67x0krhc_BYVFg0nL0tmkHU0UNoRUhT2XHx-Zk3rSu8z6leBjXUhyZe51PSTtayVz7Xa6rmqz0cC3zqbewk512v0ybIxxutIayloQMpYWj7x-CQfy0zxM31ouop6D9Q6hg5V17R8w2G5KMJDwDQX1V5LVjt1DyZD-AOub0MYX_jl39GDFc_6DaDRuhlOfuyrE22w5SI4hEUEaZFCgBgzCxnWKtzhNr0HFKcbWZleUbNpveySclJcNIZAV_ic9nPtzGPMyFmgVJCxm37pAju8MrAU_kmzqxvz7jzeRT6MJqIpuk0nx_8ie8FczbGbZsH2RT9HMgqjBTjCRufGgmArCfn2tVJUBLH69kgHVLs9L2JByqJSbsQdVCRsXkn_ynhNY4fL7WgEJAS6qNTVBlmNZ2shh-c3cJGHaz1MoACxIib6w5vyQJLunWGZDjqArkqUKI5_B3bi7v0-ua8Ro4yxVCZKqEKA4Tp3RWrxBpVAT0YFvMepQP_9iyEGajTcOzscdTdFAV2bm6S_ID-R70EDPv_R_GdzH83_a5KtWTi-QhBuBe4xjj5Fkv0v8LVqRhfP_wDTsXvc5Hlwmpb9uOWELpPeqvlr_Eo8X6WtupTrVOSPoe8XlqOdBXdJiQMgkags0C4GiOW1VXoel_JAYTnlkr5vsU9qPieHgAF-WZdUD-SLmETmkmY3pmIJ-DZMdI4azjCxGgVMGUBxq_MBRJT0qvEiFeOVdHdYpYoSnCcxB7wN8mGn-mfRWrZjit_Y69pZSBOJaeYDrJIDQ16VC_wk-kATlkGVBFP02bL52UeZzoKYUWPkW-bV_JFKaHJeUlZrtI2SEWiyp_RIvKU8lkdDo2vKDcW1pcddJ0wxMAMoU5hvbRFlTpkyoa_CevLt3pvgps4zJ_EZEwPmdfFIMeIhHQlhpSXFExD_yNzGtVGzdlrgWCqnFChaq9SwCc1GAWT3yVt0gq-Z5itXk_p_tpH3b4fsJY4lxtNZ0_SFtA_mD_3LVscsM9AP3Ng_9Yy0jVZetIR0cDZESnz0XIojO2e0li3JmpLbJq_KfznRFyIbwSaRfqJxm_YVCqGk5sxrUZTDAnSy93mmSM7boYpur0VENBspOAhWB7UqgwTMuZY_hWTZKtf4z8XaP-qTnUUS_b3l0ViTYMGRZ6L2idb7MuUMW99S-t87iABQWXIreXDJFA_9gEaBYbI_McCCiqnRN6Pe72hOSvByEvtAPAtmWRbqukzH4BHleLAkAEfpxxIs5q71qbk51rDM5ll7-oEYNXjRvTQ7D71SdvXyOIuTnN3CKU0mKVtOOI_RayqU7IF-kCG2ZJkZYV3gQ2qBauGyarzTMy4pI3V1dVk_BAjvCgpx9iBS-GZupKLONbDBDDxFgfDm92u145mf7cdhOMddeKyNT0dXhgvahczZo9XiPad43nMZZB8akraFtZGA_aUykVeDoD3ut6qrHofA0Io6CBzCGc5DdCfYvAyR_zFjXswSENiTbE8MNAb4OmaLQPj_iowLAD4AsUwm9t-TEETI_25fzPHwZmi_Q1h3-3z26D_ueszsog6zL4NdiAoiH4nxv2365Hq_5RZUvJVFwrf5TLYW7YGfMnQ5KRS6B0S6yJ3OwQrQQ8n9_4xWIAan6d2Aghak7rg6g6UAiZN3nx38hqlNGs_OeiHQrGhGIcP9B3ulV2RjOikNpXHjia83FGb5S8Ju2x4vUR6gNv-TcwBducdILoQanQcnOKRExSxZAGQMNNCGVqxEiYvhIKUhK-_ham85JqsmZtMZYBgF3ik4MA-TACSDdivmj6OrtZKynAJuw5ItTi3nO4QjEWiVHuNUd7WMwOzQ==",
+        "summary": []
+      },
+      {
+        "id": "msg_0e80b786714c110a016ada7166e17087d2a81cee077527bba9",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"contract_version\": \"preference-review/v2\",\n  \"catalog_id\": \"5cf2389abe47f312c5c697b77c0acb4bb4ca89c1ce58449b462fd0962bf75757\",\n  \"module\": \"scenes\",\n  \"decision\": \"local\",\n  \"reason\": \"This is a clear correction about windows in the highlighted scene, but it does not establish a preference for future drawings.\",\n  \"citation_id\": \"\",\n  \"applies_to\": \"Windows in walls in the current drawing\",\n  \"replacement_quote\": \"\"\n}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 15887,
+      "input_tokens_details": {
+        "cache_write_tokens": 15884,
+        "cached_tokens": 0
+      },
+      "output_tokens": 361,
+      "output_tokens_details": {
+        "reasoning_tokens": 225
+      },
+      "total_tokens": 16248
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

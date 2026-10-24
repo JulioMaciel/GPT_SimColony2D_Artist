@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0d95ecfbbd44c488016adbbe628aa887d2b1baaa29cf7db99e",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 9599,
+    "input_tokens_details": {
+      "cache_write_tokens": 1097,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1097
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1673,
+    "output_tokens_details": {
+      "reasoning_tokens": 493
+    },
+    "total_tokens": 11272
+  },
+  "image_usage": {
+    "input_tokens": 2061,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 1165
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2404
+  },
+  "revised_prompt": "Create exactly one PNG, 1536x1024. A polished environment-only scene titled by its visual subject: a war-worn orchard border village, a dark medieval fantasy colony-simulator environment. Use the supplied master character sheet strictly as drawing-language reference: clean dark silhouettes, warm muted earthy material relationships, modest matte stepped cel shading, crisp vector-clean paths with slight hand-inked irregularity, selective fine interior construction lines. No characters, creatures, UI, text, labels, grid lines, footprint boxes, selection markers, horizon, vanishing point, or isometric projection.\n\nLOCKED CAMERA/PLACEMENT: fixed orthographic mostly top-down game view, north–south vertical, east–west horizontal, square ground cells, all architecture and rectangular props aligned to cardinal axes. Use one consistent invisible square construction grid/origin and whole-cell footprints/snapped ground anchors for every building, prop, tree, shrub, rock and perimeter object. Paths are whole-cell widths with square right-angle turns and connected walkable space. Natural shapes stay within assigned footprints. No diagonal cart, walls, lane, or rectangular objects. Layout permission allows arrangement but not camera/grid changes.\n\nCOMPOSITION: an invitingly legible, compact rural village scene filling the frame. A muddy cart lane runs vertically through the scene and turns at a right angle into a cottage yard, with a small clear branch to a harvest area; lane continuous and unobstructed. A roofless single-level half-timber cottage sits left of center, rectangular, with its entrance door plainly visible facing the yard/path. Show a readable cutaway interior with timber framing, warm plank floor, a few purposeful furnishings, but no roof, upper floor, roof transparency, or support clutter. Cottage construction crisp and distinctive. A low-profile fieldstone fence encloses orchard areas and yard in short cardinal runs with deliberate gaps/entrances; walls follow whole cells and do not block the path. At the yard, one readable wooden cider press, a few separate harvest baskets, and one clearly broken but still recognizable small wooden cart near the lane establish abandonment. Keep each prop distinct, anchored, with visible space around it; no arbitrary rubble clutter or purely decorative props. Several muted apple trees in orderly-but-not-rigid spaced orchard clusters around the cottage and along the outer border; maintain gaps, modest tree sprites, top-down crowns with relatively little exposed trunk, apples subtly visible within existing crowns. Modest species variation among already occupied plant groupings only. Do not crowd image edges with vegetation. A restrained rocky or earthen boundary may edge one side, kept within snapped cells. Keep other open ground quiet and useful.\n\nCRITICAL WALL FORM: every fieldstone wall, horizontal and vertical, is low-profile and uses one shared apparent height. Explicitly show a narrow continuous top cap plus BOTH real opposite side faces on every wall run (left and right on vertical runs, north and south on horizontal runs). Make the top cap noticeably narrower and both projected side faces wider/more visible than a conventional top-heavy cap; actual separate masonry planes with readable block courses, not merely a dark edge, shadow, or cap seam. Wall faces remain short and low, do not overpower caps or hide adjacent cells. Maintain consistent shared height and face proportions in all orientations, correct corners/intersections and door/gap placements, within the assigned footprints.\n\nART CONTROLS: richer and somewhat more saturated earthy colors than the base muted treatment, without changing hue balance, lighting, or brightness for that control; slightly warmer earthy material hues; brighter readable midtones through overall material brightness, even ambient illumination only, no local light sources. Clearer tonal separation between neighboring materials. Flatter, clearly stepped matte fills and pronounced shallower form shadows; modest matte form shading, no gloss, glow, blur, elaborate gradients, bloom, or cast illumination. Clear gameplay-object contours with a slight increase in relative outline prominence; interior seams a little fainter while preserving necessary joints and their count. Broader coverage of existing accent colors only, no added objects/decorations. Slightly lighter compact contact shadows. Ground has broader muted within-material tonal patches and slightly more existing ground-cover patches, while remaining continuous and natural—not tiled, checkerboard, or patchwork. Slightly fewer small marks on natural ground, quiet sparse texture; do not simplify construction into noise. Foliage layering slightly broader/simple masses, and a slightly wider mix of suitable existing plant types without changing vegetation count, density, occupied cells, or footprints. Slightly bolder simple asset silhouettes while retaining identity and construction topology. Natural perimeter contours slightly less stepped/more organic within the same occupied cells and exact grid footprints. Rocks, if present, use fewer, larger crisp natural facets; masonry joints and wall planes remain intact. Water, if present, is calm and mostly smooth with few subtle ripples and subtle shallow-to-deep separation; do not invent water if composition does not need it. Consistent softer/even ambient form-shading directionality across all structures, no new light source.\n\nMATERIALS AND MOOD: charcoal and gray-brown fieldstone, warmer weathered timber, muted olive/forest apple foliage with restrained dull red and ochre fruit accents, earthy muddy lane, subdued green ground cover. Dark medieval mood but brighter legible midtones; clear visual hierarchy and readable at gameplay scale. Preserve crisp contours and construction edges; surface texture stays sparse and low contrast, never photographic/grainy/stippled. No grid seams on natural terrain, no repeated square ground patches, no paving overlays on the muddy lane, no moss objects, puddles, extra plants, perimeter crowding, or invented clutter. Output only the finished environment image.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\5f9da679dda641c7a0437d195a773646\\739c6287de404b69b1773ccf55b533ba.json",
+  "generated_at": "2026-10-23T20:06:05Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -1,0 +1,258 @@
+{
+  "id": "d765ec45e19c4ca7bb1d8fb3544fa887",
+  "created_at": "2026-10-24T13:08:17Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "9ecf191a089848dfa751ea8acb360ea0",
+      "status": "unmet",
+      "evidence": "overview: The boundaries between the gray arm-region panels and the torso/apron remain clearly visible, with dark, distinct outlines. This is evident on both sides of the front view and at the corresponding separations in the back and profile views.\ndetail: The torso-to-arm panel boundaries remain clearly defined by dark internal contours, including at the highlighted front-view shoulder/side. Corresponding separations are also visible in the back and profile views; the result’s heavier outlines make them at least as distinct as in the parent.",
+      "visible_change": "changed",
+      "remaining_regions": [
+        {
+          "x": 0.714,
+          "y": 0.46,
+          "width": 0.046,
+          "height": 0.21
+        },
+        {
+          "x": 0.889,
+          "y": 0.46,
+          "width": 0.042,
+          "height": 0.21
+        },
+        {
+          "x": 0.089,
+          "y": 0.46,
+          "width": 0.043,
+          "height": 0.21
+        },
+        {
+          "x": 0.25,
+          "y": 0.46,
+          "width": 0.044,
+          "height": 0.21
+        },
+        {
+          "x": 0.413,
+          "y": 0.46,
+          "width": 0.047,
+          "height": 0.21
+        },
+        {
+          "x": 0.515,
+          "y": 0.46,
+          "width": 0.041,
+          "height": 0.21
+        },
+        {
+          "x": 0.105,
+          "y": 0.46,
+          "width": 0.04,
+          "height": 0.2
+        },
+        {
+          "x": 0.25,
+          "y": 0.46,
+          "width": 0.04,
+          "height": 0.2
+        },
+        {
+          "x": 0.505,
+          "y": 0.47,
+          "width": 0.045,
+          "height": 0.21
+        },
+        {
+          "x": 0.735,
+          "y": 0.46,
+          "width": 0.04,
+          "height": 0.21
+        },
+        {
+          "x": 0.875,
+          "y": 0.46,
+          "width": 0.045,
+          "height": 0.21
+        }
+      ],
+      "repair_instruction": "Soften the internal boundaries between the arm-region panels and torso panels across all three views, especially at the front-view sides. Preserve the garment construction, silhouette, and outer contours.\nSoften the internal boundaries between the torso and adjacent arm-region garment panels in all three views, especially the highlighted front-view side. Preserve the garment construction, silhouette, and outer contours."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "4071f75bd77b4e099dc043efd6efb350",
+      "created_at": "2026-10-24T13:08:20Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views, one horizontal row with equal cells: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Never copy the multiple subjects or the front-first order from the reference collage. All three views must show the SAME creature, gender, outfit, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across all three cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nReturn JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), features ([]). Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"9ecf191a089848dfa751ea8acb360ea0\",\"original_user_comment\":\"make it less evident the separation between the torso and arm region\",\"user_clarifications\":[],\"reviewed_instruction\":\"Soften the visible separation between the torso and adjacent arm-region garment panels, especially at the highlighted front-view side. Apply the same treatment to corresponding separations in the back and profile views: make the internal boundary less distinct without changing the garment construction, silhouette, or outer contours.\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "9ecf191a089848dfa751ea8acb360ea0",
+          "status": "unmet",
+          "evidence": "The boundaries between the gray arm-region panels and the torso/apron remain clearly visible, with dark, distinct outlines. This is evident on both sides of the front view and at the corresponding separations in the back and profile views.",
+          "repair_instruction": "Soften the internal boundaries between the arm-region panels and torso panels across all three views, especially at the front-view sides. Preserve the garment construction, silhouette, and outer contours.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.714,
+              "y": 0.46,
+              "width": 0.046,
+              "height": 0.21
+            },
+            {
+              "x": 0.889,
+              "y": 0.46,
+              "width": 0.042,
+              "height": 0.21
+            },
+            {
+              "x": 0.089,
+              "y": 0.46,
+              "width": 0.043,
+              "height": 0.21
+            },
+            {
+              "x": 0.25,
+              "y": 0.46,
+              "width": 0.044,
+              "height": 0.21
+            },
+            {
+              "x": 0.413,
+              "y": 0.46,
+              "width": 0.047,
+              "height": 0.21
+            },
+            {
+              "x": 0.515,
+              "y": 0.46,
+              "width": 0.041,
+              "height": 0.21
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_060d2497cca2c0c2016adcae292b1c87d28d0b4c96736660da",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 3656,
+        "input_tokens_details": {
+          "cache_write_tokens": 2533,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2533
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 893,
+        "output_tokens_details": {
+          "reasoning_tokens": 607
+        },
+        "total_tokens": 4549
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\d22e3c379bed4decb03d8ef443030854\\4071f75bd77b4e099dc043efd6efb350.json",
+      "response_text": "{\"corrections\":[{\"annotation_id\":\"9ecf191a089848dfa751ea8acb360ea0\",\"status\":\"unmet\",\"evidence\":\"The boundaries between the gray arm-region panels and the torso/apron remain clearly visible, with dark, distinct outlines. This is evident on both sides of the front view and at the corresponding separations in the back and profile views.\",\"repair_instruction\":\"Soften the internal boundaries between the arm-region panels and torso panels across all three views, especially at the front-view sides. Preserve the garment construction, silhouette, and outer contours.\",\"visible_change\":\"changed\",\"features\":[],\"remaining_regions\":[{\"x\":0.714,\"y\":0.46,\"width\":0.046,\"height\":0.21},{\"x\":0.889,\"y\":0.46,\"width\":0.042,\"height\":0.21},{\"x\":0.089,\"y\":0.46,\"width\":0.043,\"height\":0.21},{\"x\":0.25,\"y\":0.46,\"width\":0.044,\"height\":0.21},{\"x\":0.413,\"y\":0.46,\"width\":0.047,\"height\":0.21},{\"x\":0.515,\"y\":0.46,\"width\":0.041,\"height\":0.21}]}]}"
+    },
+    {
+      "id": "d6a1ed70c82a4d39b45e2f68c7999143",
+      "created_at": "2026-10-24T13:08:33Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views, one horizontal row with equal cells: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Never copy the multiple subjects or the front-first order from the reference collage. All three views must show the SAME creature, gender, outfit, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across all three cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nReturn JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), features ([]). Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"9ecf191a089848dfa751ea8acb360ea0\",\"original_user_comment\":\"make it less evident the separation between the torso and arm region\",\"user_clarifications\":[],\"reviewed_instruction\":\"Soften the visible separation between the torso and adjacent arm-region garment panels, especially at the highlighted front-view side. Apply the same treatment to corresponding separations in the back and profile views: make the internal boundary less distinct without changing the garment construction, silhouette, or outer contours.\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "9ecf191a089848dfa751ea8acb360ea0",
+          "status": "unmet",
+          "evidence": "The torso-to-arm panel boundaries remain clearly defined by dark internal contours, including at the highlighted front-view shoulder/side. Corresponding separations are also visible in the back and profile views; the result’s heavier outlines make them at least as distinct as in the parent.",
+          "repair_instruction": "Soften the internal boundaries between the torso and adjacent arm-region garment panels in all three views, especially the highlighted front-view side. Preserve the garment construction, silhouette, and outer contours.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.105,
+              "y": 0.46,
+              "width": 0.04,
+              "height": 0.2
+            },
+            {
+              "x": 0.25,
+              "y": 0.46,
+              "width": 0.04,
+              "height": 0.2
+            },
+            {
+              "x": 0.505,
+              "y": 0.47,
+              "width": 0.045,
+              "height": 0.21
+            },
+            {
+              "x": 0.735,
+              "y": 0.46,
+              "width": 0.04,
+              "height": 0.21
+            },
+            {
+              "x": 0.875,
+              "y": 0.46,
+              "width": 0.045,
+              "height": 0.21
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_078b42cc02bc5d78016adcae3624f887d2ad2314ff0d38e2d9",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 3764,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2533
+        },
+        "output_tokens": 1876,
+        "output_tokens_details": {
+          "reasoning_tokens": 1605
+        },
+        "total_tokens": 5640
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\d22e3c379bed4decb03d8ef443030854\\d6a1ed70c82a4d39b45e2f68c7999143.json",
+      "response_text": "{\"corrections\":[{\"annotation_id\":\"9ecf191a089848dfa751ea8acb360ea0\",\"status\":\"unmet\",\"evidence\":\"The torso-to-arm panel boundaries remain clearly defined by dark internal contours, including at the highlighted front-view shoulder/side. Corresponding separations are also visible in the back and profile views; the result’s heavier outlines make them at least as distinct as in the parent.\",\"repair_instruction\":\"Soften the internal boundaries between the torso and adjacent arm-region garment panels in all three views, especially the highlighted front-view side. Preserve the garment construction, silhouette, and outer contours.\",\"visible_change\":\"changed\",\"features\":[],\"remaining_regions\":[{\"x\":0.105,\"y\":0.46,\"width\":0.04,\"height\":0.2},{\"x\":0.25,\"y\":0.46,\"width\":0.04,\"height\":0.2},{\"x\":0.505,\"y\":0.47,\"width\":0.045,\"height\":0.21},{\"x\":0.735,\"y\":0.46,\"width\":0.04,\"height\":0.21},{\"x\":0.875,\"y\":0.46,\"width\":0.045,\"height\":0.21}]}]}"
+    }
+  ],
+  "crops": [],
+  "disagreements": []
+}

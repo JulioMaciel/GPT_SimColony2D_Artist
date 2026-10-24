@@ -1,0 +1,183 @@
+{
+  "responseId": "resp_0ad8b0d96b24eb66016adc047a8cfc87d2a114ff02a01874c0",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 5845,
+    "input_tokens_details": {
+      "cache_write_tokens": 1191,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1191
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 440,
+    "output_tokens_details": {
+      "reasoning_tokens": 16
+    },
+    "total_tokens": 6285
+  },
+  "imageUsage": {
+    "input_tokens": 1315,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 419
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1658
+  },
+  "revisedPrompt": "Generate exactly one PNG: a polished creature sheet, intended final 768x512, transparent background, no text, no cell lines. Exactly one adult female lizardfolk pawn identity shown in one horizontal row of three equal-width cells in strict order: NORTH back view facing away | EAST true right-facing profile | SOUTH front view facing viewer. Same individual, outfit, colors, proportions, scale, pose, and normalized alignment in all three views. Full figure, compact upright tapered torso, centered in each cell with even clear transparent margin. Lizardfolk miner: scaled reptilian head, short lizard muzzle form but NO visible nose or snout detail at all, small low crest, earthy olive and ochre scales, restrained species-appropriate scale markings. Eyes visible and consistent. Feature absences are strict: no nose, no mouth line or opening, no teeth/fangs/tusks, no separate eyebrow marks, no ears, no hands, no scars, no tattoos, no visible waist division, lower abdomen or pelvis. No arms, legs, feet, paws, weapons or tools. Outfit fully covers compact body: dusty work tunic, plain leather miner cap, reinforced leather apron, cohesive all-view construction. No sleeves suggesting hidden arms, no dangling cuffs; garments wrap the continuous compact body silhouette and do not imply limbs. Back view shows the rear of the leather cap, crest and scales, plus rear tunic/apron construction, not mirrored front. Profile faces to the right. Front is centered and symmetrical. Maintain identical head-to-body ratio, head anchor and body anchor across cells. Style: clean dark contours, earthy palette, selective interior lines, modest matte cel shading, compact readable forms, refined high detail, drawing language of a dark fantasy character-sheet illustration, understated worn leather and dusty fabric. Transparent background only; no scenery, floor, cast shadows, props, labels, UI, borders, visible guides or extra characters. Image should read as three separate complete views, consistently scaled and aligned.",
+  "imageToolCallIds": [
+    "ig_0ad8b0d96b24eb66016adc047d478487d2b9c9970d4ad39a61"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0ad8b0d96b24eb66016adc047d478487d2b9c9970d4ad39a61",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG: a polished creature sheet, intended final 768x512, transparent background, no text, no cell lines. Exactly one adult female lizardfolk pawn identity shown in one horizontal row of three equal-width cells in strict order: NORTH back view facing away | EAST true right-facing profile | SOUTH front view facing viewer. Same individual, outfit, colors, proportions, scale, pose, and normalized alignment in all three views. Full figure, compact upright tapered torso, centered in each cell with even clear transparent margin. Lizardfolk miner: scaled reptilian head, short lizard muzzle form but NO visible nose or snout detail at all, small low crest, earthy olive and ochre scales, restrained species-appropriate scale markings. Eyes visible and consistent. Feature absences are strict: no nose, no mouth line or opening, no teeth/fangs/tusks, no separate eyebrow marks, no ears, no hands, no scars, no tattoos, no visible waist division, lower abdomen or pelvis. No arms, legs, feet, paws, weapons or tools. Outfit fully covers compact body: dusty work tunic, plain leather miner cap, reinforced leather apron, cohesive all-view construction. No sleeves suggesting hidden arms, no dangling cuffs; garments wrap the continuous compact body silhouette and do not imply limbs. Back view shows the rear of the leather cap, crest and scales, plus rear tunic/apron construction, not mirrored front. Profile faces to the right. Front is centered and symmetrical. Maintain identical head-to-body ratio, head anchor and body anchor across cells. Style: clean dark contours, earthy palette, selective interior lines, modest matte cel shading, compact readable forms, refined high detail, drawing language of a dark fantasy character-sheet illustration, understated worn leather and dusty fabric. Transparent background only; no scenery, floor, cast shadows, props, labels, UI, borders, visible guides or extra characters. Image should read as three separate complete views, consistently scaled and aligned.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0ad8b0d96b24eb66016adc047a8cfc87d2a114ff02a01874c0",
+    "object": "response",
+    "created_at": 1792803962,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792803989,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "ig_0ad8b0d96b24eb66016adc047d478487d2b9c9970d4ad39a61",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG: a polished creature sheet, intended final 768x512, transparent background, no text, no cell lines. Exactly one adult female lizardfolk pawn identity shown in one horizontal row of three equal-width cells in strict order: NORTH back view facing away | EAST true right-facing profile | SOUTH front view facing viewer. Same individual, outfit, colors, proportions, scale, pose, and normalized alignment in all three views. Full figure, compact upright tapered torso, centered in each cell with even clear transparent margin. Lizardfolk miner: scaled reptilian head, short lizard muzzle form but NO visible nose or snout detail at all, small low crest, earthy olive and ochre scales, restrained species-appropriate scale markings. Eyes visible and consistent. Feature absences are strict: no nose, no mouth line or opening, no teeth/fangs/tusks, no separate eyebrow marks, no ears, no hands, no scars, no tattoos, no visible waist division, lower abdomen or pelvis. No arms, legs, feet, paws, weapons or tools. Outfit fully covers compact body: dusty work tunic, plain leather miner cap, reinforced leather apron, cohesive all-view construction. No sleeves suggesting hidden arms, no dangling cuffs; garments wrap the continuous compact body silhouette and do not imply limbs. Back view shows the rear of the leather cap, crest and scales, plus rear tunic/apron construction, not mirrored front. Profile faces to the right. Front is centered and symmetrical. Maintain identical head-to-body ratio, head anchor and body anchor across cells. Style: clean dark contours, earthy palette, selective interior lines, modest matte cel shading, compact readable forms, refined high detail, drawing language of a dark fantasy character-sheet illustration, understated worn leather and dusty fabric. Transparent background only; no scenery, floor, cast shadows, props, labels, UI, borders, visible guides or extra characters. Image should read as three separate complete views, consistently scaled and aligned.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0ad8b0d96b24eb66016adc04956bf487d29917268727e43f01",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3ASVv0w-hyFVONjEHcOMVovmx3jrRokULdUh5aMU5HiIdX_ZBe8PWq6M5xpVUPLVS8wiUYXfITPoQewSkK28FRxE0_W85-rIHF7hqxhRPf3OIz57B9Q-gBFOUWDPDwFTwkKKid-TKqrS8z0SJWgHgR-ecZpThHnFIurUA0dNO0j0xmxrZRum4sJOqqYiRen9v5R8_-WqlkgNMqI4CK-SnJuUbg0shL6E9iIUlohdjMgGcjYgZKYTu_doE9_VGIsQ36TS7LRiU9N3YM9eFkDLNhQD_ZYfM87jKxhXGts3l0f7qhAtNfBFFYY3NIIFYFerQJUYVVgO4B5hgZMP_M-KtZTi7PXXuCzISDlaIO2Mo_u-aTsu5QFtCLM8L4AQf0WzuzbSjLA1WG7lSwtIZdY1FL7atMbLUK9jWPtA-W0uyYcruDhi2pxHZfUmIOC1TKYwD3qAV9xOHt_7FKTxh5Vea5F0uJO6GCXwB0Ch70NZtYiOZg4fngo8j8AsXOf3f01Zp7ZA8yxtrSw557PLtO1M0H6K5lU_h2p8nB_EcO_CyGOSNdaB_O-s3XodZNXCq1zW6k8lICnLND5lGLfAnA5--bTGfK5HHe3sdmRmrGWpDD48zc-N1v8LwbFMxW4lsS2r-ESspb95EBpq4gw4Cp4g7_NWiBkD7YuMOZ9tQEYL4XgY_CQ9mZR4kJbL2gGP60jqv95nmLC2U1fcUEtpRbrkbmoAf78P12UVN1VY5dAVTxiTvg95uNMuLO8IcaLFIJZZQ5XAn3ZHR8cdy9gax6OABLUsfTwwlSwynWsnc7o1TAkpkVwpqBSpustHBIiScuNiIQltnaWUf1nFY8GuHVB0RkIVwFiTniglvgTzbMl4hKP81AImIJm5gGxDi8NR_NTr1r4Rb4Mmet4Ilj4vcsNBgrmjTCOcd1ZLGj9h2UVpJoDJdyUuP12wiN9gOhb5416TWCGBM1eWlZRwzIjdA9Wha8r-BPt2VJNozf0ewXZjTP7SWYnNYLnG-vQTF8i2o_Ggtt24pgzJ5mg5AZuFZNZD6d-nRPbAHIP0TKnXtL8c7qiqWSb1L4vGF_re-feyhOLNrONviH-KJ0ACoPV6rvmlbB0DbbuMgCu5iWkJKyHEnaHUGENjzZ1FDu6IQkbjI1G24qHoKgro3DMlDopKjMer0hwNDE90txhp4sLATHsSTGR8IbBsjfrCr-3ZMEsw68ZQRdy0TNVHDXKIJqp1QNuacdp1S48G0KtkKbUkrdI-WWoVLShWLHg1KmZDmkUddWqVfkuOWOcY9oZ_pdHPjgEdptUTiHYGXMjNLJ9b1Az1bmgNDn9obNuDv2IvuiN-8iYGGL_y19i-50BpEmymxw8-lQojZnUUA-p6miAVi2zMcBl04Z0LL_oloxoFgH2DFV6O47SdHfD-ER9iOmslUIGnEX0wNw5kg_Z_DPb-chhR5X6c5hY8DBGw0xLPFsc8NGaegbALTB_yawypKDHrsb4loZ8aZVT2-O_Rergkby267AEt5Clb2Mt7bQzFhALv-kxvFkdkZoYQ3IkajTftQEIvHGDCZN3JFALLa4zo3aCy-e7eL-3ZtY7rEQtSPMcRkP7uPGMsd806h6E7_1QmEl089Ne4HA==",
+        "summary": []
+      },
+      {
+        "id": "msg_0ad8b0d96b24eb66016adc0495b8cc87d2bf81a1b32f2c83c1",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1315,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 419
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1658
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 5845,
+      "input_tokens_details": {
+        "cache_write_tokens": 1191,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1191
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 440,
+      "output_tokens_details": {
+        "reasoning_tokens": 16
+      },
+      "total_tokens": 6285
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

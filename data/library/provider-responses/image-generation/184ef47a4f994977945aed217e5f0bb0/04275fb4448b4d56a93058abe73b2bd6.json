@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_08ab3cccae4aaf87016ada6c8997f487d28f1f29c42a152170",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 11181,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1097
+    },
+    "output_tokens": 1207,
+    "output_tokens_details": {
+      "reasoning_tokens": 182
+    },
+    "total_tokens": 12388
+  },
+  "imageUsage": {
+    "input_tokens": 4486,
+    "input_tokens_details": {
+      "image_tokens": 3456,
+      "text_tokens": 1030
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 4829
+  },
+  "revisedPrompt": "REQUIRED REDRAW — the current scene still has faint square grid seams on natural ground and the stronghold walls do not show the required two distinct lateral masonry planes plus a separate narrow cap. Generate a fresh complete reconstruction of the Parent scene, rebuilding the affected walls rather than tracing or retaining defective pixels. Make both correction outcomes unmistakable: remove every world-grid/cell line from all natural grass and soil across the whole image, and construct all north–south and east–west wall runs with two actual, independently visible, coursed wall-height side faces and their own narrow top cap. These faces must be real planes, not stripes, bevels, outlines, contact shadows, or shading. Keep both opposite faces visible where geometrically exposed; continue planes coherently through corners and ends, stop them cleanly at the entrance opening, and never fill or obstruct the door. The walls should have a shared, slightly lower apparent height than the Parent while the visible side faces are more exposed and wider than before; keep a narrow but distinct cap. Match the same apparent wall height in both orientations. The Parent is the current scene reference for identity, arrangement, palette, and unrelated content; rebuild the scene from it as a whole, retaining its overall layout and gameplay object arrangement while changing only the identified defects and applicable controls.\n\nCreate a 1536x1024 environment-only image of the same Graveyard Vale: a dark medieval fantasy graveyard seen in fixed orthographic, mostly top-down colony-simulator view. Keep the chapel/mausoleum centered in the upper-middle, its stone-paved open interior, altar/tomb and burgundy banners, arched wooden entrance facing south, surrounding grave markers, lit standing candelabras, nearby stone bench, chest and circular well, and the connected pale dirt paths forming the same central T/cross-like walking route. Keep grave placements, tree and shrub groupings, scattered rocks, boundary vegetation, and overall density/negative-space pattern recognizable from the Parent. No characters, creatures, UI, text, labels, or selection markers.\n\nLocked camera and construction: square world cells, north–south vertical and east–west horizontal, no isometric projection, no tilt, no horizon or perspective convergence. Keep all architecture on the cardinal axes and preserve scene object footprints, anchors, and positions. Do not draw grid lines, footprint boxes, checkerboard terrain, repeated square ground patches, or cell-boundary seams on natural grass or soil. Natural ground must read as quiet continuous olive earth/grass with only sparse low-contrast natural marks; lower ground-mark density slightly and keep broad tonal variation subtle. Retain actual seams only in constructed paving and masonry. Paths remain connected, right-angled and unchanged in placement.\n\nWall construction is the primary geometric task. Apply this to every visible matching section of the central stronghold, including perimeter walls, front entrance wings, corners, and returns. North–south runs: clearly show separate LEFT and RIGHT lateral masonry faces, each a substantial vertical wall-height plane with visible block courses, plus a distinct narrow top cap. East–west runs: clearly show separate NORTH and SOUTH lateral masonry faces, each a substantial vertical wall-height plane with visible courses, plus its own narrow top cap. These are two opposing actual planes in each orientation, not one side plus an edge. Repartition the wall surfaces to make both faces visibly wider while maintaining overall wall width and a separate narrow cap; give all matching walls one consistent apparent height relative to the ground cells. Faces should be legible at gameplay scale, with crisp dark contours, interlocking masonry at corners, coherent exposed planes at wall ends and intersections, and no invented planes through occluding geometry. Stop wall planes at the doorway, keep the arched doorway clearly open and unobstructed. Preserve the chapel architecture and door identity.\n\nArt direction: restrained dark medieval fantasy game illustration, crisp clean dark silhouettes, muted charcoal stone, weathered warm wood, subdued olive/forest greens, restrained burgundy and dull ochre, broad matte cel-shaded forms and selective fine construction lines. Keep masonry joints clear and structural richness in the built assets, but reduce fine interior-line emphasis slightly; keep texture quiet and avoid grain, stippling, uniform weathering, or decorative micro-detail. Natural rocks retain their snapped footprints and silhouettes, with slightly fewer larger crisp facets; do not alter their placement. Slightly bolder simplified shape masses while retaining identity, function, construction topology and clear separate props. Existing vegetation only: slightly more distinct suitable plant types within already occupied foliage clusters, without adding plants, increasing density, crowding the borders, or changing footprints. Keep trees top-down and fitted to their existing grid footprints; foliage groupings have readable gaps. Clear midtones, even ambient light, modest matte stepped shading and small contact shadows; no glow, bloom, vignette, cinematic lighting, or cheerful saturation. Clean, crisp, game-readable rendering at reduced scale.",
+  "imageToolCallIds": [
+    "ig_08ab3cccae4aaf87016ada6c8cd59087d2be3658e1c2799b93"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_08ab3cccae4aaf87016ada6c8cd59087d2be3658e1c2799b93",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "REQUIRED REDRAW — the current scene still has faint square grid seams on natural ground and the stronghold walls do not show the required two distinct lateral masonry planes plus a separate narrow cap. Generate a fresh complete reconstruction of the Parent scene, rebuilding the affected walls rather than tracing or retaining defective pixels. Make both correction outcomes unmistakable: remove every world-grid/cell line from all natural grass and soil across the whole image, and construct all north–south and east–west wall runs with two actual, independently visible, coursed wall-height side faces and their own narrow top cap. These faces must be real planes, not stripes, bevels, outlines, contact shadows, or shading. Keep both opposite faces visible where geometrically exposed; continue planes coherently through corners and ends, stop them cleanly at the entrance opening, and never fill or obstruct the door. The walls should have a shared, slightly lower apparent height than the Parent while the visible side faces are more exposed and wider than before; keep a narrow but distinct cap. Match the same apparent wall height in both orientations. The Parent is the current scene reference for identity, arrangement, palette, and unrelated content; rebuild the scene from it as a whole, retaining its overall layout and gameplay object arrangement while changing only the identified defects and applicable controls.\n\nCreate a 1536x1024 environment-only image of the same Graveyard Vale: a dark medieval fantasy graveyard seen in fixed orthographic, mostly top-down colony-simulator view. Keep the chapel/mausoleum centered in the upper-middle, its stone-paved open interior, altar/tomb and burgundy banners, arched wooden entrance facing south, surrounding grave markers, lit standing candelabras, nearby stone bench, chest and circular well, and the connected pale dirt paths forming the same central T/cross-like walking route. Keep grave placements, tree and shrub groupings, scattered rocks, boundary vegetation, and overall density/negative-space pattern recognizable from the Parent. No characters, creatures, UI, text, labels, or selection markers.\n\nLocked camera and construction: square world cells, north–south vertical and east–west horizontal, no isometric projection, no tilt, no horizon or perspective convergence. Keep all architecture on the cardinal axes and preserve scene object footprints, anchors, and positions. Do not draw grid lines, footprint boxes, checkerboard terrain, repeated square ground patches, or cell-boundary seams on natural grass or soil. Natural ground must read as quiet continuous olive earth/grass with only sparse low-contrast natural marks; lower ground-mark density slightly and keep broad tonal variation subtle. Retain actual seams only in constructed paving and masonry. Paths remain connected, right-angled and unchanged in placement.\n\nWall construction is the primary geometric task. Apply this to every visible matching section of the central stronghold, including perimeter walls, front entrance wings, corners, and returns. North–south runs: clearly show separate LEFT and RIGHT lateral masonry faces, each a substantial vertical wall-height plane with visible block courses, plus a distinct narrow top cap. East–west runs: clearly show separate NORTH and SOUTH lateral masonry faces, each a substantial vertical wall-height plane with visible courses, plus its own narrow top cap. These are two opposing actual planes in each orientation, not one side plus an edge. Repartition the wall surfaces to make both faces visibly wider while maintaining overall wall width and a separate narrow cap; give all matching walls one consistent apparent height relative to the ground cells. Faces should be legible at gameplay scale, with crisp dark contours, interlocking masonry at corners, coherent exposed planes at wall ends and intersections, and no invented planes through occluding geometry. Stop wall planes at the doorway, keep the arched doorway clearly open and unobstructed. Preserve the chapel architecture and door identity.\n\nArt direction: restrained dark medieval fantasy game illustration, crisp clean dark silhouettes, muted charcoal stone, weathered warm wood, subdued olive/forest greens, restrained burgundy and dull ochre, broad matte cel-shaded forms and selective fine construction lines. Keep masonry joints clear and structural richness in the built assets, but reduce fine interior-line emphasis slightly; keep texture quiet and avoid grain, stippling, uniform weathering, or decorative micro-detail. Natural rocks retain their snapped footprints and silhouettes, with slightly fewer larger crisp facets; do not alter their placement. Slightly bolder simplified shape masses while retaining identity, function, construction topology and clear separate props. Existing vegetation only: slightly more distinct suitable plant types within already occupied foliage clusters, without adding plants, increasing density, crowding the borders, or changing footprints. Keep trees top-down and fitted to their existing grid footprints; foliage groupings have readable gaps. Clear midtones, even ambient light, modest matte stepped shading and small contact shadows; no glow, bloom, vignette, cinematic lighting, or cheerful saturation. Clean, crisp, game-readable rendering at reduced scale.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_08ab3cccae4aaf87016ada6c8997f487d28f1f29c42a152170",
+    "object": "response",
+    "created_at": 1792699529,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792699564,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_08ab3cccae4aaf87016ada6c8adc3087d29c5b1e1133e8698c",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2mysDdBQcEVwWI84bdHMuCzDvbV2y2oTZ_2vav9DLjbIGtREwRGl3Nx7hU0YT3kKNGGYfNsW0YUgcFJrfrFslmJ873dR2M-3PSEAKEHDniNrQvsyHPHT3CXOhT7gsnWRbnSObPQZGsbx-Ekh92PXf41JOQ0QohKjv4lBMz5OC4OWfYzMPB3aCGZ4snIDCRZUO1Wk_nqx6NqwYblamHJXdYDP-x_utR6JShjU0R_sN2yFtcKTp0t6kHoQbibmc_Ddc6w_m5NIoRMX_BwtfVClLA_3EqzNF0dGBA2Nrb_q563qefSvurgf1YmMe_dNJicmdmUbANnCl6mYY_RBgPWWzHUXeY-46Rv8tySm4OpCONrpdyVlz_85LlEwxp2WSobrtgs-XUbCC5t_IQCF9VsYZ1h-ZOav9pTtaX7j1tDmnu7yViYskGjkiHQftYlS5038PQT-txRZmNaF55HgeLs9Is-pLRhE7h40vdJkzLC9ULSd0HseU_frAUAihXP8gJVPHSs6dZu9tJkKiR5qDTECjl3ZG9DyUf9wRQmiWnJ70tcxmLDDY7J942frL1pbMK0uUOxk_sl0ANKlN7T5N7eQb32t9TeEfU1WOWvMttzz_KRa3GZFWIRrur22fp7_locyfmKr3uqKjRMHIhrjVfZa6RaA2Xiz5eI8U_1jnPjBZJ4rsgTgA60TNR-vRjDq0Las8LHM1hJdAVZnJcj7SrG22NU32o14aAmDcKRphkcyrQa5xGnHUl3iwa8OpV1vmZHI6MBCa2rK-DvwLcIVE8khH0G1Hm3WB5koBbAIoC-TSIsBTc107Hrv2B-erQtihjtYidfbI7L-ZPXylAGE6g_c12SRRYC_054r_r03ot-0UKNU4mEKeyjqtKSyZGBm-CUjLvbXSdq0mCPsH6cVGUvrNpiZjxnsPFdW5pyg9Tp81L_8_lLcBmcYFmSPM5qx5jiqRe9_rsOZ5gH3QCy978UmIUemM6FvRWYaqtWstsbyhELLq7rAeQz4LszP-hl6fY-xHmvh7OHzKDdRlPeLmw6A2OPot5OoH6BVBZht_EjW8_1-KPrJmxNHyHBkTr0F2UAao0vI11o_WpnNYe0Da35lOiW73R3caYC6I5k243GdFLGUs5cGFX_69HrCeB5HXIFchtmWBlyMjCo3haUZSrmYQxkNsGuNFoTwPoTrgtIaGrtanDVrtQjeFzeTRBQAnw6ZdLCctCe0QJyfxLynYn_KMmwPW3QWVbZX9uaMaytU9VYfNKMP9KZrqY-L0xZsc4SkjQgOvxaREMUy7XlkGHTgh7VLkXlCAjey3TikmgWoDhUFuaUFFT-fKxkEUSzbpZbJjVv4lIwRFOxe0Kx2qFnorNL_2hO1YyBKqnqhHg4jp45zIOiVxpme3odkuIOfrngP4dJaoPTSSv5yUGZKNC2vPaSTsrcVBZebT-c-nF2XoHD2ip8tH1Cj_xEyln18cggxnV7TF7Ilp6o4LldrbA4xcvtN84Iwns9rdLxFbewJckwH3G9C1R70gVkQN4W0F6oiTsOfaW3YfGDEMTMOGFDQnTlsxFlSq5z9RFr2xyb9IeEsp-2zWmmLrKwKHrB6nZawUnyDhc7HT4nFj8PvB61yLI5f1LwYwH4b3esP1wfOjZTFImRSv9Y8mWxb0AZWiP6bm4zRVKJqxkis4Bo-gfd6G1VdX2NENNXdH1zKmn2_2nvqNipwnPlTXl_zj23SpuFLxusks44Scjm0GlXZKJua9NVbxj8pwrVjVmIUnJVCWqnhKVY_Rp_gJbrwyXg8d-JUy_DNE6S_bJpZ7qzHQ0CQ5vf4oRp8fIlqa_kBi1ynkasmOVXOJcjv6njysap-lslMSa0N0bh7Zbh4ZrenaIrSCwyfgACst22yfpXGOGryTZL_EvyKsM9IYc2QHQkZQEy1rqQIl0nvpkRASZqrBjP0LWsqlkGHCdkaa_o4P1G0WnlQRFoqgO0WcrPENiLIR6BeblO4p3S-kfYYEqDayd2zGRbTSBglxXbSZbhUqGWx0B4oqNDnvPTB4gW-EleLibXvoc6fw4V4_d8Z-NxEp6Xqd6CcsKA8RToW18gwBKYj5v7h1Rjky-XPnWKv-Wd7RYE6y1h9vRjidndZz1Cpo26ZAEU6VbH65qUkecohbh4slJX-QUdK0rXbex_qlhzREqme8Qq5JEGzn9Mp_L580rH3qpuEY41EIs4pO_mWg44Oc1AcL3RnVJYLopFcBX94l1p4LASJ1r-7_5cMhZKJcm4SSNrZ7zvEhkRN4OSDVgkayhWzeAldym35l7NbKs28y6m-2puAGm8s1HFjjgHLP0s4sIbGdzzbMVaV55dZfCrFO6wnnwTi5GsZyKZjq4NO62cbmXzt42gP0kt0kTcLT3KrtJ4v6o2Vz3Z0ugULJlW9ZtpjNypMtGujVxmgJ0lqTv2zfugIf7g5zHgikccaNtYkSNxXCILhTBjjXBO5djcfQJkhFysaqwVvmdBVem4toBtiOn4eSgvC0ukKgXJpYEKGYwR8yCJXdejO-ZfQ2gr9P5-rts0GcfMQ5PgJdYgj3CdR48iWpSzJGOB31PdvesP09r4vZ57N_AZFXwxDIb_sX0AuRZAVt-TTftWnURSkClbJQRZKaIk6oA7q-XRVPemp_dt9Q5Wf98u0I7gk7eFZrEc2ZF_TZAAIniEwPUH3MqsB3pBaRIJMEgvtlFdf-yNZ56hPVCKUX_iJnX5-Z-2NPW5-l-G0nelGQcxigF4z90Q54e-WSLH0FRNUDvhrOSeJmJr0j2YTeoN7WePUGhjWSF9MIJi3hVnleqc9uEZPWiu5k_cCBU7S9G7b0PpUOMfocG9u7aauzIYmRezHQkuEK96JusZ2aUuPlLMAOdFJTcClMXlKaZ-YqWjYzVMq2JJlgye6qRe-UxWje9WaA-K94vqAipuijxDezAei6GKZX314SIfnCwFG2Y4MnJTom_4MjPhRCfktlWIP9nnSb57rCkz6eY0ZRLky3XI3sTF19NUR9PNAwz0ErKTbUUhansqwvXwkzWbtcvx30WOw52WEOzVLVDLozWaGhgLTVEgEbwI_lonoFJAc38hV99NZFBi5Qv_ZbKE9Pt41mIP7WUKfGG7I_pWTFWAtojC-e3JXZRZ-C4me5meETR556SEuL2njs9uRs-kjuKM1eJ-T_91ad45GkKxJ8Hb7U7uC5OpieqoMNHK2S64kqlagyEw15f9q9-aBkLEMNQ1fpKs_zOWQ06mLzREyfQzudukKxlxP_JC1elM-ShArWvwP19-pqS9F1A-3SiypCC-s9MI_FGPqMtaLDhJoOraIYabE6YvXg9FNsREhDIgOsSuxzFsQCRcw0oePk8Y4HKF5MItQPAuaoMi27SdavhAEC196hxPdqw7sbRNVugvac9yFIIrhz8WQUk7w0G3Qs27O6X_dnzuQdSbdbhVsCiGyn4XqqU6WVZvniQNjJnjZKHuodB2kUtuHNfQZEtde1nLdeITo-7I85brOuV_niqMcdgGoKK4K6Zn9SxnugGWFZAPrf1ihnBKkTb7JolztuGVn_ly3CJUZEtGeAAPwXZ3z3_8d0FgPzSGCB8BzBkGLzMa-Dn0ovXnq3_qO6jMbMWDDiR5TbwuiIx5CtOGeTzwgNOz3G3StdTwTZLte0f6MUVvT5cgdGPQIJVIv9nmtwkTkU2j6O614xlehmyjTUMKT-ZMCNkq764yv-t0i-pIS2SZtGZB7G28LXs60hgDrfHxEn1jZzp4-DfALK1U=",
+        "summary": []
+      },
+      {
+        "id": "ig_08ab3cccae4aaf87016ada6c8cd59087d2be3658e1c2799b93",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "REQUIRED REDRAW — the current scene still has faint square grid seams on natural ground and the stronghold walls do not show the required two distinct lateral masonry planes plus a separate narrow cap. Generate a fresh complete reconstruction of the Parent scene, rebuilding the affected walls rather than tracing or retaining defective pixels. Make both correction outcomes unmistakable: remove every world-grid/cell line from all natural grass and soil across the whole image, and construct all north–south and east–west wall runs with two actual, independently visible, coursed wall-height side faces and their own narrow top cap. These faces must be real planes, not stripes, bevels, outlines, contact shadows, or shading. Keep both opposite faces visible where geometrically exposed; continue planes coherently through corners and ends, stop them cleanly at the entrance opening, and never fill or obstruct the door. The walls should have a shared, slightly lower apparent height than the Parent while the visible side faces are more exposed and wider than before; keep a narrow but distinct cap. Match the same apparent wall height in both orientations. The Parent is the current scene reference for identity, arrangement, palette, and unrelated content; rebuild the scene from it as a whole, retaining its overall layout and gameplay object arrangement while changing only the identified defects and applicable controls.\n\nCreate a 1536x1024 environment-only image of the same Graveyard Vale: a dark medieval fantasy graveyard seen in fixed orthographic, mostly top-down colony-simulator view. Keep the chapel/mausoleum centered in the upper-middle, its stone-paved open interior, altar/tomb and burgundy banners, arched wooden entrance facing south, surrounding grave markers, lit standing candelabras, nearby stone bench, chest and circular well, and the connected pale dirt paths forming the same central T/cross-like walking route. Keep grave placements, tree and shrub groupings, scattered rocks, boundary vegetation, and overall density/negative-space pattern recognizable from the Parent. No characters, creatures, UI, text, labels, or selection markers.\n\nLocked camera and construction: square world cells, north–south vertical and east–west horizontal, no isometric projection, no tilt, no horizon or perspective convergence. Keep all architecture on the cardinal axes and preserve scene object footprints, anchors, and positions. Do not draw grid lines, footprint boxes, checkerboard terrain, repeated square ground patches, or cell-boundary seams on natural grass or soil. Natural ground must read as quiet continuous olive earth/grass with only sparse low-contrast natural marks; lower ground-mark density slightly and keep broad tonal variation subtle. Retain actual seams only in constructed paving and masonry. Paths remain connected, right-angled and unchanged in placement.\n\nWall construction is the primary geometric task. Apply this to every visible matching section of the central stronghold, including perimeter walls, front entrance wings, corners, and returns. North–south runs: clearly show separate LEFT and RIGHT lateral masonry faces, each a substantial vertical wall-height plane with visible block courses, plus a distinct narrow top cap. East–west runs: clearly show separate NORTH and SOUTH lateral masonry faces, each a substantial vertical wall-height plane with visible courses, plus its own narrow top cap. These are two opposing actual planes in each orientation, not one side plus an edge. Repartition the wall surfaces to make both faces visibly wider while maintaining overall wall width and a separate narrow cap; give all matching walls one consistent apparent height relative to the ground cells. Faces should be legible at gameplay scale, with crisp dark contours, interlocking masonry at corners, coherent exposed planes at wall ends and intersections, and no invented planes through occluding geometry. Stop wall planes at the doorway, keep the arched doorway clearly open and unobstructed. Preserve the chapel architecture and door identity.\n\nArt direction: restrained dark medieval fantasy game illustration, crisp clean dark silhouettes, muted charcoal stone, weathered warm wood, subdued olive/forest greens, restrained burgundy and dull ochre, broad matte cel-shaded forms and selective fine construction lines. Keep masonry joints clear and structural richness in the built assets, but reduce fine interior-line emphasis slightly; keep texture quiet and avoid grain, stippling, uniform weathering, or decorative micro-detail. Natural rocks retain their snapped footprints and silhouettes, with slightly fewer larger crisp facets; do not alter their placement. Slightly bolder simplified shape masses while retaining identity, function, construction topology and clear separate props. Existing vegetation only: slightly more distinct suitable plant types within already occupied foliage clusters, without adding plants, increasing density, crowding the borders, or changing footprints. Keep trees top-down and fitted to their existing grid footprints; foliage groupings have readable gaps. Clear midtones, even ambient light, modest matte stepped shading and small contact shadows; no glow, bloom, vignette, cinematic lighting, or cheerful saturation. Clean, crisp, game-readable rendering at reduced scale.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_08ab3cccae4aaf87016ada6cacb82487d28390783b8f3a7841",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq2mys4vgl9ZmH-18oJcmPPaDJhe4u46eyP8k3YNiUGyHhLy4lRR8Hatck8H8mldFOJPFETWb4AfQf-4p-MbiCmcN-kHPXtKmKwe2juwSSqnNxjJ032C_vmXIXa3kE9tHQYNAs1zfrokK0RwhmFRR7CWikDCRuC1-99njVA0IfS74xhZS0KnJoQOM1xOtp8CAcle7t_Gvc5-QPQUZKoluS8PjndJ7I_UUPrENU-puzHmpDKO1ysxFtzoC2EePugo4XZ9sfiwSAMEuysDAOUquXWezLJxYKCFYy1bhUBq_3xWm1uOU-Q_9pht-fv_5qiDLkUYWARsWIBKusVVogJQ0PwDcEmN8KxSTwNM546c5CgQgkAUg1XDngm3g72xQ3q3XOp3wj4C5luJWuOCc2W30BAo8FuP73SPKAJ5PIAUZ-UAISxz3e7T2ml9I9YjXtVyGTosJaT-2-4na5M-N_NzOICYuccmEnXNcAHUjCYKnRraj_GGh6q6iSg9n-BS_L02PKLxfiXfXSunXjWJYINKIFS-Ti4TKFZTuD5QCK5MFr5bGMjBYkoksfbTELk0uR6QxeIVcCFW-3F4YPGJSoxcpFKOKM-OLbzx_CRd34iEzRMhIrxJHjMqGGTwz-QiVg9BNEF_HDt35IgrMrj7RThXFu0qX3Di-7cOJXw_yNVeqt4Eu6FWEgT15deVi5D-YB7vcRLcgcRbz1VuzYEiVBKUjK-WMRTNFgtWwvWT3dX2qdy0Ukh2QZPoIn3_zWSKSPfKXasi_FScpE5z_S1VTfYgRmYg9OW-_ik_AFhTE1Xzpo0QCz8HQ732bqBWDygB2rewi44O_AXAnONgQCsr9E8-aC8WXT1cVhK-N6kIkUkhvQp4cynUOT9rV3Au9TieoN9uKJxAtdtCXEBLjftVDnUpePDH_WhkxeS8Vgd6I49DWOHN3ZdSfuRlxwcESeGTjU1xRZraObthXj-YffPUaQPCiZyH5c3l9wamGzIHA044q9dv4SyH4QJ20dxHnuwYjsZ1_3pge2ZNNWR0o9-KqOGC4gorBP-tJCnJmLPwWdMV-v3aliOugqNDVjdzKyN5NQhc8fBergC89zOvecWQ4kFHioH5OOaeh9hmT5yFcb8-ogNqQE6Vi4VFFkVGVtB67xbB8A_cPUVJicADYcbFugysSUjs6n4IUoUrElqfxIGE2BB2G81sgPX4bUIvRot_yzSsuKIrjlNbKzRJ35UapER8MzByotFp6PiaaQGAjGhVz9wsO1aPCDPmLyrQSeIetxXk1prxCUPEyEt7bhITMuX1vWIrZ-hHMF8G6uBYhKsrtf-Xf5G6Kwh0uG2WOTPHxNM7fMs4YhTyCl3nFr4X3dzwMUn4RpKcIiWQPH96Po0pTBBOqKxtsPjuvErFyskWA-DUWEyO4uKgP0xaJu36DtEh11HBDMnVetjfTGUo_I1RNXrztulGN6kkiMeHX-SpdGpR2ZcF06CS37oEiSL3-9nSY6l9HIgbrWYLSTvgwMgXhkMH1ko2EENcSecLixhvgYleFu9k0bERovG0-wYj1MemBQcOEJm6lMVFiUodPUnzhIrH9BFgE2WcXJ87Lk__OjYCmuTBP-",
+        "summary": []
+      },
+      {
+        "id": "msg_08ab3cccae4aaf87016ada6cacec8087d29c10bbbde454ceed",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 4486,
+        "input_tokens_details": {
+          "image_tokens": 3456,
+          "text_tokens": 1030
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 4829
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 11181,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1097
+      },
+      "output_tokens": 1207,
+      "output_tokens_details": {
+        "reasoning_tokens": 182
+      },
+      "total_tokens": 12388
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

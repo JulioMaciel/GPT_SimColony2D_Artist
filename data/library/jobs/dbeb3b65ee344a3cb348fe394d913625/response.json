@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_087ed0b2e2ba3de0016ada6bee6b1087d2b99ba81b42cf8ab4",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 12591,
+    "input_tokens_details": {
+      "cache_write_tokens": 1097,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1097
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 856,
+    "output_tokens_details": {
+      "reasoning_tokens": 223
+    },
+    "total_tokens": 13447
+  },
+  "image_usage": {
+    "input_tokens": 5730,
+    "input_tokens_details": {
+      "image_tokens": 5072,
+      "text_tokens": 658
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 6073
+  },
+  "revised_prompt": "Edit the supplied Parent image as the sole starting canvas. Re-render the same Graveyard Vale · 29 scene at 1536x1024 in the same fixed orthographic mostly top-down gameplay camera, same square invisible world grid, same cardinal alignment, same composition and placement. Preserve the chapel, its open doorway, grave markers, path layout, well, chest, trees, rocks and all unrelated features. Environment only, no characters, UI, text or labels.\n\nPRIMARY CORRECTION: Remove the faint square/grid-like cell lines and seams from all natural ground throughout the entire image, including the highlighted grass patch beside the right path. The world grid must remain invisible and only guide alignment of terrain, walls and objects. Natural grass and soil should read as continuous quiet terrain with subtle tonal variation, not tiled squares or checkerboard. Keep actual construction seams in the stone paving and masonry intact; do not erase path paver joints.\n\nWALL GEOMETRY: Rebuild the chapel’s masonry wall planes as needed while preserving wall footprint, run lengths, corners, intersections, doorway opening, camera and grid anchors. Make the capstones visibly narrower and expose wider actual wall-height lateral masonry faces on BOTH sides of every affected wall run. North–south runs must show distinct left and right masonry faces plus their own narrow cap; east–west runs must show distinct north and south masonry faces plus their own narrow cap. Each side must be a real plane with visible masonry courses, not a stripe, bevel, dark edge or shadow. Keep both opposite faces visible, coherent through corners and ends, and stop wall planes at the open door; never block the doorway. Use one consistent apparent wall height, slightly lower than in the Parent, for every horizontal and vertical wall run, without changing the camera or independently stretching one orientation. Preserve wall width and footprints.\n\nSTYLE ADJUSTMENTS RELATIVE TO PARENT: Slightly reduce the prominence of existing fine interior lines and seams while retaining their construction and count; outer contours remain crisp. On natural rocks only, simplify facet subdivisions slightly toward fewer, broader crisp rock planes, keeping silhouettes, footprints, camera and masonry unchanged. Within only the already occupied vegetation clusters/cells, slightly increase the variety of suitable non-crop plant types without adding plants, changing counts, density, gaps, footprints or crowding. Slightly increase bold shape abstraction for existing assets only, retaining their identities, gameplay function, construction topology, meaningful joints and required wall planes. Slightly reduce small surface marks on natural ground only, with open readable ground; add no physical clutter, moss props, puddles or grid seams.\n\nKeep the original restrained hand-inked dark medieval fantasy game illustration, muted earthy olive and charcoal palette, clean dark silhouettes, selective fine interior lines, modest matte cel shading, distinct graveyard architecture, connected walking paths and readable gameplay scale. Keep quiet restrained texture and crisp construction detail; do not blur or add noisy texture. Preserve the overall graveyard arrangement and all unrelated details.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\dbeb3b65ee344a3cb348fe394d913625\\2eba8bf539a049d5977a591f48a22df2.json",
+  "generated_at": "2026-10-22T20:01:59Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

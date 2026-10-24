@@ -1,0 +1,1042 @@
+{
+  "id": "3ee003bf3aeb42b5b6c7ff13c3565098",
+  "created_at": "2026-10-24T01:28:37Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "control-silhouette",
+      "status": "uncertain",
+      "evidence": "overview: The generated outfit reads as broad, bold masses with a slightly simpler overall silhouette than the Parent, while retaining the same three-view arrangement and limbless design.\ndetail: The three-view silhouettes retain essentially the same layered outfit shapes and divisions as the Parent; the body and clothing masses are not visibly simpler.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.05,
+          "y": 0.29,
+          "width": 0.28,
+          "height": 0.66
+        },
+        {
+          "x": 0.38,
+          "y": 0.29,
+          "width": 0.25,
+          "height": 0.66
+        },
+        {
+          "x": 0.67,
+          "y": 0.29,
+          "width": 0.29,
+          "height": 0.66
+        }
+      ],
+      "repair_instruction": "Simplify the existing clothing and body shapes slightly into fewer, bolder masses without changing the outfit or silhouette."
+    },
+    {
+      "annotation_id": "control-head_body_ratio",
+      "status": "uncertain",
+      "evidence": "overview: The generated heads are visibly larger relative to the body, most clearly in the front and profile views, while the body remains compact and the three views stay aligned.\ndetail: The heads remain about the same size relative to the garments and bodies as in the Parent across the back, profile, and front views.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.1,
+          "y": 0.03,
+          "width": 0.19,
+          "height": 0.31
+        },
+        {
+          "x": 0.4,
+          "y": 0.03,
+          "width": 0.21,
+          "height": 0.31
+        },
+        {
+          "x": 0.73,
+          "y": 0.03,
+          "width": 0.17,
+          "height": 0.31
+        }
+      ],
+      "repair_instruction": "Increase the head-to-body ratio consistently in all three views while keeping the head position, body anchor, garment fit, and cell margins."
+    },
+    {
+      "annotation_id": "control-face",
+      "status": "unmet",
+      "evidence": "overview: The generated face still carries many small facial marks and scale-like details across the forehead and muzzle, rather than a clear reduction in smaller facial detail.\ndetail: The profile and front faces retain conspicuous scale marks, strong eye details, and small facial marks rather than becoming clearly simpler than the Parent.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.42,
+          "y": 0.14,
+          "width": 0.19,
+          "height": 0.16
+        },
+        {
+          "x": 0.74,
+          "y": 0.14,
+          "width": 0.16,
+          "height": 0.18
+        },
+        {
+          "x": 0.42,
+          "y": 0.13,
+          "width": 0.2,
+          "height": 0.17
+        },
+        {
+          "x": 0.73,
+          "y": 0.12,
+          "width": 0.17,
+          "height": 0.19
+        }
+      ],
+      "repair_instruction": "Reduce small facial marks across the profile and front faces while preserving the eyes, species identity, and chosen head proportions.\nReduce smaller facial marks and expression details while preserving the eyes, species identity, and independently controlled features."
+    },
+    {
+      "annotation_id": "control-expression_intensity",
+      "status": "unmet",
+      "evidence": "overview: The front and profile faces retain strongly defined, sharply angled eyes and pronounced eyelid shapes, so the expression does not read clearly softer than the Parent.\ndetail: The front and profile eyes remain sharply defined and alert, with prominent slanted eyelid shapes; the expression is not visibly softer than the Parent.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.43,
+          "y": 0.16,
+          "width": 0.16,
+          "height": 0.09
+        },
+        {
+          "x": 0.74,
+          "y": 0.16,
+          "width": 0.17,
+          "height": 0.09
+        },
+        {
+          "x": 0.43,
+          "y": 0.15,
+          "width": 0.16,
+          "height": 0.1
+        },
+        {
+          "x": 0.74,
+          "y": 0.15,
+          "width": 0.14,
+          "height": 0.1
+        }
+      ],
+      "repair_instruction": "Soften the eye and eyelid expression shapes in the profile and front views without changing the eye treatment or expression intent.\nSoften the expression through the existing eye, brow, and mouth shapes without changing the eye treatment or head shape."
+    },
+    {
+      "annotation_id": "control-facial_angularity",
+      "status": "satisfied",
+      "evidence": "overview: The generated face has a broader, rounder muzzle and softer jaw outline than the Parent, especially in the front view.\ndetail: The generated profile muzzle and front cheek outline read rounder and softer than the Parent’s more angular facial planes.",
+      "visible_change": "changed",
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-outlines",
+      "status": "satisfied",
+      "evidence": "overview: Outer contours are substantially darker and heavier in the generated image, with strong clear separation around the character and garment shapes.\ndetail: The Generated result has stronger, darker outer contours around the figures and major outfit shapes than the Parent.",
+      "visible_change": "changed",
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-texture",
+      "status": "unmet",
+      "evidence": "overview: Dense grain, scratches, and mottled surface marks remain prominent on the leather and cloth, particularly across the skirts and aprons.\ndetail: Dense mottling and scratch-like surface marks remain visible across the leather, cloth, and scales; the materials do not read as having fewer, quieter marks than the Parent.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.04,
+          "y": 0.62,
+          "width": 0.27,
+          "height": 0.28
+        },
+        {
+          "x": 0.4,
+          "y": 0.63,
+          "width": 0.21,
+          "height": 0.25
+        },
+        {
+          "x": 0.72,
+          "y": 0.64,
+          "width": 0.21,
+          "height": 0.22
+        },
+        {
+          "x": 0.05,
+          "y": 0.31,
+          "width": 0.28,
+          "height": 0.63
+        },
+        {
+          "x": 0.39,
+          "y": 0.31,
+          "width": 0.23,
+          "height": 0.63
+        },
+        {
+          "x": 0.68,
+          "y": 0.32,
+          "width": 0.27,
+          "height": 0.62
+        }
+      ],
+      "repair_instruction": "Reduce the visible surface grain and scattered marks on existing materials while keeping edges and structural details crisp.\nReduce surface marks on the existing materials while retaining crisp edges, silhouettes, and structural details."
+    },
+    {
+      "annotation_id": "control-covering_structure",
+      "status": "unmet",
+      "evidence": "overview: The head and neck coverings still show numerous individually edged, overlapping scales rather than a pronounced shift to broad, smooth existing scale masses.\ndetail: The neck and cheek coverings still show many distinct, overlapping scale plates rather than a pronounced shift toward broader, smoother groups.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.11,
+          "y": 0.18,
+          "width": 0.15,
+          "height": 0.12
+        },
+        {
+          "x": 0.42,
+          "y": 0.19,
+          "width": 0.1,
+          "height": 0.12
+        },
+        {
+          "x": 0.74,
+          "y": 0.2,
+          "width": 0.15,
+          "height": 0.12
+        },
+        {
+          "x": 0.1,
+          "y": 0.17,
+          "width": 0.17,
+          "height": 0.13
+        },
+        {
+          "x": 0.41,
+          "y": 0.16,
+          "width": 0.18,
+          "height": 0.14
+        },
+        {
+          "x": 0.73,
+          "y": 0.17,
+          "width": 0.16,
+          "height": 0.17
+        }
+      ],
+      "repair_instruction": "Group the existing scales into broader, smoother masses with fewer individually prominent scale edges in all relevant views.\nConsolidate the existing scales into broader, smoother groups with fewer selectively defined edges; do not alter their pattern or add coverings."
+    },
+    {
+      "annotation_id": "control-natural_markings",
+      "status": "unmet",
+      "evidence": "overview: Biological mottling and small scale-like marks remain conspicuous on the forehead and facial skin in the profile and front views.\ndetail: Contrasting mottled patches remain prominent among the face and neck scales, including the profile cheek and front face; they are not visibly quieter than in the Parent.",
+      "visible_change": "unchanged",
+      "remaining_regions": [
+        {
+          "x": 0.43,
+          "y": 0.14,
+          "width": 0.17,
+          "height": 0.15
+        },
+        {
+          "x": 0.74,
+          "y": 0.13,
+          "width": 0.17,
+          "height": 0.18
+        },
+        {
+          "x": 0.41,
+          "y": 0.16,
+          "width": 0.18,
+          "height": 0.14
+        },
+        {
+          "x": 0.73,
+          "y": 0.14,
+          "width": 0.16,
+          "height": 0.19
+        }
+      ],
+      "repair_instruction": "Quiet the visible biological mottling and small pigment-like patches on the existing skin and scales while retaining the established pattern family.\nReduce the contrast and prominence of existing biological pigment patches while retaining the established scale pattern family."
+    },
+    {
+      "annotation_id": "control-creature_wear",
+      "status": "unmet",
+      "evidence": "overview: The existing leather and cloth still look heavily distressed, with abundant visible scuffing and worn grain on the skirts and apron panels.\ndetail: The leather and cloth still have widespread mottled, distressed-looking marks across the aprons, straps, and panels, rather than reading as clearly cleaner and more intact.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.04,
+          "y": 0.62,
+          "width": 0.27,
+          "height": 0.28
+        },
+        {
+          "x": 0.4,
+          "y": 0.63,
+          "width": 0.21,
+          "height": 0.25
+        },
+        {
+          "x": 0.72,
+          "y": 0.64,
+          "width": 0.21,
+          "height": 0.22
+        },
+        {
+          "x": 0.05,
+          "y": 0.34,
+          "width": 0.28,
+          "height": 0.6
+        },
+        {
+          "x": 0.39,
+          "y": 0.34,
+          "width": 0.23,
+          "height": 0.6
+        },
+        {
+          "x": 0.68,
+          "y": 0.35,
+          "width": 0.27,
+          "height": 0.59
+        }
+      ],
+      "repair_instruction": "Make the existing cloth and leather look cleaner and more intact by reducing visible material damage and wear without changing construction.\nReduce damage and wear on the existing cloth and leather, keeping any remaining wear localized and restrained."
+    },
+    {
+      "annotation_id": "control-interior_lines",
+      "status": "unmet",
+      "evidence": "overview: Interior garment divisions, straps, and panel seams remain strongly outlined and prominent rather than faint.\ndetail: Interior garment divisions, straps, and seams remain dark and prominent throughout the result, rather than becoming fainter than in the Parent.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.09,
+          "y": 0.34,
+          "width": 0.21,
+          "height": 0.28
+        },
+        {
+          "x": 0.43,
+          "y": 0.36,
+          "width": 0.16,
+          "height": 0.23
+        },
+        {
+          "x": 0.73,
+          "y": 0.36,
+          "width": 0.17,
+          "height": 0.22
+        },
+        {
+          "x": 0.07,
+          "y": 0.34,
+          "width": 0.25,
+          "height": 0.55
+        },
+        {
+          "x": 0.4,
+          "y": 0.34,
+          "width": 0.21,
+          "height": 0.55
+        },
+        {
+          "x": 0.69,
+          "y": 0.35,
+          "width": 0.25,
+          "height": 0.54
+        }
+      ],
+      "repair_instruction": "Reduce the prominence of existing interior seams and garment divisions while preserving their construction and keeping the outer contours strong.\nLower the emphasis of existing interior seams and material lines while preserving their construction and count."
+    },
+    {
+      "annotation_id": "control-accent_colors",
+      "status": "satisfied",
+      "evidence": "overview: Existing gold accents are more conspicuous in the generated result, including the hardware and warm scale areas, without adding new objects or decorations.\ndetail: The Generated result gives broader, brighter golden accents to existing cheek scales and brass hardware than the Parent.",
+      "visible_change": "changed",
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-line_cleanliness",
+      "status": "satisfied",
+      "evidence": "overview: The generated contours appear smoother and more uniform than the Parent while remaining crisp and hand-rendered.\ndetail: The outer contours appear smoother and more uniform than the Parent’s slightly more hand-inked lines, while remaining crisp.",
+      "visible_change": "changed",
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-matte_transitions",
+      "status": "unmet",
+      "evidence": "overview: Large soft tonal gradients remain visible across the garment fills; the color transitions do not read as flatter fills with clearer cel steps.\ndetail: Large soft gradients remain visible across the face and clothing; the fills do not show the requested clearer, flatter cel steps.",
+      "visible_change": "uncertain",
+      "remaining_regions": [
+        {
+          "x": 0.06,
+          "y": 0.62,
+          "width": 0.25,
+          "height": 0.28
+        },
+        {
+          "x": 0.41,
+          "y": 0.62,
+          "width": 0.2,
+          "height": 0.27
+        },
+        {
+          "x": 0.71,
+          "y": 0.63,
+          "width": 0.23,
+          "height": 0.23
+        },
+        {
+          "x": 0.41,
+          "y": 0.12,
+          "width": 0.18,
+          "height": 0.2
+        },
+        {
+          "x": 0.69,
+          "y": 0.12,
+          "width": 0.21,
+          "height": 0.2
+        },
+        {
+          "x": 0.06,
+          "y": 0.31,
+          "width": 0.88,
+          "height": 0.62
+        }
+      ],
+      "repair_instruction": "Flatten transitions within the existing material fills and use clearer matte cel steps while preserving the current colors, shading depth, and lighting.\nFlatten transitions within existing matte fills and make the cel steps clearer, preserving colors, shading depth, and even lighting."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "37113a8e162c4691b124b4072a909ed1",
+      "created_at": "2026-10-24T01:28:37Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views, one horizontal row with equal cells: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Never copy the multiple subjects or the front-first order from the reference collage. All three views must show the SAME creature, gender, outfit, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across all three cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nReturn JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), features ([]). Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"control-silhouette\",\"original_user_comment\":\"- Silhouette simplicity: make a slight increase relative to the Parent, toward fewer, bolder body and outfit masses; finish above the documented base-style level (compact pawn-like silhouettes with readable body and outfit masses) with fewer, bolder body and outfit masses. Keep the same adult identity, species, outfit, three-view alignment and limbless body rules; do not change the camera or add limbs.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Silhouette simplicity: make a slight increase relative to the Parent, toward fewer, bolder body and outfit masses; finish above the documented base-style level (compact pawn-like silhouettes with readable body and outfit masses) with fewer, bolder body and outfit masses. Keep the same adult identity, species, outfit, three-view alignment and limbless body rules; do not change the camera or add limbs.\"}\n{\"annotation_id\":\"control-head_body_ratio\",\"original_user_comment\":\"- Head-to-body ratio: make a clear increase relative to the Parent, toward a larger head relative to a shorter, compact body; finish above the documented base-style level (compact adult proportions with a readable head-to-body relationship) with a larger head relative to a shorter, compact body. Adjust the head-to-body ratio consistently across all three views while preserving adult identity, species, overall sheet scale, head position, body anchor, garment fit and cell margins. Keep the assigned compact body silhouette and all limb exclusions; do not add juvenile features.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Head-to-body ratio: make a clear increase relative to the Parent, toward a larger head relative to a shorter, compact body; finish above the documented base-style level (compact adult proportions with a readable head-to-body relationship) with a larger head relative to a shorter, compact body. Adjust the head-to-body ratio consistently across all three views while preserving adult identity, species, overall sheet scale, head position, body anchor, garment fit and cell margins. Keep the assigned compact body silhouette and all limb exclusions; do not add juvenile features.\"}\n{\"annotation_id\":\"control-face\",\"original_user_comment\":\"- Face detail: make a clear decrease relative to the Parent, toward simpler facial marks and expression details; finish below the documented base-style level (a simple, readable adult face consistent with the creature guide) with simpler facial marks and expression details. Change smaller facial marks only, independently of the Eye treatment, Expression intensity, Facial angularity and per-art feature controls. Preserve adult identity, species, chosen head proportions and view alignment.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Face detail: make a clear decrease relative to the Parent, toward simpler facial marks and expression details; finish below the documented base-style level (a simple, readable adult face consistent with the creature guide) with simpler facial marks and expression details. Change smaller facial marks only, independently of the Eye treatment, Expression intensity, Facial angularity and per-art feature controls. Preserve adult identity, species, chosen head proportions and view alignment.\"}\n{\"annotation_id\":\"control-expression_intensity\",\"original_user_comment\":\"- Expression intensity: make a clear decrease relative to the Parent, toward softer, less pronounced expression shapes; finish below the documented base-style level (a readable expression with restrained facial tension) with softer, less pronounced expression shapes. Change the strength of the chosen expression through brows, eyes and mouth only. Preserve expression intent, identity and head shape; do not add wrinkles, teeth, gore or a different eye treatment.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Expression intensity: make a clear decrease relative to the Parent, toward softer, less pronounced expression shapes; finish below the documented base-style level (a readable expression with restrained facial tension) with softer, less pronounced expression shapes. Change the strength of the chosen expression through brows, eyes and mouth only. Preserve expression intent, identity and head shape; do not add wrinkles, teeth, gore or a different eye treatment.\"}\n{\"annotation_id\":\"control-facial_angularity\",\"original_user_comment\":\"- Facial angularity: make a clear decrease relative to the Parent, toward rounder, softer facial planes; finish below the documented base-style level (clear, gently rounded planes matched to the species) with rounder, softer facial planes. Adjust the shape language of existing facial planes only. Preserve the head-to-body ratio, species identity, age, eye treatment and all independently controlled feature presence.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Facial angularity: make a clear decrease relative to the Parent, toward rounder, softer facial planes; finish below the documented base-style level (clear, gently rounded planes matched to the species) with rounder, softer facial planes. Adjust the shape language of existing facial planes only. Preserve the head-to-body ratio, species identity, age, eye treatment and all independently controlled feature presence.\"}\n{\"annotation_id\":\"control-outlines\",\"original_user_comment\":\"- Outline emphasis: make a clear increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Outline emphasis: make a clear increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"}\n{\"annotation_id\":\"control-texture\",\"original_user_comment\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\"}\n{\"annotation_id\":\"control-covering_structure\",\"original_user_comment\":\"- Natural covering structure: make a pronounced decrease relative to the Parent, toward broader, smoother existing hair, fur, feather, scale, leaf or bark masses; finish below the documented base-style level (readable broad natural-material groups with selective edges) with broader, smoother existing hair, fur, feather, scale, leaf or bark masses. Change grouping and layering of a covering already required by the design; apply only to relevant existing hair, fur, feathers, scales, leaves or bark. Keep species, silhouette, clothing, pattern and fine surface texture independent; add no limbs, garments, loose objects or new coverings.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Natural covering structure: make a pronounced decrease relative to the Parent, toward broader, smoother existing hair, fur, feather, scale, leaf or bark masses; finish below the documented base-style level (readable broad natural-material groups with selective edges) with broader, smoother existing hair, fur, feather, scale, leaf or bark masses. Change grouping and layering of a covering already required by the design; apply only to relevant existing hair, fur, feathers, scales, leaves or bark. Keep species, silhouette, clothing, pattern and fine surface texture independent; add no limbs, garments, loose objects or new coverings.\"}\n{\"annotation_id\":\"control-natural_markings\",\"original_user_comment\":\"- Natural markings: make a clear decrease relative to the Parent, toward fewer, quieter biological spots and mottled patches; finish below the documented base-style level (restrained species-appropriate biological markings) with fewer, quieter biological spots and mottled patches. Adjust only biological pigment patterns on naturally suitable existing skin, fur or scales, retaining each species' established pattern family. Keep pattern size distinct from Surface texture. Add no tattoos, scars, dirt, wounds, lettering or new body parts.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Natural markings: make a clear decrease relative to the Parent, toward fewer, quieter biological spots and mottled patches; finish below the documented base-style level (restrained species-appropriate biological markings) with fewer, quieter biological spots and mottled patches. Adjust only biological pigment patterns on naturally suitable existing skin, fur or scales, retaining each species' established pattern family. Keep pattern size distinct from Surface texture. Add no tattoos, scars, dirt, wounds, lettering or new body parts.\"}\n{\"annotation_id\":\"control-creature_wear\",\"original_user_comment\":\"- Material wear: make a clear decrease relative to the Parent, toward cleaner, more intact existing materials; finish below the documented base-style level (selective, restrained wear on materials suited to it) with cleaner, more intact existing materials. Adjust existing material damage only: cloth fraying, armor chips, or wear on bark, shell or stone. Keep damage localized to those materials; add no skin wounds, gore, new objects, construction changes or extra ornaments.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Material wear: make a clear decrease relative to the Parent, toward cleaner, more intact existing materials; finish below the documented base-style level (selective, restrained wear on materials suited to it) with cleaner, more intact existing materials. Adjust existing material damage only: cloth fraying, armor chips, or wear on bark, shell or stone. Keep damage localized to those materials; add no skin wounds, gore, new objects, construction changes or extra ornaments.\"}\n{\"annotation_id\":\"control-interior_lines\",\"original_user_comment\":\"- Interior-line emphasis: make a clear decrease relative to the Parent, toward Fainter interior seams; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fine or selective interior-line prominence. Adjust the strength of existing joints, garment divisions and material lines, keeping their construction and count. Outer contours and surface texture stay independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Interior-line emphasis: make a clear decrease relative to the Parent, toward Fainter interior seams; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fine or selective interior-line prominence. Adjust the strength of existing joints, garment divisions and material lines, keeping their construction and count. Outer contours and surface texture stay independent.\"}\n{\"annotation_id\":\"control-accent_colors\",\"original_user_comment\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\"}\n{\"annotation_id\":\"control-line_cleanliness\",\"original_user_comment\":\"- Line cleanliness: make a slight increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Line cleanliness: make a slight increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\"}\n{\"annotation_id\":\"control-matte_transitions\",\"original_user_comment\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-silhouette",
+          "status": "satisfied",
+          "evidence": "The generated outfit reads as broad, bold masses with a slightly simpler overall silhouette than the Parent, while retaining the same three-view arrangement and limbless design.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-head_body_ratio",
+          "status": "satisfied",
+          "evidence": "The generated heads are visibly larger relative to the body, most clearly in the front and profile views, while the body remains compact and the three views stay aligned.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-face",
+          "status": "unmet",
+          "evidence": "The generated face still carries many small facial marks and scale-like details across the forehead and muzzle, rather than a clear reduction in smaller facial detail.",
+          "repair_instruction": "Reduce small facial marks across the profile and front faces while preserving the eyes, species identity, and chosen head proportions.",
+          "visible_change": "uncertain",
+          "remaining_regions": [
+            {
+              "x": 0.42,
+              "y": 0.14,
+              "width": 0.19,
+              "height": 0.16
+            },
+            {
+              "x": 0.74,
+              "y": 0.14,
+              "width": 0.16,
+              "height": 0.18
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-expression_intensity",
+          "status": "unmet",
+          "evidence": "The front and profile faces retain strongly defined, sharply angled eyes and pronounced eyelid shapes, so the expression does not read clearly softer than the Parent.",
+          "repair_instruction": "Soften the eye and eyelid expression shapes in the profile and front views without changing the eye treatment or expression intent.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.43,
+              "y": 0.16,
+              "width": 0.16,
+              "height": 0.09
+            },
+            {
+              "x": 0.74,
+              "y": 0.16,
+              "width": 0.17,
+              "height": 0.09
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-facial_angularity",
+          "status": "satisfied",
+          "evidence": "The generated face has a broader, rounder muzzle and softer jaw outline than the Parent, especially in the front view.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-outlines",
+          "status": "satisfied",
+          "evidence": "Outer contours are substantially darker and heavier in the generated image, with strong clear separation around the character and garment shapes.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-texture",
+          "status": "unmet",
+          "evidence": "Dense grain, scratches, and mottled surface marks remain prominent on the leather and cloth, particularly across the skirts and aprons.",
+          "repair_instruction": "Reduce the visible surface grain and scattered marks on existing materials while keeping edges and structural details crisp.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.04,
+              "y": 0.62,
+              "width": 0.27,
+              "height": 0.28
+            },
+            {
+              "x": 0.4,
+              "y": 0.63,
+              "width": 0.21,
+              "height": 0.25
+            },
+            {
+              "x": 0.72,
+              "y": 0.64,
+              "width": 0.21,
+              "height": 0.22
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-covering_structure",
+          "status": "unmet",
+          "evidence": "The head and neck coverings still show numerous individually edged, overlapping scales rather than a pronounced shift to broad, smooth existing scale masses.",
+          "repair_instruction": "Group the existing scales into broader, smoother masses with fewer individually prominent scale edges in all relevant views.",
+          "visible_change": "uncertain",
+          "remaining_regions": [
+            {
+              "x": 0.11,
+              "y": 0.18,
+              "width": 0.15,
+              "height": 0.12
+            },
+            {
+              "x": 0.42,
+              "y": 0.19,
+              "width": 0.1,
+              "height": 0.12
+            },
+            {
+              "x": 0.74,
+              "y": 0.2,
+              "width": 0.15,
+              "height": 0.12
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-natural_markings",
+          "status": "unmet",
+          "evidence": "Biological mottling and small scale-like marks remain conspicuous on the forehead and facial skin in the profile and front views.",
+          "repair_instruction": "Quiet the visible biological mottling and small pigment-like patches on the existing skin and scales while retaining the established pattern family.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.43,
+              "y": 0.14,
+              "width": 0.17,
+              "height": 0.15
+            },
+            {
+              "x": 0.74,
+              "y": 0.13,
+              "width": 0.17,
+              "height": 0.18
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-creature_wear",
+          "status": "unmet",
+          "evidence": "The existing leather and cloth still look heavily distressed, with abundant visible scuffing and worn grain on the skirts and apron panels.",
+          "repair_instruction": "Make the existing cloth and leather look cleaner and more intact by reducing visible material damage and wear without changing construction.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.04,
+              "y": 0.62,
+              "width": 0.27,
+              "height": 0.28
+            },
+            {
+              "x": 0.4,
+              "y": 0.63,
+              "width": 0.21,
+              "height": 0.25
+            },
+            {
+              "x": 0.72,
+              "y": 0.64,
+              "width": 0.21,
+              "height": 0.22
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-interior_lines",
+          "status": "unmet",
+          "evidence": "Interior garment divisions, straps, and panel seams remain strongly outlined and prominent rather than faint.",
+          "repair_instruction": "Reduce the prominence of existing interior seams and garment divisions while preserving their construction and keeping the outer contours strong.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.09,
+              "y": 0.34,
+              "width": 0.21,
+              "height": 0.28
+            },
+            {
+              "x": 0.43,
+              "y": 0.36,
+              "width": 0.16,
+              "height": 0.23
+            },
+            {
+              "x": 0.73,
+              "y": 0.36,
+              "width": 0.17,
+              "height": 0.22
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-accent_colors",
+          "status": "satisfied",
+          "evidence": "Existing gold accents are more conspicuous in the generated result, including the hardware and warm scale areas, without adding new objects or decorations.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-line_cleanliness",
+          "status": "satisfied",
+          "evidence": "The generated contours appear smoother and more uniform than the Parent while remaining crisp and hand-rendered.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-matte_transitions",
+          "status": "unmet",
+          "evidence": "Large soft tonal gradients remain visible across the garment fills; the color transitions do not read as flatter fills with clearer cel steps.",
+          "repair_instruction": "Flatten transitions within the existing material fills and use clearer matte cel steps while preserving the current colors, shading depth, and lighting.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.06,
+              "y": 0.62,
+              "width": 0.25,
+              "height": 0.28
+            },
+            {
+              "x": 0.41,
+              "y": 0.62,
+              "width": 0.2,
+              "height": 0.27
+            },
+            {
+              "x": 0.71,
+              "y": 0.63,
+              "width": 0.23,
+              "height": 0.23
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_0c9630415e75b507016adc0a28e4a887d2b52957edc3d7b6d1",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 6512,
+        "input_tokens_details": {
+          "cache_write_tokens": 2724,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2724
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 3941,
+        "output_tokens_details": {
+          "reasoning_tokens": 1761
+        },
+        "total_tokens": 10453
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\7b1601e5f98c4c9b9bd7ac815e25fec9\\37113a8e162c4691b124b4072a909ed1.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-silhouette\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The generated outfit reads as broad, bold masses with a slightly simpler overall silhouette than the Parent, while retaining the same three-view arrangement and limbless design.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-head_body_ratio\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The generated heads are visibly larger relative to the body, most clearly in the front and profile views, while the body remains compact and the three views stay aligned.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-face\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The generated face still carries many small facial marks and scale-like details across the forehead and muzzle, rather than a clear reduction in smaller facial detail.\",\n      \"repair_instruction\": \"Reduce small facial marks across the profile and front faces while preserving the eyes, species identity, and chosen head proportions.\",\n      \"visible_change\": \"uncertain\",\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.42,\n          \"y\": 0.14,\n          \"width\": 0.19,\n          \"height\": 0.16\n        },\n        {\n          \"x\": 0.74,\n          \"y\": 0.14,\n          \"width\": 0.16,\n          \"height\": 0.18\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-expression_intensity\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The front and profile faces retain strongly defined, sharply angled eyes and pronounced eyelid shapes, so the expression does not read clearly softer than the Parent.\",\n      \"repair_instruction\": \"Soften the eye and eyelid expression shapes in the profile and front views without changing the eye treatment or expression intent.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.43,\n          \"y\": 0.16,\n          \"width\": 0.16,\n          \"height\": 0.09\n        },\n        {\n          \"x\": 0.74,\n          \"y\": 0.16,\n          \"width\": 0.17,\n          \"height\": 0.09\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-facial_angularity\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The generated face has a broader, rounder muzzle and softer jaw outline than the Parent, especially in the front view.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Outer contours are substantially darker and heavier in the generated image, with strong clear separation around the character and garment shapes.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-texture\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Dense grain, scratches, and mottled surface marks remain prominent on the leather and cloth, particularly across the skirts and aprons.\",\n      \"repair_instruction\": \"Reduce the visible surface grain and scattered marks on existing materials while keeping edges and structural details crisp.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.04,\n          \"y\": 0.62,\n          \"width\": 0.27,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.40,\n          \"y\": 0.63,\n          \"width\": 0.21,\n          \"height\": 0.25\n        },\n        {\n          \"x\": 0.72,\n          \"y\": 0.64,\n          \"width\": 0.21,\n          \"height\": 0.22\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-covering_structure\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The head and neck coverings still show numerous individually edged, overlapping scales rather than a pronounced shift to broad, smooth existing scale masses.\",\n      \"repair_instruction\": \"Group the existing scales into broader, smoother masses with fewer individually prominent scale edges in all relevant views.\",\n      \"visible_change\": \"uncertain\",\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.11,\n          \"y\": 0.18,\n          \"width\": 0.15,\n          \"height\": 0.12\n        },\n        {\n          \"x\": 0.42,\n          \"y\": 0.19,\n          \"width\": 0.10,\n          \"height\": 0.12\n        },\n        {\n          \"x\": 0.74,\n          \"y\": 0.20,\n          \"width\": 0.15,\n          \"height\": 0.12\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-natural_markings\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Biological mottling and small scale-like marks remain conspicuous on the forehead and facial skin in the profile and front views.\",\n      \"repair_instruction\": \"Quiet the visible biological mottling and small pigment-like patches on the existing skin and scales while retaining the established pattern family.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.43,\n          \"y\": 0.14,\n          \"width\": 0.17,\n          \"height\": 0.15\n        },\n        {\n          \"x\": 0.74,\n          \"y\": 0.13,\n          \"width\": 0.17,\n          \"height\": 0.18\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-creature_wear\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The existing leather and cloth still look heavily distressed, with abundant visible scuffing and worn grain on the skirts and apron panels.\",\n      \"repair_instruction\": \"Make the existing cloth and leather look cleaner and more intact by reducing visible material damage and wear without changing construction.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.04,\n          \"y\": 0.62,\n          \"width\": 0.27,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.40,\n          \"y\": 0.63,\n          \"width\": 0.21,\n          \"height\": 0.25\n        },\n        {\n          \"x\": 0.72,\n          \"y\": 0.64,\n          \"width\": 0.21,\n          \"height\": 0.22\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-interior_lines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Interior garment divisions, straps, and panel seams remain strongly outlined and prominent rather than faint.\",\n      \"repair_instruction\": \"Reduce the prominence of existing interior seams and garment divisions while preserving their construction and keeping the outer contours strong.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.09,\n          \"y\": 0.34,\n          \"width\": 0.21,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.43,\n          \"y\": 0.36,\n          \"width\": 0.16,\n          \"height\": 0.23\n        },\n        {\n          \"x\": 0.73,\n          \"y\": 0.36,\n          \"width\": 0.17,\n          \"height\": 0.22\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-accent_colors\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Existing gold accents are more conspicuous in the generated result, including the hardware and warm scale areas, without adding new objects or decorations.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-line_cleanliness\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The generated contours appear smoother and more uniform than the Parent while remaining crisp and hand-rendered.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-matte_transitions\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Large soft tonal gradients remain visible across the garment fills; the color transitions do not read as flatter fills with clearer cel steps.\",\n      \"repair_instruction\": \"Flatten transitions within the existing material fills and use clearer matte cel steps while preserving the current colors, shading depth, and lighting.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.06,\n          \"y\": 0.62,\n          \"width\": 0.25,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.41,\n          \"y\": 0.62,\n          \"width\": 0.20,\n          \"height\": 0.27\n        },\n        {\n          \"x\": 0.71,\n          \"y\": 0.63,\n          \"width\": 0.23,\n          \"height\": 0.23\n        }\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "id": "59d6606d59bf4d62bc327e65d33768e8",
+      "created_at": "2026-10-24T01:29:20Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect clean matching crops at native resolution as well as the whole images. Each pair uses the identical pixel rectangle in the current parent and result. Inherited locator positions are approximate, not registered object matches: if an object moved or the crop misses it, locate it in the whole images and use uncertain if it cannot be established. No matching crop is supplied for changed result dimensions. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views, one horizontal row with equal cells: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Never copy the multiple subjects or the front-first order from the reference collage. All three views must show the SAME creature, gender, outfit, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across all three cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nReturn JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), features ([]). Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"control-silhouette\",\"original_user_comment\":\"- Silhouette simplicity: make a slight increase relative to the Parent, toward fewer, bolder body and outfit masses; finish above the documented base-style level (compact pawn-like silhouettes with readable body and outfit masses) with fewer, bolder body and outfit masses. Keep the same adult identity, species, outfit, three-view alignment and limbless body rules; do not change the camera or add limbs.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Silhouette simplicity: make a slight increase relative to the Parent, toward fewer, bolder body and outfit masses; finish above the documented base-style level (compact pawn-like silhouettes with readable body and outfit masses) with fewer, bolder body and outfit masses. Keep the same adult identity, species, outfit, three-view alignment and limbless body rules; do not change the camera or add limbs.\"}\n{\"annotation_id\":\"control-head_body_ratio\",\"original_user_comment\":\"- Head-to-body ratio: make a clear increase relative to the Parent, toward a larger head relative to a shorter, compact body; finish above the documented base-style level (compact adult proportions with a readable head-to-body relationship) with a larger head relative to a shorter, compact body. Adjust the head-to-body ratio consistently across all three views while preserving adult identity, species, overall sheet scale, head position, body anchor, garment fit and cell margins. Keep the assigned compact body silhouette and all limb exclusions; do not add juvenile features.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Head-to-body ratio: make a clear increase relative to the Parent, toward a larger head relative to a shorter, compact body; finish above the documented base-style level (compact adult proportions with a readable head-to-body relationship) with a larger head relative to a shorter, compact body. Adjust the head-to-body ratio consistently across all three views while preserving adult identity, species, overall sheet scale, head position, body anchor, garment fit and cell margins. Keep the assigned compact body silhouette and all limb exclusions; do not add juvenile features.\"}\n{\"annotation_id\":\"control-face\",\"original_user_comment\":\"- Face detail: make a clear decrease relative to the Parent, toward simpler facial marks and expression details; finish below the documented base-style level (a simple, readable adult face consistent with the creature guide) with simpler facial marks and expression details. Change smaller facial marks only, independently of the Eye treatment, Expression intensity, Facial angularity and per-art feature controls. Preserve adult identity, species, chosen head proportions and view alignment.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Face detail: make a clear decrease relative to the Parent, toward simpler facial marks and expression details; finish below the documented base-style level (a simple, readable adult face consistent with the creature guide) with simpler facial marks and expression details. Change smaller facial marks only, independently of the Eye treatment, Expression intensity, Facial angularity and per-art feature controls. Preserve adult identity, species, chosen head proportions and view alignment.\"}\n{\"annotation_id\":\"control-expression_intensity\",\"original_user_comment\":\"- Expression intensity: make a clear decrease relative to the Parent, toward softer, less pronounced expression shapes; finish below the documented base-style level (a readable expression with restrained facial tension) with softer, less pronounced expression shapes. Change the strength of the chosen expression through brows, eyes and mouth only. Preserve expression intent, identity and head shape; do not add wrinkles, teeth, gore or a different eye treatment.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Expression intensity: make a clear decrease relative to the Parent, toward softer, less pronounced expression shapes; finish below the documented base-style level (a readable expression with restrained facial tension) with softer, less pronounced expression shapes. Change the strength of the chosen expression through brows, eyes and mouth only. Preserve expression intent, identity and head shape; do not add wrinkles, teeth, gore or a different eye treatment.\"}\n{\"annotation_id\":\"control-facial_angularity\",\"original_user_comment\":\"- Facial angularity: make a clear decrease relative to the Parent, toward rounder, softer facial planes; finish below the documented base-style level (clear, gently rounded planes matched to the species) with rounder, softer facial planes. Adjust the shape language of existing facial planes only. Preserve the head-to-body ratio, species identity, age, eye treatment and all independently controlled feature presence.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Facial angularity: make a clear decrease relative to the Parent, toward rounder, softer facial planes; finish below the documented base-style level (clear, gently rounded planes matched to the species) with rounder, softer facial planes. Adjust the shape language of existing facial planes only. Preserve the head-to-body ratio, species identity, age, eye treatment and all independently controlled feature presence.\"}\n{\"annotation_id\":\"control-outlines\",\"original_user_comment\":\"- Outline emphasis: make a clear increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Outline emphasis: make a clear increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"}\n{\"annotation_id\":\"control-texture\",\"original_user_comment\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\"}\n{\"annotation_id\":\"control-covering_structure\",\"original_user_comment\":\"- Natural covering structure: make a pronounced decrease relative to the Parent, toward broader, smoother existing hair, fur, feather, scale, leaf or bark masses; finish below the documented base-style level (readable broad natural-material groups with selective edges) with broader, smoother existing hair, fur, feather, scale, leaf or bark masses. Change grouping and layering of a covering already required by the design; apply only to relevant existing hair, fur, feathers, scales, leaves or bark. Keep species, silhouette, clothing, pattern and fine surface texture independent; add no limbs, garments, loose objects or new coverings.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Natural covering structure: make a pronounced decrease relative to the Parent, toward broader, smoother existing hair, fur, feather, scale, leaf or bark masses; finish below the documented base-style level (readable broad natural-material groups with selective edges) with broader, smoother existing hair, fur, feather, scale, leaf or bark masses. Change grouping and layering of a covering already required by the design; apply only to relevant existing hair, fur, feathers, scales, leaves or bark. Keep species, silhouette, clothing, pattern and fine surface texture independent; add no limbs, garments, loose objects or new coverings.\"}\n{\"annotation_id\":\"control-natural_markings\",\"original_user_comment\":\"- Natural markings: make a clear decrease relative to the Parent, toward fewer, quieter biological spots and mottled patches; finish below the documented base-style level (restrained species-appropriate biological markings) with fewer, quieter biological spots and mottled patches. Adjust only biological pigment patterns on naturally suitable existing skin, fur or scales, retaining each species' established pattern family. Keep pattern size distinct from Surface texture. Add no tattoos, scars, dirt, wounds, lettering or new body parts.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Natural markings: make a clear decrease relative to the Parent, toward fewer, quieter biological spots and mottled patches; finish below the documented base-style level (restrained species-appropriate biological markings) with fewer, quieter biological spots and mottled patches. Adjust only biological pigment patterns on naturally suitable existing skin, fur or scales, retaining each species' established pattern family. Keep pattern size distinct from Surface texture. Add no tattoos, scars, dirt, wounds, lettering or new body parts.\"}\n{\"annotation_id\":\"control-creature_wear\",\"original_user_comment\":\"- Material wear: make a clear decrease relative to the Parent, toward cleaner, more intact existing materials; finish below the documented base-style level (selective, restrained wear on materials suited to it) with cleaner, more intact existing materials. Adjust existing material damage only: cloth fraying, armor chips, or wear on bark, shell or stone. Keep damage localized to those materials; add no skin wounds, gore, new objects, construction changes or extra ornaments.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Material wear: make a clear decrease relative to the Parent, toward cleaner, more intact existing materials; finish below the documented base-style level (selective, restrained wear on materials suited to it) with cleaner, more intact existing materials. Adjust existing material damage only: cloth fraying, armor chips, or wear on bark, shell or stone. Keep damage localized to those materials; add no skin wounds, gore, new objects, construction changes or extra ornaments.\"}\n{\"annotation_id\":\"control-interior_lines\",\"original_user_comment\":\"- Interior-line emphasis: make a clear decrease relative to the Parent, toward Fainter interior seams; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fine or selective interior-line prominence. Adjust the strength of existing joints, garment divisions and material lines, keeping their construction and count. Outer contours and surface texture stay independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Interior-line emphasis: make a clear decrease relative to the Parent, toward Fainter interior seams; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fine or selective interior-line prominence. Adjust the strength of existing joints, garment divisions and material lines, keeping their construction and count. Outer contours and surface texture stay independent.\"}\n{\"annotation_id\":\"control-accent_colors\",\"original_user_comment\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\"}\n{\"annotation_id\":\"control-line_cleanliness\",\"original_user_comment\":\"- Line cleanliness: make a slight increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Line cleanliness: make a slight increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\"}\n{\"annotation_id\":\"control-matte_transitions\",\"original_user_comment\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-silhouette",
+          "status": "unmet",
+          "evidence": "The three-view silhouettes retain essentially the same layered outfit shapes and divisions as the Parent; the body and clothing masses are not visibly simpler.",
+          "repair_instruction": "Simplify the existing clothing and body shapes slightly into fewer, bolder masses without changing the outfit or silhouette.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.05,
+              "y": 0.29,
+              "width": 0.28,
+              "height": 0.66
+            },
+            {
+              "x": 0.38,
+              "y": 0.29,
+              "width": 0.25,
+              "height": 0.66
+            },
+            {
+              "x": 0.67,
+              "y": 0.29,
+              "width": 0.29,
+              "height": 0.66
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-head_body_ratio",
+          "status": "unmet",
+          "evidence": "The heads remain about the same size relative to the garments and bodies as in the Parent across the back, profile, and front views.",
+          "repair_instruction": "Increase the head-to-body ratio consistently in all three views while keeping the head position, body anchor, garment fit, and cell margins.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.1,
+              "y": 0.03,
+              "width": 0.19,
+              "height": 0.31
+            },
+            {
+              "x": 0.4,
+              "y": 0.03,
+              "width": 0.21,
+              "height": 0.31
+            },
+            {
+              "x": 0.73,
+              "y": 0.03,
+              "width": 0.17,
+              "height": 0.31
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-face",
+          "status": "unmet",
+          "evidence": "The profile and front faces retain conspicuous scale marks, strong eye details, and small facial marks rather than becoming clearly simpler than the Parent.",
+          "repair_instruction": "Reduce smaller facial marks and expression details while preserving the eyes, species identity, and independently controlled features.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.42,
+              "y": 0.13,
+              "width": 0.2,
+              "height": 0.17
+            },
+            {
+              "x": 0.73,
+              "y": 0.12,
+              "width": 0.17,
+              "height": 0.19
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-expression_intensity",
+          "status": "unmet",
+          "evidence": "The front and profile eyes remain sharply defined and alert, with prominent slanted eyelid shapes; the expression is not visibly softer than the Parent.",
+          "repair_instruction": "Soften the expression through the existing eye, brow, and mouth shapes without changing the eye treatment or head shape.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.43,
+              "y": 0.15,
+              "width": 0.16,
+              "height": 0.1
+            },
+            {
+              "x": 0.74,
+              "y": 0.15,
+              "width": 0.14,
+              "height": 0.1
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-facial_angularity",
+          "status": "satisfied",
+          "evidence": "The generated profile muzzle and front cheek outline read rounder and softer than the Parent’s more angular facial planes.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-outlines",
+          "status": "satisfied",
+          "evidence": "The Generated result has stronger, darker outer contours around the figures and major outfit shapes than the Parent.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-texture",
+          "status": "unmet",
+          "evidence": "Dense mottling and scratch-like surface marks remain visible across the leather, cloth, and scales; the materials do not read as having fewer, quieter marks than the Parent.",
+          "repair_instruction": "Reduce surface marks on the existing materials while retaining crisp edges, silhouettes, and structural details.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.05,
+              "y": 0.31,
+              "width": 0.28,
+              "height": 0.63
+            },
+            {
+              "x": 0.39,
+              "y": 0.31,
+              "width": 0.23,
+              "height": 0.63
+            },
+            {
+              "x": 0.68,
+              "y": 0.32,
+              "width": 0.27,
+              "height": 0.62
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-covering_structure",
+          "status": "unmet",
+          "evidence": "The neck and cheek coverings still show many distinct, overlapping scale plates rather than a pronounced shift toward broader, smoother groups.",
+          "repair_instruction": "Consolidate the existing scales into broader, smoother groups with fewer selectively defined edges; do not alter their pattern or add coverings.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.1,
+              "y": 0.17,
+              "width": 0.17,
+              "height": 0.13
+            },
+            {
+              "x": 0.41,
+              "y": 0.16,
+              "width": 0.18,
+              "height": 0.14
+            },
+            {
+              "x": 0.73,
+              "y": 0.17,
+              "width": 0.16,
+              "height": 0.17
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-natural_markings",
+          "status": "unmet",
+          "evidence": "Contrasting mottled patches remain prominent among the face and neck scales, including the profile cheek and front face; they are not visibly quieter than in the Parent.",
+          "repair_instruction": "Reduce the contrast and prominence of existing biological pigment patches while retaining the established scale pattern family.",
+          "visible_change": "unchanged",
+          "remaining_regions": [
+            {
+              "x": 0.41,
+              "y": 0.16,
+              "width": 0.18,
+              "height": 0.14
+            },
+            {
+              "x": 0.73,
+              "y": 0.14,
+              "width": 0.16,
+              "height": 0.19
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-creature_wear",
+          "status": "unmet",
+          "evidence": "The leather and cloth still have widespread mottled, distressed-looking marks across the aprons, straps, and panels, rather than reading as clearly cleaner and more intact.",
+          "repair_instruction": "Reduce damage and wear on the existing cloth and leather, keeping any remaining wear localized and restrained.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.05,
+              "y": 0.34,
+              "width": 0.28,
+              "height": 0.6
+            },
+            {
+              "x": 0.39,
+              "y": 0.34,
+              "width": 0.23,
+              "height": 0.6
+            },
+            {
+              "x": 0.68,
+              "y": 0.35,
+              "width": 0.27,
+              "height": 0.59
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-interior_lines",
+          "status": "unmet",
+          "evidence": "Interior garment divisions, straps, and seams remain dark and prominent throughout the result, rather than becoming fainter than in the Parent.",
+          "repair_instruction": "Lower the emphasis of existing interior seams and material lines while preserving their construction and count.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.07,
+              "y": 0.34,
+              "width": 0.25,
+              "height": 0.55
+            },
+            {
+              "x": 0.4,
+              "y": 0.34,
+              "width": 0.21,
+              "height": 0.55
+            },
+            {
+              "x": 0.69,
+              "y": 0.35,
+              "width": 0.25,
+              "height": 0.54
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-accent_colors",
+          "status": "satisfied",
+          "evidence": "The Generated result gives broader, brighter golden accents to existing cheek scales and brass hardware than the Parent.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-line_cleanliness",
+          "status": "satisfied",
+          "evidence": "The outer contours appear smoother and more uniform than the Parent’s slightly more hand-inked lines, while remaining crisp.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-matte_transitions",
+          "status": "unmet",
+          "evidence": "Large soft gradients remain visible across the face and clothing; the fills do not show the requested clearer, flatter cel steps.",
+          "repair_instruction": "Flatten transitions within existing matte fills and make the cel steps clearer, preserving colors, shading depth, and even lighting.",
+          "visible_change": "changed",
+          "remaining_regions": [
+            {
+              "x": 0.41,
+              "y": 0.12,
+              "width": 0.18,
+              "height": 0.2
+            },
+            {
+              "x": 0.69,
+              "y": 0.12,
+              "width": 0.21,
+              "height": 0.2
+            },
+            {
+              "x": 0.06,
+              "y": 0.31,
+              "width": 0.88,
+              "height": 0.62
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_0412dd446dcf3621016adc0a53862c87d2ad523610d5326961",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 6620,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2724
+        },
+        "output_tokens": 4192,
+        "output_tokens_details": {
+          "reasoning_tokens": 1892
+        },
+        "total_tokens": 10812
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\7b1601e5f98c4c9b9bd7ac815e25fec9\\59d6606d59bf4d62bc327e65d33768e8.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-silhouette\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The three-view silhouettes retain essentially the same layered outfit shapes and divisions as the Parent; the body and clothing masses are not visibly simpler.\",\n      \"repair_instruction\": \"Simplify the existing clothing and body shapes slightly into fewer, bolder masses without changing the outfit or silhouette.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.05, \"y\": 0.29, \"width\": 0.28, \"height\": 0.66 },\n        { \"x\": 0.38, \"y\": 0.29, \"width\": 0.25, \"height\": 0.66 },\n        { \"x\": 0.67, \"y\": 0.29, \"width\": 0.29, \"height\": 0.66 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-head_body_ratio\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The heads remain about the same size relative to the garments and bodies as in the Parent across the back, profile, and front views.\",\n      \"repair_instruction\": \"Increase the head-to-body ratio consistently in all three views while keeping the head position, body anchor, garment fit, and cell margins.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.10, \"y\": 0.03, \"width\": 0.19, \"height\": 0.31 },\n        { \"x\": 0.40, \"y\": 0.03, \"width\": 0.21, \"height\": 0.31 },\n        { \"x\": 0.73, \"y\": 0.03, \"width\": 0.17, \"height\": 0.31 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-face\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The profile and front faces retain conspicuous scale marks, strong eye details, and small facial marks rather than becoming clearly simpler than the Parent.\",\n      \"repair_instruction\": \"Reduce smaller facial marks and expression details while preserving the eyes, species identity, and independently controlled features.\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.42, \"y\": 0.13, \"width\": 0.20, \"height\": 0.17 },\n        { \"x\": 0.73, \"y\": 0.12, \"width\": 0.17, \"height\": 0.19 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-expression_intensity\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The front and profile eyes remain sharply defined and alert, with prominent slanted eyelid shapes; the expression is not visibly softer than the Parent.\",\n      \"repair_instruction\": \"Soften the expression through the existing eye, brow, and mouth shapes without changing the eye treatment or head shape.\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.43, \"y\": 0.15, \"width\": 0.16, \"height\": 0.10 },\n        { \"x\": 0.74, \"y\": 0.15, \"width\": 0.14, \"height\": 0.10 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-facial_angularity\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The generated profile muzzle and front cheek outline read rounder and softer than the Parent’s more angular facial planes.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The Generated result has stronger, darker outer contours around the figures and major outfit shapes than the Parent.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-texture\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Dense mottling and scratch-like surface marks remain visible across the leather, cloth, and scales; the materials do not read as having fewer, quieter marks than the Parent.\",\n      \"repair_instruction\": \"Reduce surface marks on the existing materials while retaining crisp edges, silhouettes, and structural details.\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.05, \"y\": 0.31, \"width\": 0.28, \"height\": 0.63 },\n        { \"x\": 0.39, \"y\": 0.31, \"width\": 0.23, \"height\": 0.63 },\n        { \"x\": 0.68, \"y\": 0.32, \"width\": 0.27, \"height\": 0.62 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-covering_structure\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The neck and cheek coverings still show many distinct, overlapping scale plates rather than a pronounced shift toward broader, smoother groups.\",\n      \"repair_instruction\": \"Consolidate the existing scales into broader, smoother groups with fewer selectively defined edges; do not alter their pattern or add coverings.\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.10, \"y\": 0.17, \"width\": 0.17, \"height\": 0.13 },\n        { \"x\": 0.41, \"y\": 0.16, \"width\": 0.18, \"height\": 0.14 },\n        { \"x\": 0.73, \"y\": 0.17, \"width\": 0.16, \"height\": 0.17 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-natural_markings\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Contrasting mottled patches remain prominent among the face and neck scales, including the profile cheek and front face; they are not visibly quieter than in the Parent.\",\n      \"repair_instruction\": \"Reduce the contrast and prominence of existing biological pigment patches while retaining the established scale pattern family.\",\n      \"visible_change\": \"unchanged\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.41, \"y\": 0.16, \"width\": 0.18, \"height\": 0.14 },\n        { \"x\": 0.73, \"y\": 0.14, \"width\": 0.16, \"height\": 0.19 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-creature_wear\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The leather and cloth still have widespread mottled, distressed-looking marks across the aprons, straps, and panels, rather than reading as clearly cleaner and more intact.\",\n      \"repair_instruction\": \"Reduce damage and wear on the existing cloth and leather, keeping any remaining wear localized and restrained.\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.05, \"y\": 0.34, \"width\": 0.28, \"height\": 0.60 },\n        { \"x\": 0.39, \"y\": 0.34, \"width\": 0.23, \"height\": 0.60 },\n        { \"x\": 0.68, \"y\": 0.35, \"width\": 0.27, \"height\": 0.59 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-interior_lines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Interior garment divisions, straps, and seams remain dark and prominent throughout the result, rather than becoming fainter than in the Parent.\",\n      \"repair_instruction\": \"Lower the emphasis of existing interior seams and material lines while preserving their construction and count.\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.07, \"y\": 0.34, \"width\": 0.25, \"height\": 0.55 },\n        { \"x\": 0.40, \"y\": 0.34, \"width\": 0.21, \"height\": 0.55 },\n        { \"x\": 0.69, \"y\": 0.35, \"width\": 0.25, \"height\": 0.54 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-accent_colors\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The Generated result gives broader, brighter golden accents to existing cheek scales and brass hardware than the Parent.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-line_cleanliness\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The outer contours appear smoother and more uniform than the Parent’s slightly more hand-inked lines, while remaining crisp.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-matte_transitions\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Large soft gradients remain visible across the face and clothing; the fills do not show the requested clearer, flatter cel steps.\",\n      \"repair_instruction\": \"Flatten transitions within existing matte fills and make the cel steps clearer, preserving colors, shading depth, and even lighting.\",\n      \"visible_change\": \"changed\",\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.41, \"y\": 0.12, \"width\": 0.18, \"height\": 0.20 },\n        { \"x\": 0.69, \"y\": 0.12, \"width\": 0.21, \"height\": 0.20 },\n        { \"x\": 0.06, \"y\": 0.31, \"width\": 0.88, \"height\": 0.62 }\n      ]\n    }\n  ]\n}"
+    }
+  ],
+  "crops": [],
+  "disagreements": [
+    "control-silhouette",
+    "control-head_body_ratio"
+  ]
+}

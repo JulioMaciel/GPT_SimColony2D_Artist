@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_08ab3cccae4aaf87016ada6c8997f487d28f1f29c42a152170",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 11181,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1097
+    },
+    "output_tokens": 1207,
+    "output_tokens_details": {
+      "reasoning_tokens": 182
+    },
+    "total_tokens": 12388
+  },
+  "image_usage": {
+    "input_tokens": 4486,
+    "input_tokens_details": {
+      "image_tokens": 3456,
+      "text_tokens": 1030
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 4829
+  },
+  "revised_prompt": "REQUIRED REDRAW — the current scene still has faint square grid seams on natural ground and the stronghold walls do not show the required two distinct lateral masonry planes plus a separate narrow cap. Generate a fresh complete reconstruction of the Parent scene, rebuilding the affected walls rather than tracing or retaining defective pixels. Make both correction outcomes unmistakable: remove every world-grid/cell line from all natural grass and soil across the whole image, and construct all north–south and east–west wall runs with two actual, independently visible, coursed wall-height side faces and their own narrow top cap. These faces must be real planes, not stripes, bevels, outlines, contact shadows, or shading. Keep both opposite faces visible where geometrically exposed; continue planes coherently through corners and ends, stop them cleanly at the entrance opening, and never fill or obstruct the door. The walls should have a shared, slightly lower apparent height than the Parent while the visible side faces are more exposed and wider than before; keep a narrow but distinct cap. Match the same apparent wall height in both orientations. The Parent is the current scene reference for identity, arrangement, palette, and unrelated content; rebuild the scene from it as a whole, retaining its overall layout and gameplay object arrangement while changing only the identified defects and applicable controls.\n\nCreate a 1536x1024 environment-only image of the same Graveyard Vale: a dark medieval fantasy graveyard seen in fixed orthographic, mostly top-down colony-simulator view. Keep the chapel/mausoleum centered in the upper-middle, its stone-paved open interior, altar/tomb and burgundy banners, arched wooden entrance facing south, surrounding grave markers, lit standing candelabras, nearby stone bench, chest and circular well, and the connected pale dirt paths forming the same central T/cross-like walking route. Keep grave placements, tree and shrub groupings, scattered rocks, boundary vegetation, and overall density/negative-space pattern recognizable from the Parent. No characters, creatures, UI, text, labels, or selection markers.\n\nLocked camera and construction: square world cells, north–south vertical and east–west horizontal, no isometric projection, no tilt, no horizon or perspective convergence. Keep all architecture on the cardinal axes and preserve scene object footprints, anchors, and positions. Do not draw grid lines, footprint boxes, checkerboard terrain, repeated square ground patches, or cell-boundary seams on natural grass or soil. Natural ground must read as quiet continuous olive earth/grass with only sparse low-contrast natural marks; lower ground-mark density slightly and keep broad tonal variation subtle. Retain actual seams only in constructed paving and masonry. Paths remain connected, right-angled and unchanged in placement.\n\nWall construction is the primary geometric task. Apply this to every visible matching section of the central stronghold, including perimeter walls, front entrance wings, corners, and returns. North–south runs: clearly show separate LEFT and RIGHT lateral masonry faces, each a substantial vertical wall-height plane with visible block courses, plus a distinct narrow top cap. East–west runs: clearly show separate NORTH and SOUTH lateral masonry faces, each a substantial vertical wall-height plane with visible courses, plus its own narrow top cap. These are two opposing actual planes in each orientation, not one side plus an edge. Repartition the wall surfaces to make both faces visibly wider while maintaining overall wall width and a separate narrow cap; give all matching walls one consistent apparent height relative to the ground cells. Faces should be legible at gameplay scale, with crisp dark contours, interlocking masonry at corners, coherent exposed planes at wall ends and intersections, and no invented planes through occluding geometry. Stop wall planes at the doorway, keep the arched doorway clearly open and unobstructed. Preserve the chapel architecture and door identity.\n\nArt direction: restrained dark medieval fantasy game illustration, crisp clean dark silhouettes, muted charcoal stone, weathered warm wood, subdued olive/forest greens, restrained burgundy and dull ochre, broad matte cel-shaded forms and selective fine construction lines. Keep masonry joints clear and structural richness in the built assets, but reduce fine interior-line emphasis slightly; keep texture quiet and avoid grain, stippling, uniform weathering, or decorative micro-detail. Natural rocks retain their snapped footprints and silhouettes, with slightly fewer larger crisp facets; do not alter their placement. Slightly bolder simplified shape masses while retaining identity, function, construction topology and clear separate props. Existing vegetation only: slightly more distinct suitable plant types within already occupied foliage clusters, without adding plants, increasing density, crowding the borders, or changing footprints. Keep trees top-down and fitted to their existing grid footprints; foliage groupings have readable gaps. Clear midtones, even ambient light, modest matte stepped shading and small contact shadows; no glow, bloom, vignette, cinematic lighting, or cheerful saturation. Clean, crisp, game-readable rendering at reduced scale.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\184ef47a4f994977945aed217e5f0bb0\\04275fb4448b4d56a93058abe73b2bd6.json",
+  "generated_at": "2026-10-22T20:04:40Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

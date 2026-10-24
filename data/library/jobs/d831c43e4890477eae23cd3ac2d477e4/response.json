@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0a2c50bdcf734a03016adbd17034f487d198b34ebbdb303ef5",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 9408,
+    "input_tokens_details": {
+      "cache_write_tokens": 1097,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1097
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1383,
+    "output_tokens_details": {
+      "reasoning_tokens": 318
+    },
+    "total_tokens": 10791
+  },
+  "image_usage": {
+    "input_tokens": 1944,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 1048
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2287
+  },
+  "revised_prompt": "Create exactly one PNG, landscape 1536x1024. NEW ENVIRONMENT SCENE: a medieval feudal village viewed as a paused 2D colony-simulator game environment. Use the supplied master character sheet strictly as drawing-language reference: its clean dark silhouettes, muted earthy material relationships, crisp inked contours, broad flat color shapes, selective fine seams, and modest matte cel shading. Do not include any characters from the sheet.\n\nCAMERA / GRID LOCK: fixed orthographic mostly top-down gameplay camera; north–south vertical and east–west horizontal; square ground tiles remain square; architecture and rectangular props aligned to cardinal axes. No isometric perspective, no tilted map, no horizon, no vanishing point. Use one invisible consistent square construction grid and snapped whole-cell footprints/anchors for every object, including vegetation and perimeter features. Do not draw grid lines, tile seams, footprint boxes, or checkerboard terrain.\n\nSCENE: a compact, legible medieval village within a modest stone defensive enclosure, set amid quiet olive-green and earthy terrain. Arrange a few roofless, single-level furnished building cutaways around a central connected path and small open commons: timber-and-stone cottages, a modest workshop, a storehouse, and a small keep or gatehouse. Show interior rooms clearly without roofs or upper floors. Include only plausible gameplay-interactive furnishings such as beds, worktables, storage chests, shelves, and a cooking/work station; keep objects distinct and spaced, not decorative clutter. Give the village a clear, visible entrance with a door/gate replacing the appropriate wall cell. Use connected paths with whole-cell widths and right-angle turns, readable walking space, and no path obstruction. Add restrained, spaced groups of a few biome-appropriate trees, shrubs, and natural rocks in snapped footprints, avoiding perimeter crowding. No water unless naturally needed. Keep the overall scene richly readable but not congested.\n\nCRITICAL WALL CONSTRUCTION: walls are the prominent requested feature. Rebuild wall geometry to show a distinct, narrow continuous top capstone and substantially wider, clearly visible masonry side planes. Every vertical wall run must visibly show BOTH actual lateral faces, one on the left and one on the right of the narrow cap; every horizontal run must visibly show BOTH actual faces, one to the north and one to the south. These must read as separate constructed side planes with visible block courses, not merely dark outlines, contact shadows, or capstone seams. Use a slightly taller shared apparent wall height consistently for horizontal and vertical runs. Keep both side faces and cap within the assigned wall footprint; preserve straight cardinal runs, interlocking corners, intersections, and clear openings. Ensure wall face exposure comes from actual repartitioned geometry, not just extra contrast or shading. Do not use low-profile walls that hide the side faces; do not let walls overpower adjacent cells.\n\nART DIRECTION / ACTIVE CONTROLS: restrained dark medieval fantasy game illustration, crisp dark-brown near-black contours and clean vector-like paths with slight hand-inked character. Use somewhat richer, more saturated earthy colors than the muted base while retaining earthy relationships; slightly warmer material hues; brighter, more visible midtones with even ambient illumination. Broader forms and fewer small construction details, with necessary joints and structural richness retained. Pronouncedly quiet surface marks and flatter, clearly stepped matte fills; shallow form shadows; no blur. Slightly clearer tonal separation between adjacent materials. Cleaner, more intact material edges. Fewer visible hinges, bolts, fittings and less decorative trim. Broader, simpler layered leaf masses with a slightly more varied mix of suitable plant types only among existing plant groups. Strong, clear gameplay-object contours; slightly fainter selective interior seams. Slightly broader areas of existing accent colors, without adding any accent objects. Slightly lighter compact contact shadows; softly edged but still controlled, no blur. More uniform natural ground with fewer small ground marks and fewer secondary ground-cover patches; preserve continuous terrain and paths. Natural rocks have only a few broad crisp facets. Water, if any, is calm with few subtle ripples and subtle depth separation. Bold shape abstraction without merging separate objects. Slightly more natural irregular outlines for natural boundaries, while keeping them within snapped cells. Clear visual padding around props, and tree crowns prominent over trunks. Use even base ambient light with only slight shared face-orientation shading bias; no local light pools.\n\nMATERIALS: charcoal-gray masonry with readable block courses and capstones; weathered warm timber, dark frames and a few clear joints; subdued forest/olive foliage, muted earth and path tones, occasional restrained burgundy or dull ochre accents. Matte, legible midtones; small compact contact shadows. Keep terrain quiet and continuous.\n\nEXCLUSIONS: environment only. No people, characters, creatures, animals, UI, text, labels, icons, selection markers, grid overlays, halos, glow, bloom, long cast shadows, photographic texture, grain, stippling, clutter piles, or decorative props without gameplay purpose. No blurred edges or gradients. Preserve the locked top-down square-grid projection and cardinal architecture throughout.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\d831c43e4890477eae23cd3ac2d477e4\\921aeef460c8486e8e6c597bf9d35782.json",
+  "generated_at": "2026-10-23T21:27:18Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

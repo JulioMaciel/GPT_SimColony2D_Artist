@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_05f6eba72cd9049b016adc0a02189887d2aa561a03aa17ae14",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8518,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 1258,
+    "output_tokens_details": {
+      "reasoning_tokens": 446
+    },
+    "total_tokens": 9776
+  },
+  "image_usage": {
+    "input_tokens": 2405,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 805
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2748
+  },
+  "revised_prompt": "Generate exactly ONE PNG creature reference sheet, landscape 3:2 composition corresponding to 768x512, transparent background. Exactly one adult female lizardfolk pawn identity shown in three equal-width cells, one horizontal row, left-to-right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). Do not mirror the front view for the back. Keep all views evenly spaced and identically scaled, same head position, body anchor, outfit, colors, proportions and identity. Full figure visible with generous even transparent margins. No cell borders or guides.\n\nIDENTITY / OUTFIT: Adult female lizardfolk miner, based on the parent image’s recognizable identity and exact outfit concept: earthy olive and ochre scales, broad-scaled head, compact small crest, miner’s plain brown leather cap, dusty muted taupe work tunic, dark brown reinforced leather apron with practical broad straps, buckles and pockets. Show the same cap, tunic and apron consistently in all views, with readable but simplified construction. Keep compact adult pawn-like body. Make the head clearly larger relative to a shorter, compact tapered body than the parent, consistently across all views, without juvenile proportions. Preserve head location and body anchor. Female cues subtle, not sexualized.\n\nSTRICT SILHOUETTE: No arms, forearms, legs, feet, paws, arms hidden in clothing, sleeves implying limbs, gloves, dangling cuffs, or detached hands. Body is a smooth compact limbless torso fully clothed from shoulders down; clothing is a continuous fitted torso-and-apron shape, with no limb-shaped side protrusions. No weapons, tools, props, scenery, ground, shadows, lettering, labels, UI or extra characters.\n\nFEATURE ABSENCE CONTROLS APPLY EXACTLY IN ALL VIEWS: Nose = 0: absolutely no nose or nose-like snout detail; keep lizardfolk identity through scaled head, crest, eyes and overall head shape. Mouth = 0: no mouth line or opening. Teeth/fangs = 0: no teeth, fangs or tusks. Eyebrows = 0: no separate eyebrow marks. Ears = 0: no ears. Hands = 0. Scars = 0. Tattoos = 0. Waist definition = 0: no waist division, lower abdomen or pelvis; tunic and apron cover the whole compact torso, waist only implied beneath continuous clothing. Keep the inherited expressive golden reptilian eyes, but with simpler facial detail, soft restrained expression, and rounder, gentler facial planes. Never reintroduce omitted features.\n\nART DIRECTION relative to parent: Slightly simplify silhouette into fewer, bolder body and outfit masses. Stronger clean dark outer contours, with finer/fainter interior seams. Smooth, uniform hand-rendered linework. Matte earthy colors with clearer, flatter cel-shading steps and restrained shadowing; no gloss. Quieter surface texture and fewer surface marks; cleaner, more intact leather and cloth, only minimal localized wear. Natural covering structure has broader, smoother grouped scales with fewer prominent scale edges; retain species-appropriate scale pattern family. Reduce biological mottling and spots. Increase coverage of existing accent colors only on existing forms, using broad muted tan/ochre panels or trim already belonging to scales and outfit; do not add decorations or objects. Compact readable forms, clean dark contours, earthy palette, selective interior lines, modest matte cel shading, polished illustrated creature-sheet quality.\n\nTransparent background only. Precise three-view alignment and consistent size. The north view must show the back of the cap, scaled head, tunic, apron straps and apron; east must be a strict right-facing profile; south must show the front with centered cap, eyes, tunic and apron. Avoid any depiction of limbs in every view.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\7b1601e5f98c4c9b9bd7ac815e25fec9\\79207a226c6d40c4a27bc91c675c5499.json",
+  "generated_at": "2026-10-24T01:28:33Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

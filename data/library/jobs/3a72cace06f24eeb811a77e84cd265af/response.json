@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0e8fb03890be5fde016ada72509d0487d2be4d0123f7471a56",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 19204,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1097
+    },
+    "output_tokens": 1424,
+    "output_tokens_details": {
+      "reasoning_tokens": 506
+    },
+    "total_tokens": 20628
+  },
+  "image_usage": {
+    "input_tokens": 10184,
+    "input_tokens_details": {
+      "image_tokens": 9203,
+      "text_tokens": 981
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 10527
+  },
+  "revised_prompt": "Refine the exact supplied Parent image, Desecrated Cathedral Close · 30, as the sole starting canvas. Keep its 1536×1024 composition and scene layout. The requested visible corrections below are the primary task and must be achieved before stylistic refinement:\n\n1) REMOVE EVERY WINDOW OPENING IN MASONRY WALLS throughout the image. In particular, close all three pointed-arch openings in the cathedral’s rear apse wall and the arched openings in its side walls with solid, matching interlocking stone masonry. They must read as continuous opaque stone wall, not dark glass, recesses, tracery, or filled-in outlines of windows. Keep the apse silhouette, altar and other architectural details. Preserve actual doors and gateways, including their clear openings, red hanging door panels, and entrance details; do not turn doors into windows or block them.\n\n2) REBUILD AND STANDARDIZE ALL COMPARABLE CONSTRUCTED MASONRY WALLS across the scene: chapel walls and all perimeter/burial-garden walls must have consistent apparent height, visual thickness, block scale, and masonry style, including the currently mismatched left/right chapel walls. Use one shared, slightly lower wall-face height than in the Parent, applied consistently to horizontal and vertical runs. Keep overall wall widths, lengths, anchors, footprints, layout, corners and entrances unchanged.\n\n3) Make wall construction geometry visibly correct in BOTH cardinal orientations. For every north–south wall run, show two distinct actual lateral masonry planes—LEFT face and RIGHT face—plus that run’s own narrow, continuous top cap. For every east–west run, show two distinct actual lateral masonry planes—NORTH face and SOUTH face—plus its own narrow top cap. Pronouncedly increase the projected width/exposure of BOTH opposing faces, repartitioning cap and side planes as needed; do not merely darken edges, add stripes, bevels or shadows. The two faces must be real wall-height planes with visible masonry courses, not coplanar lines. Use one consistent apparent height relative to the square world cells for both orientations. Carry the exposed planes coherently through corners and intersections; terminate them at door openings without blocking doors or inventing faces through occlusion. Keep the wall cap narrow, distinct and continuous, and keep every plane within the existing wall footprint.\n\nPreserve the exact orthographic mostly top-down colony-simulator camera, square ground grid, north–south vertical and east–west horizontal axes, and snapped placement. No isometric view or camera change. Preserve all unrelated elements and their existing identities, counts, positions and footprints: roofless nave, paving and connected paths, font, votive stands, tombs, red door panels, sparse dead cypresses, rubble, rocks, shrubs, trees, outer enclosure and gateways. Do not add objects. Keep doors clearly visible.\n\nApply these material/style refinements without undoing the geometric corrections: richer, more saturated earthy colors than the Parent, still a dark medieval palette; slightly warmer earthy material hues, retaining charcoal stone and subdued biome greens. Reduce fine surface marks slightly while retaining crisp silhouettes, block courses, plank joints, paving seams and other construction detail. Use cleaner, more consistent vector-like contours with a restrained hand-inked character, and slightly clearer game-object contours against quieter foliage. Keep matte fills flatter and more clearly stepped, with minimal gradients, no blur or gloss. Slightly broaden accent colors only on forms where those accents already exist; add no decorations, flowers, fruit, garments or props. Lighten only compact contact shadows slightly. Add slightly broader but muted tonal variation within existing grass or soil, independently of fine texture; a modest increase in existing ground-cover patches is allowed only where they do not cover paths, paving, doors or constructed floors. Give existing trees slightly more visible crown and less trunk while preserving their top-down sprite scale, species, positions and grid footprints. Use slightly more even ambient form shading across structures, with no added light source or cast illumination.\n\nKeep structural detail richer than surface texture. Dark, clean silhouettes, legible midtones, matte stepped cel shading, restrained dark medieval fantasy mood, crisp gameplay-scale readability. Environment only: no characters, creatures, UI, text, labels, selection marks, guide marks or borders. Do not reproduce any diagram labels or annotation tints from the reference images. Return one PNG.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\3a72cace06f24eeb811a77e84cd265af\\a4619cf058f348f5a62bfdc566e26dab.json",
+  "generated_at": "2026-10-22T20:29:18Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

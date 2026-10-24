@@ -6,12 +6,13 @@ This is a local app for this PC. Double-click **Start Studio.cmd** to open the b
 
 All persistent data stays in the repository, outside the rebuild folders:
 
-- `data/library/`: artwork, guides, generation history and recovery files.
-- `data/profile/`: settings, encrypted API key, UI preferences and application caches.
+- `data/library/`: versioned artwork, guides, generation history and recovery files. PNGs use Git LFS.
+- `data/profile/settings.json`: versioned UI and generation preferences.
+- Other files in `data/profile/`: local encrypted API key and application caches; these stay out of Git.
 - `build/win-unpacked/`: replaceable Windows app files.
 - `desktop/`: source code, bundled resources, tests and build tools. `desktop/dist/` is intermediate output.
 
-The entire `data/` directory is excluded from Git and preserved by rebuilds. On the first launch with this layout, the previous AppData profile is copied into `data/profile/`; the original remains as a migration backup.
+The artwork library and `settings.json` are synchronized through the repository. The encrypted key and runtime profile files remain local. Rebuilds preserve all of `data/`. On the first launch with this layout, the previous AppData profile is copied into `data/profile/`; the original remains as a migration backup. The saved library path is relative when it points inside this checkout, so synchronized preferences resolve in another clone.
 
 Node.js 24 or later is needed to rebuild or develop the app. From the repository root, these commands also work:
 

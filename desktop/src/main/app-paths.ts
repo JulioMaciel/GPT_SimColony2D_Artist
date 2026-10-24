@@ -9,6 +9,22 @@ export interface RuntimePaths {
   isolated: boolean;
 }
 
+/** Keep checkout-owned library paths portable when preferences are synchronized. */
+export function persistedLibraryPath(libraryPath: string, repositoryRoot: string): string {
+  const absoluteLibraryPath = path.resolve(libraryPath);
+  const relative = path.relative(path.resolve(repositoryRoot), absoluteLibraryPath);
+  if (!relative) return ".";
+  if (path.isAbsolute(relative) || relative === ".." || relative.startsWith(`..${path.sep}`))
+    return absoluteLibraryPath;
+  return relative.split(path.sep).join("/");
+}
+
+/** Resolve a synchronized relative library path against this checkout. */
+export function resolveLibraryPath(value: unknown, repositoryRoot: string, defaultPath: string): string {
+  if (typeof value !== "string" || !value.trim()) return defaultPath;
+  return path.isAbsolute(value) ? path.resolve(value) : path.resolve(repositoryRoot, value);
+}
+
 function findRepository(start: string): string | undefined {
   let folder = path.resolve(start);
   for (;;) {
@@ -43,7 +59,26 @@ export function resolveRuntimePaths(appPath: string, appData: string, env: NodeJ
 
 /** Publish the copied profile only after its settings and encryption context are together. */
 export function prepareRuntimeProfile(paths: RuntimePaths): boolean {
-  if (fs.existsSync(paths.profileRoot)) return false;
+  if (fs.existsSync(paths.profileRoot)) {
+    // A synchronized settings.json creates this folder in a fresh checkout. If the
+    // previous local profile exists, bring over only its machine-local key context.
+    if (paths.isolated || !fs.existsSync(paths.legacyProfileRoot)) return false;
+    const marker = path.join(paths.profileRoot, "repo-profile-migration.json");
+    if (fs.existsSync(marker)) return false;
+    const legacyKey = path.join(paths.legacyProfileRoot, "api-key.encrypted"),
+      localKey = path.join(paths.profileRoot, "api-key.encrypted");
+    if (!fs.existsSync(localKey) && fs.existsSync(legacyKey)) {
+      fs.copyFileSync(legacyKey, localKey);
+      const legacyState = path.join(paths.legacyProfileRoot, "Local State");
+      if (fs.existsSync(legacyState))
+        fs.copyFileSync(legacyState, path.join(paths.profileRoot, "Local State"));
+    }
+    fs.writeFileSync(marker, JSON.stringify({
+      version: 1, source: paths.legacyProfileRoot, destination: paths.profileRoot,
+      copied_at: new Date().toISOString(), synchronized_settings_preserved: true,
+    }, null, 2), { flag: "wx" });
+    return true;
+  }
   fs.mkdirSync(path.dirname(paths.profileRoot), { recursive: true });
   if (paths.isolated || !fs.existsSync(paths.legacyProfileRoot)) {
     fs.mkdirSync(paths.profileRoot, { recursive: true });
