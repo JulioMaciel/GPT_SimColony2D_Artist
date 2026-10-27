@@ -38,7 +38,7 @@ test("ordinary scene and correction prompts retain their pre-convention bytes", 
   const scene = { id: "plain", title: "Garden", brief: "Quiet grass with a tree", aspect: "1536x1024" } as Scene;
   const mark: AnnotationSnapshot = { id: "plant", revision_id: "parent", comment: "Remove the small bush", instruction: "Remove the small bush", turns: [], status: "ready" };
   assert.equal(hash(compose(scene, undefined, DEFAULT_WEIGHTS, "", [], [])), "9df8b41a76b1a132798dff5d3b8c0014458cf05cf11c7b1e2cd4759cf78e4dbb");
-  assert.equal(hash(correctionReviewPrompt([mark], "")), "96e2818df8fde1c4fa2cfc0d914aaee520c6cb22ff613d3a5f353fec0f3e2a73");
+  assert.equal(hash(correctionReviewPrompt([mark], "")), "b7de8f87be4ea4585d0285ff4c1ab7c8abfa39f48de7be9e215500e222f36de0");
   assert.equal(hash(WALL_INSTRUCTIONS), "4494af077b34e90eb07ac8a26d9d821fbd9c81776fb1af26614655120df175ed");
 });
 
@@ -106,6 +106,7 @@ test("automatic wall follow-ups retain the selected proportion mode", async () =
       return { ...result(), image: undefined, text: JSON.stringify({ corrections: [{ annotation_id: mark.id,
         status: satisfied ? "satisfied" : "unmet", visible_change: satisfied ? "changed" : "unchanged",
         evidence: "The right masonry plane is visible only in the second result.", repair_instruction: satisfied ? "" : "Show both faces.",
+        progress: { version: 1, outcome: "improved", evidence: "The requested wall side faces are clearer in the Generated result." },
         remaining_regions: satisfied ? [] : [{ x: .2, y: .3, width: .2, height: .3 }],
         features: ["left_lateral_face", "right_lateral_face", "narrow_top_cap"].map((name) => ({ name,
           status: satisfied ? "satisfied" : "unmet", evidence: "Visible structural planes compared in the result." })) }] }) };

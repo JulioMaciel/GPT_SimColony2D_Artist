@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0ab5d4ffef432389016add53a5aa7c87d2a9d91d899a67aa8e",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8588,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1180
+    },
+    "output_tokens": 1624,
+    "output_tokens_details": {
+      "reasoning_tokens": 551
+    },
+    "total_tokens": 10212
+  },
+  "image_usage": {
+    "input_tokens": 2067,
+    "input_tokens_details": {
+      "image_tokens": 1001,
+      "text_tokens": 1066
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2410
+  },
+  "revised_prompt": "Generate exactly one PNG image, 1536×1024, a paused 2D dark medieval fantasy colony-simulator environment, titled “Orchard Border Village · 34.” Environment only: no people, characters, creatures, interface, text, labels, symbols, selection markers, or UI. Create a coherent, playable border-village location centered in the frame, with quiet open ground and breathing room at the perimeter.\n\nCAMERA / GRID — immutable: fixed orthographic mostly top-down gameplay camera; north–south vertical, east–west horizontal; square ground tiles remain square; architecture and rectangular objects align to image axes. No isometric view, tilt, horizon, vanishing point, cinematic perspective. Use one invisible, consistent square construction grid and origin; every object—including all orchard trees and perimeter vegetation—has a whole-cell footprint and snapped anchor. Do not draw grid lines, footprint boxes, checkerboard ground, or tile seams in natural terrain. Rectangular props face cardinal directions. Keep pathways connected and clear, with right-angle junctions.\n\nSCENE: A war-worn but working border village organized around a small apple harvest and cider yard. Place a single-level, roofless half-timber cottage in the upper-left/central area, with clearly readable plain timber-and-stone construction, visible entrance facing the cart lane, and a small amount of plain functional interior furniture. A broad, clear muddy cart lane crosses the lower-middle of the scene horizontally and connects to a short right-angle spur toward the cottage/cider yard. Beside the route, place a repairable handcart in its own distinct snapped footprint, aligned cardinally, with a damaged wheel or simple repair need clearly legible. Near the cottage, create a working cider yard with a readable functional timber cider press, separate harvest baskets (each distinct, not fused), and a few subdued apples. Leave walking access to the usable sides of the press, baskets, door and handcart. Keep any hardware plain and modest; damage selective, not ruin clutter.\n\nLow cardinal fieldstone walls divide sparse orchard rows around and beyond the yard. Compact apple-tree crowns occupy spaced whole-cell footprints with generous gaps between them; use orderly row spacing, not crowding. Keep apples small, muted and sparse. Add only a few restrained shrubs or ground plants, grouped with gaps. Leave portions of quiet open ground, especially near the image perimeter. Avoid huge trees, perimeter crowding, excess props, decorative clutter, or arbitrary fallen timbers. Natural ground is continuous, quiet, subtly muddy near the cart lane, with no square patches or drawn cell borders.\n\nWALL CONSTRUCTION IS A KEY REQUIREMENT: All low fieldstone walls follow straight cardinal grid rows and columns, with block courses, readable joints, interlocking corners and a continuous capstone. Give every wall a slightly taller apparent face than the inherited low-profile treatment, consistently for horizontal and vertical runs. Clearly increase visible side-face exposure: visibly narrower cap planes and wider masonry side faces. BOTH actual opposite side faces must be visibly distinct on every wall orientation—left and right faces on vertical runs; north and south faces on horizontal runs—with visible block courses, not merely a dark edge, contact shadow, or cap seam. Make the top cap and both side planes legible as separate constructed surfaces; keep both within the assigned wall footprint. Maintain the same apparent wall height and cap/side balance across all orientations. Do not let walls hide adjacent cells, block paths, or lose readable corners, intersections or door openings. Build these wall planes explicitly; do not simulate the requested wider side faces with shading or contrast alone.\n\nART DIRECTION: match the supplied master character sheet only in drawing language—muted earthy palette, layered readable shapes, clean confident line hierarchy, restrained matte form shading. The tiled-stone-wall reference is only a masonry construction/style anchor. Crisp SVG-like illustrated game-art contours, broad flat matte color shapes, charcoal stone, weathered warm timber, subdued olive/forest greens, muted earth and restrained burgundy/ochre. Rich, readable construction detail compared with a simple base style: preserve and clarify masonry boundaries, timber joints, plank divisions, press components, baskets, broad rock facets and distinct leaf groups. At the same time use fewer, quieter, sparse low-contrast surface marks; do not remove construction detail. Strong but somewhat lighter/finer outer contours than the baseline, crisp silhouettes, finer interior divisions, material-appropriate contour colors. Slightly deeper, distinct matte stepped form shading with readable tops, sides and overlaps. Slightly darker overall material midtones and lower ambient brightness, but keep gameplay forms readable. Softer tonal separation between adjacent materials without losing material identity. Fewer small hinges/bolts/fittings on existing built props. Shadows crisp and controlled with compact contact shadows; no blur. Even ambient illumination; no directional light effect, local light sources, glow, halos, bloom, cast illumination, or light pools. No glossy gradients, photographic noise, stippling, uniform weathering, smeared texture, or decorative micro-detail. A dark medieval mood with legible midtones. Ensure the scene reads clearly at gameplay scale.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\fb264b8ea18645d5b0f62a31260ef084\\a8cc755508154ecbafb61f93c2ba716b.json",
+  "generated_at": "2026-10-25T00:55:41Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

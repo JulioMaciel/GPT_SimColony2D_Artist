@@ -1,5 +1,6 @@
 {
   "created": "2026-10-20",
+  "updated": "2026-10-27",
   "generator": "Built-in image_gen",
   "panel_order": [
     "less",
@@ -105,6 +106,20 @@
       "file": "lighting_directionality_comparison.png",
       "base": "base_prompt",
       "prompt": "LIGHTING DIRECTIONALITY: overhead orthographic game-art crop of a short L-shaped masonry wall and a square wooden chest beside a small stone well. LEFT: even ambient matte form shading, similarly oriented opposing faces have similar midtone values. RIGHT: exactly same materials, ambient brightness, geometry, contact shadows and outlines; coherent modest north-west form shading across ALL existing objects, northwest-facing planes lighter and southeast-facing planes darker. No sunbeams, glow, lighting pools, cast illumination or long shadows. The control changes face orientation bias only."
+    },
+    "svg_style": {
+      "file": "svg_style_art_comparison.png",
+      "base": "reference_base_prompt",
+      "style_reference": "texture_without.png",
+      "panel_order": ["less", "more"],
+      "prompt": "A finished overhead medieval timber-and-stone yard in two equal panels. Keep geometry, palette, object placement and lighting stable. LEFT: gently organic hand-rendered contours, selective small marks and smaller color regions. RIGHT: smoother controlled contours, quieter marks and broader flat matte color regions. The focused painted samples replace a schematic UI example."
+    },
+    "gradient_colors": {
+      "file": "gradient_colors_art_comparison.png",
+      "base": "reference_base_prompt",
+      "style_reference": "texture_without.png",
+      "panel_order": ["less", "more"],
+      "prompt": "A focused overhead game-art vignette of a faceted boulder, tree crown and olive ground in two equal panels. Keep silhouettes, shapes, hues, shading and lighting unchanged. LEFT: flat stepped fills. RIGHT: restrained smooth matte transitions contained within the same existing forms; no blur, gloss, glow or new light sources. The focused painted samples replace a schematic UI example."
     }
   }
 }

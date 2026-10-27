@@ -1,0 +1,144 @@
+{
+  "responseId": "resp_055ece78439a69e0016ae0c00ac1cc87d29ccd9c311be4eacf",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 4713,
+    "input_tokens_details": {
+      "cache_write_tokens": 2491,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2491
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1127,
+    "output_tokens_details": {
+      "reasoning_tokens": 505
+    },
+    "total_tokens": 5840
+  },
+  "imageUsage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "total_tokens": 0
+  },
+  "revisedPrompt": "",
+  "imageToolCallIds": [],
+  "imageToolCalls": [],
+  "envelope": {
+    "id": "resp_055ece78439a69e0016ae0c00ac1cc87d29ccd9c311be4eacf",
+    "object": "response",
+    "created_at": 1793114122,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793114136,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_055ece78439a69e0016ae0c00d11d487d29a3d68eed4b12f27",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4MAYv6WPZ_an-NHlel83KV_w8jb_xqYfTurBhYnTZBtYSDKe-533neDQgw2Sae_URgsW-QW3vzOTlrAVEeqA1-3T9f9VrTa0KDfNdgSO3flizPZf4ct2X70JLP15DJu9qDxBdRPf9c7JYR0YRf10B76SCt4kR8LfM00KsFmDTXBcFbkuOfOcheb-d2p3ezAJmdiEjuke9n7V8J02mXYVNilhK53nQ9LBfd8PrQDQosE-nu3OcML56mHJfSK0f-hPkh7odjLGAfnNxzycq8AlgnuWpP2cEA-DIACSWIMn9TXOhKW54cVeKDytaoSeviqpkDz-l0Do0NGq3xH0DRmawBc56qg1eAo6ey7wYxbfRooO1cmWuzK4oZhT6DMAJp13JpT3wLj3VsWIpQMB8PbdZLiIUdWt38cKgapoW3dUdMEWMmUCXnj5aEjNBv9NvOgF7GxItJIaR3aeL7rk7KqNesO5PTPwX4BbXhyoCvr-VUruO-MV1DyvYwePSZEwqOtreR2No90ILYIXqH-6UCLgbxW7iqu1SnHvkaReUfHF3p79C8gF0bbuZaHknSQM8HuysX-xcvF1Zw0nTiCn0apJ6nuUlq1IaBqPUdJV96KVoMumHbu4mBIK2dlMC2HG2x9kAvy4k2TTkY8TVdtbvLerXuN_SlL5rpcfhmOI5mQgkI8uBqC2pEUWJ5TxctMZSGXZup12z1cujWP5ZXAQ10AhHsffzuucWJoUfXV9j6eTiWUFt3-iFbYdjM2R2ao1q5NyWmKAU52LQhRtts_LjA-MJqL0wO5RVcT1c9T_0buA8buHnMe_GXHSK2eIIErKMu7Tt571tAiLY5jJ7YB9iOQ6MHvgelHPZwLCHtVQZmwQR6icGqr4B1jqKXTlv1JzdnQ74mDlup3MA43NTiPHQBfwHF_QWK93cc6j4rtau2apUSzPsQCVFIkoFkIPYxgp3AvAVFjfI_FSjC3FBBiKXP6A3VsLM39AW6b-L35w7pQGr2QRJr5boRVzoRQoKGHR4we4YPkFdWfPooJTh2Y_EE6oP2OGs9j06T6xIamLCLHpl-RQIT7uYDoh13MLT70gaZMJFZVJ8yMty1KoSTHbJtqDi_ypFFOCyx5Tq8Sm5i-6xlf7UwEnaUydHp1_FK1SLkWdzuj9PzzjEgHyrQx5gy0fxeeWgCCWT60fkYQR7sNJW5dAUznTXWO-S3kCmbf4BYVO5x2WE9Q7COwRam1d_1lG-TA1KlDxsFI0EbwD4B9FfCqETWZGUNoRoX2NuipiAVQryt69rl1Le6Pcmo5Do1q4k1bgu61FI91cvMaQScPrV9u79eEu1qjfxibxmW-TH516zgrNp-PxlfsnNG_jCpus-m9j_CDbP1EEDNZ5oNrp9C4nx1IGVnmaevLJ47XWuLaRbFfwkk4JTYq-U2hMBySxzQVrwMyQ9Y-KzuIZ9DVl2PM3_gGny0Orm-Wn7iWI9eFk-79FcY5QN0AMy71QFrC7fA_DNv_mU03B9z75-4RbgY_CoEsPMRUaRl_EP_8sZ01AkCy9HRJCblGWJJqSme5yR6afOAp_ao9ia7_dpp1prjDJKgL2GPPqBSFlYB17RRcuNwGytHqCTQria-xz1bT5w6UrW6-z92sPz5VKnaQKps2dCTpLyehebN49tE1--rqjwhwuYWNtPD1Ak8ES2pQjRbTXqgMBHMcTMNpjpFx2wXJmT9lZJ_pfFRRO6dB15TXxh2gbd8O_nK1RSRyv03AWEhwQRqFDktdhaBJRP439Q0ZRXl3HwMcjb-aPkZ_B1Ev-DmCRdddIjcueXVdi1prm9VHSJLH5Q9Ylgm5A0xWCFjkJsxDHyYyznBn7Xhd4W5xCXkIV19cqj_mvEa_vl4CpyOGMAXANdHpArzkuiL17XTi32ORfU3Sv2_Aqrt4EaD6o_Dy7rkPGKj0QkehOjpJDEaxoG7r0dudh5xo3GgUfVO9Cbp2Lzj3oandg0VJoal8pGFHL_vsW5C8fjkx7bFJof0rEbUXOL2s4c_gxfW5hu79P2sqLxytZKKhH8gsZA3uKzBPI-AAPObPS1bk0u-ZSufqwrZDORAMANbTBYZLcPM0VRnn0WAUQs0E7Sy1JcuhVul7u5b-AU4O435GV5UdfXvvfccI-AmcpghVp6pzf6apkOpbNSXxvJ-4YON94_9x1ksdQLvlH45zEkodejTy--J-nUZqkbOoS4ywIRUjISOA63ZTXNnzzdcSaHr4MPEVGQ0CMQLxcV74AASjMs5uuiHex6pUqWblHl890pPmJMw9TGuXlWkoVfT10w2k97265FnLkrJ5tHiBC939AxUgKMHXvGmHaXU52I6Pmg2yfiZHs7Q3hVko9ooFSJSnHoR2wri797VL-znRG50WheXY4lf1ssH0MSndTUfWkokdtceHWZ6wvsdwfjncubnSJdgO4uEjhaX3Vy50YPNjhxMrBOZjZVhX8s7x3K8GIkzoxXZTOxe_X46PReMh9xqSisPMAg1wwS1TEoSjFs4qHjupRVcpBMmlqhKXx_X8hUIaJd12nQzOpb8EKwC3BgTj1Defkai9p5pGAgWOV5NVOTwAB2tOH9Z50-Tr6QZwnVgl9WaFSxpMQ4Q_UkPvQwf9WLrkWFUNibvG7OT5QYqzVM7DACPjrIo_b8wsOmM-P3nUN05FUi5Rs9ueya9n8WFV6xlKtUyGCFp0IXryVET0BHEHLmZHvmc9JWGJ4z644EbUz22W6P6gw60dSFs4Ly0dNKQAeltAhffkdU9l5vnTPxNNceXHiU4b0RRCipgt1ydVJBVbuwIIaT8A7daG8m_lna6nw22dDotT_2m_dDck-8hR4Wvdmc4qQKDa0fQnztDXrRkg0Ngr_kvHq1x5k7qgpU8fpqJHmOdFZkmeacL49KxXmlNLEmAwPmRxgpJC8Wqax-U8eJHWGodet3pSyCzeTuz0C_g4qgrx5OHPt2HgmzSbh258tx0G1nJPD27Ow1gjiJHjcyWGiYpbTXM2pOoew81R8r_A1vNonGPP_WQ35OOwlV5RXAzQT-gVDBP7qj_iYvXxJIHEBbWNBdvj_BWFPS_ouR1LZ6maVTI58yJ87U3FMOHkIms34on9jOXbuEvG_69LBOkCo7oIwHPNf4JR3lOWRMvKU6jOoumPD4DwG-l7BpGWfq8ldibr_h7o9Fou7xae2g_N4t9rBB3Ee5Z7pbVVZTqbW00djWkP1fH3gR08yYkQVFKn8ipJapmw9bZ-9V_JHdZVwLQ3aZmQMGdla8TKM4K4JAZM3GmPIndiJbbiZVyS5WnvL83XfeuFnUbm7yg8ZJg7UPo0E_gwX6fVjhpSDaEGLyomkKnrYhBtbY1PICJUnz1YaeNT8FUxb1TNbWMZlS7hlZ98gFDix6BWt_sw7El89EXVcXqvcs2h7CH6jryjspHn_PQ3fDwrUIIwq5GF35LWB0zNzfAhtbAfRBkvLBeflESKkXZz0IuOg10gAoN6GGnHa31pDH4PMBINygr0K0INtxMqkG3IB1x_z-MeWUEjSFY8ApYpbIZBfZ-0TARgZOZ4F7vl2KjvgyQdy-mQDqgjciXDlJAT91oI1cFz7x5WEvKrlWj2H86dH0v1oS11SFHJxSer6u8XWFI12ybOIZpzLzN3JUVzOzMjXwqqaYONpzdLZrJFajuClaWaPkzdx22DBcVomww6H1a2Nbj9C5EzYoypBxm9yFF8uxjigixkX7ljyE245Ln6v6xTfSZFE9kdMRvaPqcIRZVWgtlKLBevtsZ9V9HFFmT4_s-R0EWrA-QJFllNbGEHHxsuPz7KTqYB2GMiaY1hWc_foEAq1C5meLeJ7yHeFtpo_WBB6yG2pN2goSG9GFCsbAmopaqo1eb9u06-h-H_DYbNbY80I0NQ3A6oitXGZv9kWtVkdvq45z30kua1dViU-40GBq0lMH4pYhijfiu6R6itNH7gGjDZ2otrcty9UAZ-BQGrbOsMuBYi1dlHk7fGZOnDgaj7AvZ1KWIs_S1FxQTm44mvZCDwNHnxHFY6A5qGu7ZOwrZMLKa8vfw4zoYzi8Yd7YzzJsCQN3vIvt_3O-wzzLcdkzc3s4p_Agi2C84IP4j1wc19jBgYXCLyIgjxPbeQklb-sQ-3QtcXa75c6HwrvV5CJiC1BD6KsvuVQpZ2oU4HzfzWkUyFIqiuvNVT1NrY99vA8uxyAeIJXQ0Y5gPOdc4p1AEnO9g72zq-xhXlmYjuYpH09iPFaKctcY9kqSriRhmNn8JkIINMlPpwU_TGXKmE4KlGpcS2inoZ0f_Ii8gvPdQjm1CBQ52xb05s8ComVvNmbscw6mYbvTOwa5VMf1cig5ISPOVM5DUtyIviB63OwNaqyF1u13KQN7lK4jJuZbLM9w7TEmNiXVzw7LOMAk7Plb-oeuB8YzsS5_nVkR6Mcv85pzUk2pIXoxNsVQqcGkwWoT_3Kp7aue_wRdTX6ZfY5968RCYqjzXaZwiYqTaHjSKq8_ZwMnsnSYWxNw9-Eq4RAzRcCjLjcN7umyz9RNdMRnt_ENwVADUuql4r9xXw8YVBm32BHhBXRxHPGaGW9-A3TGcI3Y6Kd0zU-P2fgnf4IOqNdvoucLIvpyNIyg-lvznOpbs8gBryu2akRkZzzWd8ugKsVFiCMlnz0w-YteIsy7JJ8mKN5Xe2tDjmjCRCX8faNoQxpR5LndkQkdDCXmf5ylNOBlHT_mTKFqpeqF6PHq6rImrZkAP6974VQRjlbbnwBfbdMKIe1nZfHC8BSKzdTURLki2cdzWz1HepU1ud4Sr6_8xneBrOuE9W0IVW5NJUyCsvKArhedNHkolXIQL6UnwuUWcuAKvpPuJlMrFTbu35OtE6eRUE33-iHcg-yJZpAtUFTXLOTrJ0SZ7_QLcsm0-Ox2dU_OAivBlghn-RuDhY4cUvA0EhEJl6hNJOMwR-EsgnLHJv7xVFtZVEbp5tXKoXfNzv2zQ-T7jwyVMm2ECVmU02lbddo4I2b6FjWjG7v0cKkZ9onfmDy-I1y2fIhEyugtUgL5vFo8K7fz-82O0Lt3KDhLnG-g12dqUb3CsDCiFEcl4s0lirJ4P16ocNyUE4jWyfOVws_hMBkalKIdfhqvalPicqVu1iXfgy5DOjl3dFsKaJdbDclmlmnDNxrh4hf_IVqsGq757OVvqT8LNvsQE37aOmg6J9xBZqgPnOn2IDg8jK8zxXs1vjGpdI2mOlnpuD5bWRc6nESwf0lKQ689zTm7l0uP9fzaaMfdknnRg-QRPQWTDs9EOzHy5WFCcyFSHyORzfbB3bhs5t5BegBU5TExont4AoYSW9zPWOHxmM5sIMAvMdXQdQZ4iYf8XU44EGsgaXUjVPqZGVfY6r6ke7eLad2ylc8DRvP75hUwavFDiH_lWMHpQGfETf5S3tBJGMJBP-4tF2mrSxeU6vugsgB3gBrI5Lpvi1eSm9f_SIizjFmDSzMTla3v7PmvofNIS0aRvVnX_mzy_IXloMWtmA5ydohTlz-loJ5xNt-CiK0WqfMNetz2elix9P1wWiaLuyVg7wH4zziIhaqa9xSxme6OnDE_kQDfeZQ5PUs1BVQ6S-JUTy0ZJdnfOFEpKSTgM9_Vvupy3seXeHkCkv6-M9rm3XIJjLMovRXMB8Ejii-lFEo7s--Ws48TvTOitb09p6PoQut6f10BTKrofGUC_ADywA4rEXaFwR-sdBmt4uajLZ-j6KY_QxrU_7MtEKZ02DL0NyBKLcgpC6dDj4zH2U8xHUdedxBU38NBZ7xLYFlOmSx5ymONYO0lDv-Twm_b7vNcwumiuXw8YJQWUT9RSu4CpV-PlQADMNbYO1ibOHtGCBM6-stDhjM3QpPOYoqcLnUlwWIsNSZVyjloGXITywt-lGdduKS6Chp17wZtkyRrWIx0WE8owlSxcuVECcRgX8vUYvtmv2aK9BM-5WTRNGrhoMv8_DtynQyqY4R2F2VMrzt3ZwzSmOtgQkfTCk-_U8uoJoa9CxjcKovUYK_If_aOX4DJuzg1iZareb_tbOZr1xYsQmC_LPbaowPFVUz_kmRDcCe8vxkNZO8w3MPsSWPk4f14hhvt_j1l9k-00eR9nootG__LlieI7P8BSAmeCZPSHMZ7EhhuPxEzUWN8eL-j4YRjDZz6RBQrApRwbn6IRd1Dp-5WYOONpnkHRzrHz6BAiU6z19O_EQ1JhwX9O81E4J_nX3eqw4TUzTRkx7lJnIbl4Ygf7Z1_rqjq72IhDRrhc1NlNgfpDNrLQ2SOFWYwuLaJOTs8M8I3WiKv-HtzSh2KsOvFKEXtCcDrEYYmBw9_QbDjh5uuMjkzvDDpS1zz_xv1DHT9a1JDzCvtQOtz25XTjT6blLlVyzQDsdA_JnxQNmktqy3BQrEMBtALzT5Qeqy0LikdYA-gAzqq0iVnoTUSlU2900I3vekAIN2CiZHWZR2ZQ7ItHtb6unCfzf16d2lPQy9kERVaio4YxydDehlw1oDp37jXTBac9Ces7GLRGXPLzECwE1Ubd4kKdGVwS7N9iPtEXmCu98P-Ny0XwI2PQghRz_IuThdd9Rur-PYEeTUT2CeUHCBDMo3YPc0eNs-4WNOiqO12q0HaQHr4zUfLSr6V3hVBczggUWHYi4ku66_1qDDI5JOZGePFe-8khhBGQvVqjCXwvWywAbCjzQJU3Lmciu1zZeypR0fW0os9NtDYTxM3EuCLekCAeT_9sf8T_Y20eW3kYqJy7LrgHOw0lUlnYgpXvvNCR_ybxaOVwCZt-h5-FGie57sx9zveBgWhUvFyfcwrkIl-xc5_c4fwddwwNHR2xYamePgCgr_tewIUjGDUBGn_EOzH6wMkWHLVjlIehqhmc-IUOcFDSQz39tamDCGi-e4s4-CQbKhNd0x7TqxRpRv-cpx6cxCRHSF7RuS9G1tSHoOObjh9bwfAoQg0GAvOG8itrkegsY85M02h6oU20rXGD6KNrbUXHmLJi0HJpRezcGik8IUBElhEi954X63HOlk6ITv46PGF2tmrk25SUsHwQNr2NgLHSOdXUPGwevLLYsScmAQtMYJBG6cOBI3Mf0C_Q7XAJUI95elS0zROTb1RecYOUl3ztT_Q4PeM7WkoaQjwKLFrPOhf5TGAJCr2cykj1jzOVBmTZdFlYYPf5IHz9qvXvjk4MVdgyNRvbgkX9gwUJby92o335GKq090w9vZ0N2p6DuP9fx_682Ym-3Bh0Zn9uC6iz6lAmj7943QPNun6Y_KLQ8ro5LOs5znxgi0kK2xI3lXLR9BCNknr_RNOtux1BeWtn8GsQNN-fiiAwKkChJZKeZAmnvFWoZP_L5PcN7cezS5SxEBo7vRGh4Fa4kP8GUZ1bNDqDkKTTEyG1s9mCqMSHkb-AOGCadlNdPFmsUZUZBB6MzZKDQVWv0pLHUcnhZSzfoML7n2GUmif7SOd-Ly6KlnKXoVcGnz08ssd11AUJ_3iSMmER4_HJCCyU2CtXz7CJ3__w3a44sMBFOoKLfqSwvpX8brNN7GrqYi7XfOAzUWqd57POFg1NXfqCkaKdjzdg0vJhNch6_2YZveVnq3SoXykACYE_q1t60lG3whJ7MBfvDZ-hG0wje7hDMS7nI20r0BX-J2Ld1rRtDTgLDitWDk2VvHeprxZLVRFe9Q9RoAUNQ3n737ZGoX781GbhZVdE8f1Sp4jJ7d2_wsue8z0LlWy6XqJCoyWhb7cpLOR-yjhtCA3rFNUIVGvrLZwWPymDupxToqSdeiY8fN2nU6EbibmI3L-1JNO01xlLtAE-if6hiQdyGP5tt-elUIG1buMnSMzzIW5-ri8VIEqyxsKIMi0HuloQHS0vpUddU2AoC4uOZcPqYSouD-SGeEdqUgHKae9L9JAwfsrMx27WjTKS9sCRxdxH30-qpxJbji5qch9qJBtAgCJyhQbAt9p9rbsqBwA367bwb6H1f1lneDcONQRLTtmS92IT1d8gBE7_z1J7YpWu1mEUCGeF_aCpiqe22eulVS5XXIWlkFoz82NX9zLvmcvMx_qgVGC0GZcmUs4L89J-ZjdqTvnl1SBJkS6DkeHU9aKJsHaCFPcXB6McJLu0X9z0YgQ6TIpoXe4SzCfEDRWHUVa9bt0ydxPs-iVf_9ssyIBhPPN6667s8aSWgrk2tsBXKqJnXSaGI70K585L_OTt_9NWcMadCTkjH744EYnf-0ML7oN_ehGhKkjfJ7wdmY-UJQMhIJehrHwZsQN2e6aEXzheqnaK0XHk81Tu0RiZDo7DpZEfp7",
+        "summary": []
+      },
+      {
+        "id": "msg_055ece78439a69e0016ae0c0136a5487d28069d46fa8b692bc",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-svg_style\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The shell and skin retain conspicuous mottled, fine surface marks and uneven painterly color variation rather than the requested quieter marks and broader, flatter matte areas. Contours are dark but not consistently cleaner or more controlled. The result also has a brown vignette background rather than the Parent's black background.\",\n      \"repair_instruction\": \"Across all three views, reduce fine mottling, simplify the color variation into broader matte areas, and make contours cleaner and more controlled while preserving their strength and the creature's features and structure. Restore the requested transparent background.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Surface marks and color variation became more prominent and painterly than in the Parent, moving away from the requested quieter marks and flatter matte areas.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.0,\n          \"y\": 0.28,\n          \"width\": 0.3,\n          \"height\": 0.48\n        },\n        {\n          \"x\": 0.3,\n          \"y\": 0.36,\n          \"width\": 0.41,\n          \"height\": 0.4\n        },\n        {\n          \"x\": 0.69,\n          \"y\": 0.33,\n          \"width\": 0.31,\n          \"height\": 0.42\n        }\n      ]\n    }\n  ],\n  \"creature_visual_checks\": {\n    \"version\": 1,\n    \"views\": [\n      {\n        \"view\": \"north\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and neck have prominent mottled marks and varied painterly color; the contours remain dark but do not appear consistently cleaner or more controlled.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"east\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and skin show conspicuous fine mottling and uneven color variation instead of quieter marks and broader, flatter matte areas.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"south\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and face retain prominent mottled texture and painterly color variation rather than the requested quiet surface marks and broad, flat matte areas.\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 4713,
+      "input_tokens_details": {
+        "cache_write_tokens": 2491,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 2491
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1127,
+      "output_tokens_details": {
+        "reasoning_tokens": 505
+      },
+      "total_tokens": 5840
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

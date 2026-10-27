@@ -1,0 +1,183 @@
+{
+  "responseId": "resp_084b73fa422f9cf4016ae000f2fad487d2b1dff626bf7bb76b",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 9220,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 690,
+    "output_tokens_details": {
+      "reasoning_tokens": 14
+    },
+    "total_tokens": 9910
+  },
+  "imageUsage": {
+    "input_tokens": 2267,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 667
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2610
+  },
+  "revisedPrompt": "Generate exactly ONE PNG, transparent background, 960x1440 aspect ratio, an equipment-only complete clothing sheet in a strict 3-column x 5-row grid of 15 equal transparent cells, no visible grid lines, labels, text, borders, scenery, shadows, mannequin, creature body, head, hair, face, skin, hands, limbs, weapons or props. Columns left to right: NORTH true back view, EAST true right-facing profile, SOUTH front view. Rows top to bottom: headwear; torso armor; cloak/mantle; apron/outer vest; belt/pouches. Each cell contains only that row's garment, isolated at its original position relative to the same implied compact adult body template; same scale, center, and baseline across all cells. Empty categories remain fully transparent.\n\nIdentity/source design: adult female death-knight outfit extracted from the provided source image. Maintain the same recognizable design, proportions, construction and alignment across views. Style: clean dark smooth contours, compact readable forms, muted earthy matte cel shading, clear broad material masses, sparse quiet surface marks, understated details. Rich dark iron/charcoal armor, deep muted crimson torn mantle, subtle warm metal fittings. Strong clean outer contours; faint restrained interior seams, flatter cel transitions. No overdone ornament.\n\nRow 1 headwear only: plain closed-back iron crown-helmet, dark aged iron, pointed crown silhouette with a central peak and a few simple angular crown points, small restrained warm-metal edge details; from back, closed smooth helmet shell; from profile, right-facing helmet side and closed back; from front, matching crown and face-opening helmet shape. Absolutely no hair, face, neck, or other garments.\n\nRow 2 torso armor only: broad dark iron torso cuirass in source design, compact armor shell with layered angular chevron plates across chest, diagonal narrow straps and a few simple round rivets/buckles. North shows back plate construction; east shows slim right-facing profile; south shows front chest plates. Do not include helmet, mantle, apron, belt, body, or limbs.\n\nRow 3 cloak/mantle only: short torn deep crimson mantle with broad jagged feather-like cloth edges, matching source's shoulder mantle silhouette. North, profile, and front orientations consistent. No torso armor, headwear, belt, or extra garments.\n\nRow 4 apron/outer vest: absent in source design; leave all three cells entirely transparent.\n\nRow 5 belt/pouches: narrow dark leather/iron waist belt with simple round buckle and small attached pouches, matching the source materials and restrained fittings. Include only belt and attached pouches, shown back/profile/front; no torso armor, mantle, body or other garments.\n\nThe source creature has skull-like face and hair, but this is equipment-only: never draw any face, skull, hair, neck, body, mannequin or natural features. No arms, legs, feet, paws, gloves, sleeves or dangling cuffs. Keep the garment pieces visually separated by row with generous transparent space, centered in their proper relative template position. True NORTH back, EAST right-facing profile, SOUTH front direction order, consistent garment identity and scale throughout.",
+  "imageToolCallIds": [
+    "ig_084b73fa422f9cf4016ae000f3af6087d2b3a2e661f0e66033"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_084b73fa422f9cf4016ae000f3af6087d2b3a2e661f0e66033",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly ONE PNG, transparent background, 960x1440 aspect ratio, an equipment-only complete clothing sheet in a strict 3-column x 5-row grid of 15 equal transparent cells, no visible grid lines, labels, text, borders, scenery, shadows, mannequin, creature body, head, hair, face, skin, hands, limbs, weapons or props. Columns left to right: NORTH true back view, EAST true right-facing profile, SOUTH front view. Rows top to bottom: headwear; torso armor; cloak/mantle; apron/outer vest; belt/pouches. Each cell contains only that row's garment, isolated at its original position relative to the same implied compact adult body template; same scale, center, and baseline across all cells. Empty categories remain fully transparent.\n\nIdentity/source design: adult female death-knight outfit extracted from the provided source image. Maintain the same recognizable design, proportions, construction and alignment across views. Style: clean dark smooth contours, compact readable forms, muted earthy matte cel shading, clear broad material masses, sparse quiet surface marks, understated details. Rich dark iron/charcoal armor, deep muted crimson torn mantle, subtle warm metal fittings. Strong clean outer contours; faint restrained interior seams, flatter cel transitions. No overdone ornament.\n\nRow 1 headwear only: plain closed-back iron crown-helmet, dark aged iron, pointed crown silhouette with a central peak and a few simple angular crown points, small restrained warm-metal edge details; from back, closed smooth helmet shell; from profile, right-facing helmet side and closed back; from front, matching crown and face-opening helmet shape. Absolutely no hair, face, neck, or other garments.\n\nRow 2 torso armor only: broad dark iron torso cuirass in source design, compact armor shell with layered angular chevron plates across chest, diagonal narrow straps and a few simple round rivets/buckles. North shows back plate construction; east shows slim right-facing profile; south shows front chest plates. Do not include helmet, mantle, apron, belt, body, or limbs.\n\nRow 3 cloak/mantle only: short torn deep crimson mantle with broad jagged feather-like cloth edges, matching source's shoulder mantle silhouette. North, profile, and front orientations consistent. No torso armor, headwear, belt, or extra garments.\n\nRow 4 apron/outer vest: absent in source design; leave all three cells entirely transparent.\n\nRow 5 belt/pouches: narrow dark leather/iron waist belt with simple round buckle and small attached pouches, matching the source materials and restrained fittings. Include only belt and attached pouches, shown back/profile/front; no torso armor, mantle, body or other garments.\n\nThe source creature has skull-like face and hair, but this is equipment-only: never draw any face, skull, hair, neck, body, mannequin or natural features. No arms, legs, feet, paws, gloves, sleeves or dangling cuffs. Keep the garment pieces visually separated by row with generous transparent space, centered in their proper relative template position. True NORTH back, EAST right-facing profile, SOUTH front direction order, consistent garment identity and scale throughout.",
+      "size": "1024x1536"
+    }
+  ],
+  "envelope": {
+    "id": "resp_084b73fa422f9cf4016ae000f2fad487d2b1dff626bf7bb76b",
+    "object": "response",
+    "created_at": 1793065203,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793065234,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "ig_084b73fa422f9cf4016ae000f3af6087d2b3a2e661f0e66033",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly ONE PNG, transparent background, 960x1440 aspect ratio, an equipment-only complete clothing sheet in a strict 3-column x 5-row grid of 15 equal transparent cells, no visible grid lines, labels, text, borders, scenery, shadows, mannequin, creature body, head, hair, face, skin, hands, limbs, weapons or props. Columns left to right: NORTH true back view, EAST true right-facing profile, SOUTH front view. Rows top to bottom: headwear; torso armor; cloak/mantle; apron/outer vest; belt/pouches. Each cell contains only that row's garment, isolated at its original position relative to the same implied compact adult body template; same scale, center, and baseline across all cells. Empty categories remain fully transparent.\n\nIdentity/source design: adult female death-knight outfit extracted from the provided source image. Maintain the same recognizable design, proportions, construction and alignment across views. Style: clean dark smooth contours, compact readable forms, muted earthy matte cel shading, clear broad material masses, sparse quiet surface marks, understated details. Rich dark iron/charcoal armor, deep muted crimson torn mantle, subtle warm metal fittings. Strong clean outer contours; faint restrained interior seams, flatter cel transitions. No overdone ornament.\n\nRow 1 headwear only: plain closed-back iron crown-helmet, dark aged iron, pointed crown silhouette with a central peak and a few simple angular crown points, small restrained warm-metal edge details; from back, closed smooth helmet shell; from profile, right-facing helmet side and closed back; from front, matching crown and face-opening helmet shape. Absolutely no hair, face, neck, or other garments.\n\nRow 2 torso armor only: broad dark iron torso cuirass in source design, compact armor shell with layered angular chevron plates across chest, diagonal narrow straps and a few simple round rivets/buckles. North shows back plate construction; east shows slim right-facing profile; south shows front chest plates. Do not include helmet, mantle, apron, belt, body, or limbs.\n\nRow 3 cloak/mantle only: short torn deep crimson mantle with broad jagged feather-like cloth edges, matching source's shoulder mantle silhouette. North, profile, and front orientations consistent. No torso armor, headwear, belt, or extra garments.\n\nRow 4 apron/outer vest: absent in source design; leave all three cells entirely transparent.\n\nRow 5 belt/pouches: narrow dark leather/iron waist belt with simple round buckle and small attached pouches, matching the source materials and restrained fittings. Include only belt and attached pouches, shown back/profile/front; no torso armor, mantle, body or other garments.\n\nThe source creature has skull-like face and hair, but this is equipment-only: never draw any face, skull, hair, neck, body, mannequin or natural features. No arms, legs, feet, paws, gloves, sleeves or dangling cuffs. Keep the garment pieces visually separated by row with generous transparent space, centered in their proper relative template position. True NORTH back, EAST right-facing profile, SOUTH front direction order, consistent garment identity and scale throughout.",
+        "size": "1024x1536"
+      },
+      {
+        "id": "rs_084b73fa422f9cf4016ae001123c2087d2bbbb6525296ab9df",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4AESWJrSKzs6rbX1slU2BOn7WUDrrehZuRVF3G46UT8WzONxwJeLNMHAAMyuhYjul83qMUPNMWMu2_z4yzncXlUiDYiFUtcdZQBtGMw_4gd3aD5NSsnTWaj_tBQ7c86wsUPZKSzL4Z4pGRFvkr_CCa7TP56pvjfVHFpafmhYv5NYLDmpEF1Bgty0O5TQ8CfthC8hqdsG48hMNP-brmp5xPeN3oXNKMlfz5K6Wbhh3CGdxGVHhiXvlkywtJl7JaAvvcY6glbNhSXW6USrPQKukn83fMAMgCmff9X5Q0bwOwPsU3ZdpFFuWeEDivaSRsge10tuzE7W0JPvHtcqMGYmDYC8jp3n68CkDiqkpH_H-sdOS8TwEE-AIKIxpqlaHyyzTvkcueKmJg6AUfibXEjIvhlbm9pXxuj8yAeiCDPga8jfID9kVW4pLXok-iy-bqwqcAwjbNtxivpnhKcuGWlZ89QxPQvF-DAdWAmm_Hbx7pPJzNLbMS-UXb4j5mQ-Hp0uHB1YvQl3dh5ZhmYbEj9Z7s0Vk1_jTp3YbrY2cxtEskjljjNkaxdKP1Osn0J8B_Qxu7zczOGIinbYd-V6pFym1u6NcXTmNmH43iSABUg6TaSpqQYNV04ON6yqv6oFe9tvrc0kgW5nh06dh1gGrKypLEO5BIJEP7p61SWpVDxDjZiXJZfbfcB8JOtd9gzeSmY2QVuBfE8lWOvt4On0Sqlv3LCZI5If_5cAfSN_P2DVF4JLgHm1DbYIPqIdk4_W4MMNoAFvNHNIapCCAK8RjUSlqbZUpQNBTXhTKkzQlkpiewjJOZ_lWa0Tlnj0eeAC1ncnCgbf3yC3lHzO9TK_s9r1Yt6rUxh-OxryQtQ3-OEtveAIs-afb4iyzaqrc8Yc1Sc2UoboTbwv-bjV9Rf87jppXzeDe5qwOY7NTNLPXrwRu8CR_68A0-dVsLSuyvCNfkASrB1r2pYvCzRM7moFXiiwUS-JEu29LWnUtAcyr-W_SziaA4L0r8HUwT_AUtKqEM4koRnON2zr3fo-pyS2w5AXak9jsHqRDSu_R4JxvFWJhulJME7tC0qYKTNDkyudxXKY5jgT1S-_nMXz_0J_MOPDF2L16DKi9xpEnYgPJHGg2jzIIc2sMRSgoZK_JFvqj4K86r_POM1Dc85oBiSOYabbU_gLRJ4yYoxQDc40o9upBnKTD6pekgmyYFOZ0rTyWoxJ_5TVjqHKurmq1kEkvp0GhGj_dzNeQH2whIIVcLFrNc5t6VbNprCCTT2MmTXIDvrrZuDP49BmMa3fvsfJAxmZEXfH5REEP7QwJfwWEHj0i_OpKLrU7peUlMAMgF7mtxkSfGUYULOcCIVV44rvrgTrpGLfH2wGfFXuc8dVcDyVe_Pvq7AU6jeBRZv_DWchkwwsDuBA5w_8J_eohQo7z6RXi1E-uUbc6r59JA1FfFzgw6e7IFdJi4NRNAJXnnfYXCmnwAk4HLZwcF5gHnFsCv21rG_xRV-BruGy_2SxB86Jf4Ky8hm5YCBhBD8QKB2cqwiH_OMUAVETW3ZH6aGs0q1P3YzuBGS9KUOGorZ8JxHGx1sxd8wR6NhexXy2CUSvfhwItGbN",
+        "summary": []
+      },
+      {
+        "id": "msg_084b73fa422f9cf4016ae00112852087d2b3cf672dde95aa42",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2267,
+        "input_tokens_details": {
+          "image_tokens": 1600,
+          "text_tokens": 667
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2610
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1024x1536"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 9220,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 690,
+      "output_tokens_details": {
+        "reasoning_tokens": 14
+      },
+      "total_tokens": 9910
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

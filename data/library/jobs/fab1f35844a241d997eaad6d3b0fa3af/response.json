@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_084b73fa422f9cf4016ae000f2fad487d2b1dff626bf7bb76b",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 9220,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 690,
+    "output_tokens_details": {
+      "reasoning_tokens": 14
+    },
+    "total_tokens": 9910
+  },
+  "image_usage": {
+    "input_tokens": 2267,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 667
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2610
+  },
+  "revised_prompt": "Generate exactly ONE PNG, transparent background, 960x1440 aspect ratio, an equipment-only complete clothing sheet in a strict 3-column x 5-row grid of 15 equal transparent cells, no visible grid lines, labels, text, borders, scenery, shadows, mannequin, creature body, head, hair, face, skin, hands, limbs, weapons or props. Columns left to right: NORTH true back view, EAST true right-facing profile, SOUTH front view. Rows top to bottom: headwear; torso armor; cloak/mantle; apron/outer vest; belt/pouches. Each cell contains only that row's garment, isolated at its original position relative to the same implied compact adult body template; same scale, center, and baseline across all cells. Empty categories remain fully transparent.\n\nIdentity/source design: adult female death-knight outfit extracted from the provided source image. Maintain the same recognizable design, proportions, construction and alignment across views. Style: clean dark smooth contours, compact readable forms, muted earthy matte cel shading, clear broad material masses, sparse quiet surface marks, understated details. Rich dark iron/charcoal armor, deep muted crimson torn mantle, subtle warm metal fittings. Strong clean outer contours; faint restrained interior seams, flatter cel transitions. No overdone ornament.\n\nRow 1 headwear only: plain closed-back iron crown-helmet, dark aged iron, pointed crown silhouette with a central peak and a few simple angular crown points, small restrained warm-metal edge details; from back, closed smooth helmet shell; from profile, right-facing helmet side and closed back; from front, matching crown and face-opening helmet shape. Absolutely no hair, face, neck, or other garments.\n\nRow 2 torso armor only: broad dark iron torso cuirass in source design, compact armor shell with layered angular chevron plates across chest, diagonal narrow straps and a few simple round rivets/buckles. North shows back plate construction; east shows slim right-facing profile; south shows front chest plates. Do not include helmet, mantle, apron, belt, body, or limbs.\n\nRow 3 cloak/mantle only: short torn deep crimson mantle with broad jagged feather-like cloth edges, matching source's shoulder mantle silhouette. North, profile, and front orientations consistent. No torso armor, headwear, belt, or extra garments.\n\nRow 4 apron/outer vest: absent in source design; leave all three cells entirely transparent.\n\nRow 5 belt/pouches: narrow dark leather/iron waist belt with simple round buckle and small attached pouches, matching the source materials and restrained fittings. Include only belt and attached pouches, shown back/profile/front; no torso armor, mantle, body or other garments.\n\nThe source creature has skull-like face and hair, but this is equipment-only: never draw any face, skull, hair, neck, body, mannequin or natural features. No arms, legs, feet, paws, gloves, sleeves or dangling cuffs. Keep the garment pieces visually separated by row with generous transparent space, centered in their proper relative template position. True NORTH back, EAST right-facing profile, SOUTH front direction order, consistent garment identity and scale throughout.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\fab1f35844a241d997eaad6d3b0fa3af\\0f1ff099a44a46c6b47a778a99e21eea.json",
+  "generated_at": "2026-10-27T01:39:23Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

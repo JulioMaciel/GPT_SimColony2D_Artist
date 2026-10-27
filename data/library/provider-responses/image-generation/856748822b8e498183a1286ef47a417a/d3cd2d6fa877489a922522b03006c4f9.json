@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_086df7e707222244016add5ae97f6487d2b1c82468dd926eab",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7633,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 830,
+    "output_tokens_details": {
+      "reasoning_tokens": 235
+    },
+    "total_tokens": 8463
+  },
+  "imageUsage": {
+    "input_tokens": 1478,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 582
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1821
+  },
+  "revisedPrompt": "Generate exactly one polished PNG creature sheet, canvas 768x512, transparent background (true alpha). Three equal horizontal cells in one row, exact order left to right: NORTH = real back view facing away; EAST = strict right-facing profile; SOUTH = front view facing viewer. One and the same adult male dwarf pawn merchant, identical scale, anchor, head position, outfit, colors and proportions across views. Full figures centered in each cell with even transparent margins, no cell borders. Do not copy subjects, order, weapons, or outfits from the provided style collage; use it only as drawing-language reference.\n\nIdentity/design: adult male dwarf with a broad softly rounded face, compact barrel-shaped body and optional substantial tidy beard. Slightly enlarged head relative to a short compact adult body, consistent in all views. Merchant outfit: layered wool tunic covering the entire compact body, simple soft cap, one small tidy belt pouch. No legs or feet, no arms or forearms, no sleeves implying limbs, no hands, no cuffs, no weapons or other props. Garment is a continuous compact limbless pawn silhouette; no visible waist division, lower abdomen, or separate pelvis. Keep adult proportions, not childlike. Back view is genuinely from behind, showing back of cap, beard absent from rear-facing face, tunic back and pouch placement consistent. East is true right-facing profile. South front view.\n\nSTRICT feature presence targets applied in every view: Nose 0: absolutely no nose or snout, including profile. Mouth 0: no mouth line/opening. Teeth/fangs 0: none. Eyebrows 0: no separate brow marks; eyes remain visible. Ears 0: no ears in any view. Hands 0: none. Scars 0: none. Tattoos 0: none. Waist definition 0: no waist division. Preserve dwarf identity through broad head, compact barrel torso, cap, hair/beard, and clothing, without restoring omitted features. Beard may frame lower face but must not create a mouth. Keep facial marks simple and restrained; soft expression, rounded facial planes.\n\nStyle: clean dark, strong clear smooth outer contours, finer and faint interior seams; earthy but richer saturated colors, matte cel shading with flat fills and clear stepped transitions, shallow form shadows, crisp hand-rendered illustration. Compact readable broad masses; broad smooth groupings for existing hair/beard and wool fabric; quiet sparse surface marks; plain cloth with minimal restrained decoration. Broader areas of existing accent colors only, e.g. muted warm trim and cloth panels, without adding ornaments. Even ambient light. No gloss, gradients, blur, glow, cast shadows, scenery, ground, props, UI, labels, text, or visible guides. Transparent margins around all three complete figures.",
+  "imageToolCallIds": [
+    "ig_086df7e707222244016add5aec657487d2967545459c9693c3"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_086df7e707222244016add5aec657487d2967545459c9693c3",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one polished PNG creature sheet, canvas 768x512, transparent background (true alpha). Three equal horizontal cells in one row, exact order left to right: NORTH = real back view facing away; EAST = strict right-facing profile; SOUTH = front view facing viewer. One and the same adult male dwarf pawn merchant, identical scale, anchor, head position, outfit, colors and proportions across views. Full figures centered in each cell with even transparent margins, no cell borders. Do not copy subjects, order, weapons, or outfits from the provided style collage; use it only as drawing-language reference.\n\nIdentity/design: adult male dwarf with a broad softly rounded face, compact barrel-shaped body and optional substantial tidy beard. Slightly enlarged head relative to a short compact adult body, consistent in all views. Merchant outfit: layered wool tunic covering the entire compact body, simple soft cap, one small tidy belt pouch. No legs or feet, no arms or forearms, no sleeves implying limbs, no hands, no cuffs, no weapons or other props. Garment is a continuous compact limbless pawn silhouette; no visible waist division, lower abdomen, or separate pelvis. Keep adult proportions, not childlike. Back view is genuinely from behind, showing back of cap, beard absent from rear-facing face, tunic back and pouch placement consistent. East is true right-facing profile. South front view.\n\nSTRICT feature presence targets applied in every view: Nose 0: absolutely no nose or snout, including profile. Mouth 0: no mouth line/opening. Teeth/fangs 0: none. Eyebrows 0: no separate brow marks; eyes remain visible. Ears 0: no ears in any view. Hands 0: none. Scars 0: none. Tattoos 0: none. Waist definition 0: no waist division. Preserve dwarf identity through broad head, compact barrel torso, cap, hair/beard, and clothing, without restoring omitted features. Beard may frame lower face but must not create a mouth. Keep facial marks simple and restrained; soft expression, rounded facial planes.\n\nStyle: clean dark, strong clear smooth outer contours, finer and faint interior seams; earthy but richer saturated colors, matte cel shading with flat fills and clear stepped transitions, shallow form shadows, crisp hand-rendered illustration. Compact readable broad masses; broad smooth groupings for existing hair/beard and wool fabric; quiet sparse surface marks; plain cloth with minimal restrained decoration. Broader areas of existing accent colors only, e.g. muted warm trim and cloth panels, without adding ornaments. Even ambient light. No gloss, gradients, blur, glow, cast shadows, scenery, ground, props, UI, labels, text, or visible guides. Transparent margins around all three complete figures.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_086df7e707222244016add5ae97f6487d2b1c82468dd926eab",
+    "object": "response",
+    "created_at": 1792891625,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792891652,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_086df7e707222244016add5aea63bc87d291a9d2e255fc5033",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VsEyaLJHJSen_u8oP2DF3IrNrhW4rUe59g01JkGc6oiaaRg3d2YPG7sKcUcTVf7ryGXYLACFMqjcYPZa3YE151vbYusJdh_Hes8GtUqGUSQaZhZovD_vodhCwqFBTDnrrylqeYW2r2haf3R2z31KrxraS6YxWcIAZu77kvuKSP0PvQ6gxh2W0rBjnMvmN1iEu2lI4hK1yT5q9SNPsreypZ6rLWJVgMiKcsJUBGUUQSHu_JDty3fjAK44TYfCUyffnG27o21-mKQM9msgeHz-GZZ3Gra-z1yKCiZiEEP7bkAx-FG1qhRl8CkNMjgoiMd74LXGN2XzTQHR3kQ_9eU78HZDVUS9FF2cJougipkrRskr38dLYsPvzTYt7dT5zL77ykmb_qU2salkJi92_m7tpSvIA2HhoFdKf3tjVNZIgiwi_pHTJlPZhMUriHuupAXY6bu3AX0uAf4nJU9LoPxRCYWKUkP4CEQd05U6Qcfm6ZzwHQvlIlhOF6SXf0EBIXqP713uI9Ry1fGMifGjFWLwh9bn-qUPUkpf2Pj-Jgvy87D9KdZQC9bkATtAFwwnxRCYBeMz7GQOd9UxmzEzy4Msb4d1A3ad9hAzpE3MQEyJaHrtbAss1kTFF4NC9JuTG2-yRbkN54kG0swIEoY6ye1-VS6Krc8sbZit5oYd0gBBH7c8As2Ll06OLMaGDFhjgjknCEEYOhn9USmi2pH05XPcTE5KfMvOUP8u5JulbgIWOD2wROKDVRpl3ARYLtZgJtNJxqsZAJsZY3lTJP8axevK3rtJXyUMOL-JBnUWusiM7nO35NNbyNqMWvFejqoriO6GnWhms_3stA2AAssyk8vsQNo9ZpeL-2NG-JCGgQ_MmqKwHqaZaOSRRzzDj50aDebMLUtIZF4ZhQQkXpf9RVkW67tizK1Yo6Wr_P8oz7DCeIjYikhrBhPOBxvcbF_6RwOerDhen771gOD-m2HG-5OEFb-FrlrqIsoZ7VH23HdpsKj_Eh-RvRVP7R-kvJkCIMCwMUzuwnGZnjrMxSRy6oWIvNEOOHyP9h0AN7cc9PXkbYjzn6DMWdP9y8XcdWChuFkj7U9jdYVcrBqYVHN-QxJCm9dytFLaVxq8qVKR_1m2sxpw2EyRGUcvU_jcPvM3KLrbDmmlTRH3z5QcgYTFpUSlehJPd1i4RYp1Zti20SHHPdFW9-TamI3Q-coj5RzCxEmEpJ6vp9PqS6jfq6X1AeVQRAAcoQSVGhPOnYynCR3M2TfQGCAg_atfSVZiX2zGuYEA8vKt4lg-Suah2T4yR0Im7RylS6-d0ihsXGmZZnVRWT2KlEebIBhNEssSVIvX08bqLp3mUNTYT64J0Bj5K_P7Y54cFtQm69bPlXm-CfdkpcSidBavu87f2Jrc9USSp_h1uHO0xjB1FLHdsA86Kbz8Os59oSmjqJgYIdzoKa4GVQfzaTT1PmnxsZDYJNfp53p9rZEfASxj7Gk8nfZRcwAc-QmQDY34LLjxk6MNhEYvxRC3PLWGIutLpLsFl1qrIg5xhiB0otkw61-q-E1Dt5Wn-ff_6epf-h6sFZyQgzqhM_yb29KTe_6dv3vmAZQIShTUSF3aw4DTvvOvH33_sYZpEglTkYBQlpLp54VSM7ViJjJHmmcYTJPgi5dRkVQKrHMCdozrfmkqtLpRbMJOcTjPzpLKuRQfZIqYje1T_Y7WqTDz2M7lnkLwgBUuSVZfIydDlRsu6d3AOSYIw233ZHEdTCt4ntPfBEniDUe7idwfmASCVoyZGiyoUAdVjb4n1Ja4M_B3mZ1ftX4GrVJonVXpYm7DRBIR7Fvi1DKBsJmtNKy0MJjD7gvjVAAa6MGwe7NRg51GoORZRs-73DbdnRbu0yNjIDamKwzM_exv98MqGtuijIIf3aOEMqrrVdk3qow3sr3jW-3ydT5EdXUuBHwUrxtXGt1efxlQh1qc1dcQq_QLgBNpiEIJ5V6xbylD4kpPMweAtYnbcgLt1zzKvqJlu85ZlEios9-nzTbNdTO69cw9gfRL1yDbjl7AmbBQlptKFVYkSPQ1phpz-9Uq_YMLgW-9mtmP0jX_BifhLY4C7C44nvGX4okQWV0xtUQ6BsVIngdzIgM0TQuHnLnN1nI9tfW7VWcOHDpVnEODECobKs3fQQBCo2ZRPHxnJX-mjYYwbCd3IYzUkdqh2O6iB_a0MSR8Og_2AKbuesp80osod73V5J1tLNEuDPs9RdGbgSv68xotFkUY-BeaCPzi-i55tZqVsEuEbKMEJC3H-DjLoUCPgfzpXyki3qYCMQtk4O-_dHNqYdMh2aETYomLvCY7tRYMosfADuPgSpuWHbjFBJi3DSFRkDdxLgN5p4TpbUfysVRxh67R1sWkViEYb9xst3HyfZRqu6t7pFMrYmnNhnFaA1xRWJTU6JT3y3EbvYkuw47iV6WBGoyTGTkBxef5s2m8_gEJUX3qp5fj44O3zv2RZPv3lPNF_VR84ta6o8henTIMt684AdMEBO28ZuHBa6lFV36EgHuKx9IxZK-cswtBhtGPTlBJ6JKWby30KfhCC2zSZveocW3PI3K5RO5RGKcQ1wVU2Z6COhNrgZo6US9vBCOiMGX4RnMBPN_GqVZKlfqb30CFtZ4uGOAhqTyFdgmS6GwWPtswNG0BRmV3P1ycI9DCCqQJz9wzyhd9rl5hEorhQjw2BFLa-JjX1kuuom7EvgLW7fiLOVHP0j9hYWLdy33SXp7EowOF6qgizVHSTMMkkw0F-GLkECevbZYN_gZPcCGI20zFLm9AIcb-YcdZy5jUx1-EfEgx2skZYbphreCm6i8C09peqLqzcZhTiPfGCvP2XLRjZ3H6UwBbUnro2HyojVDbq1vqWsIyJOCNTbFe2dWMG7sCK1gfLHP125SXagi701RAF7urtQkmOCHC5cmTyIHj49CVLiXsOUMQdUaLWF6EvgNX7Lbi3gnMC3A9xWvDbLdaSbPqFDIxqaleTSQrJY4K0cUWgC_YTaaYhWtmH97Fsg50wHH6Bi4qkLq8IHdSUFNjnw0c7wZE_K_bPE04POv1pnOZKOCRJhHMyS_ADy5b_b_HKKz1mDKvV3RoH_AhH7_OXoXW6KeWlnPVGXtiMor21ZTv1WKhg4olcP72cC6NLzEHD6Me-5346AKJeioVJOABbs99BShHqDGZARdhJL4qS-s2rlj8YeWyIGHms86l4i8VLMtjF6cQmf8WDK_-SfXrXsbyo10T0U1J4wISaV21UFXum_3is3i53ZcxOltFGTpe8hj15184NGgQswINjCH9NXFikhhcjSRps0Q965PBXGRLugDESBNlf5ecMGg2OxNuR610K0XUs5VXci2LkQWvo-3Pp6teCouJVBKbYXi1Vgyr6ChRcWOnOJN0juJW9Ou9VYpN_uvnZDm8nNRFdjggImUeQAQtF3mxwUacwKop4TThdT2tsyJzebAXSBPB645qMbNBG2fF1Zph_MamcC0JRAAH6PlwN9z08GSOCnAPYZr9MRZhD50wT2bYz1w4dyY1CVh0sHDvCxttvrPYkyoWkKCOmj25BRpTpZFq8nZHJXhHxt7QBKJswQ8TVAnR2SMEkNeMevgdAqER3S4pb70D8XxYXRKze5KLRSIrmufhNVEspJ_vzMh_RWFlmBIzARF9k8z7Al8yEXCHcmfMCAWMPzI1md0fBRd7kJEHxhNqrDaUs-rrfF8NILj3LPQv9gNPR42kSOPfDpFqx8rN-6jDjrDMyqweXaFNWfgKW9FAvgB8lCidGmm1eaNe5i2_Lw0suQYRauMHbi718MsXfWomWFeA2ORLBclJPrE9CNcUX0J8C6kJQp1_6yh9p3LMVnDXucxcM_6xpU9bsPynG9gPxU9dIqFA5Wte8Nm7x_1c2yJoF-6h99o0YUpVXRaSbMVtjS_p67mK1UW1p7BQb9CMQO8sUiW15H4OwY=",
+        "summary": []
+      },
+      {
+        "id": "ig_086df7e707222244016add5aec657487d2967545459c9693c3",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one polished PNG creature sheet, canvas 768x512, transparent background (true alpha). Three equal horizontal cells in one row, exact order left to right: NORTH = real back view facing away; EAST = strict right-facing profile; SOUTH = front view facing viewer. One and the same adult male dwarf pawn merchant, identical scale, anchor, head position, outfit, colors and proportions across views. Full figures centered in each cell with even transparent margins, no cell borders. Do not copy subjects, order, weapons, or outfits from the provided style collage; use it only as drawing-language reference.\n\nIdentity/design: adult male dwarf with a broad softly rounded face, compact barrel-shaped body and optional substantial tidy beard. Slightly enlarged head relative to a short compact adult body, consistent in all views. Merchant outfit: layered wool tunic covering the entire compact body, simple soft cap, one small tidy belt pouch. No legs or feet, no arms or forearms, no sleeves implying limbs, no hands, no cuffs, no weapons or other props. Garment is a continuous compact limbless pawn silhouette; no visible waist division, lower abdomen, or separate pelvis. Keep adult proportions, not childlike. Back view is genuinely from behind, showing back of cap, beard absent from rear-facing face, tunic back and pouch placement consistent. East is true right-facing profile. South front view.\n\nSTRICT feature presence targets applied in every view: Nose 0: absolutely no nose or snout, including profile. Mouth 0: no mouth line/opening. Teeth/fangs 0: none. Eyebrows 0: no separate brow marks; eyes remain visible. Ears 0: no ears in any view. Hands 0: none. Scars 0: none. Tattoos 0: none. Waist definition 0: no waist division. Preserve dwarf identity through broad head, compact barrel torso, cap, hair/beard, and clothing, without restoring omitted features. Beard may frame lower face but must not create a mouth. Keep facial marks simple and restrained; soft expression, rounded facial planes.\n\nStyle: clean dark, strong clear smooth outer contours, finer and faint interior seams; earthy but richer saturated colors, matte cel shading with flat fills and clear stepped transitions, shallow form shadows, crisp hand-rendered illustration. Compact readable broad masses; broad smooth groupings for existing hair/beard and wool fabric; quiet sparse surface marks; plain cloth with minimal restrained decoration. Broader areas of existing accent colors only, e.g. muted warm trim and cloth panels, without adding ornaments. Even ambient light. No gloss, gradients, blur, glow, cast shadows, scenery, ground, props, UI, labels, text, or visible guides. Transparent margins around all three complete figures.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_086df7e707222244016add5b04442887d28688b7160595412b",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VsEVY1uZAxAIg8G3WGW3Sb0SALGsHpA0BOblwNp17K7AXAKi0G-HBqN9VIcFcgqvd6d4fhJs3jkT4JPMhwJBqzObbxgPYmIsbNmTueJWzLClaiswCmveP88dnfT2lMQvufqWiGQUd_XlDzYV7q9-mCVmrhWadD9nohH59znzhGdEgaQR_TCJgSCxE8x8mdgz5eJo0KD4KF1jJYm8SlQY1Y2FfTn1tpnzvZ6-uj7f4ozz_wcvQEt3jRLqvTPrmqo6tL8LSwt6M_OHIteD9tFFka-NOhoWYNdN3YkC5Op6RYKzF1C1dw8r_FdEPAN8N1TlcBDb8gKHY0n7mzkHrgioV4h903JTGqXZ7w2DbW5toIWsfU2moIFvf-Jdg73fcSO44eKDljGrtmbqWyStgGZwJfCjFut4B-mZsjG_fiwaOqJqICT7AK9UY2QYis01WL5NyUr810W2LkMzABUAPrMLjOiDNBuuYkgAUjojrVf6vS4lpbaEuJvCxhPLVNu3wnLvXytYLlxkn2htX5l_eXt3_YNZFm1rYhPQFjzmsUC1f1jYfGu6kgoPnakRXaLnV_BZD3NAdHhHAQMMhFc7aP_Jdr1ANxm3-jGrvv7n5MruuEQFG2J2pKqUuv9G0Hp3ReG2vWZHXbuVWOcQadqHBaPwo48Zh_VcKOTaUcF8cykzVzt9UmGDetKi-FF10q14h48fuZsC10pNTY0Kxgd5G06vpM-lYbxfCzLxuyXMLxuGLhhws9CaejkpykbFN-CpezzvKMUW5v5jpXtXZVFx1zKP7ZEw4RXfR8CfsCaOT_Dd0bkPixN-pe5K5hRxKMnLkm8RnIxr2Fofqd_SOjxRqDJdxxkaVO8Yg80KN-7c0bhoVHCQnEEbqY1C5HF9H2GRZRQ9UAY0K8st5PuaC4mZoN5KMfzEeW38PqUvFB8Cp1_-QfYPaZ_MhWrqan60KWxrx6wijJ-X7UfiJ7HAmhthdfmaUeaDC3hlvLXR6PoAl2K2O35Kijc0q_nWMkatC1bsCrzZVxAOgZBAsxlsVf1x5kVQg5fuQfKcBhFM-s9becHFEzxtylynOv5wOuv6SvwHDI4pLMSGBSsscSRT-zChk1kNy3lWaAHv8mNzoMozSrf21zrvwjUISnYTYtjPZ5RQ2jubVMJRPZPrJv9CgP9znP-zFuRsi6qRiJXh8ZohzEKX4ylusAcfvAMLnxaOFSJMyv5U6qR3gp7KYsTV3dCFSjVMejJONK3021fGB1_6paIX8uy1bwfePaOAtDfJXGcz5aYKqiN--DUpJ-XB1lLMvSiCjoKiFD62Fa3zFGCNOCr7r1LSBF_vLYW0LncP8BBOvxyQxNmNSLcbYRhi-aRU5IcZn27moPRUVVlGTnnhGNXEr9a0csGAgkDx36vTWkrj--QTZTQCtm4Hkq0Y8qAoHKTFjOsV3EwD5qYUh4abZGKHY6QLiYAxmTZ0kPEMeNVZCaibpc7rU1DfgslzJemUwPimuhhtFhjlgBsUMJeRyh0AunWizX4-hnF3H1KdbFy5_QbxTMCAI2V0HEdhhGolBp_8FkdO5zJHGWsoLewiKE_gVCXhvUqdY0-yfhOvV4T50iyKwE__FjKdZJVlvbYbWeojBUtswDWkKXQQxd1PRHX8YARF6kCdhA6pRpoQ-jwt2nbwPqAQEHg5cfdAWn79zI09w2_M4_gUQBXgrd6VvNt9Rw2Ooygbc6xAYwDyLWen26eokRbZKmaYkvT91VogztbeGa7MYDhtXphs4JsDaxd6WIDOo48fr_d_vBn3Uzh01iE0-jNi5CpOLX0B49a_84i74yAy1D8lQ5ZQVTa0uxugJ-UFp86KnZRLl8eHW6R0Fhn28qmM3QS8j_Sa261uaOwGx3cP-5YfofV9wzffbwfg1w7DpBvy0_wZ0zS0T2E2t-DAZf4rTy0y5iw44J4AQIE948LJUyOAlyX0E_obDdhfdMxxDocnp27rzJHCr2eyBTQz7ru1Q1NJN72llnvIqNeqEVM9gXGJ5a_5JxYUecv6bScUrG3w9ndJRMjFYQ0z_ao8I9IbQwKPs1NEMf-2vq8fmzFYYXCzOyZ4TdbdpisEPjGF-P29sKn3FQQ3C6e4jGXncX8",
+        "summary": []
+      },
+      {
+        "id": "msg_086df7e707222244016add5b04c5cc87d2b379a3330bed1909",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1478,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 582
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1821
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7633,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1191
+      },
+      "output_tokens": 830,
+      "output_tokens_details": {
+        "reasoning_tokens": 235
+      },
+      "total_tokens": 8463
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

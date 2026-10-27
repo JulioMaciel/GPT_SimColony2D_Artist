@@ -1,0 +1,197 @@
+{
+  "responseId": "resp_0ef504c2c68635ac016add4ba7b2d487d29dbc80a882cdf179",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7980,
+    "input_tokens_details": {
+      "cache_write_tokens": 1180,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1180
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1618,
+    "output_tokens_details": {
+      "reasoning_tokens": 611
+    },
+    "total_tokens": 9598
+  },
+  "imageUsage": {
+    "input_tokens": 1886,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 990
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2229
+  },
+  "revisedPrompt": "Create exactly one PNG environment illustration, 1536x1024, landscape 3:2. Scene: “Storm Coast · 32” — a dark medieval-fantasy coastal stronghold viewed as a paused 2D colony-simulator map. Use the supplied master style image only for its muted earthy palette, crisp dark-fantasy contour hierarchy, readable grouped shapes, broad matte colors, and modest cel-shaded construction language; do not include or imitate any characters from it.\n\nCOMPOSITION / SUBJECT: A compact, orderly coastal watch-fort built on a rocky headland, with the sea occupying the rightmost third and lower-right edge. The fort and its connected walking route form one coherent playable scene: a small roofless stone watch-house with a visible open interior, a compact walled yard, a clearly visible functional wooden entrance door, and a stone path running from the doorway through the yard to a small timber landing/pier at the coast. Keep the path connected and unobstructed. Add a modest, readable group of gameplay-useful props only: a simple workbench or supply chest in the yard, and a practical mooring winch or bollards at the landing. No purely decorative clutter. Add broad irregular rock formations and a few clearly separated low plant groups on the headland; restrained wind-tossed coastal grasses, not crowded perimeter foliage. Calmly suggest a stormy coast through dark muted blue-green water and a few crisp subdued wave/ripple marks, not dramatic weather effects. The image should read clearly at gameplay scale.\n\nLOCKED CAMERA AND GRID: Fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground cells stay square. No isometric view, no horizon, no perspective convergence, no tilted map. Architecture, doors, path edges, pier, and rectangular props align to cardinal image axes. Use one invisible shared square grid, consistent cell size and origin; all objects including perimeter rocks and plants have whole-cell footprints and snapped anchors. Keep regularity pronounced: orderly spacing and deliberate arrangement, while natural silhouettes remain irregular inside their assigned footprints. Do not draw grid lines, footprint boxes, checkerboard terrain, or cell-boundary seams. Shoreline and rock boundaries have restrained natural bends, not conspicuous square steps.\n\nARCHITECTURE: Roofless furnished cutaway only. Make the watch-house construction rich and clearly readable, with broad stone blocks, masonry boundaries, interlocking corners, timber joints, plank divisions, a narrow continuous capstone plane on every wall run, and thin, distinct lateral wall faces: left and right faces on vertical runs; north and south faces on horizontal runs. Faces show short readable block courses, remain low-profile and thin, never overpower the cap or hide adjacent cells. Keep cap and faces within assigned wall footprints. Clearly distinguish the top cap plane from the darker side planes; a dark edge or shadow alone is not a substitute for a visible side plane. Walls follow straight cardinal cell rows/columns, and the visible door replaces a wall cell. Keep the cutaway interior legible without roofs, upper floors, support clutter, or extra unneeded furnishings. Small hardware is modest and slightly reduced: only necessary functional fasteners, no ornate metalwork. The pier is simple practical timber construction with visible joints and board divisions.\n\nSTYLE CONTROLS: Dark medieval-fantasy game illustration, clean crisp SVG-like contours, broad flat matte areas. Structural detail is clearly increased: readable component divisions, joints, masonry boundaries, capstones and broad rock facets. Surface texture is reduced and quiet: only sparse low-contrast selective marks; no grain, stippling, photographic noise, smeared overlays or blur. Outer contours are crisp but lighter and finer than the strongest baseline dark outlines; preserve clean silhouettes and keep interior divisions fine. Slightly darker overall midtones, with all materials still readable and even ambient illumination. Slightly deeper, distinct matte stepped form shadows for readable overlaps and top/side planes; shadow edges crisp and controlled, compact contact shadows only. Softer tonal separation between neighboring materials than a high-contrast treatment, while retaining clear material identity. Muted charcoal stone, weathered warm timber, subdued olive and forest greens, restrained burgundy/ochre accents, subdued storm-water blue-green. No pronounced shared directional lighting bias, no local light source, glow, halo, bloom, cast illumination or long shadows. Keep continuous terrain quiet and surfaces matte.\n\nEXCLUSIONS: Environment only: no people, characters, creatures, wildlife, UI, labels, writing, symbols, selection markers, or visible grid. No extra buildings, dense clutter, giant sprawling trees, ornamental carvings, decorative bands, dramatic waves, rain streaks, lightning, glow, vignette, or cinematic lighting. Preserve the game-map readability and connected walking space.",
+  "imageToolCallIds": [
+    "ig_0ef504c2c68635ac016add4baf88c487d28c05804ba01fa08f"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0ef504c2c68635ac016add4baf88c487d28c05804ba01fa08f",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Create exactly one PNG environment illustration, 1536x1024, landscape 3:2. Scene: “Storm Coast · 32” — a dark medieval-fantasy coastal stronghold viewed as a paused 2D colony-simulator map. Use the supplied master style image only for its muted earthy palette, crisp dark-fantasy contour hierarchy, readable grouped shapes, broad matte colors, and modest cel-shaded construction language; do not include or imitate any characters from it.\n\nCOMPOSITION / SUBJECT: A compact, orderly coastal watch-fort built on a rocky headland, with the sea occupying the rightmost third and lower-right edge. The fort and its connected walking route form one coherent playable scene: a small roofless stone watch-house with a visible open interior, a compact walled yard, a clearly visible functional wooden entrance door, and a stone path running from the doorway through the yard to a small timber landing/pier at the coast. Keep the path connected and unobstructed. Add a modest, readable group of gameplay-useful props only: a simple workbench or supply chest in the yard, and a practical mooring winch or bollards at the landing. No purely decorative clutter. Add broad irregular rock formations and a few clearly separated low plant groups on the headland; restrained wind-tossed coastal grasses, not crowded perimeter foliage. Calmly suggest a stormy coast through dark muted blue-green water and a few crisp subdued wave/ripple marks, not dramatic weather effects. The image should read clearly at gameplay scale.\n\nLOCKED CAMERA AND GRID: Fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground cells stay square. No isometric view, no horizon, no perspective convergence, no tilted map. Architecture, doors, path edges, pier, and rectangular props align to cardinal image axes. Use one invisible shared square grid, consistent cell size and origin; all objects including perimeter rocks and plants have whole-cell footprints and snapped anchors. Keep regularity pronounced: orderly spacing and deliberate arrangement, while natural silhouettes remain irregular inside their assigned footprints. Do not draw grid lines, footprint boxes, checkerboard terrain, or cell-boundary seams. Shoreline and rock boundaries have restrained natural bends, not conspicuous square steps.\n\nARCHITECTURE: Roofless furnished cutaway only. Make the watch-house construction rich and clearly readable, with broad stone blocks, masonry boundaries, interlocking corners, timber joints, plank divisions, a narrow continuous capstone plane on every wall run, and thin, distinct lateral wall faces: left and right faces on vertical runs; north and south faces on horizontal runs. Faces show short readable block courses, remain low-profile and thin, never overpower the cap or hide adjacent cells. Keep cap and faces within assigned wall footprints. Clearly distinguish the top cap plane from the darker side planes; a dark edge or shadow alone is not a substitute for a visible side plane. Walls follow straight cardinal cell rows/columns, and the visible door replaces a wall cell. Keep the cutaway interior legible without roofs, upper floors, support clutter, or extra unneeded furnishings. Small hardware is modest and slightly reduced: only necessary functional fasteners, no ornate metalwork. The pier is simple practical timber construction with visible joints and board divisions.\n\nSTYLE CONTROLS: Dark medieval-fantasy game illustration, clean crisp SVG-like contours, broad flat matte areas. Structural detail is clearly increased: readable component divisions, joints, masonry boundaries, capstones and broad rock facets. Surface texture is reduced and quiet: only sparse low-contrast selective marks; no grain, stippling, photographic noise, smeared overlays or blur. Outer contours are crisp but lighter and finer than the strongest baseline dark outlines; preserve clean silhouettes and keep interior divisions fine. Slightly darker overall midtones, with all materials still readable and even ambient illumination. Slightly deeper, distinct matte stepped form shadows for readable overlaps and top/side planes; shadow edges crisp and controlled, compact contact shadows only. Softer tonal separation between neighboring materials than a high-contrast treatment, while retaining clear material identity. Muted charcoal stone, weathered warm timber, subdued olive and forest greens, restrained burgundy/ochre accents, subdued storm-water blue-green. No pronounced shared directional lighting bias, no local light source, glow, halo, bloom, cast illumination or long shadows. Keep continuous terrain quiet and surfaces matte.\n\nEXCLUSIONS: Environment only: no people, characters, creatures, wildlife, UI, labels, writing, symbols, selection markers, or visible grid. No extra buildings, dense clutter, giant sprawling trees, ornamental carvings, decorative bands, dramatic waves, rain streaks, lightning, glow, vignette, or cinematic lighting. Preserve the game-map readability and connected walking space.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0ef504c2c68635ac016add4ba7b2d487d29dbc80a882cdf179",
+    "object": "response",
+    "created_at": 1792887719,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792887754,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0ef504c2c68635ac016add4ba8816487d2b012656865c87c78",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3UvKBN6sbEtuNV82ncUuzu7NkRqNoAe25yvhEy7L0N3x_OsS5GD4GNpKlnWbln92g0nQRWP4bxfaXfd6-6VNm3BICfYoWN5sQFSf86rK1j43eQkSduswGAi8g8KzpQaquOpFCJSsD5FrQeRttj32mPykZ0dKaCz7Su8qAn1PflCsdcAUtEu765Rhj-i7g_eiOsI89Myl0Oiclm4f4WyJeqbSALWtfd-1NBDD9aNdNVVRWJLKk-ussTkmc3ydtA_eUc0gNOSAFEZAxy5Mb6y8gP5B0WcJyNpib2a_P7YktCYNwHINy4UG7Pp-ttlgIEp4CJRNIp8xrbgS8JGXEmVZUIIN1kx1p4DFL6tnemsy_8qzQbSqwU2EKNbMG3t_1wSZbZb0WfW2DYowQQAPqLjKgtaY-c0RYfI43_j87zMc936t-9yQobnI0qzRaUDmLAjyrVXZ0u0ZseHU_TDbf_wQvFRP9lYmXRBQfNUPisY0H3rnd4kdXdjAw07v2Z5Zs7S0Jxm1mlz_aW2GXhe-XsoqoIY9B0xXpo4m-UxpBTSQoRw-pjE_VuZgqsIeYdwImR-anK0JMRXpOCMwLdutLfIiNF9qD8PEN2J_TXx9MayuRviG6H5TDp-gY6NQWvCuS9Zx7DmIy03j7qOC8DmvYtctW8WnsiVd_Omky4Zj5LM7jvZt8I-1Hk8Un0Tj86zs5yOlErGEkbHTEwpDNeJB7RBgIdmnTCD0xLlH7-q3KSndXF5IBOZf8UzYx2ocbtWpqlv1GPZGaFT56rcq0GjaET6tgLmFFLqOPJEGH1smkSw-kwgc0qIa489E9DKTBi8BVzW9maIWmPBieaJy9jj2QsLqtj9ENEJcsCI40FMm0E4UzUjZxxdWsSECR6HeUsINf5DJ0jkuPAGPHhdlG2YuxGqSQOcUr2mre_Y6Aihj_Ffcw6AnsSVhp5HfMU2NibjM7dOPtphlKNBJHKxEH-zXuWO7B-2Mc4MgKMoQqfwzcRunhX5Nb5po2Do9SUIppbLZIx0hprnghqllM8c3aFpUfR9matGR8abg1XubJT86SgmURGEQxBJD-FAsLx0WENEODiF0MPsk0JRLxkDHY-mWO-moJXifah0TxtMiWTRoR5LlapboY9G2jUZtaWrvlHUYYeIfIrTnoJstZgt-XWzUi06j8eU0UcmaPXOUmOuqdL-ClmJ_Mh-1_F9-jZNZL9cCmr1bSHnqjhylxYXSpq-rq6cPT6EY0nMiglso8OSUNDGesLPqL1S8NMOaOTuQ8lFBTLtVJbqy6HsHUrUQ1v4_XoLtMYO593i2_T3HIttSFkUr9ASwVMoESy_fA3DyizW6l1CE6QkLDx7sxx7VLneX7osKofoHAOO6u_XjnPznstu2DuyPXwygJaeqgzJTUO1cYWtpwL63PTms3_TSDyjUTXTPauW6Z4dyXOnvWPGsue5Js6SkULaFHGlna8C1totmUs5Yjb3SZLtzsqr_g9ZScahM5AHVsX5pm-10W8gPgq7CW9ddcxvHwcoip_DQGIF_k52JdJdTyUKJiOPHWkqEVuYcNqxMO9F9ntdxuc_MF6A4hPR6gLuVrP5AhhDhtA7AsI8PXX3_N0cg6nRUaKcHeeCt-5AJG8OTOEtEam1VTv8LU98vA06Mn63v8jSC4YBqmXDFH9K9Mz-5wFzU6IGMZp3ygPWkiKAWB-9SfKSy3bdieWWpE58ZLV93dtU94R38MvJK3CGvp3haHCG1lkEIkExqEKck3XUeJ2-p8XuKCyaAPlLfTFLwpbzBxKH1x-cwVo3TUNYMNDgCMGCbQle_cux1-XCZ9i-lsr6JMsOGMvE7TuOG3BcKrtSz49djFm_Xhndwh0KJ1vStdIBMYC2_AcnieRW7YAK74u0S48oQsT6r7C4BWFr1imbqBp-yGGiH7XG7EpfD2yIHuI4RFPQv6FOrFs9PIumpEkqb9V9rt986qAK7uNk3uhTw3-gMAYzvuv4pZylDC6QlogBpT9seu9C6SlOixjKStLE6lolz52oZGLy1Y8Hq425XWACb74zmn6idBvFMZzTP97MoNEi46Awz_5xgPwNMNZVjEJI8sMTglQMO_unILQ0JEyzSBVOuXtVATHjsniM2Krv4ImxvIn6U-JtWK6VZJnFeHMQ_0m6XLqZGvOuqNr2HW07G-PPIMa-rVCBpvj07oPLtc92pFSWSW_ztAs96SlHK5HHSZ8mrLT20a3qSw-4pTM4-4veApNKzomE1UXB7dZS7t7wfdQ8og09gVPVI5FGwQr6CQ3fZSTwNEr4sOf-GykqUYlKtQebFY_Li2kEeSJkI-symhsxgO0u3p9Ec2JQeQJ6A0OGb7iXvB5MLYkzmH8B1c1a3atViIm8Hnr6YWfNbKOLFVlOcs7ZNKZWRJ2W193Qn8UPWkLNwiGlETkZqP1p1oJqKyNL5XKSgSMCbtg1heEmQ62gjYbtC8Had0Cnk-GuRHyhQNJUbu2k_H8Jdvq5vhhFwhiacdGLh0ypesEXxEuDF0VuW3pTbwuwZyLNubo5p50D6_NNe82oPWV-ylVH2p9972gtFf2x_0KxlDJbPgLGHVEkJYHTks_8Hhm_HytadCWcttf7S183Hz7IryXywovNm_Y_V9dqgRFiX6vhCFfukRU8bjzycbvd4BMSypISh_l2MnBZAy5ZJDMc-mUYvju_X0-fTxfxa7f-XlhTrg9hmt5NecQMNwbFkcIQgGNJNA5m8IGpjyqe3L8J1-HR9gitZyg3oePCmVlCteZcb0i9B0VmuxW9uO2YuoSEkX_m1qYYOS7lAdrzPEV3eXdKfwSvJR0SVkUeezB_qPHlA5-oSwh4BBZaWC6Z794cN_yv740xAQbY6m8cFlzxhqD4HB8VC30Q4_0mqB1gm3oVxD8R8KOWAb128AZrDjgHEiwasSA4B8pz21JRwVc07GTw_oZpJnb1q_rcwXwusmEgjhqwzFew4hW2WWlhLO_pwSEmUHO5sn5dwhobKGN1Hl_M2B0Cur8VlTkXHytH0LStBY4-TMbWIv28dutlV0puf6nCGAAZTQM7o6MLvfd9SBBld50TAeTLfSym3BQJh1D87vqT8LiEupBBpfgcGTKboGuEYKAm-zNu6R3VALYBRG5m0PSpA2Hcm8n5tPbibda4RW0TVarfXXPdIry4JjNeiba4PNQ9ffvAbgQBg2RFIY5q93fyqo-WHPIvXV-AMbq0ANdYgTf4_IoJZvbFbcHRmAo1ldLEzXb7A4gksomhD5LW5BzBIzU85Nnk3pXV4ugnbZRQdGNQ-e5TnZK_nZP1CjMyJnOb6g4qa8G3Iion7DeT8pjYoE5VzgSHGWCUAIOfOExNV-TNMc2Q1EzZoutJw-taVG0fWxzJlUmS-DS5xLPLBu1iHP_TA97M_XM2TFGx6U0Od1NKcAR9WrFFBtKb52D_9e1G9hQRlR54mphXUck0w3FapTFXN2BBam7EHFpPJ_m9_uNo9tosFelPNyGEe8YcL6TDwPKLHdUYeHFhNOB9Sdxg32Ku4xhYW_9qXV_ebW0b4Aqhi1cjHjLMkolbw9B6kXjH1OYbOIxtc8xQmDw0qfiFGQychkBmZ0is7be3uUYVT19mPIuhJ8Yg1l901ZlnCvT2TSfbfdRdkdhekYp3OItXbtv2Q2NwA8L8AseeLvJTrg3TPl9pGKbiBSHqt6sLNMZoiqe8pjEpPXEnBnhQITRRf8YRSnWE5bDJOiQNtxVDC7l3EMXBqkOXhNXQJMuHpqLzFXHTJRhOc1tWADKahAaxgIvGPfpIvrmSwf58Me3za9mhxHUfvomCI5TxHhKxnoDWat185ciiKh_lIsSK6ccf04rc2xVQAa8OzeE0L1ZnzR1KotjTxXVzKldF4AlR1iqQmyMzLZfFpsQ1pNts1YBepcRQreqmT0lvkbPRyl6sDDQEU_F9K3vy5rObqirc9FZleDwZOysgjB52r2LMeCsrCZjliXmtgzZiS-2v9NUGsYMzfmcIYcFHs3eM51S2PSHSEuTFVGcpUJbo93kjGntDXgnf_21qXP326elfxYThPQm5oe8XsHV8LLihwE6Yp-uI1r-0VYKhlKGGzlQ0J7Y6-lyonYUjcU5KnTIsj2WdjGoRIFl0sEHL_yY14yT2eaD8KbuBHQcJ8HCq5svyY6zKV9rAoPm7_G6lmdfx5qSeo8U4xJZxXJCQYSNgsXY7nsYU58eBJlLoxUyPI4-tFwUVs9ttl8QyVJrqh9BZg4CPuTNztdFZi0I6pqG5mGBSOr6zlYmgG-nYa0gUjxC5ljxgi7uw0w_gNXI_N-8I2LbRVftaWW3F8fyzWtvikW_Kyb98pXSAWLe8voPR-3qQ6-Q3hf_GNywzxqyfyXpJOO2lMBcU5AacTWADxoSg8c2j1Zrk73IYqYy-G38WHNS2oenSB7QICj20YiwtRN4YUmNgx_8lX9zeX3O8SxGmmSMTsSRoKnX-okQlusKVF2qHaur2gB49ewq1ynqM38N6BvRNvkcVRHvmRgcfC6S6CTixX-OgCw0QJeIJQO5tOuO0gAR9hY-yQQMn9Cpj8W1wii14_mWlGxtFsDoRR4jPt0zWmhIAAsZXOxZ-e8RjVb0iCQpJKXjU2zpNEAK6Zq_pYB8-0S81y67Kratq6Y-Y0zIEqcHLxY53GxlZ529btgifYYyESysML5heTnUfh4JfYirRDuIF0Fj5sEw_S-mKoLHUqXABmacpHK4tJJNGqHzJF9fNlv116nJsKRKLmUbVldUD7Xgn8kOBYMDQQBiped1cMKw8UUaCYyZMiT6OtaQ8WyuxNPY5NE7i3G8aoBmfXv1Vt2tIpM71OpTWZ9tTTpc981rgNQyJaIjOuaDVft1n-lm62-LQiHqT-8T86zylzi0NkptttEGZhrh_Qqrrf8TvijTiZCqy58ofaPOcHw1TABYeuNfWotmDYW-132lqm4JSn3JiCHyKKRNc4aVlpHoki3j2pBSFz3zvX4tH-j6lzP1JWeKrN6q48AShoIq67xawaIhCN-Fr9uCTKsDntOWKq2BYMI4JVs5oUtz8QdQBu4VWyMPpzvmLDLYCd-izyiD0h3N_LlzBV1GNivS3gSP-fHBPfaFkTUWg8h8Rhu586D8LD3EDguBKIVxmhC4dKCC4OgVaivYN76Fg5g-YhDqcJ_dcSycCkyazxnizhQ5IWi_m-MB3ZtRm56E-8zO_Srsp814N9ozYhuTNh6XCwKVV-61KJQ-dPDXZ4fYKMVoG14HQ_PFO_TZmjqq2Bh-jPtqYQbMFnzE3QaWsL4Gnf70-Iy3ckQ8hOMiAYFZuGt7afCe8uUMKApc5J1Q6I8CzYPUjY8UCFCHq0chnV_GsHDxbWLEz1jGWHsWrCUEZyDVTIS-4yiIof64OngfBVn8kd2jO56H5NAczex36ZTu-yg-hYpuK5s3Eo4Uq-1rozuA98jt9-9SXl_BKDUdPZdFstXLQ57ZUM3XJVuNOAD_NjOVG7MeORDbTFg94c3sk7J699zTMHbL9JgC3iYKofnOuUJuAV-eCJ4RuAYqXtMiYXjlhnjLQDkSkBPdP4WsHtYctfAMIzhIXSBHlx1tvPS40g2NBBo2dRTajBCi0Nd3MC7wMGqvCJnRr7tDaZQe53RwRJPYw4y_nHZB64591xTKB2u_nUhcIbtRkxoXQ2S9fcPSIj2WJEnKiwQG3ctUabcuxFl6pgRNLdtFYipGcATWOmpkEOQeFz6HX7-tM5aCf7NfzPd0xn21HYVTv4asdnBgfbf7rQdTavMWRM5kL4Uhk1CEE-kokS5v4cgwHmpxZB_wwAFNtMYZ81FNoQ2toGIv2L8N1qRmKmGzRdjRxqW4xJbygM4_CX_7FMvKAxfmMS0UyIYtQDMl_nFIIl-P5kFwkCVby8oeNO7IHn_ph-D8JiuVxeLx_479LkDAMZrtZaKYloGjz3qpbBlq37oiZejBhYJT15jEc4QJ2L2IKAIwwAxLEYhd30Zo0GQbe74y4V0L4o6LdhT8NXtykkHZP7py-3qP8y3WOs1WngkJmJ0zeadcDCxJYWY2DAwtr2es3IgCYJu7PZTXgglzk7VaffbPcs66n50MMf3kmkmzM-yC-22-s6iQX1sYDn_L4P_8nRbj7OYFnGBmLz7l_QJXkaDuWxxJ88ZzrHOMxKyObe3puPHEKajDicz3J2mHulWrJYYSkGO2QcMlRtZjGzPtEJ726_AldUR82Cn8IFsZbDegZT5AG70GScZt1leUn0FGpZBmvQnTQPePGlBg_5gNrImTF83U8QI7G06alIa52NvCFqY_LWGx0n87zqDz2e0k08uq4zSi_3sNX3gBz51x2HAd0PvJMSS63AWsS4C1zLRzWnt54c7be1Gf-uk_bQvzocJvc7qETQ7j0Z2iDYlMmt0i2ZEPBa93-H3wyt-LxrbegbhB_wLcLFh0BQ9a0D_-5yfe59GbJlk6atcFPq2WeprP5YSiOFZMBYSQ66LIfWpzwo3s3EKiVXwc-Q8Ordzwwbn7HX75NeXdoYg8PQM4GcpDfZnM_eOsUGCJr-XzghfzcQD2O6Y76R7-yctqX896e3-sJANQE0W_nsMXHYLYQV3XcKw4yvu3URrrTEGztB6S-ryQryNXHRSCmbTlUcf-5gkBjqrXaFyHVKF-7YtOQO-9A_rXF5MhFFHEHMmHoFJ30gsJiIJ9FTa7ZblUyW45ZOsIROnhe1coTp99WH6KSXTBeVoRXYgp8GPfINmwGqyLrDbHgtvU0y_-BjQJw3Sk_OQbZe4yLMtRVr_y0-9OqIup-7aLOanuZNekPV9MlXqMEZoMJlWqgtc8VM3lfRIvTC8Vfc13NnrQtZa6Whha__RoSgmkJUUoqbPWOtkjcL1aR0gGVzBU8EQ89agpn9pvJqPGIQBXNqnPGTqe0Y5TRBJnbDUmgVzFda83P5Mtf-wAaBM-TTRWePOHJITUscewydBDUz3iHPvGmI0muyTMwVX4uv3jm5voZG37tw_JfwCmdsjJZaviXwtFmIsJE5xS5lQdbKFKxX6XYZTVW-Y3F5whAvuj6aMVNZG1RSRQC1g6Z9OcJ-mt3xxLFpSoS_NkgZpJp-DtWjOKAHGZLJyuRuWbjOWhqeFFAugI7LVxiHH3AtPoKSjp_irGz2-ofiH1hL7Zx5QY3LV5EjfSg09UD7yPK9Pek0erKKl1Q7GOW4B59Bv6Ts0rt1CoGSqDf0o-pmWX0nAtw-v-nKBx76w5Q42Kvn7Z35QbGjJOiY6kAa9Q3H7jRrftKw0Wsl4aGPGELOBIxVVUW5R4sQh_vYlVGWDFatHDiMil3VgaKPHJHzxBa4WTS4TzP8Um_YO_R4ZszCVmi3tJD7MW65xYWylwfo68G5QR7U7_1Te6VVmmjzjtOSyyjgKr2fodtOxPhgM1tQ8T-QAXxNQyoPzQG-eJ6B8jO5ai7fjmVHsjG3_5bgWYT8Onx9Fs1SVTsuBNVXLY3NCu-YAhdQ4npfu9Tg-sv4v6nydg7OyncK1nX5403SANOvs8-9v9elA6wxz17adb0o6j20mB3dunpPUjlGF1HikxgnzJxCcsRJEvBfDd1ivGqkH27_-ujWPsthXOrHmw_jgUaXwS1ShZik445mDWT1acF0kEUzTOYG_EH11tNptJNV8pp88GjKJmMxeqaD7XlxECVgpUUajR1ERwbievu47MrF7xU-g74fgiqMGYKpF93c81DTDOCO-IsnST6URqMTqwWd4QEEWlDxD5r1I3AaUJ5gU7sDOPOFw-zkZyzEcmlvxQm1cv9XaPhe4xoDJp1ioV18QE3LBMlQESykDHrkiQvRq6rGMoLcR8H1pDENJVb6mCfJeVJIxk3dn-U_oB1LRkk4QWY9bGA7nvQMLWp99wmuwo8Lt4-0etVDDw92fLfDASEZ4TyXtqDJlzYSNs9JFvgIiqrYL01sdUbqPUzBMdinDZlc5x9ZLHn9I2qVesNcLNEGRIuz3bG-NwEWuonmPq4bYy1_bC74LpamYmq6gxBqmYwQfDt5apyQkhRAfJLpiJeKUaK0P67liwU2CJC5W5XDvUpXQdokmHoifHBrgHYNTYOgus3cWvGrOCdQLTO5Cuzfnx-xHdJTb1R5CBQu84KDEV9kDMpCQZsy4EWKJoPDdg5kZmWXxEQwA-QFZIhNSBKT4JMpU_82FfpzJmmq8NzUyqVAORGYB2og-fWM0fKT2mbmzbCqR299nT-hicsmxxyPR3B2w8p7eln0_N_PqPsje-DmefDWMsbYStBSrjOPxWyU9GpNyihqqIMd621I8uQpknGEDWXBBSTMWhC01wLhOlGoJJCHO_Su5JwonGJBSDxwJHyIqZNHk97q8veEhoYzBJLubKsjMViwynIg2HDLVt5lKQROO03TCsKye3j8JoZd-VdWCBp5Ouf9SfAAhiPK1nes8ojzlTvG1hnxgoUOMAtab0UTy3k1M9yopo04-dxeIfb7A6RWx2fSNe6ELLNoCOPz71MJjZxEOHiTQ75WmDMKAdWnvndnaEy52Z4eqMCqCFoVWk6Zqh0EXwQ-4uF96a0m2URyHZenu8WpZ_iozfEOO38zwhs=",
+        "summary": []
+      },
+      {
+        "id": "rs_0ef504c2c68635ac016add4bae85fc87d2a4f05daba671b727",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3UvKiiIT3gisZNXu4dZtvsufPOIiiqwKBlWj6eQphVxwrnCk7bA49XeopxrBpIsxSqm89dwHNAIaq_wBtXZ_aAFwssC0eGyFCV1-JQHONCr-f0HXv2fUF4PVgfs_eqGdKaROXIXwnccfSuVsJdjbMx_SNilE7yfQrB_XNvMwAMKJTRNphpDCIFz2YjxW01W_AVMGHISt5NHH9OXrkrb03OvHrk64hee_tKenRO6HhcbZ2UnpO2rLu09w5KIOp9CY3qudcyZAvjcfJxXGdWBbICvyJRri7joWEVm7IX1gNQkmBH-0dik6Jheqx0QfXyif4C7d1OfYD1lxD4gtNM04-rDVorNynz6v4bbP9apteEJ9io5KYpB7SlbXIDRb5sxNjZpuISscXxdJGxcyeZ_VIKJm9Flx5mZSdzh5b2VJF7rcUpT0qL4weXDRS-Jm8AB8FZF-xf-8vgYiP7gCXUiAly8ChHC50FQDqtJvDwoK8KzsuEFn-nLL0RPBc_U2DWB4bFXVI_rYXO-sDawShFrj_9eIQCKyI50d4U1ExNR0P6DKHSRXwQI7XTsGyFXILYNqrXZsvuT_ELJHsQLBJDzGP4VSPQzqRAr8Kb5IvjNc2EdSy2DQ_d-kUNRS3VeTlJKCD8ceAo-sbp92Ed6AKRQ748eBaabFYGmreWUqwifoCdRBWyjp1JR5XNG8VytpsgrpkEVUTxg5pio8v4NHrw2JEDykRTU2aHJUF_HgX7J2wPF32uJVTGoNOzaS7wbJE7o1LgdV4mUQV_FDbHq5mvlo9U6EClCF_LdKz7TKXTpEnbP7_4esXTVhUKng6nHL-z0m32_TUVZ4daN9HEyAJOs4VVXRybJghSeeNYtsfjmU7jFs7bv2EXIXP8VIAOhLIMC866HcLDZ2e5EELd_aEkLOcjvNl0om0yZYJdRIeNWAbb0GmHLuoS3RcPJqfzhrUtZOQPt_9D96rLmi7UBOuUNszDnd_yH4F4SVAU716T7k-2z1LD8mY_d0ytFL5MahrPCfe6oAPMVBtCibSZ9wCiLp--wClV0AW8n_SlKjLuU54PTRRegadtQgH3BIu0AcysrbaOm-UMCiTK5IHThaIxn3Qg1_LoJCu-KepjBFzeIy0Q-4N4GApQUZomDS0eTmYilsjLT5bRI1fNP9zwHT3c_joSjQ4niCb9u8HkrDZCvpV0gHpcVMkg6DqFxrmGjaaraD8aAm_3nvrENXRPzFmy5z7-38JXNA0o2gVjHX4QX8cD3ZjBBytmxczmnE5GHNtBL_3IXJUNTxY0guqzcBJCAc9xmThqSkgZ9y2BxX08n5kYhGf_l7d5cvrNNTrBoc4JDnEtx0-UAUERkkmE9WH0W8dDCqontWeFMyNWYgW53ArWT5RZGO9hLHWREQhsj8xl_jCOIsMoMeMKRdQtMYr3SJv3dNnDnUxQyHPVXpcRhIyIqiR67QdRSMQ-S4pEFldwqzN15tsleePYK4GZtUrbpxvoTgt0JRE4rLGHSm9Q13WtXhdJEOV-WAiOkbry5-fgfbZP5nZr0dAm7hBk3wZSxqMfTIlQ2XW3XABqQwbGdoljJqCT291FdH75eTOVnIRimj7QY7uUcbOjxNGGPXnK9e-R7s8nWc2hTIKbKHBqe6dafdb18wIzQlV1seywwX3_rNohGeH58b0TMPL2E5o0wl3fcpYdE5ZDyjeYNB0o2Mr2bfvCBjjhvg_Pts1Tdtsekrr3JiQavC31-zocidFre4eS2odZvHa9-l2JYd4qcpFL2zh361-O1tzWWJyoMiCDCSLrACrvyheJn6daDAlupW9rtCDKvLqcghkDsWTlETPXFMhLrv4kE6375v8tVieCxrjqqPxbHbyTacAe6RRybo9uGAjC9URKyAgwmVgTlIon3415c30CmiEfFHXKLduni1mYCz3WMkSG3-h5byydtnYABjLiiu3J7AnVq9pUhOzEIuwi9yPZIDOiRYzAfj8ZHlr9Tbhak8JD0oVmb9gEqsTKViTjHqNWuRtbazh7Six02XeFFWPmCa5J5f66PShmqtcTDarGqxK0h7296c4_5p8enoEcX2Kd9Rkh2R53TTRw_n4N7Fgd93KZHcmuZQeqxNpmk48UES0tlki1ZmzR3g2pZljU0zV_IKFp7xogTM0z7Tr7hTrtFEowVLmtp09lAaJ9l2-zqRSy3sbQu2EsTOrBAwTbSxAmQV9dO0t3IcPoLzkRX3QF5P5VUxspbieFr9DhpTyxA8MC1d6jsypQAXpkbdQYZZWSUM8Ir0ppkRqexzcM13Dx3taAdHr4k4bHlfvHWXFVWy1nu_-K0tSbydEZPfjSZkTmPkcvo9N41_RhAigwDMoS4uKORf4v1ABOtUI5FSQk5kW9DTdlbeKEmbJpbAXPfMGYEygnb20rLpptZKq7tPv0_tZIv3A2VsK32t4xUz_qm9vMECGHfvHax80klNOg==",
+        "summary": []
+      },
+      {
+        "id": "ig_0ef504c2c68635ac016add4baf88c487d28c05804ba01fa08f",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Create exactly one PNG environment illustration, 1536x1024, landscape 3:2. Scene: “Storm Coast · 32” — a dark medieval-fantasy coastal stronghold viewed as a paused 2D colony-simulator map. Use the supplied master style image only for its muted earthy palette, crisp dark-fantasy contour hierarchy, readable grouped shapes, broad matte colors, and modest cel-shaded construction language; do not include or imitate any characters from it.\n\nCOMPOSITION / SUBJECT: A compact, orderly coastal watch-fort built on a rocky headland, with the sea occupying the rightmost third and lower-right edge. The fort and its connected walking route form one coherent playable scene: a small roofless stone watch-house with a visible open interior, a compact walled yard, a clearly visible functional wooden entrance door, and a stone path running from the doorway through the yard to a small timber landing/pier at the coast. Keep the path connected and unobstructed. Add a modest, readable group of gameplay-useful props only: a simple workbench or supply chest in the yard, and a practical mooring winch or bollards at the landing. No purely decorative clutter. Add broad irregular rock formations and a few clearly separated low plant groups on the headland; restrained wind-tossed coastal grasses, not crowded perimeter foliage. Calmly suggest a stormy coast through dark muted blue-green water and a few crisp subdued wave/ripple marks, not dramatic weather effects. The image should read clearly at gameplay scale.\n\nLOCKED CAMERA AND GRID: Fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground cells stay square. No isometric view, no horizon, no perspective convergence, no tilted map. Architecture, doors, path edges, pier, and rectangular props align to cardinal image axes. Use one invisible shared square grid, consistent cell size and origin; all objects including perimeter rocks and plants have whole-cell footprints and snapped anchors. Keep regularity pronounced: orderly spacing and deliberate arrangement, while natural silhouettes remain irregular inside their assigned footprints. Do not draw grid lines, footprint boxes, checkerboard terrain, or cell-boundary seams. Shoreline and rock boundaries have restrained natural bends, not conspicuous square steps.\n\nARCHITECTURE: Roofless furnished cutaway only. Make the watch-house construction rich and clearly readable, with broad stone blocks, masonry boundaries, interlocking corners, timber joints, plank divisions, a narrow continuous capstone plane on every wall run, and thin, distinct lateral wall faces: left and right faces on vertical runs; north and south faces on horizontal runs. Faces show short readable block courses, remain low-profile and thin, never overpower the cap or hide adjacent cells. Keep cap and faces within assigned wall footprints. Clearly distinguish the top cap plane from the darker side planes; a dark edge or shadow alone is not a substitute for a visible side plane. Walls follow straight cardinal cell rows/columns, and the visible door replaces a wall cell. Keep the cutaway interior legible without roofs, upper floors, support clutter, or extra unneeded furnishings. Small hardware is modest and slightly reduced: only necessary functional fasteners, no ornate metalwork. The pier is simple practical timber construction with visible joints and board divisions.\n\nSTYLE CONTROLS: Dark medieval-fantasy game illustration, clean crisp SVG-like contours, broad flat matte areas. Structural detail is clearly increased: readable component divisions, joints, masonry boundaries, capstones and broad rock facets. Surface texture is reduced and quiet: only sparse low-contrast selective marks; no grain, stippling, photographic noise, smeared overlays or blur. Outer contours are crisp but lighter and finer than the strongest baseline dark outlines; preserve clean silhouettes and keep interior divisions fine. Slightly darker overall midtones, with all materials still readable and even ambient illumination. Slightly deeper, distinct matte stepped form shadows for readable overlaps and top/side planes; shadow edges crisp and controlled, compact contact shadows only. Softer tonal separation between neighboring materials than a high-contrast treatment, while retaining clear material identity. Muted charcoal stone, weathered warm timber, subdued olive and forest greens, restrained burgundy/ochre accents, subdued storm-water blue-green. No pronounced shared directional lighting bias, no local light source, glow, halo, bloom, cast illumination or long shadows. Keep continuous terrain quiet and surfaces matte.\n\nEXCLUSIONS: Environment only: no people, characters, creatures, wildlife, UI, labels, writing, symbols, selection markers, or visible grid. No extra buildings, dense clutter, giant sprawling trees, ornamental carvings, decorative bands, dramatic waves, rain streaks, lightning, glow, vignette, or cinematic lighting. Preserve the game-map readability and connected walking space.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0ef504c2c68635ac016add4bcac19887d2944116e20770c5ee",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3UvKkoVtcAZkhA2iZpv5VJ9kPtRZpjzMpu3QwD0RGtHGn7Id5WFaQKxjSPlsi7o-JaDIWaMTV5t7XiRHqVoyiXsAKQBeve9plz_zcmDegtvs8wuvStdNjL8J560PdxlDJZiP3FSRmrRXd5_rX9s109-QMCUB2clg5kZLR9cCjctSoc8-V8Ura_C48SKN0ktCDzuTWvmGpiwhOS2qvQSE89GGpajjK3-qqePm9VyC4wremJZicr1FZh9KoN6hdybfkgg6j060_OtYwQwKDqxD51wvt9Sm3iN3ofEl3Q_sKYZCleULZ-iU8VmsiciFG63Fn19U962CSZ6XoqUvd7KEBoG1P0si5fqSmU4rGuQEp4hJY5iajOpodNdSiL4R3YdU45hXuigPH6WiK6cCWJVw04SDjhSwqlyPKuSBxDjqOv1iY-UoLI-Dzcx3eU44weua_kEX2wyOowNeIaeGuQy0J-I4ZK7BjyQpyM3ZVQW3wUtbPvQgtNHyO5-EqObnWMtiJe631-5KfxueYd8IFSzay51LJmbTwvhH4kIiLtE5RmCe4EEQAnUwi1F0Ys86r54DUxLutmhLeWMTA0wH6CqN4V41QTXgS7h9Us44VsoVYK04ilIygpkirDDj0jUjejKBXJLK-khkUVEFrsy8KB9eDSBwrQUmZ3bAQhES02WAeeTsftM_vS93gy4jiLWu6a53nL01WP8yLbYBxBCFDnOFQExut5UNMCSBvhF1TU2iAiseAx_q0XE0YuIyOyOPzLiJuogLElt_JFiwY3xEAhGEIWRDCKKLMzRFvlmzbiFMW5GNTX_gHKLrRdnmtZxuC22dEq7bYFJHzNfpSzHvfzEUWuLlTetYXwOA21WHQhZX1_L6oR0ahpzsnxLoUN5F-arN9TxXW-yXVnR57_zoijuaSTIUGsDhnsM-wfPukU7DloGYa0nvKMLB5B4e6MUubeyLRwNVe_Md9hj3MZ1G40su_JYPK8vqeOBj0ik-fAQtxH3mlvk92kIiLZtnodO4jCx2Dj88ZbHoCCiHhNddkpK0QkRWPhOaVMXpSoIO87nz7tBt5iv5xurtJGOTJrgCqFhhD5-S5ZO7t-OY9XTyXZMUOByvcjsGsujQM91BlFSZfS4La_t0iUzJ3kyPDUn28vC9Hogrp_4Zn3Q_UOchGzbo5WH0ShXVvUfsj8hMhZy2gxDMLPCk4-LsIapi3U1-g-qCArSb-rO4NvfSUhDoHP0lpB61kd_bJ3jee7JePHqbxuGWGMRUteRHY_yr5iB4oga75cpMFuOX983HuZaTd-6xGOgCIzzQ0Xkz0VfyB5owPPRXIZay8FKShJo6t-R1tKow6SxsWp3n5BmUy8ci19MWvvKzMUfjAH_AfkFq8isJLO9jsPAnCd2Ty97dBu_S6dGRY1foUPxow1oFMpU0RWyZ3k3PTmlEzwX4j1VpMrqRisIzbs9hLN-i8Vggo7guD-1_Tk-NZcHtgXoOi4mhacXi4wytHXXNP6VsMk9rjTWI2cDQqYwNhK5PR8ABOJIBWObAqRg74WZSSkCT9Sed63_1kHCz851svl1rrgEj8YKhCVlJfGnCpFMFF6Q93vt8ueNDwxqFRNBUMeeXAPc25F305RbhwA==",
+        "summary": []
+      },
+      {
+        "id": "msg_0ef504c2c68635ac016add4bcadeb087d2993206585c4d9bc8",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1886,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 990
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2229
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7980,
+      "input_tokens_details": {
+        "cache_write_tokens": 1180,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1180
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1618,
+      "output_tokens_details": {
+        "reasoning_tokens": 611
+      },
+      "total_tokens": 9598
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

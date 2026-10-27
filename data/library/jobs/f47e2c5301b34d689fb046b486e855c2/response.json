@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0f1225f6b6671a76016add5732273887d2808e042132d12b3f",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7057,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 868,
+    "output_tokens_details": {
+      "reasoning_tokens": 389
+    },
+    "total_tokens": 7925
+  },
+  "image_usage": {
+    "input_tokens": 2076,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 476
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2419
+  },
+  "revised_prompt": "Generate exactly one polished PNG character-sheet image with transparent alpha background, 768x512 composition. Exactly ONE adult male high elf scout identity shown three times in a single horizontal row of three equal-width cells, left-to-right: NORTH = true back view facing away, EAST = true right-facing profile, SOUTH = front view facing viewer. Same character, scale, proportions, head position, body anchor, color palette and outfit in all three views. Each full figure centered in its cell with generous even transparent margins; no overlap.\n\nCompact stylized fantasy pawn in the shared master character-sheet drawing language: clean dark crisp outer contours slightly stronger than ordinary fine interior seams, earthy muted colors, selective interior linework, modest matte cel shading, readable compact forms, adult and elegant. Refined narrow male elven face, pale warm skin, swept-back pale blond hair in broad coherent locks, long pointed elf ears are specifically ABSENT in all views. No separate eyebrow marks at all. Eyes remain visible and unchanged, dark simple eyes. Very subtle but visible small nose detail and very subtle minimal mouth line; no teeth, fangs or tusks. No scars and no tattoos. Restrained expression.\n\nScout clothing: light brown leather vest over the compact torso, short earth-toned olive-brown cloak draped over shoulders and upper back, practical leather belt with small simple pouches. Keep gear tasteful and coherent across views; cloak is short, ending around mid-torso, and vest and belt are visible. Back view shows back of hair, cloak and vest; profile is clearly right-facing; front view shows face and outfit. Garments form a compact torso-only silhouette and must not suggest limbs.\n\nStrict anatomy: no arms, no forearms, no hands, no legs, no feet, no paws. No sleeves, dangling cuffs, gloves or boots. Smooth compact pawn body concealed by torso clothing; no visible waist division or separate pelvis. No weapons, shields, ammunition or quivers. No environment, ground, cast shadow, props, UI, labels, text, grid, cell borders or guides. Transparent background, not black. Strongly preserve consistent alignment across the three views, with north a genuine back view and east a genuine right-facing profile.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\f47e2c5301b34d689fb046b486e855c2\\7527f67269bf471d9a55ebfe7bb7e9da.json",
+  "generated_at": "2026-10-25T01:10:40Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

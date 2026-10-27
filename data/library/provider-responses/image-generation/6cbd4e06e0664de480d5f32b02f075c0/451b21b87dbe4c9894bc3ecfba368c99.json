@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_016adbb621421bf5016ae0c91fce1087d2a94b66b999d850e3",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 8321,
+    "input_tokens_details": {
+      "cache_write_tokens": 1300,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1300
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1071,
+    "output_tokens_details": {
+      "reasoning_tokens": 547
+    },
+    "total_tokens": 9392
+  },
+  "imageUsage": {
+    "input_tokens": 1409,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 513
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1752
+  },
+  "revisedPrompt": "Generate exactly one transparent-background PNG creature sheet, 768x512, with THREE equal-width horizontal cells in one row, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). One and the same adult female orc scout in every cell; consistent scale, compact body template, head position, anchor, colors and outfit. Full figures centered with generous even transparent margins in each cell. No cell borders, guides, labels, text, scenery, ground, cast shadow or props. Crisp illustrated game character art: clean dark controlled contours, earthy palette, broad flat matte color areas with a few modest stepped cel-shading planes, quiet surface marks, clear readable outfit masses; polished hand-rendered but smooth uniform lines. The style reference is only a guide to drawing language; do not reproduce its characters, weapons, collage, layout, or backgrounds.\n\nIdentity: adult female orc, olive-green skin, broad jaw, sturdy compact adult body with a somewhat larger head relative to short compact torso. Subtle adult feminine cues only, no sexualized anatomy. Scout outfit: simple light brown leather sleeveless vest, short earth-toned cloak/mantle draped over shoulders and back, practical understated belt. Outfit is compact and coherent, matching in all views; cloak clearly visible from back and side, modestly visible over shoulders from front. Keep the whole compact body enclosed by the torso garment; no exposed lower abdomen, no separate pelvis or waist division. Use restrained broad areas of existing earthy accent color in the clothing, with minimal decoration and wear.\n\nStrict exclusions and per-art feature targets: NO arms, forearms, hands, fingers, legs, feet, paws, sleeves, gloves, dangling cuffs, weapons, shields, ammunition or quivers. NO nose or snout detail; NO mouth line or opening; NO teeth, tusks or fangs; NO separate eyebrow marks; NO ears; NO scars; NO tattoos. Eyes are present and species-appropriate, with a simple restrained adult expression. Keep facial detail sparse, facial planes gently rounded. Do not imply hidden limbs in the cloak or vest. North is a genuine back view, not a mirrored front: show the back of the head and short cloak, no face. East is a genuine right-facing profile. South is front-facing. Maintain the exact same head-to-body relationship and outfit construction across all three cells. Transparent pixels around the artwork.",
+  "imageToolCallIds": [
+    "ig_016adbb621421bf5016ae0c9263a1c87d286c0127f77c75f57"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_016adbb621421bf5016ae0c9263a1c87d286c0127f77c75f57",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one transparent-background PNG creature sheet, 768x512, with THREE equal-width horizontal cells in one row, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). One and the same adult female orc scout in every cell; consistent scale, compact body template, head position, anchor, colors and outfit. Full figures centered with generous even transparent margins in each cell. No cell borders, guides, labels, text, scenery, ground, cast shadow or props. Crisp illustrated game character art: clean dark controlled contours, earthy palette, broad flat matte color areas with a few modest stepped cel-shading planes, quiet surface marks, clear readable outfit masses; polished hand-rendered but smooth uniform lines. The style reference is only a guide to drawing language; do not reproduce its characters, weapons, collage, layout, or backgrounds.\n\nIdentity: adult female orc, olive-green skin, broad jaw, sturdy compact adult body with a somewhat larger head relative to short compact torso. Subtle adult feminine cues only, no sexualized anatomy. Scout outfit: simple light brown leather sleeveless vest, short earth-toned cloak/mantle draped over shoulders and back, practical understated belt. Outfit is compact and coherent, matching in all views; cloak clearly visible from back and side, modestly visible over shoulders from front. Keep the whole compact body enclosed by the torso garment; no exposed lower abdomen, no separate pelvis or waist division. Use restrained broad areas of existing earthy accent color in the clothing, with minimal decoration and wear.\n\nStrict exclusions and per-art feature targets: NO arms, forearms, hands, fingers, legs, feet, paws, sleeves, gloves, dangling cuffs, weapons, shields, ammunition or quivers. NO nose or snout detail; NO mouth line or opening; NO teeth, tusks or fangs; NO separate eyebrow marks; NO ears; NO scars; NO tattoos. Eyes are present and species-appropriate, with a simple restrained adult expression. Keep facial detail sparse, facial planes gently rounded. Do not imply hidden limbs in the cloak or vest. North is a genuine back view, not a mirrored front: show the back of the head and short cloak, no face. East is a genuine right-facing profile. South is front-facing. Maintain the exact same head-to-body relationship and outfit construction across all three cells. Transparent pixels around the artwork.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_016adbb621421bf5016ae0c91fce1087d2a94b66b999d850e3",
+    "object": "response",
+    "created_at": 1793116447,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793116481,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_016adbb621421bf5016ae0c920abf487d28ba90206ccd29539",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4MlBOtLU0WT1EnYG2bORMooY6S5PUPEql9iFs5ZpT7u3HKbLN-6BoNUS-yiSsejqPAU3j8JzUpXePHr3xtRqnPT4hy8D7CqLBXYugktNI2ctMvnNJfzCamJSV5Jyoqs3-KGVs8HdcmWMFsoBLX_6RqjGxhJdHNyW2A-Jq9iykMZy64gVlvqD-ibEkAKvnfinux5TQtoUcfg4MqFmz21A9ELVOMK4wybjeVMKzQujyhWempP4VvBtt9Z7bpCXV7K2TSOPZxYU8OUtUeDQK0uw1SFBpjLbYio9xlE0xJU1bqN9WIKuoRgpXnIQAxNSqUeT-8NTTMstACKjc0kryBOS6bLwIA4xJzRshI19XlaJ7RBcRyTKsl-DqvBIUJ8tYy3HdwyFr6D_n_NHt-bIeg8HJPtnfphNgm0X4bvHulY0VVs8QnEVAwlSQeTS8g_7plybmHKftLzMzWP4Lz_aNOgUBzTCGXAiJCemqhWIdk0ofwnS11aPzvncBaT3NP5lS7JzKr5eP9mbP27h006m_1EBYROKYYy27ytpThUkkRrzjNXVAEkU1bE3NYGXCr9XK0QvOJfuRGZsyoS3s8ChvaIeas_W1MtPVzQiecJfPNxRGUu3ViPlFaM1aYqLUc_SyPM_2BdAQ_agkXrvmvNm3n5nrCPXCQGXJQVt66cXqW4FOBb1VbU8uNkWe8ittvmKEdzXYbEFOhoW-9wPL45W8_IONaQLCg33O2V2vRo3MB1KXy5PcL-z_CZqsjw-bcuxb8P25vz2M4OiJP3pBdAo5r0KvNEoW5iGqeoM4ptI0cvw30ZFG5xoadgED9BTlGdxo1B-PVuZ48H69EZOq9jxkAP5nOg7xOGqCKBp1NFtmLs93fW6LYQq9ggglYKin_GxHPdVrBTgPOLRbCpKThP1_ZyCrDrE4mFgmJAzvjmi0keIi4pYw5guIZR_iFLjXXOOc4CX4VaZw9Eu0I1Duc-a_f0OHp9K2eEYEgPY80F0vk0Uwq1WQax99nv52zraMw1SOxPtS3CMA2zfvfLsE5Wz3pHVAxzb4IADZvJIW02ythifiQ5d_pIarlwMvMh7EIw9gCwhJICqgpS2gttZUnSfq-sBeNn999Vx5MgU1qJJjLN7juj0OKDczuYRx-u63pXlvidEgBUD8Me2C8MqMeUe0qNVdyq7pAounvtDwbVRFGHj55QondD2s8FuG58K3DLeGqF93Mc9p6DJSCPdEqJbWoebCwPUxqcbBqdW_GO5DFXva068q_xMWjSjHldmlSlsulEbLR_DBhLktZmWIK_NGEHE_U-D4Fv9_Qu085O8ck30SmWCAQLGDzUeR67F1by12UFSqqDz_6c6Nt-9SCX0aoslZsQpt4Ab4o_vVoBIGHNwpgXDI5bm2--8RbkfHqD-VIuoXsNpFVjRtfqpS_gWU6eIny-zRLHDjmlHK5wNMXXgdfZjf24A1aifNEIvddiiX5knqFwWTeOuJFKpRd3bqFAF3QhAuuh_85yrWd6wfR6C5P9tqQlZdfXKU0YrRW3k1HPUgcNBt-8iYiOb99PAlO0V68fGNVzjKXKn-3FyVBPqRXZQM_MyPZGfHh7rhswFgJgMDKTvO2TJiXVpogCtrO7JZIqFcsLLe9Pete2AlZwEg_HTdtY-rVg-GInHrDghUyhsivADMIYNyyr-AW3Pf94oohMFbmLJpqQVXxvqx2FBqlAB8HHRFeYgpwbd4HHx2fO3BJe_RLDEQql_2o4y9__pdx-8_P6CiikEuWTKsrh_r3JBOLcznJpoH0xdUn0FBIEwVN68G3ZtPNTqJts2k4e4esJbyJzQ608ivX0skZsX5qEWqiY6d3Sy0lLpaYUM7lxBMjO3ogieByV-GhHL-VHzggSfhbWjYJCFBcygpIc9ImVu1jArfs9kw8WNY5vQui_freTfnqAOIiEm-rpACfz1XWyBAPqRWCWjvRSz1n23AHOqwNo0Ynd5xBCHlc5saxdsO5iRIp8ycST8BnOqb-7voFKH6xAwdpOkQmDL0-S2v4vOYXYTU8nhD6eRi8SKg-hOoqW1cUhJbuLbDWAQyvzlxOttnW_5zhcAoM1KKhoY3DLEh-JOV-TVu0k4ZIKXyYj5yGhSRoyqEsoqPaoFsU_9DVIjQQ1hqQx20chRawtY8F6bG_vSRpfAiqQCRacWPe2NnlmtakcaL6Txs5uWBIVE4hDanv-wXe1U7qNa6sRfiI5lRYndIpwO2hB80hIpeCNnGoeTZiNscbbtB_GGUx3GL0lcP5BMAx8PWvgOEoBBQjyZT74RzWhS5yG1vD9xFGPYiIVvHCKr0CUQPawrCuvzlZImt2ml8_ogUO_EKZfDjwVkxYa5qNubYOFJkUhFmxVZVdXn618ViFg7voRZjEZ-e9TeZ1xJ1SE2zkZAegFNDXBFFnbjjXcnIiswm3rvyqdXMoaQ1ExjzBKyWSbos9Bztc8TTT6EaS1K2L_5vro48QSdUuo5giAcTY2XB9s3oMf1QgvvKFUxA1H0Iv8Wj-caR2ECwbqhCoIufCLZUxS2506NvbC48YpmI5TnaImEqFvLW4s6ZG4qBkOr3eyi0aDXaqRk2zhp2brNYzpAdHB-QC2avIny9CPeLD54VxuJ6BLJyEannUMcjSbc_FjxzFtcd-ioiqChWpOyn_zlSzelcaxpnEUYh7SxcWRvZivzGLDRy9ZJfKeK_sNLa58VUZAQ5SsnQ7MPLUxjPbrFSQzcwd7dQW1R2DqQjJC8kb_gR6Si2YW8tNekAvI9N3LYCUy0BHsT4MdbBfDmHJzE3hmpKbxVONA8zsml-3IBzvNKIyqbLOZ9qzW_eiCJrs8wO6Xa__VBNJbyoyk8NDNk5Yc4hPSKaMbvWkGp7YlFQhwCqdIXKodxZPvKcSq-da7e9RuFO9lTyTsvi7iL06Z2je7Rho2IpsI-nQMeSmZ9mkviLJvcOIE1cWBgosqrxSvYU6xbuk9q6D8TxLSFCinFSNZLAHRMWzhzizwXuWRJlv1sPjHCQeBoG0XQzXIYdcrJydMhInjd6B0eol8Ng29KbJRVROKQU8VDYGumfH8Nw9DZesUSn8BGqlgA659CzlJUyUcBfKdudJFrvU7Fh7iigkbj0DFqvPRi-UiyodLk623KC7SVrq3vfN54Ik7PM4r7QK5J958duMGj7Ve0Y3YbY7xHVxJyOkCR925MqFzhZeM_KGmUO6FRjXokA5d_pSyjzqHqxeA2MCxBSfGzbNvpP3OQ4ZCr4F8-QxrCzVmHyNLaR6KWq8g59aJKIoyt1T9PyuDTLS5Bo5G5GB0BJW766wG3dtFE8BEnOW1wYVWC1njBSyOPjx4M_ZJ_FFkxd0iu52swBlutFU1z21VcC65plVB-HSDm97gGO7eBccBw0hUV26GXrcCBEeEH045uaLeFzZagLr9B-QqTQPmqHRAMPIeTPLw13cDkZ_b_DGnMra_nTNVUeiBldPLWxOfEbyxO3xc1K447t6jcg7lsNZqdGNIiP2BVPEODNH18NxqYHf0BL8-POqwKWhqtQrTVre0QRakFjj2CxLilkXE_nETlRyl3VKzYQRxREIwZ0xpJxrjHPYg5yl7xO7rsmxt_9ML1MpTbY8VsIraAfVBN--USSoRG85Z8Ghu4Ybp3KGRClSjRRwY5ZD6Li8-pn07w34z1PKQzfyzpj-N5p0Q9TJpRsIoVt5QAOgvbPCyi4eS5NzQ3OqgpN7WUB09b3SSGXb-LkvPU3OHPpm7pLc1c0biatjqduuj4S4A5PiXoSK0x-2fSx0rthoUcUTyzFV6P7LFCf-KPkknG4EUH1e8ynSH7MT7h-GrGCwQ6F3cOuwC636YSo90ytVywiKOe20yLgMQhJG3anzIshf5TmisfhpFR7K_ADEpQ2wSv-yvU8Ddlr-srWJyO-4cn3xM_GnDwEySR5Ob22AczS_MvzXzpOTYQK4ViZnkg_Keu7kM4h4RUVYFHqOIXNHhE4Wp7AIiNIcZR8abXwfwgKrufvEiDJ7r8ondDrRgzL77UopSW7SCygJy3Mpbz9ijDOHpD--NfgRC7dKKCe5RZf4MKtK-sZilF-briHf3808BCruEVz3OOHKYI3zl7IIU0M8qbaW5PCjetr3JdMicfXbAKAM_eynr3jLrN6prarQvgKsUfw5mwtpip0r6DApSx1_tqaS6w-sPBI1p0aLpE9pT9m-kvZSlS1qkd4BO2r8fF53sqNa3RSNa_hCyxSqItyStuPZNHJkghbWjKc3VI6nFqWGAa6EiiqAgSv1TViufw88gLxCghPxf_uCFIo8Xox1D-FrV21CRkv6tVfMrWyxhn0__EZ59wo_2tzOBcgPCeYA9EcDeUkgkzVG1Op963rRVahGaE9UdRKZDuw9SNcle7lMbcVlMCD_OOCIlVyK-jZvmINY_fJ9ffnCbGStKfe8kgXeOb_KtYiQ8aMN_kME74Dvbuk6a6hTRy2rN5l6GSVSiYsAuRvtyjMQ32YtBk2d4C1mLpBWo8UB_GRvUEo3K4LTT2ZYMp8ku1XtxN6Lon7Rib_ptNpSvsYgHpCTxf4KWHME5XNzgbD6gg3Lawrmsnacw2yAiUDGB-cbf2CrvgbqjWeSEEXZumN_UofWl6sRLU_rfSMmy1oJ-2-LDJV6XcYyBExpk_1lGMegd438q6IC4kQ06uLMAEi2N1OTLsqggW6-HwEAYYqEL7tR_jAON5lRrt4BOM45X45TbtefDGlL-zCPNMqOFFi9l5t7jQZ3qPi7ml3vTCrbbtTX4EE-hf7m8txS7DnCnu_HmLVETCwq2PbhXYv5G8uG-l8zeTe5XVShs-iJzUVZFNqQxmM6qYOuxKMOhn3OsBlvRpEEtrOzOlaYIQjwcz2akMAp3Ib7--IQn0OZYjjjamT0o34GTeT4fu9hs8qMd85L6C5sLQTNWbaqgKFtzvPTNbWJYJP9F8JvmCGBwkAgZp_7NKm3CDzLhEM8jNKH-6NDwG8dfjuCKHi3D2-fjNCjMAbkztwKpG2V_AjcTHqyXzMJouJXI92z8H5bWGKb4AsNQ0wJP87CCjcSO88jCtguN7LVM12i8lz4gclrRchQfFTiW2eLNgC00a7tNIGu_zv1KSk6iriwTQT1bNxZgOlYoIiUljHhEzt-I0UMBwRzU849xbE6Vw8s_o-2KGx5kypZTPZXXHjeYGcTcOa9ilPgW2_qm0rD-y8Exynvzd6geUoYR0cJ_VeT4mxA6Tqy3MlvLUX3wQSdOpLthtTZo-qYM63hLADW2wid8M_QO-ZOAb1dKnk13My-y72p0Tou1JDFrOJgA_t7GkC5YQek9825v5fUFIyIdRzse_yKtJ3kpplkmYs1shj9MzNwb9EX1To05T_jHqSuVEdA2imN7gf5Kk6JTgcicSTYkKWZaN5n8RrdlTS9Jfikupmkr8ct7MS5FPRTJc_shS4jfkdE1XE2u4wxnPEumE2MiVepETlSLf_uZQPCbkKR4dlm0NEH7CcKJ9D9TIgqJ6a4OlDz5zvVGGF0nqXvAtoBABXMDQOghAfiEK34pvdTFsQxtzK0rfZbzgNHOcQy1CN9DSP8HNYfVMcAeeLnKXnmBlYGetT_enUtkE7UrHVmnt2oGzen8MsK1H31ANVBU51TV4fL3W04Xc_zKV1vG6da-y8qNSToYgnTo4qCGDc_GtzAdCUNNXAZXXNvhUzM8W7x5I6G-DbAP8AY6ZuT9XRDQ_T3_G9toMyZKDndCZ7ChEx4cnxDauoicIOItwYpUVOUEv8xt4XDNVZGBFPgSigG6nOwOawACr6OM6MVbWzOkoQeGqgWPebdWxdQUR-JTcPRFGDeGINrWp8-iqj2hkYvzyNZn95KTI9q_11J-2E4p0h7387OW-pRP_Bc0KDdenhHs7j7tGvrWVtTxPWXJNffhQRsZmLBjEMsf1JfK7eDXbtWQpFEm0DNQJLrv6NBQLSdpmFjV1djbUoElT5eVL2QSC70md7ejN2Xgi1dodb-0iQyU235nUFHK2GYjurgTJ9B65HTeIi9BUwHJZIWteLN9znC_k6b9uck-9oKvMAGg5V_aPVDu1D2GFjIxsHJwlep2DTla4KQ8ECfQsgYMb3RrfFYIGBvWilplKTDzR1tbiZG4QR8pDreLJR-7h_RirQVERyzi-EAtnPmyl7BBQKrKuPoVsUGXvpPvl20E6ccKmxpURz1g4NsB-FcLsmcdLFsonez1qI8SoDZAlCw2GIGCIW8OP2IfD77VxUzzw9ZSk_IUHXlYxnuthXRYR1ie_k7B1VwyFL8KdxLUD_9elhZH7cB7IQ6k7dES7j28-xRpkjY91-ENioU6fA4NaBmSG0eoHlxtVJPlaI0UtQdeZazDrMnxQnHXCoXTZHnqbyDH4o9N1m63FhQGxaO1DjV1VqsIu9Ziwng3V1TZF1N92-Qjpp-VSElVRBPXVLMWEDiYGzJvpE7n_pt-RxZxbPInekKq1dugYhDanzZAUx_QdjPl6AKIQizx3jrNBC-SWltqqJxVfR_uOHAvfP1L7RKIVJyqSRGiTQCh5tz1FhiKjSQBv2YPzMegEoHGk9AloohUvtycOdIhNWex1G1ruoaJaThxymi2ycxsWY0Gqv9Xzmi_2-qBScS-vPC9XrKBce6exlUxwCRbYA1qZv8SSBiTPbxD0u94iMa7D2z8F_mFyrsq3fbcbp_N8xGfdPwp4ckPLg5MS0po3mEk1DosuzXnjnSyHAdE-cJpnc2rHz-VVjdxqInToo6A4Lq6DCHQdmVn6UNITUFE9CyW5htfq_fIYcrb8CKYjUDJInUBnGi7Wa_f63qgww-2B3a3eo9NKwHs7nbxMuQZLAfoogQD2gOFu4VwjA1i0ANJ41CwrtP4iELOGc97WZvNeLRq9XGmD9hT2D5msn_ezgPOfp6CPb6s09x_LcqshKx2QKxC_Keh7fdYeCxyTXrqNh8GkB1slM75OAlTZxFJwPty9mGpHC1cyCCNizBTe2MdHxF969A8zOsW6oM5ptaAycCt_lprJrusRaOqw0lMwrapAnV0PHM3HTsYYtg-O-gJeA15-dC9f4y7f8l1JE1cd_-yrzJnDxEJITEV0v7GD2bpS1nothV7ssqdY1rvvh1lCGyjflzqa-i2rPaAOxhU1NfNYZNR8mXGG0LUZ0We1i4YaJxaSBUHhevK7CoawWZaYL4fj6JZPROCc3woMgTfz7Ck9TmfcUVxJOIQM0mhRX7C2dbRPwRc6v-5_4ByN12yA69euf43wIYaFN0C6vSrYAZXXwubYP3F1e0RgNZbalIBAuHTi6S96NdZ6A5wGexTlieTMwvV5ZutcgnQUepvkXkMhcb_pkRP-kZ8m5yohYcsoDLZ7k1_Evfp-afFGTrHlv-biaKOvyD_osW_o4MTOdQfjqQ2Pk4yMRGuvKIEoFQXFmYUAA6ah7niSph-Q03ZYNFlUq-6u2GUkZNW4vNpT59JDJ5lNcmqoO88ouCccDKeJRpMQ9bdVkstfEjNwI9sMED5LQHnVw_s5W8U6z-ejiJFp6k2alKl0rESuS6vjmwt5i4mRLGNnjl-UTC8Yfyr0jLNVuYRSXVEvBwt6rZvt6Uez79152eikeOET7Q5IryKIJNvS9uPyEixxvC1fN4B25fqi5IbeBJIxLtMq7dVjARHwth3fjQDNPrq4kyu_xtLPziW38ywxN7l9kzrVspNIyFhcPiBdTsVkyWxncRqRsLS6lS5EypNz6DtYo2OicDfnPKyH5p9CWuCwRdLGWK-gvTGSa14q00I4nmpLAH4Q8m_GURwL2sxcrKbndNhvgnET3CKmTuaP6HKuz0Fjxy01eNJ86ZKfZc-hsobQBZTm83zD5Skykfb2cEg4-4M_pd1J3eqSOQzdMTKOvIISpnhRirHlaphkHSwqz1UwPIkDbs-maUpv_QCfOxx1jWSyPMIAKHgZHPtu8_tWShz_nAdLXdByOgTfIwguXtNMAVnuWiJ910N9djPE44xqTMKEOrTlWOFFdvN_l-eW85ek-kLXW5bS0gRBxaoOhchZDjzw5vI9cw5Skd-ecsZyBkz7dL_ubLciQeLp8sUPJJWdiEpXzIGn57ZflGnUtxvT4nsr_3TIlVppzbqKQ46pDxUOKAWWgsg_nF6U6leN4VESxWx93EiKe9cflEB_AHS1RKl0SseHCgHvZ2OT9EHAWDzkiV6HdwI=",
+        "summary": []
+      },
+      {
+        "id": "ig_016adbb621421bf5016ae0c9263a1c87d286c0127f77c75f57",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one transparent-background PNG creature sheet, 768x512, with THREE equal-width horizontal cells in one row, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). One and the same adult female orc scout in every cell; consistent scale, compact body template, head position, anchor, colors and outfit. Full figures centered with generous even transparent margins in each cell. No cell borders, guides, labels, text, scenery, ground, cast shadow or props. Crisp illustrated game character art: clean dark controlled contours, earthy palette, broad flat matte color areas with a few modest stepped cel-shading planes, quiet surface marks, clear readable outfit masses; polished hand-rendered but smooth uniform lines. The style reference is only a guide to drawing language; do not reproduce its characters, weapons, collage, layout, or backgrounds.\n\nIdentity: adult female orc, olive-green skin, broad jaw, sturdy compact adult body with a somewhat larger head relative to short compact torso. Subtle adult feminine cues only, no sexualized anatomy. Scout outfit: simple light brown leather sleeveless vest, short earth-toned cloak/mantle draped over shoulders and back, practical understated belt. Outfit is compact and coherent, matching in all views; cloak clearly visible from back and side, modestly visible over shoulders from front. Keep the whole compact body enclosed by the torso garment; no exposed lower abdomen, no separate pelvis or waist division. Use restrained broad areas of existing earthy accent color in the clothing, with minimal decoration and wear.\n\nStrict exclusions and per-art feature targets: NO arms, forearms, hands, fingers, legs, feet, paws, sleeves, gloves, dangling cuffs, weapons, shields, ammunition or quivers. NO nose or snout detail; NO mouth line or opening; NO teeth, tusks or fangs; NO separate eyebrow marks; NO ears; NO scars; NO tattoos. Eyes are present and species-appropriate, with a simple restrained adult expression. Keep facial detail sparse, facial planes gently rounded. Do not imply hidden limbs in the cloak or vest. North is a genuine back view, not a mirrored front: show the back of the head and short cloak, no face. East is a genuine right-facing profile. South is front-facing. Maintain the exact same head-to-body relationship and outfit construction across all three cells. Transparent pixels around the artwork.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_016adbb621421bf5016ae0c940eff487d28512606e44b8fb67",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4MlBQ1xjMyywWZTPHFoTH3e8THL455Fn1HTj-oUDPt1XZUidsxZ3CwHONq8VmZT_MPrGTIygIrV1_q4j-SclvgLbRw4Nf7QDJURh_LRoNsM7feAL5rQXSVov9XUpNhx9ES5gZMs7_zUhIrxJcSZXdDhQ24QUirfKEUHpT66hkPagZuFgsiROgEzhgnJtI_lpkC46gruAX4Ys3CiFtlQqtfAP73cZJ6G5D_jW07XCKSZDZ1SwnDFm8z5VJ3Ai3LE1cYtSlpmOcN7rFw-useW9LeubHhKvRCNdbBYQW7ac-I-MRcq4TbWPIyVWkl99UKrd5q7cVH6M-GqqNuu5CjdZR0Nqat5vJ8g8Cd8MJe7pUuXBH6vRuAq9IXU8z1qzmt1LUs64ZL_XZA3XmvEZ0gi05PuNJsIJUpe_J_arQcpRJSzDr57d1i3moDFxDq6oC54Wcgxf5Wpfwpd_oOrH5ck8uWGKudSDkEWSKJU_XJ8DhJ64qquyJA8853hUZ9B8K4yH1VKKLJN_8CdkmB4mPXy-voRpmUp_0cvCqwfYkGZOnJRrOtd607XTm238Tj1ETxp21hlQReDaxIObmVqpm8XAwN7Sp1dtEn3xTqY5ShPKzEzQbVXPNoa9iO5xh4BMzwFDtP-VUrmleVDC6_8dmaNpkgG7JiMWXwLLuNXlbxcg-35xQ6QDmss_3mzwUL5mD-SRRck-CIMrTzJoqgbzlpMsFn1FN0C-DosNoRrfFLFIO_XKS6OKin4G3jPs6LWv13BTbnw4TX98PY_ycmcW5FD_EKnk45yH1LGHcveJQo-yEuEgx_meYVlTpgGgvKXb5KSDhP7Y7oVyn6RuJO-MGLXfobgNVne5N_DnHqlkBGUPCavuLIjycNMwJC3hf5zu6IXLTtYwpYUz7swoqmf0jxO9IPPsP0JdkRxAlBpo3qbqUo0Iz7_6CYHA0Eln2px95uXV3MdHtgcOdckk5ybtyfyDlKtMOyMusF1u7RPtLvmALO2ci6nD0tzJCI5Fg2o5nomL-Q9BrudREtlwqUcE7PPzY6YKgufK2XU1kmPWURtXLaKhiizmpfefUMffiHHm5XJCPf5hz-7Bl_hRvzPLxFxRe7S2LeHrHa6kRUBRSShkyzSt83pRlUPl9LGoE4ANPmgiGJsNNaETgCuThEe4cF_bQNgrUSibn88eEFKQ-_i_hn4eXbb51WxuV00FM7G2F0NLgVvdZj-x-zRi0Q3pED3DKK7pS5gMhdz7DqowgE-Kllqy39UJg2hC4c7cFXRbmGNva02ewjAGfpykE5AgnClS1OhWudVFBeiHvb15_9NH43eCm1kzPlPe6bYU1iruMrH5p-EXeWLSJAm3ewbm_TUKPG3Rs6xyLPWqUJRd0fO7XijgCZNOUq33LCP3lzEcCWvWuGQkRyYmEIReji-VJGa4yZiLeiy2-8_YcYs73sn1zlkpaKlIw0TKjtQ3uD0BiojJGk7vO0Q3U3zzPxlCLMhNrDTeL2hcOyGV0izRGlYmKE8j3_qk9rWf3B6xIyD6Pr1nM68M28GZ3FTd0QDuqHBK1lMZUH9EsA1t280pvEmWKiVyWYX-3bzyQbAfVeMIqtX6HcTLFg7pGu2uB73wtSD3uU7nZJoaSfcVvO6BJ96KnNPaV9R65zeJmLIJw8ixJR7wyHc4WHKwOQq8I5EmeszYu8z6KQhcfGE22qrpieyTdpZpgDQl7VjHm6jYJ4PW3X0fdhA-cEgPrGrPf0asBwRr96kInYQu83AGMCIbuQsWqZQdXLaBZ99bRTGOlLATKyzCSLMpoS2iKAnTS2wXC5GWhCU3TbtH1K6gx3Gj85Gbtu1I-Qa8j59-aiTlyE1cTSV5-zp3rpRqUsHH-iMDYCDJCfaolNQCaaM4Kw_lH7ZZbpDqGG20bPXLemNM2xYiZOmAV78NoEv-2nmrZOAUjr1AkmWhg59mSOP24tlHZlWA7hPA2O8=",
+        "summary": []
+      },
+      {
+        "id": "msg_016adbb621421bf5016ae0c94161e487d2b38944f41265ad61",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1409,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 513
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1752
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8321,
+      "input_tokens_details": {
+        "cache_write_tokens": 1300,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1300
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1071,
+      "output_tokens_details": {
+        "reasoning_tokens": 547
+      },
+      "total_tokens": 9392
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

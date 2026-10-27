@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_061ca837a671f87c016ae0c9e6691087d28e3f8d189544b1b7",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7649,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 924,
+    "output_tokens_details": {
+      "reasoning_tokens": 400
+    },
+    "total_tokens": 8573
+  },
+  "imageUsage": {
+    "input_tokens": 2121,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 521
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2464
+  },
+  "revisedPrompt": "Generate exactly ONE transparent-background PNG character sheet, 768x512, with exactly three equal-width horizontal cells in one row, no visible dividers: NORTH back view in left cell, EAST true right-facing profile in middle cell, SOUTH front view in right cell. Refine the provided parent image as the exact identity reference: one adult female orc scout, olive green skin, broad jaw, sturdy compact adult torso, dark brown hair in the same tied-back braided bun with long loose locks, same scale, head placement, proportions, outfit, alignment, and earthy palette across all three views. Keep the matching light brown leather vest, short muted earth-toned green-brown cloak/mantle, and practical brown belt with simple buckle. Cloak and clothing stay compact and fitted to the body; show the full head and torso with even transparent margins. The north view must be a real back view, east a strict right-facing profile, south front-facing.\n\nApply a pronounced clean SVG-like drawing treatment: crisp controlled dark contours, stronger and clearer outer contour lines, much quieter fine surface marks, broad flat matte color areas, only a few shallow stepped shading planes. Reduce fine grain, mottling, scratchy wear, and painterly variation; retain clear garment seams, cloak edges and structural divisions. Maintain warm earthy material colors and recognizable cloth/leather shapes. Clean readable graphic character art, compact and restrained.\n\nStrict feature removals in every applicable view: no nose or snout detail whatsoever; no mouth line or mouth opening; no teeth, fangs, tusks; no separate eyebrow marks; no ears; no detached hands. Retain the eyes. Preserve head identity and hair while omitting these features. No scars, tattoos. Waist definition target zero: no visible lower abdomen, pelvis, separate pelvis, or waist division; make a continuous compact clothed torso, with the clothing covering the body. A practical belt may remain as an outfit accessory but must not create a body segmentation or exposed waist. Do not add breasts or sexualized anatomy.\n\nAbsolutely no arms, forearms, legs, feet, paws, gloves, dangling cuffs, weapons, shields, quivers, ammunition, props, extra characters, scenery, ground, shadows, labels, text, UI, or cell borders. The creature has only the compact head-and-torso body silhouette; garments must not imply hidden limbs. Transparent alpha background. Preserve one single identity and consistent alignment in all three directions.",
+  "imageToolCallIds": [
+    "ig_061ca837a671f87c016ae0c9eb681487d284cfec32045f1133"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_061ca837a671f87c016ae0c9eb681487d284cfec32045f1133",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly ONE transparent-background PNG character sheet, 768x512, with exactly three equal-width horizontal cells in one row, no visible dividers: NORTH back view in left cell, EAST true right-facing profile in middle cell, SOUTH front view in right cell. Refine the provided parent image as the exact identity reference: one adult female orc scout, olive green skin, broad jaw, sturdy compact adult torso, dark brown hair in the same tied-back braided bun with long loose locks, same scale, head placement, proportions, outfit, alignment, and earthy palette across all three views. Keep the matching light brown leather vest, short muted earth-toned green-brown cloak/mantle, and practical brown belt with simple buckle. Cloak and clothing stay compact and fitted to the body; show the full head and torso with even transparent margins. The north view must be a real back view, east a strict right-facing profile, south front-facing.\n\nApply a pronounced clean SVG-like drawing treatment: crisp controlled dark contours, stronger and clearer outer contour lines, much quieter fine surface marks, broad flat matte color areas, only a few shallow stepped shading planes. Reduce fine grain, mottling, scratchy wear, and painterly variation; retain clear garment seams, cloak edges and structural divisions. Maintain warm earthy material colors and recognizable cloth/leather shapes. Clean readable graphic character art, compact and restrained.\n\nStrict feature removals in every applicable view: no nose or snout detail whatsoever; no mouth line or mouth opening; no teeth, fangs, tusks; no separate eyebrow marks; no ears; no detached hands. Retain the eyes. Preserve head identity and hair while omitting these features. No scars, tattoos. Waist definition target zero: no visible lower abdomen, pelvis, separate pelvis, or waist division; make a continuous compact clothed torso, with the clothing covering the body. A practical belt may remain as an outfit accessory but must not create a body segmentation or exposed waist. Do not add breasts or sexualized anatomy.\n\nAbsolutely no arms, forearms, legs, feet, paws, gloves, dangling cuffs, weapons, shields, quivers, ammunition, props, extra characters, scenery, ground, shadows, labels, text, UI, or cell borders. The creature has only the compact head-and-torso body silhouette; garments must not imply hidden limbs. Transparent alpha background. Preserve one single identity and consistent alignment in all three directions.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_061ca837a671f87c016ae0c9e6691087d28e3f8d189544b1b7",
+    "object": "response",
+    "created_at": 1793116646,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793116678,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_061ca837a671f87c016ae0c9e73ca087d28d2f5dda04f933b8",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4MoGvImoGsBp5W-w2l62mp5D7Undw7nSCUWYejvZyVVjH5mhRB2Eit02DBpqDpvf4bScYk2oREy4aUmvdU2tFdxWspMNo7aXnUOKyJTHx5qen_BsQ60zV6GsfCRxq666ZlJ12d7hHjx0EZYX6IIkaXGbzZlVM-09xjsDQocpKPF0QIoMcDHMM2NK9pMEa_bg4-p1fK1jXn7yh-NhCNQT5aFwQR1eO5A2fnn8NKJnLa_vR7g6F3SL3OQ02wiUlIwbY0mi6sb3yf7oKKQes9FbqC31sabZjM6WgSXdKetus1JHivGzJTzKrE0Yqi5dtCMGnnuvQvlEIigILVsliBlBzGmktqLEhx8fvTQzjrQBLrlUTauAaPtxFM7KhawEjLUOylB1CwTtq1bmaD0EIyPnOwv60KgG0M-XvfCWLIkcfCdy0h3Xjq8P7fsIgz6hwpqkqxOtgwtoWqDodTGxNxVdq2b40iPiP_sAooZ6pTTJomPbguLErtWQU3u01BFX7q2nyRuox7iT2b9r-8lTtBao8Wn-OG4qdtV8dXlyPLqZviOT9J6JNiEz8AWnzcC13CfV-zyvIESqTh8tw-d8sYmtfBVDQ_rKvg2tztSzvw5Nm6L4v_-BnbjXuiyhbv8vLo8KRvmxCf3qUl_RjKu5mzOZ8zYNUKX_xVRJH6J770McHXqKyKuMixn4pprj181k51h2y4SF6v9y32YdTuVei45y0Wkmh3Pu4yBAW4EgfUdlwoUePuIX5oQNowSM4E84gMXfxzhBwIku9B49HPvI6ZTCSgmh0JR2YPMetFC4GQXNgYjHs3KDF6sQMLfEawNeVutsxwvBUSb7KtFDXQ8PCka2hEKTjIlhyhi9b2xXhbVnwem87_Rsa5IETp42I6l3Wd7Z_qcHFKY68_hIckHwHUsVnwcDP3JHyKdZRZBx2n-EwIUMakDSXBXoqKyz1pHzhjLUU2dqgn_u0cWc5-TK7PxRkmFKz1TqsoS3wXWLYBUa6khyjTh3aT2B3KwjOx5X-Y2i2ZyJp28Gn8k45F7XK2ZaeHcnPSHQslb8jC9kCKO-GyYEh_hOuAH9iwIXIjHRHFqR1xKyk_dx38d-P6DlRa6wJdUELnZYnyM9M4MQz23KHt7_-0wIw0G7SXI4HKtk9wmm_8xFfCmx3PL3cQxlOt0gwbzlz6jQaN_gpKe6K2XENMniYjSNs0G2_lFvmSn2NobZAz61McRef_JE4eIz73MCE2Qw8HxrR_x6ppbYdpBPt36cmXVfOucqlOnmI6ZWNd1XR0ipzB5QTiAHI8R1G4uXphDQunnaZwhPJX-8l4Jwkqw-w2ncPTxhA4hqwiIQLOSmTVeEI1NHx-r0muu-oZ-lRbncSM7X4vusOPMQtSlnYm4qUxuruT8eo9qLLbgMAOxhgOxrYkjOPUfKYPG7pJJbYN6By2crtmv5Qkzv3vgP0Aj5Ujay7WG7YFBMKSbENyCFEInKEVNpwzz9-V451mzyTJLO9IRcKCgfY5QyFVAknV4qWktnmynTpfLlr0fMKN6feMoGtIToGpI9RIBbLqGXW-lXSmMKsBT5-M1dv3qORkCGg1thu44r6LYOqeYd5hYaAovjS_L_uGWdvMk8UI5DSj6jbbnenU1NJTIYLRmOvMz5wK-UiqY6gy4Sg_un-lhSXCHd5B7I3UBUV5vEQL60pjFQcHmdZZ86cfNPtLFnbAatBkWTHHk7SYsYuJzQPKFKX1k5DAK0NDf8xWQpKMDQnIDe0N3LyHw4TNgJdTpccbOAuhIAbJbm74VLgQURpEd5shls3Pvh90E1NopjbWO5PP5pDxM27vLZKaBirZA4rqwyiyxQ3LOYXjRBqsC0bp59BcfAJY3WE5bO7RVYbROAJcwin0_AWkVc3RpAsY13QoicTk5kmR1wbgYf1USLn0XOMDanCNsrR8ZXH_UsoTi50tEX41RCWkoqWnTkS4eriqb6FGoTbcvuvTNb_x6WLkUp6P0CxoukLGVCR_iV85ZrUMaUKryyEr8we3V-KVGntvyt7YO5-qiYV_EfwgjagUMMbXtN1UYA0AkXF8Ay_bYYuOjr_rHODUyiaQJJvyw305muorxdldJ5hw4j929Dhx4QwNsKvhSPVlpAxECNQIK98aJoJ8HYElAbdKFO3284g-pkihx1bNLh3UgudGguXj1VD-lew2Tcy5jDwvqHBqX2tRGKOxV-GvZO-ZZCg294U7rWGpGd-t_lptwvZtcKFk3QPZITXD1NJvjKwiVa_Si_gA5ULdW8HShBFqf_YL6C2IuMcWtJJXHNcGg5FFcxCI2tNCrpr9nXzDLC6mJyI99kG4lbzmb4PDBRJh1FWHwr_zc_Q5VFzizBysT7XDftaGFtvcyLN4LuyzDaAgKlOYkA82ZsyCdmu_2_DT83tzSEE9zdzj7W6wWL58dxPHy2LPZZlTuQ4LK2aJV69iq3XvBBynNTS85D9jtx49nZ3pvv8YxIi55yhdObtm9zvmkQSE-RPgVIh-KxsYVQ1Y4JElYRx9yKis3Q4XGAowWsS9-xRG2xc9xAog3JsBb505Z7NY7dKfPlMIpsdKuIYlfYa9QkNfr6FDdOl1oG181FrjpQ_a3nq9K0Cv7eyPvb0pkLpp_hloVwHLkbDNm7fSGci7DmR5xAKbk272ZalEWRSSOCuVRoEAeB86_GfHBztwXAwHLPqn8KiFJ9a8x1ODxocGAHS-w9TN30libEhsvWU5R36CBjTTRvXgq0np33Uw24GkRAXgoyMMkpb_DlMb61QwRJ31bs0WBTrjNMRBPlzGJH_3yM5TRxJ4cd-rbDwmXxXZX1IPnUdO_wP9ZR9qNko4k9vpjDPxD28w-nB1cY4i7mUxcLT94Wi2tdpgvLZqyRLABTc3yHn-ZH1z9ll7mkOO3qvVXes56ktv8xaq6won18wyDdH26e5lDbuq-uhjJfZb2MGgZFZQqNESmo5CKrrcPFIFpRhnLkqbzQ9c7zYYvz_BURGaFejIpYyeLZQuue_vfctx2uHnod0zbGc5hf0yU2hdFql2OWzOSeja7lqpRUZ7WUfEH-L4TQFsPQB22bRjYiLTw00PQTY7sx7HzMttP75uNcR9CHm37g0bymNA8YPRXTAaqKycOlWP3eLT7v8_zTzburE31G_DxKSt0xW08pBg0nWqgUdlrcpkz_UAsrdUXnQXIJHHRn4SIwK11drAwYRWiv1QFEQdKPQRRqIJ7GUt3lOvKw-BTT0jvSvoT5KnRa5cvjzhPNfAobJKVd6s-SuIw93eOWcEwxdJ9h8ADPOVeaLIULZ04JzpmVHWcCWLloaoKRm-D2DBJvhyIOvnyct1NqFjsquL7DBImyxGc2CQjltTTxY2UoP0EsvUkkB9kUGOgC8d-sCIuIB3ev-h542EhL5uDRwnHVe5IT-f0Fyda4mYebiBUawf_G96bvSsbgw4eInlAOOvij85rSQjHgKD7JeuoFTnBjlnS29bgDG2JruOxLhAIKSzZVykkDICn_ZoANmS1-fmgYjTelytATka6hUkGOpR8AKQ9cPou4_wEEVg9bcfLQupxudzG2Osv64akvhdQo64nyLvPd3N8FnSLbHQ0jbY2z2HV3bBiziv6chCg5TEgAWkHiWKLnOiBm4FkZl4vid8KshIpFWkTFqVY3PnNfH1A1WEtZPUGPKHstDNTIJcw5hPJdOJEDtpUqKQe2cHX_eMJ5IxU7DJ99gdSKmsUiM-MGAKvADqkqguvy1SpYsVI8jUs0HCZRht9wq_v3ljsEw0m7wsyHUYPCLc_jZBaQB0B4Uj6-arg2nRKGspjvhovkfDU0u4KDEAn8L1QWsLEUhbgyZdeUwboe6cejYgynLG1LXuv80Vr-wp4aHBDgYgMf_mUJ8dayZNod01jH0haj-taOQ2_nychTzC3bUwqVGkqbedTptlw5aBtKBLFylXzxcXgCgbqu6PVC2TvFYYl403auyus6vXJJWRpH-yL4HnZn4D-mrLOxboGByUun6iMKsPohHjwh9HbWxhbj90B5Sv2CfTrk5jQQY9rZQkSRPMIqmc8vw6fDP5IRF8IHc5KfLEJPlCUF0CiwcW4Xd5vFr7NmjX5KpuqJ5bzzCpWTPQ5Z2MwONufi759fReARSHtR3wgF6c-D5d1BJhuq08feziaW9UJyvdfNbdFxNSgfb-XQyX-jWfVrLj2V-HHNYBJu0R0269qfF1_Cxp83xgyaGgLWS50yQtgAihAZFEnZEDVS9EX5hu3Kl2ghQW7vyuzPMN2G6Euzmfww0tEI1D2UAiYsFgeiRQBHj8uH2cHJIee2spkAPE1cHUlD51nee-BxYsycubej75SNWJzF1CvdVTQh1Vh-FSmyX7Lh-3WbhDyO_iafct2VNCER1RHhQqx1kIya5TO2In9Q7mdiPznjp2y3XOJEaTmvThlCdslw3M6LTMKI_vNO42eioUUv3Ct9ew_Y4g9jxJdnrUYFGmGqWL1iYPJyZhbjZXnT_0Tueb0jJ6kYaOlv6vLBj67dhyvnPZM9hVI-4it-3t64iBkBKx3T5KI93XJAhdyyMEG6RfWXBlAiekGq4wTozrVpqFu8ziyL7Dctdn1pxsWnHmaC94kymnVnOUIugD-RSg4XlV0m69zoxhEwlWXR6EX3lLcl48hYj5jNkHZS58FulNH2ZQ8RbOFzxPzfiU8Swxpb_6B1dRiTihPjjD1pY29I4fOCsumHXoVZz7WgRcIpGvQKxOaHhTx7vxRH6zWKZoH0O1Owt6h9ynxtG9jJcWzKn-_h7F2V81t_hxo4WdEBtBf4WLl8YSiMEbk4TgHLHgT18V_6RiklU8JXwWQCldeXhEaWNDZgPH0hYPXpDpJTJUZKHJG6phQzDiQ9GftQ7ABqpWswwcfV86OhbjYxkSpHuLufEwe3eFRk0M-s0w4nfdVX2R-5XQ4UtfefqQ4bozsIU3yj3PutxFDDScM8AWkFsyynLHMk4mCo1KifGeG50rSibhjqqJCqSJo8lqggMejI8FMhinqld1omXbYQi9K6jPYuqaG0vs4tIp1zNHqJwMxgNt1fusRKqwjMSHkWwlElzg5QKvbLO3ZfWIppHifLHI-FvSHglayN_n7fAnG9YU3WHnDZPhpKVVYZQr5hU3Y8ymU2ggxpU18oR2Umqxvkk2v8PK4JhVS7hm5lM6WuSeU62DZYxUbyKUuyMorgaEJlXi-tE-jPLCBmY2T0oicQ9cYXer001TSrp4k8boY2tc5m0WUg8Pjl5h3OgO4h-uzV_lfKFOmvjydek5gcoCTcCTtD6YtmjXzq4r18_Uj9Nd2EYmMVGZZR_AMxQPgD5hi64b5w_Xhsrw-nDEPTr-3xPPeLIdNCJE1UlV2R8rk-Z3-C6k6NfeYjAMPQ9_HQoeSa8jFFIL8mSMStbAsFmdJUjqeampjbchDaYu94hSSTrxUUOOuVoh74tsxlCRMhK4qVpe-qZxgj5E-fZ0tboaBM9Bn5RoOzXm6ndJjlXQ4y1IFI2xII3Ecz8z_FHT9d5UqNQn511G1cVGQkfNma5jOAO_mQDuifYQQvJ6o3tC4H93pDLUcVBxmqC47lBNr3W9YysDwHj52vHgwD-fv26idSeRuKHNawECIDpBJv4OAERihK7dmmQqMbtjYDjSoZRtfXpL0LWyY_YJibmh8G9Pq05fJ0R-bSAT8ymgk3ThapSrxdzl_Y4fJnsDQk7AWXPtLru8dGKsjtgIiF-PBvRb2waPSKdPI9vduE5R2bKG2z_yGsJKxqPsrP6GjGUXa1kE06-ztP-NGSQf-YHpExDNhboe7lmM81EzT2TMzTm3CSHk_TaXR3g1E8YQuHL9_vzLLVoDwZIMseSn0gmyBdFDzpO0cUDkrsBTubGU5-tN2GSBgySgJuqSjqTMMlVAIT8xEoq3G61v17ZGeBJww5dTd7_hKMAXVW5gk9o9PdRHaQf3iNQrxpZdwKcz4E7SBZDEOTpb5dzH0ebeDRnpda11BpWeD826xI_3t35jcbx4U4r416Pop-smVrbiBGF8iizsJeJ1kZPX9RIOXrbU3L2L1KzD-SogNJ1SNTWTZUSU_zx5gQTlRFMDqJTRK9u1d8IuhXMzPSS54MQPMvREVRmiDqxOf-rXN59IHK4X7Ih6faEZj9ECt5fxGLB_GCodxYMXKxzifmDnvL6LoR1nfw9A2cpqIYNpAGC25qAraoR2sNOdxnM5M7OohYGZHTCUPI",
+        "summary": []
+      },
+      {
+        "id": "ig_061ca837a671f87c016ae0c9eb681487d284cfec32045f1133",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly ONE transparent-background PNG character sheet, 768x512, with exactly three equal-width horizontal cells in one row, no visible dividers: NORTH back view in left cell, EAST true right-facing profile in middle cell, SOUTH front view in right cell. Refine the provided parent image as the exact identity reference: one adult female orc scout, olive green skin, broad jaw, sturdy compact adult torso, dark brown hair in the same tied-back braided bun with long loose locks, same scale, head placement, proportions, outfit, alignment, and earthy palette across all three views. Keep the matching light brown leather vest, short muted earth-toned green-brown cloak/mantle, and practical brown belt with simple buckle. Cloak and clothing stay compact and fitted to the body; show the full head and torso with even transparent margins. The north view must be a real back view, east a strict right-facing profile, south front-facing.\n\nApply a pronounced clean SVG-like drawing treatment: crisp controlled dark contours, stronger and clearer outer contour lines, much quieter fine surface marks, broad flat matte color areas, only a few shallow stepped shading planes. Reduce fine grain, mottling, scratchy wear, and painterly variation; retain clear garment seams, cloak edges and structural divisions. Maintain warm earthy material colors and recognizable cloth/leather shapes. Clean readable graphic character art, compact and restrained.\n\nStrict feature removals in every applicable view: no nose or snout detail whatsoever; no mouth line or mouth opening; no teeth, fangs, tusks; no separate eyebrow marks; no ears; no detached hands. Retain the eyes. Preserve head identity and hair while omitting these features. No scars, tattoos. Waist definition target zero: no visible lower abdomen, pelvis, separate pelvis, or waist division; make a continuous compact clothed torso, with the clothing covering the body. A practical belt may remain as an outfit accessory but must not create a body segmentation or exposed waist. Do not add breasts or sexualized anatomy.\n\nAbsolutely no arms, forearms, legs, feet, paws, gloves, dangling cuffs, weapons, shields, quivers, ammunition, props, extra characters, scenery, ground, shadows, labels, text, UI, or cell borders. The creature has only the compact head-and-torso body silhouette; garments must not imply hidden limbs. Transparent alpha background. Preserve one single identity and consistent alignment in all three directions.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_061ca837a671f87c016ae0ca05a18087d284b9418d2bf5735a",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4MoGNI6RgAtUvEqnvv6ntX-l1qj_v0jCtWmp9YhfbboT5CkwX8i3TNwv_ZVjeAuMB6vNGnwR1zFrTd7ehE73QqLkUjw_uC3bT-dP7ZUSnKowaFahUwoFHpdpr18o9HrSX44FlT-ENq0FWm8rWcbPTpU5VV_djxjZRKjUlmStd2-aVNlQu7bBle-Ws4xz-sjuZBr2Iy_6Pr1sMQmqUBr6FYzMZb7VeHhBM7gMfkwbYW6ctWQE7VIJpO_pJdiRw34jHsYKZ-3w-UbwZGXFX5AQWM24RH4Hmj_XlIJ7msFn7Y8o-vHlapKs4dar2gkOp8wKnssrxBDq2_OEUso972TBhISGp1DJ7M-o52twDwSaAYZv7rM7Us9_ZbVHGQ5EsGgteuFG6RwfTSZFI9ndWMt_iuV3hsDaXw_VYTOHnKqtp0sHSfgf1XKE2g2Lx2DtkiMvNNue12h6CVbM1pXj3CCRqKtEfddHK3leatesefUBkvCboF3jGw3h19b-TJgRu6kY26DRf84K2NO9vsEK9MSBzxHOQKlFyCxhpc8KwhPcF3vSH1An7rZVJkxpFbD7tGi1pL_aJ4K0-hG9cMa581KCeMaogth9ZVONvg8-nPaTnhhih_3hrw6MGFZYm9bx2cGXQCgfejKL3rCdGnHgFs6VPZpGSFOPbpaBNTKXXGU5MJFWsfrlHj22j4KxTodWHn8gPcHA3IxDdbfLkYDgtEzM82R-AnIwRvzlOZMVD1fYCe0s4RE9ZgQK4vYoVOc6zgQaT9hI1nqDbteeBcliIa0JXiKQlqCvzaPRr_RIpmmxU1NiUuj5NHNoDB7p0kw60F0qIgvHve0zPcjKyVI3JaUCUtB1-NjIN9BcwtbUXG3Lp3Yfv6k3RKcVCHdvwiwsMeXbs5KIu6edPCqgNo4YILtHN3CBvXGHC7HKSS5O5y4IntmZfx9vhrC67f0OUjRLU5MKwx3c_ANPpFSUvAHWsvuH3dR7pMBPagchOIXfJpCKP6FVgzy4T1DkoVG6PHHkaQPqoan8txZJOmVLYLXlQJH_yjW9G5HpXBf7uSIHbd-2DgZ7yNHec-9-PFdB8pvAjxPv1s9oItjVOzrE0_v4m13pCbPOQobwOLCyxm8Yqqp7t4qtU2hpT4tUfGeWKXI4SJ6818pVEXAJgbXnMMgLfjPQAS0PHGJB9zf1DKhxWIBg8M_U8hiPvkgniBj_q_Nxh3huKYjA-yMqcKXT5BC9CN4pJ-6UEckbKBFt09pyW3D8duc4jAnoJFvjO8OwK36D5Ztr59Jjw04GL8xF4w1BjrIrku5kXbR_LqPx_jWYAvmR94j9OevqP12gnWkHGIjaybAlZ5WHq3LzHfKdqJQ_nKFqNCC0uim-tRHeL7dfh4pRr2TcoVNpIkTSPe4ou7w6zoJmGBYWsOMjz99qQHuJyFLEvUGYThYX0l3iTYBgKpA_mA20kmA93fQnbm4U5s4MBR1loaqIfIyUS_BHAZ52PN0egRMGaXJYQ_bYgzOmqcF4-UG7ET07ldG1Wkqh8uTEfuhuNLoiOW9nw2XBmZBzDxAHhihNR8JJyXRB7rZ_P4N3cceWdoCPCynSpPDdISFSoIeBjvVAPNndRGEkE_sTYrnbNxUma-rrL_ROsBs9c94PaSFIWY0fiNGHWYMJ6YUfijwU8CsF0Euaxl0AFMzsJkOa6jJb4OUUqnMAcnE93fsOk-1I-Id-N-Xn6MGK4l26h0EB8fzemDYr3CCvaH42kjeqDpdP4zZ-KlJov-33zJsm-WanD7JI-PybnDO70Jv-0p8D0DsX-3susom1QEnQ3l2EYgJlhBFGSC391VSxo9V875kcXDkf8ZKh9RmuCEZ3_NwIolVMsDIsMB2uEKHCOoF3S87jdVR2rWo592PxChmEjuFQBhSDpyIpxgYbQNF9EYFWxn2C55QKCwUbpHSVGbmDAUM7aQG4Zok1KPkPdpaFBNcn_sL4XbJRXXF6vmTgqdYCsAcBZuOiUrgtqxRjG7GGT9yQ5dX8qlQDHxNyQmBW4oHl9fYG0rSqyahLQLMRyxLJcsza6P_8EGlaA6LXX4LBJ2jSVjLlGxNG6NgLJdySdKJMEqE=",
+        "summary": []
+      },
+      {
+        "id": "msg_061ca837a671f87c016ae0ca063dc087d28507d13c1caf5f50",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2121,
+        "input_tokens_details": {
+          "image_tokens": 1600,
+          "text_tokens": 521
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2464
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7649,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 924,
+      "output_tokens_details": {
+        "reasoning_tokens": 400
+      },
+      "total_tokens": 8573
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

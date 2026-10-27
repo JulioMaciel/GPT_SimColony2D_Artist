@@ -68,9 +68,9 @@ export const CONTROL_SEMANTICS: Record<string, ControlSemantic> = {
     scope: "Change overall material brightness only; do not add local light sources, glow or cast illumination.",
   },
   variation: {
-    less: "straighter, more consistent hand-drawn contours",
-    more: "more organic hand-drawn contour variation",
-    baseline: "slight hand-drawn variation inside exact construction geometry",
+    less: "straighter, more consistent contours",
+    more: "more organic contour variation",
+    baseline: "clean, controlled contours inside exact construction geometry",
     scope: "Vary contours only within fixed silhouettes, grid anchors and footprints; keep SVG path cleanliness independent.",
   },
   outlines: {
@@ -81,9 +81,9 @@ export const CONTROL_SEMANTICS: Record<string, ControlSemantic> = {
   },
   outline_hierarchy: {
     less: "more even contour prominence across gameplay objects and background",
-    more: "clearer gameplay-object contours against quieter background foliage and terrain",
-    baseline: "the inherited balance between gameplay-object and background contours",
-    scope: "Change relative contour prominence only, not overall outline strength, detail, palette or lighting. Do not add subjects or props.",
+    more: "clearer standalone-object contours against quieter continuous ground cover and background masses",
+    baseline: "comparable prominence for standalone natural and built objects against quiet continuous terrain",
+    scope: "Trees, rocks and other standalone natural assets belong with built gameplay objects, not automatically with the background. Change relative object/background contour prominence only, not overall outline strength, detail, fill colors or lighting. Do not add subjects or props.",
   },
   shading: {
     less: "flatter color planes with shallower form shadows",
@@ -124,7 +124,7 @@ export const CONTROL_SEMANTICS: Record<string, ControlSemantic> = {
   foliage: {
     less: "simpler, broader leaf masses",
     more: "more layered leaf clusters",
-    baseline: "layered, readable foliage with subdued background plants",
+    baseline: "distinct leaf groups with strong standalone plant contours and quiet continuous ground cover",
     scope: "Change leaf layering only; preserve plant species, count, density, occupied cells and footprints.",
   },
   tile_pattern: {
@@ -146,10 +146,10 @@ export const CONTROL_SEMANTICS: Record<string, ControlSemantic> = {
     scope: "Change shadow-edge softness only; never blur the artwork or add long cast shadows, light sources or halos.",
   },
   svg_style: {
-    less: "more hand-inked, irregular drawing paths",
-    more: "cleaner vector-like paths and more consistent contours",
-    baseline: "restrained hand-inked construction with slight irregularity",
-    scope: "This is a drawing treatment, not a file-format control. Preserve PNG output, shape identity, footprints and construction geometry.",
+    less: "more organic controlled contours, more selective material marks and smaller matte color areas within crisp readable bounds",
+    more: "cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas",
+    baseline: "clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas across environment materials",
+    scope: "Coordinate contour cleanliness, surface marks and color-area simplification across wood, stone, ground and foliage. Explicitly submitted fine controls refine only their named property and material: Surface texture may restore grain while clean contours and broad color areas remain. Historical nondefault values alone are not new fine adjustments. Preserve overall outline strength, construction, material identity, object count, geometry, ambient brightness and lighting direction. This is a drawing treatment, not a file-format control. Preserve PNG output.",
   },
   gradient_colors: {
     less: "flatter, more clearly stepped matte color fills",
@@ -169,11 +169,17 @@ export const CONTROL_SEMANTICS: Record<string, ControlSemantic> = {
     baseline: "a simple, readable adult face consistent with the creature guide",
     scope: "Change smaller facial marks only, independently of the Eye treatment, Expression intensity, Facial angularity and per-art feature controls. Preserve adult identity, species, chosen head proportions and view alignment.",
   },
-  head_body_ratio: {
-    less: "a smaller head relative to a longer body",
-    more: "a larger head relative to a shorter, compact body",
-    baseline: "compact adult proportions with a readable head-to-body relationship",
-    scope: "Adjust the head-to-body ratio consistently across all three views while preserving adult identity, species, overall sheet scale, head position, body anchor, garment fit and cell margins. Keep the assigned compact body silhouette and all limb exclusions; do not add juvenile features.",
+  head_size: {
+    less: "a smaller head",
+    more: "a larger head",
+    baseline: "a readable adult head proportion for the selected species",
+    scope: "Adjust head size only, consistently across all three views, while keeping Body height, lower body anchor, identity, species and cell width fixed. Allow head position and overall silhouette height to shift as needed; preserve adult identity, cell margins and all limb exclusions. Do not add juvenile features.",
+  },
+  body_height: {
+    less: "a shorter body",
+    more: "a taller body",
+    baseline: "the current compact adult body height for the selected species",
+    scope: "Adjust body height only, consistently across all three views, while holding Head size, body width, lower body anchor, identity and species fixed. Extend or shorten the body vertically from its top, carry a positive Waist position at the same relative height, and allow the overall silhouette height to change within the cell margins. Do not add limbs or juvenile features.",
   },
   expression_intensity: {
     less: "softer, less pronounced expression shapes",
@@ -185,7 +191,7 @@ export const CONTROL_SEMANTICS: Record<string, ControlSemantic> = {
     less: "rounder, softer facial planes",
     more: "sharper, more angular facial planes",
     baseline: "clear, gently rounded planes matched to the species",
-    scope: "Adjust the shape language of existing facial planes only. Preserve the head-to-body ratio, species identity, age, eye treatment and all independently controlled feature presence.",
+    scope: "Adjust the shape language of existing facial planes only. Preserve Head size, species identity, age, eye treatment and all independently controlled feature presence.",
   },
   covering_structure: {
     less: "broader, smoother existing hair, fur, feather, scale, leaf or bark masses",
@@ -232,7 +238,7 @@ export const CONTROL_STRENGTH_THRESHOLDS: Record<string, { slight: number; clear
   rock_facets: { slight: 4, clear: 12 }, water_detail: { slight: 3, clear: 9 },
   foliage_variety: { slight: 4, clear: 12 }, shape_abstraction: { slight: 5, clear: 15 },
   // These creature controls now state the existing 4/12 fallback explicitly; their prompt strength is unchanged.
-  head_body_ratio: { slight: 4, clear: 12 }, expression_intensity: { slight: 4, clear: 12 },
+  head_size: { slight: 4, clear: 12 }, body_height: { slight: 4, clear: 12 }, expression_intensity: { slight: 4, clear: 12 },
   facial_angularity: { slight: 4, clear: 12 }, covering_structure: { slight: 4, clear: 12 },
   natural_markings: { slight: 4, clear: 12 }, creature_wear: { slight: 4, clear: 12 },
   line_cleanliness: { slight: 4, clear: 12 }, matte_transitions: { slight: 4, clear: 12 },
@@ -261,8 +267,34 @@ export function controlStrength(key: string, delta: number) {
   return amount <= thresholds.slight ? "slight" : amount <= thresholds.clear ? "clear" : "pronounced";
 }
 
-export function controlDescription(key: string, fallback = "") {
+/** Environment defaults are scoped here so creature style remains unchanged. */
+export function controlSemantic(key: string, module: "scenes" | "creatures" = "scenes") {
   const semantic = CONTROL_SEMANTICS[key];
+  if (!semantic) return semantic;
+  if (module === "creatures") {
+    if (key === "svg_style") return { ...semantic,
+      baseline: "clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas on creature materials",
+      scope: "Coordinate contour cleanliness, fine surface marks and matte color-area simplification on existing skin, shells, natural coverings, clothing and equipment. When increasing SVG drawing style, redraw existing shell scutes, scales and other material divisions with clean edges and broad, mostly uniform matte fills. Reduce mottling, fine grain, scratchy marks and painterly color variation inside those divisions instead of merely smoothing the face. Keep a few clear matte shading steps; retain shell topology and recognizable material colors. A weathered material can remain recognizable without retaining the Parent’s fine weathering marks. Do not blur, erase structural divisions or add new subjects. Explicitly submitted Surface texture, Line cleanliness and Matte color transitions refine only their own properties; unchanged historical values do not cancel the coordinated treatment. Preserve outline strength, facial features except where independent feature targets explicitly require a change, covering and garment structure, species, identity, proportions, lighting, three-view alignment and transparency. This is a drawing treatment; output remains PNG." };
+    return semantic;
+  }
+  if (key === "outlines") return { ...semantic,
+    baseline: "strong dark contours on standalone natural and built objects, with finer interior divisions and quiet continuous terrain" };
+  if (key === "shading") return { ...semantic,
+    baseline: "subtle matte stepped form shading under even ambient illumination, with readable top/side planes and overlaps",
+    scope: `${semantic.scope} Keep directional bias separate; pronounced shared direction is not the default.` };
+  if (key === "ornament") return { ...semantic,
+    baseline: "plain functional doors, chests, furniture and their frames, including focal versions; other assets retain their guide treatment",
+    scope: "Change ornamental surface finish on existing assets only. A deliberate Decorative trim adjustment may override the plain default within this scope. Preserve functional hinges, bolts, fasteners, plank divisions, joints, material identity, construction, footprints and gameplay readability. Do not add props or change structural detail, surface texture or small-hardware targets. Unchanged ornament retains the Parent's visible decoration during refinement." };
+  return semantic;
+}
+
+export function controlDescription(key: string, fallback = "", module: "scenes" | "creatures" = "scenes") {
+  const semantic = controlSemantic(key, module);
   if (!semantic) return fallback;
-  return `Base: ${semantic.baseline}. Less: ${semantic.less}. More: ${semantic.more}. Scope: ${semantic.scope}`;
+  const scope = key === "svg_style"
+    ? module === "creatures"
+      ? "Apply to existing creature materials. Surface texture, Line cleanliness and Matte color transitions can fine-tune their own properties. Outline strength, features, structure and lighting stay independent. Output remains a transparent PNG."
+      : "Apply across environment materials. Adjust Surface texture to restore grain while keeping clean contours and broad color areas. Outline strength, construction and lighting stay independent. Output remains PNG."
+    : semantic.scope;
+  return `Base: ${semantic.baseline}. Less: ${semantic.less}. More: ${semantic.more}. Scope: ${scope}`;
 }

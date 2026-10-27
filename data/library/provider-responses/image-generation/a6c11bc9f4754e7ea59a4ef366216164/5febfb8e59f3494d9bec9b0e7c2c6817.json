@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0d1224f07523b346016adfffdacf2087d2856df2d40394a5f7",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7648,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 772,
+    "output_tokens_details": {
+      "reasoning_tokens": 262
+    },
+    "total_tokens": 8420
+  },
+  "imageUsage": {
+    "input_tokens": 2107,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 507
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2450
+  },
+  "revisedPrompt": "Generate exactly ONE PNG creature sheet, 768x512, transparent background (alpha). A single adult female Death Knight identity in exactly three equal-width horizontal cells, left-to-right: NORTH true back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Same scale, anchor, proportions, identity, outfit and colors in all views. Use the supplied parent image as the exact source for this Death Knight's silhouette, crown, armor, short torn mantle, hair arrangement, shape and cell alignment; refine rather than redesign. Use the master collage only as drawing-language reference, never copy its people, grid, background or extra elements.\n\nCreature: skull-like pale bone face beneath a plain closed-back dark iron crown-helmet, broad dark torso armor, short ragged deep red mantle over shoulders and down upper torso, long dark hair visible around the helmet as in the parent. Compact adult body ending at the armored torso; show full character in each cell. No arms, hands, fingers, legs, feet, paws, weapons, shields or accessories not already in the parent. No extra garments. No scenery, ground, shadows, props, text, labels, UI, borders or visible guides. Empty transparent margins.\n\nApply these exact per-art feature targets consistently in all views: nose 0 (no nose or nasal cavity mark); mouth 0 (no mouth line or opening); teeth/fangs 0; eyebrows 0; ears 0; hands 0; scars 0; tattoos 0; waist definition 0 (no lower abdomen, separate pelvis or waist division). Preserve the skull-like identity through the pale smooth mask and dark eye sockets, but omit nose and mouth features entirely. No separate brows or ears. Keep her expression and eye placement consistent. No limbs implied by sleeves, cuffs, gloves, or dangling forms.\n\nStyle: clean dark contours, earthy palette, selective interior seams, compact readable forms, matte cel shading. Relative to the parent: slightly stronger, clearer outer contours; richer, more saturated earthy colors; fewer, quieter surface marks; broaden the coverage of existing accent color (deeper red mantle) without introducing new objects or decorations; smoother, more uniform hand-rendered contours; flatter fills with clearer cel steps and modest stepped matte shading. Preserve hue balance, lighting and material identity. Crisp, unblurred illustration. No black background—transparent only.",
+  "imageToolCallIds": [
+    "ig_0d1224f07523b346016adfffdf3d3887d281924ec330b5ce6c"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0d1224f07523b346016adfffdf3d3887d281924ec330b5ce6c",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly ONE PNG creature sheet, 768x512, transparent background (alpha). A single adult female Death Knight identity in exactly three equal-width horizontal cells, left-to-right: NORTH true back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Same scale, anchor, proportions, identity, outfit and colors in all views. Use the supplied parent image as the exact source for this Death Knight's silhouette, crown, armor, short torn mantle, hair arrangement, shape and cell alignment; refine rather than redesign. Use the master collage only as drawing-language reference, never copy its people, grid, background or extra elements.\n\nCreature: skull-like pale bone face beneath a plain closed-back dark iron crown-helmet, broad dark torso armor, short ragged deep red mantle over shoulders and down upper torso, long dark hair visible around the helmet as in the parent. Compact adult body ending at the armored torso; show full character in each cell. No arms, hands, fingers, legs, feet, paws, weapons, shields or accessories not already in the parent. No extra garments. No scenery, ground, shadows, props, text, labels, UI, borders or visible guides. Empty transparent margins.\n\nApply these exact per-art feature targets consistently in all views: nose 0 (no nose or nasal cavity mark); mouth 0 (no mouth line or opening); teeth/fangs 0; eyebrows 0; ears 0; hands 0; scars 0; tattoos 0; waist definition 0 (no lower abdomen, separate pelvis or waist division). Preserve the skull-like identity through the pale smooth mask and dark eye sockets, but omit nose and mouth features entirely. No separate brows or ears. Keep her expression and eye placement consistent. No limbs implied by sleeves, cuffs, gloves, or dangling forms.\n\nStyle: clean dark contours, earthy palette, selective interior seams, compact readable forms, matte cel shading. Relative to the parent: slightly stronger, clearer outer contours; richer, more saturated earthy colors; fewer, quieter surface marks; broaden the coverage of existing accent color (deeper red mantle) without introducing new objects or decorations; smoother, more uniform hand-rendered contours; flatter fills with clearer cel steps and modest stepped matte shading. Preserve hue balance, lighting and material identity. Crisp, unblurred illustration. No black background—transparent only.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0d1224f07523b346016adfffdacf2087d2856df2d40394a5f7",
+    "object": "response",
+    "created_at": 1793064922,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793064954,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0d1224f07523b346016adfffdb99d087d2ab8b30db62eec2ed",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3__6AEYeGdp4uzYvUqeW3SsDxmDBxFAMCVI5yNVAcq4_--Z1v_VF9Krrc3ff3jhaz_KWJDTNJCoL6Tmygp-W1hXZtjbSRwrToXJZLvETduAyPevJ-cEiQBfO2Q6mhQT8bTdgxYpOMuA7DwALHRXDdMvAVB6_iRkTrgUv-wE-5hnrdMAby32Dvv0tdLQ17JE7y_XvLUBVsqpdqFq4xZ3J_52EIpUDfSRLUUIQKDMql4LB2ej-U-qTAqC0zXNTYqQQxlLMaRxQDEfL_kWkuKyoJDdfg9Tm247NGM9ZQCIUnMbZotZx8NtATTswIImTaN1o__ohS-maimT5MrDaaCGQr5TqC4qDkQ0LGLnLQjzV86_FIN0XGqt2REz_CoG3W3pcLyiJYxaujo6grKee_XrPrUMMUWisZQ8l_jf6h3ja425ALtOvmjK1bPjXuOr5paKRGU3iyATT76keJ_Am6nUrcDc51P36Ry7hL6kVgacCuWIuWj2wje3oMIz1-P_m3uWydNFx4HWDfB2ZKWjSC4vKER0l69IGs6w-P10A5mEw85jFy3scw9gX-lqemYvgWYLfC3smo5kMqHmPpuu_GXs5UiHF9hNmE7qQYjjEvxq4_Tdr8GJPCzSHcmD60VUpmcQXLm4kUEPZNHDGwcz3OxoRfUZwa-yhXXKdKWD9Y5jdRRkttd6qGnzgyEpea79dQqktO9Ykm_dRZNwYLzhtE0V4_fjLPTXpxdBxa87VAabJkY4saGFPYCMifef-JNjFU0jQZuAbdRLB4w2x4hwncR3NhCO6ybayE8gQpT3QlS9njZaIbnDGwbVeT_qs0wYNLODakrGdgFsp5ZScujqWh0gq387bDfW0Cvrjc1B38ubwwXPnwaaj_EGGGwQ0A9wNqu6SUGb-6KaUz6VYNgcJtgJq347x95u-PZFWt7yABLOBwr90BlL8vBY1-t30QbZmhndEGpejRkMTkbiZPjHDZq2eDVOJNiwwlc7A2Hxy9QvX4R2qH9DtPgfW602uTQPx73rtbVkT3Bes1pyZyEMGSlceTW2m4GHC3ETit6Meuj49gJcgjK85gTn252nl3kCfB-vKOtxoOZxLwa0AXyZ4WHedth1BHtjiLmGhw9cSY77LRePuO4yo3SsqiLcVrF3Nt6KRieCsblrMAp8FKeY0f9AOP9pSHXRtCCVJXBfm_aLHRj96mQ3YluMuZHtTgMxL0yFKSr9pPv-ZZtXvy9M4oZxtSVXTKS9AokGY3CDmXUbZOULrRxCXiMMTwNUocwqo2dN54wJhZukGw_B7g4tBx05iYOUabWPN5ujbV57xvjb4Qw1Ury6Ju4tf9Hq8gZgAsSWSPeA4DML_gH3L8SAjAaSSBgA7hHb1cowSkirtc_PZzbVKMYl-CGadvqnC6K31R4O11BYQUPWz-NljX4OFHuPuuFvnaSnoY6uoFYkVSuU7OAsz8jdM--be4vvyGbOno2iJ5Pw7LYk78OQOQ6YCwr_KyFf6E9BaSd8BJZnAh4XsEIvuKL3AI00SeKtx0zEo91-kKT1x2InYWjJd0RMH6W4Q4EjYHiP0EFwhZawlgjsazvRzOanMdZKG4Kfx81kCn7lj1KuFFD_RqH2vSSIDaOhgpOG4zB39Sq2KCr2qxlG0olJ-Sk0OHjTSakBTt_oh_kKHcalXaY8EqMSxlSNSjVbi1Nv5Vnc_HFTYhaYlNykRqCbQjlBSKhL738QUY8BmSMRsYoqZLQsj20qtgMTTBAyPRMMfCFOKH68oB99HFDMUBsfJUR2_dHc79PT4p6q2079bO1lMfPwtACJNfl9GljaSQYETj-65V0kyotGI_-MZt1hmFXFrss6K6z0HPrlgHqe7rWs7PEi-8zwat1IxNPfOyGHgYH_wd51ZE9cCqvCP8mHREiANsO0_GN-pqGY4a9ywKFvBMtmBeMQ-yHAincY8TbNeKbcYex8AsnFheEqj4qWQQ7D7yk63s2SI83vmC_wudmxZT52ZX49B2Z5O3vHNJK2YTQLmNJcYl2B-v0iUMwogLmmyGFP7jzwYHIvn1oWlH5NYV5_9f-YPgoDcnXlLzdSN_gtwu-bSiWhJnfImX2CW8jIIMvolhFCkxPG6dOzTenaBCa8BzhI2TUdectmhv4-knW9nXXEnsZIaYhYZnXgdq7pB43y-kVPLRi7nZg8g_6XPmtwyvWhFtKG0QYrqPwTvO7C8pm9SFc2FxrqlTsnQYsioDnFEQbMBY2ffFd-fuFI8EsuPx4u4SFpwUWXykDUzfCj0DGY-v-xq7DswGxpIqqmD2FvcP99P7buu4CywnLUslAq4Fw6F_ZNx81BtciinzLG7BkcA9rtm9Yi089NfpCuv0uzwWAy5jrO9yV9o_0kaA0hJ22mH4UzkxFOeeJ4j5oGyej-FbMbZNZ__JDCVkqm2wsHm-pYFari90wgxy1zoENgkDVZdhN0mOoDZv8kJ2rbwsXwoIxak28y1aMLwJnjHdDQXJDrJ8qXHGC-kCYXUPYYJYNAfe8YPVNRzRjNmNpT0zIAuiWdsi05gdXqXPP5Du2F3uGWaZSAc6GUdU32JcpVZGCba77e6Zq0SXuMawOexV322-Uqy0jcbHk3ECDjJB3Zc6VrX09I7WlH6M-oVEBwNuGDuDKQF33wiJdfYp4SmSPHD78NF6ec_cbsIfmLs-1GLG7OLgLdDfqhhK5L9gi9R0JBq7UyxdLJ2p7_odR842aCtTrjB97XTAE3vmzOzWwmp22bSazEdefRgat8SRKUKR9Q5sqgbsq-r3fxvKJNCZ01vYp5rDnisTgEhV18Ebbg7jtWVAQr4ydn98YmutEWCBoN30MNEBqw93VqpZNrFqW1KIm_iUF5P1BOY-9mouVKJeoo7ZaPEZBRddg9mvpwJJLc7_3eAJAAq7bY0ew3auYdR4nYMgWNtRwa5V4inUUFLWV8Qd06rmqDCrV_KJaCEyGNe5us1zHzAf-sxd9obUif5bQ8lS1FpJob9JA3FWeVjjytXOvs4cM5_6pQEkk0As5qi43MeREbHmkcOUmuM7OBSvI-iJhD0FJ-ImyEGFCveblE5rd_2OWGjwmIlbK2efg8ydf2JIrqO_F5LJhxWuSXk3BTKOVSoz-4AjDkdma1lqdcqxNb5S4rL3-vYoBjUYkNZhYNlYMN4611aAPk140ILe6rbkHEwgecXNj-SMYSeOW1hxQSz6LfexBaVLqC0borc6MYY6P94i3i4Gyz1OyLMbz4Kx18XU9LEukIx1Dg725e03CEH_gdHOyfLL_MH37Ie0SncEejIM2RB3Xm5OS38jebYokn0ZSziWdIHwyeBXknG6xT69g7tqAXVzg9VxWVRTY47Ctek47iGjpjdde7aMVZ3dPIIuJKmoDKJwe0aL4rMe9Ekyiho9F2tkSXVnTvU-Xd8QP6KK3Av26yB0L2ZC6zCF8TcQhxTBwDQYyApL5vRF_Qa80NH66qdVWFfoJrbNEhdILSCyyY5ppRUvNV2TwdfXTx47o9EzssppN_leqoHuUimVYMKMZ58IZaRHVwQ9VX0IjN4UBE7mt_CJXAQB1LNgjzs4O7gYrfQdDFj7UPX5VWIkX4ktaZX01-MkedhRNP9Zo4IcYod8kuVjrBOf-OdqIl3DGR29Ckt1c2etC5IoItCa9x45BJkT_Q3UCgMqMSL6dc575r_Sz8IPOAieWIKtaz4DgRfU7SdCNdi5lkoq_D3bXPvKNXLSF3cI5RrKR6EXhNFb2e7ll7_RyNt6n9dJsYyvhb-EC2zY29cQNcPd5nKtYUYO_xNFrB_snPtsRzAetsuJx9NSsT3hOZ5MkBZpMWR_nhy3nHhWBkhRyH8SmouaVWAjPu_RtdzKW5fwhC2sORYfhFPE4qeBw-_Hiam7LJDRHFd9NYJ4EnjcQGjX8dG6wOk-Ec4KT4X9jD7xqrJaOVJBDbETT-O28QVpXGGjSoUDPIwX1wg8WfTNxE_H-GxoyByYHrFNqCbkIzdlmJRiaChypcHKIa6Hs3yXH6Pl2KH9osoWTp5jkefvvsvc1LUHrSMgjnGDgrljT3y85qs4PU7LK4ZG10zcKUAPsHZ60DwlbesOk9hdwft8XTpULB2yJUqWZyFeG8Sb2m2pJFb59_3Vx9GGr8C5oIKQaBFmebJDmbSOdd-oiSAUa4MjRByyV3QxdHALsFeroCEzxI_JfC_kNQps9jQvV9lmkIksm2zhKiXyRirnlTdqb1DqSJfX7n2_lw_0XLV_m2jpLmN0Gk6Ya8JuZIt3WFdXCMEHJrCOI5SJkUkOoFnkvurnU61Ttpe-pVpRb0BEqM96_Dq7zprOTnLs34xiB1bdiY5vkfWMGpCAt2Sc20GB4JlnmTzf7RTycm-GS4qZdGHJzMl9Oul5eDhgLJolCMI8jAJbeXJVjwX-78TVlPpq-g54spi3lbU7GkRs6UPjPlfiu-Q0QgYyASsH2P3i-CLSqLtv4rM1LFo9so48NbLsQhBjwJQoNeo6FuQ4umFOjEmfY8ONHoQA7YMfCvHxRJ8Xpycwij20OSepTH_YECwrMbp9fR4bmD7ZJ9UvulEUor0DXqloDBBYhsQTA==",
+        "summary": []
+      },
+      {
+        "id": "ig_0d1224f07523b346016adfffdf3d3887d281924ec330b5ce6c",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly ONE PNG creature sheet, 768x512, transparent background (alpha). A single adult female Death Knight identity in exactly three equal-width horizontal cells, left-to-right: NORTH true back view facing away, EAST true right-facing profile, SOUTH front view facing viewer. Same scale, anchor, proportions, identity, outfit and colors in all views. Use the supplied parent image as the exact source for this Death Knight's silhouette, crown, armor, short torn mantle, hair arrangement, shape and cell alignment; refine rather than redesign. Use the master collage only as drawing-language reference, never copy its people, grid, background or extra elements.\n\nCreature: skull-like pale bone face beneath a plain closed-back dark iron crown-helmet, broad dark torso armor, short ragged deep red mantle over shoulders and down upper torso, long dark hair visible around the helmet as in the parent. Compact adult body ending at the armored torso; show full character in each cell. No arms, hands, fingers, legs, feet, paws, weapons, shields or accessories not already in the parent. No extra garments. No scenery, ground, shadows, props, text, labels, UI, borders or visible guides. Empty transparent margins.\n\nApply these exact per-art feature targets consistently in all views: nose 0 (no nose or nasal cavity mark); mouth 0 (no mouth line or opening); teeth/fangs 0; eyebrows 0; ears 0; hands 0; scars 0; tattoos 0; waist definition 0 (no lower abdomen, separate pelvis or waist division). Preserve the skull-like identity through the pale smooth mask and dark eye sockets, but omit nose and mouth features entirely. No separate brows or ears. Keep her expression and eye placement consistent. No limbs implied by sleeves, cuffs, gloves, or dangling forms.\n\nStyle: clean dark contours, earthy palette, selective interior seams, compact readable forms, matte cel shading. Relative to the parent: slightly stronger, clearer outer contours; richer, more saturated earthy colors; fewer, quieter surface marks; broaden the coverage of existing accent color (deeper red mantle) without introducing new objects or decorations; smoother, more uniform hand-rendered contours; flatter fills with clearer cel steps and modest stepped matte shading. Preserve hue balance, lighting and material identity. Crisp, unblurred illustration. No black background—transparent only.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0d1224f07523b346016adffffa22d887d2b3f0a4fa40f16cb4",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3__6ZS-OGTuO51mXHgMmNkT438dCqKUTPP9jAiDwUpMaXHEFskuM3U2Qa0ExpDKTGxvKJhzYxBAK2jsrFjtQQQoeBfrQJjh4uVgZaq3So7OP6ZO8qLcawkYdBMXAyxv4g4rN-t5YY_KXWyemdbZuZCBOHJiB9PdjV27Hn1vSCREAPAO6m-hVznWhhaN9YkOJfiEZOlTJ-01Nni7JhZiTYK0PVEib-qIp6_DrcaLm2izzhbueuszOF6qcfF3Z505ow0x1EXDeRarss-r3t2_cV2W8JDgErubLYyIQ9YQxCPuCJldoq08WK5rl8n6q2mcg0m80MJCixivaKr89rcJpMpJ3WBiEXWUINeTr10BV-q2GCzCzLt2W3cBQqu5tkx6-ZN2jl1rJbWnIOdp2a8nkB4RJvlO4dCl1JkSflgwsmJNBtVUi48tYZYlyGacWOwEn-C2ZeWhBjmZyzgQsHMfx0n71g7LK7086qEMAWyPRbLGBw_8UDNL8jT41gqYH8FhQMZz5chjd4rEwI65MAKnxe778rqaV7YpSEqJlQkzlOD-5OMDgWtwdQadORjoAWgKG_ZHOW6kUep50x2oeXWnFQJI_f4FHrs2G8l6Gp_WEwKBVoEtFQJsqjqfGYq57pOWQifYB1Iwcf0mnyZP2iU5cmypGgabYZdDUaH0Z5dPH17lU682YkptguNmRLyEP391uA6ceAov6iwcTWL9c2iUzD1tmyuTTyyej_I3lC3kR5kkxCNO5zB9qvjPCrlrx9eEICi6jyIFARqG71L8U0Qk03vsOe87tuZ6h6F1ncwk6yclFUDAP3L3p2VUrZDl61L7G__Ao54eT7M1ncE9alF1thcuWDogtHhl0DxGc1BAcuRr1dZSJKqIKbJHRP_IWkxGY15sF4T15O5r0K_ucABVGDMrggAOEhkIO4bds2zrbs3-DUpVUx2FGmQlqtP3cXT1mmKRYQFhDhGapuvMsqmgcy1YfGEmfS_27g2hT1DEsqesizuUymq8r3i2zIpO0dWbB_G3UyFFptWfMIs4j9-AejOAe-SrrgH_EIEniJTnfzg0d085LxBPzpRTxp1smuNZ_O31F5LZ1PNUlpLjh3DP9QbTfLw8iRUmeY0UtN1DYRWzg-xxOCs3NYjMyZ02LWQ_1kMytyhCbvGNKg1-zKQ5wTT1_yD3HOGa7PgnVy2j6CFf4_OCt0zECVagOHE_WAwhQ8xAwFwGsynV_ojbpdxgmsAZMc48Llkfatjrzf-Slm-DxOLSwuuKoViEc3g88odvzkImPdvVE2HYnXuGbyHu3UtuLz4x35SfNxgaB61pi-AHqzvHHqgYM0Qz7AaaOtIqGocbEJnBlxyx3XrFmihh_HHNcj4FikvdnzK8D0izlyJsj03jhrsnKIPSfvc8jXqhdXNMMlfGvhmhMNFwyWayexSmHJIaWRkZSuIozbVOnIq7GOll8Vn45vu2Aqeooq6Jzt28F0LOlpM-Q1SStOE2pPAtbmDEL0S0Muq42DrXB10BqmZtkZ8b0qQP4NHitEXG99RV5II-JxF5Zf9NfOpYu3v4LH-r4xCZKyunwH_Az6cdFb3kIsh0HMI6DXBmiOPtT-bMxOWUwrBNeC5SPydV6RJ6JY3Hf-gLiJbTbE2bF2lSWQlUJ_HOz3rtaPY2KkDX1S9KrovqbgkW5uCYLnvJLOkt-_QHgTd1IJMESfKmn6D-T50UcFGS5Vadww0wtZPUsRKUkeXmQMqxYHkoALFfY8vHCCV8f6QN-LHRaNxRM0Qusd1dagnb0q8PhAAKsHDZWd28r8MYgVyUCvCwz3sEWtTd2ibG07iiIZq3DnOsjBHlfCpgQVSL4gd3uSFoZFwwlZu3k",
+        "summary": []
+      },
+      {
+        "id": "msg_0d1224f07523b346016adffffa9fb487d2b6a782f519db6a6a",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2107,
+        "input_tokens_details": {
+          "image_tokens": 1600,
+          "text_tokens": 507
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2450
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7648,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 772,
+      "output_tokens_details": {
+        "reasoning_tokens": 262
+      },
+      "total_tokens": 8420
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -29,12 +29,14 @@ export interface Scene extends RecordBase {
   style_practice?: boolean;
   random_scene?: boolean;
   random_setting_id?: string;
+  scene_sample_ids?: string[];
 }
 export interface TerrainDesign {
   source_scene_id: string;
   source_revision_id: string;
   source_sha256: string;
   points: Point[];
+  regions?: NormalizedBounds[];
   crop: PixelRect;
   description: string;
 }
@@ -74,6 +76,8 @@ export interface Reference extends RecordBase {
   wall_convention?: import("./wall-target").WallConvention;
   anchor_topic?: StyleAnchorTopic;
   anchor_note?: string;
+  sample_id?: string;
+  sample_note?: string;
   source_scene_id?: string;
   source_revision_id?: string;
   source_learning_session_id?: string;
@@ -219,6 +223,8 @@ export type ImageTreatment = (CorrectionCropTreatment & { experiment: "clean-cro
   });
 export interface Job extends RecordBase {
   wall_convention?: import("./wall-target").WallConvention;
+  wall_mode?: import("./wall-target").WallMode | "";
+  correction_only?: boolean;
   scene_id: string;
   parent_id: string;
   targets: Weights;
@@ -322,7 +328,7 @@ export interface Job extends RecordBase {
 }
 export type AnnotationSnapshot = Pick<Annotation,
   "id" | "revision_id" | "comment" | "instruction" | "instruction_source" | "turns" | "status"
-> & { label?: string; region_label?: string; points?: Point[]; image_hash?: string };
+> & { label?: string; region_label?: string; points?: Point[]; regions?: NormalizedBounds[]; image_hash?: string };
 export type CreatureView = "north" | "east" | "south";
 export interface CreatureRepairContractV1 {
   version: 1;
@@ -426,11 +432,15 @@ export interface ControlIntentV1 {
 }
 export interface PixelRect { x: number; y: number; width: number; height: number }
 export interface CorrectionAssessment {
+  review_rules_version?: 2;
   id?: string;
   created_at?: string;
   pass: "overview" | "detail";
+  /** Wall-clock duration for this recorded assessment call, when measured locally. */
+  duration_ms?: number;
   status: CorrectionReview["status"];
   corrections: CorrectionReview["corrections"];
+  creature_visual_checks?: CreatureVisualChecksV1;
   prompt: string;
   response_text?: string;
   response_id?: string;
@@ -448,6 +458,31 @@ export interface CorrectionProgressV1 {
   version: 1;
   outcome: "improved" | "unchanged" | "regressed" | "uncertain";
   evidence: string;
+}
+export interface CreatureBoundaryCheckV1 {
+  status: "satisfied" | "unmet" | "uncertain";
+  progress: CorrectionProgressV1;
+  evidence: string;
+  evidence_basis: "whole_sheet" | "paired_closeup" | "whole_sheet_only" | "insufficient" | "combined";
+}
+export interface CreatureVisualViewCheckV1 {
+  view: CreatureView;
+  boundary?: CreatureBoundaryCheckV1;
+  preservation: {
+    feature: string;
+    status: "preserved" | "preexisting_noncompliance" | "regressed" | "uncertain";
+    evidence: string;
+  }[];
+  active_targets: {
+    control_key: string;
+    target: number;
+    status: "satisfied" | "unmet" | "uncertain";
+    evidence: string;
+  }[];
+}
+export interface CreatureVisualChecksV1 {
+  version: 1;
+  views: CreatureVisualViewCheckV1[];
 }
 export interface CorrectionSkippedPass {
   pass: "detail";
@@ -502,6 +537,8 @@ export interface CorrectionReview {
     remaining_regions?: PixelRect[];
     features?: { name: string; status: "satisfied" | "unmet" | "uncertain"; evidence: string }[];
   }[];
+  /** Scoped creature review evidence; it never certifies whole-creature compliance. */
+  creature_visual_checks?: CreatureVisualChecksV1;
   error?: string;
   usage?: Usage;
   response_id?: string;
@@ -559,6 +596,8 @@ export interface Annotation extends RecordBase {
   image_path: string;
   image_hash: string;
   points: Point[];
+  /** Separate selected tiles in normalized image coordinates; absent on legacy polygons. */
+  regions?: NormalizedBounds[];
   comment: string;
   status: string;
   region_label: string;
@@ -590,6 +629,8 @@ export interface Draft extends RecordBase {
   focus_annotation_id?: string;
   control_choices?: Record<string, ControlChoice>;
   include_style_changes?: boolean;
+  wall_mode?: import("./wall-target").WallMode | "";
+  control_scope?: string;
 }
 export interface StyleSession extends RecordBase {
   scene_id: string;
@@ -640,6 +681,7 @@ export interface Library {
   [key: string]: unknown;
 }
 export interface Settings {
+  appearance?: import("./appearance").AppearanceSettings;
   randomOptions?: import("./random-options").RandomOptions;
   libraryPath: string;
   hasKey: boolean;
@@ -663,6 +705,8 @@ export interface Snapshot {
   artReviewWarnings?: string[];
 }
 export interface GenerateInput {
+  /** Optional scene samples for a fresh environment drawing; refinements inherit their parent. */
+  sceneSampleIds?: string[];
   sceneId: string;
   parentId: string;
   targets: Weights;
@@ -676,7 +720,9 @@ export interface GenerateInput {
   focusAnnotationId?: string;
   /** Opt in to an alternate check policy for this new job. Omission preserves dual checks. */
   correctionCheckPolicy?: "dual" | "conditional" | "parallel";
-  wallMode?: import("./wall-target").WallMode;
+  wallMode?: import("./wall-target").WallMode | "";
+  /** Run the focused highlight only, preserving all slider selections for later. */
+  correctionOnly?: boolean;
   /** Opt in to a view-checked mask for one localized creature correction. */
   targetedCreatureRepair?: boolean;
   /** Opt in to the clean-crop/bounds image request experiment for this new job. */
@@ -690,21 +736,21 @@ export interface CommandMap {
   saveArtReview: { input: import("./art-reviews").SaveArtReviewInput; output: import("./art-reviews").ArtReviewJudgment };
   exportArtReviews: { input: { setId: string }; output: boolean };
   deriveWalls: {
-    input: { revisionId: string; points: Point[]; guideData: string; description: string };
+    input: { revisionId: string; points: Point[]; regions?: NormalizedBounds[]; guideData: string; description: string };
     output: string;
   };
   derivePaths: {
-    input: { revisionId: string; points: Point[]; guideData: string; description: string };
+    input: { revisionId: string; points: Point[]; regions?: NormalizedBounds[]; guideData: string; description: string };
     output: string;
   };
   deriveTerrain: {
-    input: { revisionId: string; points: Point[]; guideData: string; description: string };
+    input: { revisionId: string; points: Point[]; regions?: NormalizedBounds[]; guideData: string; description: string };
     output: string;
   };
   createCreature: { input: CreatureInput; output: string };
   promoteCreatureFeatures: { input: { sceneId: string; targets: Weights }; output: void };
   deriveCreature: {
-    input: { revisionId: string; action: "body" | "equipment" | "opposite"; equipment?: string };
+    input: { revisionId: string; action: "body" | "equipment" | "opposite" };
     output: string;
   };
   snapshot: { input: void; output: Snapshot };
@@ -717,6 +763,7 @@ export interface CommandMap {
       random?: boolean;
       practice?: boolean;
       settingId?: string;
+      sceneSampleIds?: string[];
     };
     output: string;
   };
@@ -734,13 +781,16 @@ export interface CommandMap {
       focusAnnotationId?: string;
       controlChoices?: Record<string, ControlChoice>;
       includeStyleChanges?: boolean;
+      wallMode?: import("./wall-target").WallMode | "";
+      controlScope?: string;
     };
     output: void;
   };
   generate: { input: GenerateInput; output: string };
-  redrawLatest: { input: string; output: string };
+  redrawLatest: { input: string | { sceneId: string; sceneSampleIds: string[] }; output: string };
   retryJob: { input: string; output: void };
   checkCorrections: { input: string; output: void };
+  recoverCorrectionReview: { input: string; output: void };
   recoverResult: { input: string; output: string };
   cancel: { input: void; output: void };
   importPng: {
@@ -762,6 +812,10 @@ export interface CommandMap {
   saveSettings: {
     input: { apiKey?: string; rememberKey: boolean; clearKey?: boolean };
     output: void;
+  };
+  saveAppearance: {
+    input: import("./appearance").AppearanceSettings;
+    output: boolean;
   };
   saveRandomOptions: {
     input: import("./random-options").RandomOptions;
@@ -822,6 +876,7 @@ export interface CommandMap {
       sceneId: string;
       revisionId: string;
       points: Point[];
+      regions?: NormalizedBounds[];
       comment: string;
       guideData: string;
       targets: Weights;

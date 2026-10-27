@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_02a425ce32fbf582016ae005d2af5c87d2ba53243161cd129e",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 16773,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1195
+    },
+    "output_tokens": 1428,
+    "output_tokens_details": {
+      "reasoning_tokens": 485
+    },
+    "total_tokens": 18201
+  },
+  "image_usage": {
+    "input_tokens": 8043,
+    "input_tokens_details": {
+      "image_tokens": 7065,
+      "text_tokens": 978
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 8386
+  },
+  "revised_prompt": "REQUIRED REDRAW — fresh complete reconstruction of the current Parent scene at 1536×1024. The concrete missing outcomes are: clearer stepped matte color fills with reduced gradients; selectively increased crisp material-specific surface marks; slightly more uniform broad ground tones; more secondary ground-cover patches using existing ground-cover materials; and greater foliage-crown exposure with less visible trunk on every matching tree, including perimeter trees. Rebuild the scene and affected assets from scratch rather than tracing or copying defective pixels. Preserve the scene identity, recognizable arrangement, muted palette, and unrelated content of the Parent, while allowing the layout to shift modestly for clear gameplay access. Keep all objects on a shared invisible square grid with snapped whole-cell footprints and anchors. Locked orthographic mostly top-down view, square cells, north–south vertical, east–west horizontal, no perspective tilt, no isometric projection, no horizon, no drawn grid.\n\nCreate a dark medieval fantasy colony-simulator environment only: an abandoned woodland resin camp in a quiet, dark-soil clearing, centered on one single-level roofless timber workroom. Keep the scene recognizable as the Parent: central timber room, its visible cardinal entrance, resin-making/preparation furnishings, cut timber and woodcutting block, sealed resin casks on a separate rack, connecting worn path, sparse twisted woodland trees, thorn shrubs, selective dead branches and muted burgundy foliage. No characters, creatures, UI, text, labels, selection markers, supernatural effects, glow, or dramatic lighting. Keep open walking space and gaps between compact plant groupings, including at the perimeter.\n\nMake the path a clear, continuous, cardinal, right-angle hauling route with whole-cell width, visibly connecting the room door, a plain preparation bench, the sealed resin-cask rack, and the woodcutting block. Give each functional prop its own snapped footprint and clear access from the path; do not fuse props or clutter their usable sides. Keep the door unmistakable at the entrance. The roofless room has a simple timber floor and plain functional work furniture. Reconstruct the wall geometry cleanly: straight cardinal wall runs, consistent low-profile narrow continuous cap/top plane, and distinct short readable lateral side planes with visible timber courses; keep faces thin and inside the wall footprint, not just a dark outline or contact shadow. Preserve a readable opening for the entrance. All architecture aligned to image axes.\n\nStyle: crisp, clean SVG-like dark contours, broad matte color areas, restrained medieval game illustration, strong readable silhouettes, muted charcoal brown, weathered warm wood, subdued olive/forest green, restrained burgundy. Even ambient illumination, subtle matte stepped shading and small contact shadows; no pronounced shared directional bias. Specifically reduce gradient transitions: use flatter, clearly stepped matte color fills, simpler discrete planes, no elaborate smooth gradients, gloss, blur, glow, bloom, or localized light pools. Keep crisp contours.\n\nApply the selected controls precisely and independently: increase surface texture relative to Parent with a clear but selective increase in crisp, material-specific marks—wood grain lines and plank wear, a few crisp bark/leaf divisions, broad path-stone chips and soil marks. Marks remain sparse and low-contrast overall, never noise, stippling, blur, smear, or photographic texture; preserve silhouettes, joints, masonry/timber construction detail, and crisp edges. Slightly decrease broad within-material ground color variation relative to Parent, toward more uniform natural dark soil, but still visibly on the more-emphasized side of Current/inherit: use restrained broad tone shifts inside continuous soil, not monochrome flatness. Independently increase the amount and coverage of secondary ground-cover patches using only already-present muted moss/low ground-cover tones; readable base soil remains dominant, patch layers sit on top without altering biome, never cover paths, floors, doorways, or constructed paving. No checkerboard, tiled patches, new puddles, or surface objects. Increase crown exposure consistently across all matching trees including perimeter trees: fuller, more overhead, layered compact crowns and less visible trunk, without changing species, overall tree scale, anchors, footprint, or camera; roots remain within assigned footprints. Do not use blur or tilt the tree camera.\n\nKeep natural assets prominently outlined with distinct leaf groups and crisp branches, but use a few compact twisted crowns and separated thorn shrubs, not sprawling oversized trees or crowded perimeter growth. Preserve restrained burgundy foliage and selective dead branches. Keep material separation and reduced gameplay-scale readability checks in mind. The final image is one polished complete scene in PNG format.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\e98f10b48dd340d6b67ad39d63580ef1\\760ae2e5ce154604b1d1eafae6bc0af6.json",
+  "generated_at": "2026-10-27T02:00:24Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

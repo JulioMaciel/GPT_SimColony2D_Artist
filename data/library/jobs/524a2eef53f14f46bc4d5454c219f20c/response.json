@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_084911b2654bd88f016add5478a97487d2bf423662809acc43",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 10359,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1180
+    },
+    "output_tokens": 1477,
+    "output_tokens_details": {
+      "reasoning_tokens": 764
+    },
+    "total_tokens": 11836
+  },
+  "image_usage": {
+    "input_tokens": 3259,
+    "input_tokens_details": {
+      "image_tokens": 2537,
+      "text_tokens": 722
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3602
+  },
+  "revised_prompt": "Refine the supplied Parent image as the exact starting canvas for “Orchard Border Village · 34.” Return one PNG at 1536×1024. Keep the same coherent paused dark-medieval-fantasy colony-simulator scene: roofless half-timber cottage and visible entrance at upper left, cider press and separate harvest baskets, muddy connected cart lane, distinct repairable handcart, low fieldstone orchard walls, same compact apple trees and surrounding plants, open walking areas. Preserve asset types/counts, identities, overall placement, snapped square-grid anchors and footprints, fixed orthographic mostly top-down camera, north–south vertical / east–west horizontal axes. Do not add characters, creatures, UI, lettering, symbols, or selection markers. Preserve unrelated scene content, but redraw surfaces and wall construction as needed for the requested refinement.\n\nApply the selected drawing controls visibly across the scene: make earthy palette colors clearly more saturated than the Parent, and slightly warmer in material hue, while keeping hue relationships, brightness, ambient illumination, and lighting direction independent. Reduce fine surface marks clearly: fewer and quieter wood grain, stone wear, ground flecks, and foliage details. Simplify foliage into fewer, broader readable leaf masses without changing any plant species, counts, densities, occupied cells, or footprints. Make color transitions flatter and more clearly stepped, with broad matte fills rather than elaborate gradients. Coordinate this with clean, controlled, crisp SVG-like contours and broad flat color areas across wood, stone, ground, and foliage. Keep distinct structural detail—plank divisions, timber joints, masonry boundaries, hardware, broad rock facets, and distinct leaf groups. Keep silhouettes crisp; absolutely no blur, smear, photographic noise, stippling, or uniform weathering. Material separation should be slightly softer and not exaggerated. Outer contours should read clearly, with a slight increase in clarity relative to the Parent, but remain lighter and finer than the heavy dark outlines in the Parent; keep interior construction lines fine and separate from outer-contour emphasis. Retain legible midtones and the dark medieval mood.\n\nRebuild the fieldstone wall planes within their existing snapped footprints to read as low-profile constructed walls: narrow continuous capstone plane, darker short lateral faces with visible block courses, interlocking corners. Vertical wall runs must visibly show two distinct thin side-face planes, left and right; horizontal runs show north and south side-face planes. Make these actual readable wall planes, not merely dark edges, contact shadows, or capstone seams. Keep side faces short so they do not overpower the cap or cover neighboring cells. Use subtle face shading by wall orientation as a small sprite-perspective lighting effect, while keeping the scene’s ambient illumination even and avoiding pronounced shared directional lighting. Keep walls straight and cardinal, doors replacing wall cells, and all wall planes within their assigned footprints.\n\nKeep the world grid invisible: no drawn grid, footprint boxes, checkerboard grass, or cell seams in natural ground. Keep terrain continuous and quiet, with the muddy route clearly connected and readable. Keep individual fruit subdued, timber fittings plain, and damage selective. Preserve separate snapped footprints for the press, baskets, and handcart. Maintain the Parent’s playable location and layout; do not convert the image into a new scene. The desired rendering is crisp game illustration with controlled outlines, quiet selective texture, richer but still earthy matte colors, and clearly structured low masonry walls.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\524a2eef53f14f46bc4d5454c219f20c\\377236df97b148c291f1a5eb28645e53.json",
+  "generated_at": "2026-10-25T00:59:07Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

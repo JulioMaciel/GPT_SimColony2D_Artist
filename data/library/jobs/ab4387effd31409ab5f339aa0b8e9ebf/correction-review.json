@@ -1,0 +1,1478 @@
+{
+  "id": "6dbd685574a640098e87ee3858d14500",
+  "created_at": "2026-10-26T21:58:33Z",
+  "status": "uncertain",
+  "corrections": [
+    {
+      "annotation_id": "control-outlines",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Dark outer contours remain visible on the house, well, cart, rocks, and trees, but they are not clearly stronger in the Generated result than in the Parent.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Outer-contour strength on standalone objects appears essentially unchanged between the Parent and Generated result."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        },
+        {
+          "x": 0.45,
+          "y": 0.55,
+          "width": 0.28,
+          "height": 0.19
+        }
+      ],
+      "repair_instruction": "Increase the strength of outer contours on standalone natural and built objects while keeping interior lines finer and terrain contours quiet."
+    },
+    {
+      "annotation_id": "control-outline_hierarchy",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Standalone objects have dark contours, but the Generated result does not clearly increase their prominence relative to the ground cover and background masses.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: The relative prominence of object contours against ground cover appears unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.02,
+          "y": 0.17,
+          "width": 0.17,
+          "height": 0.13
+        },
+        {
+          "x": 0.4,
+          "y": 0.72,
+          "width": 0.17,
+          "height": 0.18
+        }
+      ],
+      "repair_instruction": "Make contours of standalone objects more distinct against quieter continuous ground cover and background masses without increasing overall outline strength."
+    },
+    {
+      "annotation_id": "control-shading",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Form shading and shadows on the house, rocks, and props remain similarly pronounced; a clear reduction in matte form-shadow depth is not apparent.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Form-shadow depth on the house and props appears substantially unchanged between the images."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        },
+        {
+          "x": 0.46,
+          "y": 0.55,
+          "width": 0.27,
+          "height": 0.18
+        }
+      ],
+      "repair_instruction": "Slightly flatten form shading and make form shadows shallower, keeping contact shadows and ambient brightness independent."
+    },
+    {
+      "annotation_id": "control-warmth",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: The earthy ground and wood still read as muted, but the Generated result does not show a clear, consistent warmth increase across those materials.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Any warmth shift in the earth and wood is too slight to establish a clear direction relative to the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.4,
+          "width": 0.42,
+          "height": 0.58
+        },
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        }
+      ],
+      "repair_instruction": "Slightly warm existing earthy material hues while preserving saturation, material identity, and brightness."
+    },
+    {
+      "annotation_id": "control-material_contrast",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Stone, wood, and ground remain distinguishable, but the Generated result does not clearly increase tonal separation between adjacent materials.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Tonal separation between adjacent materials appears essentially unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        },
+        {
+          "x": 0.46,
+          "y": 0.55,
+          "width": 0.27,
+          "height": 0.18
+        }
+      ],
+      "repair_instruction": "Slightly strengthen tonal separation between adjacent materials without exaggerating contrast or changing form shading."
+    },
+    {
+      "annotation_id": "control-foliage",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: The vegetation retains similarly layered clusters of small leaves and colored sprigs; broader, simpler leaf masses are not clearly visible.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Leaf layering in the vegetation clusters appears unchanged between the Parent and Generated result."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.16,
+          "width": 0.19,
+          "height": 0.17
+        },
+        {
+          "x": 0.72,
+          "y": 0.37,
+          "width": 0.2,
+          "height": 0.19
+        },
+        {
+          "x": 0.25,
+          "y": 0.84,
+          "width": 0.16,
+          "height": 0.15
+        }
+      ],
+      "repair_instruction": "Simplify existing foliage into broader leaf masses while preserving plant types, counts, density, occupied cells, and footprints."
+    },
+    {
+      "annotation_id": "control-svg_style",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: The scene remains crisp, but fine surface marks and material detail remain prominent; coordinated quieter marks and broader flatter matte areas are not clearly achieved.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Contour cleanliness, fine surface marks, and color-area simplification show no clear coordinated change from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        },
+        {
+          "x": 0,
+          "y": 0.4,
+          "width": 0.42,
+          "height": 0.58
+        },
+        {
+          "x": 0.46,
+          "y": 0.55,
+          "width": 0.27,
+          "height": 0.18
+        }
+      ],
+      "repair_instruction": "Across wood, stone, ground, and foliage, use cleaner controlled contours, quieter fine surface marks, and broader flatter matte color areas."
+    },
+    {
+      "annotation_id": "control-gradient_colors",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Ground and water still contain gradual tonal transitions; a pronounced shift to flatter, clearly stepped matte fills is not apparent.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: The amount of gradual color transition in the ground and water appears unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.4,
+          "width": 0.42,
+          "height": 0.58
+        },
+        {
+          "x": 0.76,
+          "y": 0,
+          "width": 0.24,
+          "height": 0.34
+        }
+      ],
+      "repair_instruction": "Reduce gradual color transitions and use flatter, more clearly stepped matte fills while keeping silhouettes crisp."
+    },
+    {
+      "annotation_id": "control-interior_lines",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Existing seams and interior divisions on the house and props are visible, but their prominence is not clearly increased in the Generated result.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Interior seams on the house and props appear to have the same prominence as in the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        },
+        {
+          "x": 0.46,
+          "y": 0.55,
+          "width": 0.27,
+          "height": 0.18
+        }
+      ],
+      "repair_instruction": "Increase the strength of existing interior seams and material divisions without changing their construction, count, or outer contours."
+    },
+    {
+      "annotation_id": "control-accent_colors",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Existing colored foliage accents remain in similarly localized patches; broader coverage of accent colors is not clearly visible.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Coverage of existing accent colors in the foliage appears unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.16,
+          "width": 0.19,
+          "height": 0.17
+        },
+        {
+          "x": 0.72,
+          "y": 0.37,
+          "width": 0.2,
+          "height": 0.19
+        }
+      ],
+      "repair_instruction": "Slightly broaden the coverage of existing accent colors on existing forms without adding objects or changing hue balance or saturation."
+    },
+    {
+      "annotation_id": "control-rock_facets",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: The rocks do not clearly show fewer, larger facet planes than in the Parent. The house wall construction also lacks the requested two broad opposite faces on each affected run; visible cap-like stone rows do not substitute for missing lateral faces.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Rock facet subdivisions and the visible house-wall faces appear unchanged from the Parent."
+      },
+      "features": [
+        {
+          "name": "left_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The north–south house-wall run shows no broad, readable left lateral masonry face."
+        },
+        {
+          "name": "right_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The north–south house-wall run shows no broad, readable right lateral masonry face."
+        },
+        {
+          "name": "narrow_top_cap",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A distinct continuous top-facing stone cap row is visible along the house wall."
+        },
+        {
+          "name": "north_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A broad north-facing lateral masonry plane is not visible on the east–west house-wall run."
+        },
+        {
+          "name": "south_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The south-facing house frontage has a visible masonry plane with readable courses."
+        },
+        {
+          "name": "horizontal_narrow_top_cap",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A distinct continuous top-facing cap row is visible along the east–west house wall."
+        },
+        {
+          "name": "orientation_height_consistency",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The visible south-facing wall plane has no corresponding broad face on the north–south runs, so the combined construction is not consistent across orientations."
+        },
+        {
+          "name": "corner_junction_continuity",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: At the house corners, cap rows meet, but the required pair of broad side planes does not continue coherently through the junctions."
+        }
+      ],
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0.09,
+          "height": 0.16
+        },
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        }
+      ],
+      "repair_instruction": "Simplify facets within existing rocks, and provide the requested continuous cap and both readable opposite masonry faces on any wall runs in scope, preserving footprints and joints."
+    },
+    {
+      "annotation_id": "control-water_detail",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Water still shows scattered surface marks and ripples; a clear reduction toward smoother water is not apparent.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Ripple detail on the visible pools appears essentially unchanged between the Parent and Generated result."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.53,
+          "width": 0.18,
+          "height": 0.31
+        },
+        {
+          "x": 0.76,
+          "y": 0.7,
+          "width": 0.24,
+          "height": 0.28
+        },
+        {
+          "x": 0.76,
+          "y": 0,
+          "width": 0.24,
+          "height": 0.34
+        }
+      ],
+      "repair_instruction": "Reduce subtle ripple marks on existing water, preserving its boundaries, level, and color family."
+    },
+    {
+      "annotation_id": "control-foliage_variety",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Existing vegetation clusters remain visually similar in plant type mix; no clear increase in distinct suitable plant types is apparent.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: The plant-type mix within existing vegetation clusters appears unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.16,
+          "width": 0.19,
+          "height": 0.17
+        },
+        {
+          "x": 0.72,
+          "y": 0.37,
+          "width": 0.2,
+          "height": 0.19
+        }
+      ],
+      "repair_instruction": "Increase the mix of biome-appropriate plant types within already occupied vegetation cells without changing counts, density, gaps, or footprints."
+    },
+    {
+      "annotation_id": "control-shape_abstraction",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Existing props and terrain forms retain similar levels of internal subdivision; a clear move toward fewer, bolder shape masses is not visible.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: The shape subdivision of existing props and terrain forms appears unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        },
+        {
+          "x": 0.46,
+          "y": 0.55,
+          "width": 0.27,
+          "height": 0.18
+        }
+      ],
+      "repair_instruction": "Slightly simplify the shape language of existing assets within their footprints while retaining identity, meaningful joints, and construction topology."
+    },
+    {
+      "annotation_id": "control-wall_height",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: The house has visible cap rows and a south-facing masonry frontage, but the north–south wall runs lack broad opposing faces. The combined cap-and-faces height is therefore not increased consistently across orientations.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: The house wall height and face exposure appear essentially unchanged between the Parent and Generated result."
+      },
+      "features": [
+        {
+          "name": "left_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The north–south house-wall run has no broad, readable left lateral face."
+        },
+        {
+          "name": "right_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The north–south house-wall run has no broad, readable right lateral face."
+        },
+        {
+          "name": "narrow_top_cap",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A distinct continuous top-facing stone cap row is visible along the house wall."
+        },
+        {
+          "name": "north_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A broad north-facing lateral masonry plane is not visible on the east–west run."
+        },
+        {
+          "name": "south_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The south-facing house frontage has a visible masonry plane with readable courses."
+        },
+        {
+          "name": "horizontal_narrow_top_cap",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A distinct continuous top-facing cap row is visible along the east–west house wall."
+        },
+        {
+          "name": "orientation_height_consistency",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The visible south-facing frontage has no matching broad faces on the north–south runs, leaving the combined wall height inconsistent across orientations."
+        },
+        {
+          "name": "corner_junction_continuity",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: Cap rows meet at the house corners, but the broad paired faces do not continue coherently through those junctions."
+        }
+      ],
+      "remaining_regions": [
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        }
+      ],
+      "repair_instruction": "Increase the combined projected height of the cap and both symmetric faces, consistently on every affected wall orientation, while preserving the door and footprint."
+    },
+    {
+      "annotation_id": "control-ground_detail",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Small marks remain widespread across natural ground; a clear reduction in those marks is not apparent.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: The density of small natural-ground marks appears unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.4,
+          "width": 0.42,
+          "height": 0.58
+        },
+        {
+          "x": 0.42,
+          "y": 0.18,
+          "width": 0.34,
+          "height": 0.37
+        }
+      ],
+      "repair_instruction": "Reduce small drawn marks on natural ground while preserving open ground and crispness, without adding clutter or changing broad tonal variation."
+    },
+    {
+      "annotation_id": "control-water_depth",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: The pools have some tonal variation, but clearer shallow-shore versus deeper-interior matte separation is not evident in the Generated result.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Shallow-to-deep tonal separation in the pools appears unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.53,
+          "width": 0.18,
+          "height": 0.31
+        },
+        {
+          "x": 0.76,
+          "y": 0.7,
+          "width": 0.24,
+          "height": 0.28
+        }
+      ],
+      "repair_instruction": "Increase broad matte depth cues within the existing water color family while preserving water level, banks, footprint, and ripple amount."
+    },
+    {
+      "annotation_id": "control-terrain_overlays",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: Secondary ground-cover patches remain distributed across the scene in similar coverage; a slight reduction is not clearly visible.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Secondary ground-cover patch coverage appears essentially unchanged between the Parent and Generated result."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.16,
+          "width": 0.22,
+          "height": 0.2
+        },
+        {
+          "x": 0.68,
+          "y": 0.36,
+          "width": 0.27,
+          "height": 0.23
+        },
+        {
+          "x": 0.25,
+          "y": 0.78,
+          "width": 0.4,
+          "height": 0.21
+        }
+      ],
+      "repair_instruction": "Slightly reduce the number and coverage of existing secondary ground-cover patches while keeping primary terrain and constructed areas clear."
+    },
+    {
+      "annotation_id": "control-wall_faces",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: The south-facing house frontage is visible, but matching broad opposite faces are absent on the north–south runs and are not clearly present on the opposite side of the east–west runs.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Exposure of opposite masonry faces on the house walls appears unchanged from the Parent."
+      },
+      "features": [
+        {
+          "name": "left_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The north–south house-wall run has no broad, readable left lateral face."
+        },
+        {
+          "name": "right_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The north–south house-wall run has no broad, readable right lateral face."
+        },
+        {
+          "name": "narrow_top_cap",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A distinct continuous top-facing stone cap row is visible along the house wall."
+        },
+        {
+          "name": "north_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A broad north-facing lateral masonry plane is not visible on the east–west run."
+        },
+        {
+          "name": "south_lateral_face",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The south-facing house frontage has a visible masonry plane with readable courses."
+        },
+        {
+          "name": "horizontal_narrow_top_cap",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: A distinct continuous top-facing cap row is visible along the east–west house wall."
+        },
+        {
+          "name": "orientation_height_consistency",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The broad visible south-facing frontage has no corresponding opposite faces on the other runs, so face exposure is not consistent across orientations."
+        },
+        {
+          "name": "corner_junction_continuity",
+          "status": "uncertain",
+          "evidence": "overview: No feature assessment.\ndetail: The caps meet at the house corners, but paired broad lateral faces do not continue through the junctions."
+        }
+      ],
+      "remaining_regions": [
+        {
+          "x": 0.18,
+          "y": 0.08,
+          "width": 0.24,
+          "height": 0.34
+        }
+      ],
+      "repair_instruction": "Expose both broad, symmetric opposite masonry faces within the combined wall height, retaining a distinct continuous cap and coherent corner transitions."
+    },
+    {
+      "annotation_id": "control-prop_isolation",
+      "status": "uncertain",
+      "evidence": "overview: The correction check returned invalid remaining-defect locations.\ndetail: The props remain placed on their paths and clearings, but the Generated result does not clearly increase visual padding around individual props within their footprints.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Visual padding around the chest, well, and cart appears unchanged from the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.46,
+          "y": 0.42,
+          "width": 0.08,
+          "height": 0.08
+        },
+        {
+          "x": 0.46,
+          "y": 0.55,
+          "width": 0.27,
+          "height": 0.18
+        }
+      ],
+      "repair_instruction": "Increase clear space around each existing prop within its assigned footprint, consistently, without changing counts, anchors, scale, paths, or neighboring-object placement."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "d944a7b737d840a781882a63b8ce84ed",
+      "created_at": "2026-10-26T21:58:34Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. two-face-wall/v1 — Broad faces: each face about 1½× the cap. Every affected wall run has a separate continuous cap and BOTH opposite masonry faces with readable courses: LEFT and RIGHT for north–south runs, NORTH and SOUTH for east–west runs. Apply only to the orientations and matching-instance scope explicitly requested; this convention does not expand the correction. Keep the faces symmetric in projected width, one shared combined cap-and-faces height relative to cells, and coherent exposed planes through corners, ends and junctions. Outlines, bevels and shadows do not count as faces. Preserve doors, cardinal axes, anchors and footprints. The selected mode governs cap-to-face proportions over the schematic reference and qualitative guide wording; keep its ratio approximate and visually judgeable rather than certifying pixel measurements.\nWall construction uses the two-face convention shown in the Wall construction target and overrides \"one consistent sprite perspective\" for walls only; ground, props, roofs and paths stay orthographic top-down.\nThe legacy checklist names narrow_top_cap and horizontal_narrow_top_cap mean a distinct continuous cap at the selected mode's proportion; they do not require the cap to be narrower than a face.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently for north-south runs, and NORTH face and SOUTH face independently for east-west runs, across the requested scope. A single visible face cannot satisfy both. Each orientation's continuous cap must remain its own separate plane. Check height consistency and exposed corner/junction continuity wherever required; use satisfied with an explanation when no relevant junction exists. If any required face or cap is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"control-outlines\",\"required_features\":[]},{\"annotation_id\":\"control-outline_hierarchy\",\"required_features\":[]},{\"annotation_id\":\"control-shading\",\"required_features\":[]},{\"annotation_id\":\"control-warmth\",\"required_features\":[]},{\"annotation_id\":\"control-material_contrast\",\"required_features\":[]},{\"annotation_id\":\"control-foliage\",\"required_features\":[]},{\"annotation_id\":\"control-svg_style\",\"required_features\":[]},{\"annotation_id\":\"control-gradient_colors\",\"required_features\":[]},{\"annotation_id\":\"control-interior_lines\",\"required_features\":[]},{\"annotation_id\":\"control-accent_colors\",\"required_features\":[]},{\"annotation_id\":\"control-rock_facets\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]},{\"annotation_id\":\"control-water_detail\",\"required_features\":[]},{\"annotation_id\":\"control-foliage_variety\",\"required_features\":[]},{\"annotation_id\":\"control-shape_abstraction\",\"required_features\":[]},{\"annotation_id\":\"control-wall_height\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]},{\"annotation_id\":\"control-ground_detail\",\"required_features\":[]},{\"annotation_id\":\"control-water_depth\",\"required_features\":[]},{\"annotation_id\":\"control-terrain_overlays\",\"required_features\":[]},{\"annotation_id\":\"control-wall_faces\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]},{\"annotation_id\":\"control-prop_isolation\",\"required_features\":[]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-outlines\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Outline emphasis [control-outlines]\",\"original_user_comment\":\"- Outline emphasis: make a clear increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (strong dark contours on standalone natural and built objects, with finer interior divisions and quiet continuous terrain) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":2,\"annotation_id\":\"control-outline_hierarchy\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Outline hierarchy [control-outline_hierarchy]\",\"original_user_comment\":\"- Outline hierarchy: make a clear increase relative to the Parent, toward clearer standalone-object contours against quieter continuous ground cover and background masses; the selected treatment remains on the more-emphasized side of Current / inherit. Trees, rocks and other standalone natural assets belong with built gameplay objects, not automatically with the background. Change relative object/background contour prominence only, not overall outline strength, detail, fill colors or lighting. Do not add subjects or props.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":3,\"annotation_id\":\"control-shading\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Shading depth [control-shading]\",\"original_user_comment\":\"- Shading depth: make a slight decrease relative to the Parent, toward flatter color planes with shallower form shadows; finish below the documented base-style level (subtle matte stepped form shading under even ambient illumination, with readable top/side planes and overlaps) with flatter color planes with shallower form shadows. Change matte form-shadow depth only; keep material colors, ambient brightness and contact shadows independent. No gloss, glow or blur. Keep directional bias separate; pronounced shared direction is not the default.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":4,\"annotation_id\":\"control-warmth\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Palette warmth [control-warmth]\",\"original_user_comment\":\"- Palette warmth: make a slight increase relative to the Parent, toward warmer earthy material hues; finish above the documented base-style level (muted warm wood and earth balanced with charcoal stone and biome colors) with warmer earthy material hues. Change palette warmth only; keep saturation, material identity and brightness independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":5,\"annotation_id\":\"control-material_contrast\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Material contrast [control-material_contrast]\",\"original_user_comment\":\"- Material contrast: make a slight increase relative to the Parent, toward clearer tonal separation between adjacent materials; return to the documented base-style level (clear material separation without exaggerated contrast). Change material-to-material separation only; keep form shading, outlines and palette relationships independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":6,\"annotation_id\":\"control-foliage\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Foliage layering [control-foliage]\",\"original_user_comment\":\"- Foliage layering: make a clear decrease relative to the Parent, toward simpler, broader leaf masses; finish below the documented base-style level (distinct leaf groups with strong standalone plant contours and quiet continuous ground cover) with simpler, broader leaf masses. Change leaf layering only; preserve plant species, count, density, occupied cells and footprints.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":7,\"annotation_id\":\"control-svg_style\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"SVG drawing style [control-svg_style]\",\"original_user_comment\":\"- SVG drawing style: make a clear increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas across environment materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, surface marks and color-area simplification across wood, stone, ground and foliage. Explicitly submitted fine controls refine only their named property and material: Surface texture may restore grain while clean contours and broad color areas remain. Historical nondefault values alone are not new fine adjustments. Preserve overall outline strength, construction, material identity, object count, geometry, ambient brightness and lighting direction. This is a drawing treatment, not a file-format control. Preserve PNG output.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":8,\"annotation_id\":\"control-gradient_colors\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Gradient colors [control-gradient_colors]\",\"original_user_comment\":\"- Gradient colors: make a pronounced decrease relative to the Parent, toward flatter, more clearly stepped matte color fills; finish below the documented base-style level (broad matte color shapes without elaborate gradients) with flatter, more clearly stepped matte color fills. Change color transitions only; keep silhouettes crisp and avoid blur, gloss, glow or new lighting.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":9,\"annotation_id\":\"control-interior_lines\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Interior-line emphasis [control-interior_lines]\",\"original_user_comment\":\"- Interior-line emphasis: make a clear increase relative to the Parent, toward More prominent interior seams; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fine or selective interior-line prominence. Adjust the strength of existing joints, garment divisions and material lines, keeping their construction and count. Outer contours and surface texture stay independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":10,\"annotation_id\":\"control-accent_colors\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Accent-color amount [control-accent_colors]\",\"original_user_comment\":\"- Accent-color amount: make a slight increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":11,\"annotation_id\":\"control-rock_facets\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Rock facet complexity [control-rock_facets]\",\"original_user_comment\":\"- Rock facet complexity: make a clear decrease relative to the Parent, toward Fewer, larger rock planes; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only a few broad natural-rock facets. Adjust crisp plane subdivisions within existing natural rocks, cliffs and continuous natural rock-wall formations only. Preserve rock-object count, separation and geological continuity; subdivisions are facets, not extra rock objects or seams between boulders. Keep silhouettes, snapped footprints and camera fixed; preserve masonry joints and wall faces. This rock-specific subdivision setting takes precedence over general shape abstraction or structural detail for rock interiors.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":12,\"annotation_id\":\"control-water_detail\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Water surface detail [control-water_detail]\",\"original_user_comment\":\"- Water surface detail: make a clear decrease relative to the Parent, toward Calmer, smoother water; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only mostly smooth water with a few subtle ripples. Adjust subtle ripple marks on existing water only, independently of other surface texture. Preserve water boundaries, level and color family; no reflections, gloss, glow, foam objects or newly added water.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":13,\"annotation_id\":\"control-foliage_variety\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Foliage variety [control-foliage_variety]\",\"original_user_comment\":\"- Foliage variety: make a clear increase relative to the Parent, toward More distinct suitable plant types; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fewer foliage types in existing plant groupings. Change the mix of biome-appropriate non-crop plant types within already occupied vegetation cells and clusters. Preserve plant count, density, gaps, footprints, paths and explicitly requested species or crop identities. Keep leaf layering independent; no additional vegetation or perimeter crowding.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":14,\"annotation_id\":\"control-shape_abstraction\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Shape abstraction [control-shape_abstraction]\",\"original_user_comment\":\"- Shape abstraction: make a slight increase relative to the Parent, toward Fewer, bolder shape masses; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only the inherited degree of shape simplification. Adjust the shape language of existing assets within the same footprints while retaining object identity, gameplay function, construction topology, meaningful joints and required wall planes. Keep texture, line strength and vector cleanliness independent; never merge separate gameplay objects or change the camera.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":15,\"annotation_id\":\"control-wall_height\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Wall apparent height [control-wall_height]\",\"original_user_comment\":\"- Wall apparent height: make a clear increase relative to the Parent, toward a higher combined cap-and-faces height in cell units; the selected treatment remains on the more-emphasized side of Current / inherit. Set the combined projected height of the cap and both faces in cell units, consistently on every wall orientation.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":16,\"annotation_id\":\"control-ground_detail\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Ground detail density [control-ground_detail]\",\"original_user_comment\":\"- Ground detail density: make a clear decrease relative to the Parent, toward Fewer small ground marks; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed sparse natural-ground surface marks. Adjust small drawn marks on natural ground only, independently of broad Ground tonal variation and texture on buildings or props. Preserve crispness and readable open ground; add no physical clutter, decorative props, moss objects, puddles or grid seams. Ground-specific detail takes precedence over general Surface texture on natural ground.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":17,\"annotation_id\":\"control-water_depth\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Water depth readability [control-water_depth]\",\"original_user_comment\":\"- Water depth readability: make a clear increase relative to the Parent, toward Clearer shallow-to-deep separation; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained water depth-color variation. Use matte shallow-shore and deeper-interior tones in the existing water color family. Adjust visual depth cues only; preserve water level, banks, footprint and ripple amount. No reflections, gloss, glow, invented submerged objects or new water; broad depth bands are not surface noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":18,\"annotation_id\":\"control-terrain_overlays\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Terrain overlay amount [control-terrain_overlays]\",\"original_user_comment\":\"- Terrain overlay amount: make a slight decrease relative to the Parent, toward Fewer secondary ground-cover patches; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only the inherited amount of overlapping ground-cover treatment. Adjust number and coverage of visual patches using ground-cover materials already present. Keep primary terrain types, gameplay footprints and biome fixed. Enforce a clear base-to-cover layer order; secondary covers never overwrite paths, doors, constructed paving or floors. Keep this independent of within-material tonal variation and fine marks.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":19,\"annotation_id\":\"control-wall_faces\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Wall side-face exposure [control-wall_faces]\",\"original_user_comment\":\"- Wall side-face exposure: make a clear increase relative to the Parent, toward more clearly exposed opposite side faces within that combined height; the selected treatment remains on the more-emphasized side of Current / inherit. Within that combined height, control how clearly both symmetric side faces are exposed while keeping their proportions balanced.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":20,\"annotation_id\":\"control-prop_isolation\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Prop isolation [control-prop_isolation]\",\"original_user_comment\":\"- Prop isolation: make a clear increase relative to the Parent, toward Clearer visual padding inside prop footprints; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only the inherited visual padding around individual props. Adjust clear space around each existing prop inside its assigned footprint, consistently for repeated assets. Preserve object identity, count, anchors, gameplay scale and connected paths; never merge objects or force larger props into one-cell dimensions. No selection markers, halos, added tiles or rearrangement of neighboring objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "failed",
+      "corrections": [],
+      "response_id": "resp_06fd6bef77aa5188016adfcd53bc6487d2a986abcd9dd3c002",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 9722,
+        "input_tokens_details": {
+          "cache_write_tokens": 5036,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5036
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 7692,
+        "output_tokens_details": {
+          "reasoning_tokens": 2780
+        },
+        "total_tokens": 17414
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\ab4387effd31409ab5f339aa0b8e9ebf\\d944a7b737d840a781882a63b8ce84ed.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The generated image retains strong dark outer contours on the house, rocks, trees, and props, but their prominence is not clearly increased from the Parent.\",\n      \"repair_instruction\": \"Increase the strength of existing outer contours on standalone natural and built objects while keeping interior lines finer and terrain contours quiet.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Outer-contour strength on objects appears essentially unchanged from the Parent rather than clearly increased.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34], [0.86, 0.55, 0.12, 0.19]]\n    },\n    {\n      \"annotation_id\": \"control-outline_hierarchy\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Standalone object contours remain prominent, but the contrast between those contours and quieter ground/background masses does not appear clearly greater than in the Parent.\",\n      \"repair_instruction\": \"Increase standalone-object contour prominence relative to continuous ground cover and background masses without increasing overall outline strength.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Relative object-to-background contour prominence appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34], [0.27, 0.45, 0.45, 0.43]]\n    },\n    {\n      \"annotation_id\": \"control-shading\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The house walls, rocks, and props still show similarly deep form shadows and tonal modeling; a clear flattening is not visible.\",\n      \"repair_instruction\": \"Slightly reduce matte form-shadow depth and flatten color planes while preserving contact shadows and material colors.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Form-shadow depth on the house, rocks, and props appears unchanged from the Parent rather than shallower.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34], [0.46, 0.52, 0.25, 0.19]]\n    },\n    {\n      \"annotation_id\": \"control-warmth\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Earth and wood remain muted, and the overall palette does not show a clear increase in warmth relative to the Parent.\",\n      \"repair_instruction\": \"Slightly warm existing earthy and wood material hues without changing saturation, brightness, or material identity.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The warmth of the earthy and wood hues appears essentially unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34], [0.27, 0.42, 0.46, 0.49]]\n    },\n    {\n      \"annotation_id\": \"control-material_contrast\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Adjacent materials, including the stone walls against the ground and the wood props against the path, do not show a clear increase in tonal separation.\",\n      \"repair_instruction\": \"Slightly increase tonal separation between adjacent materials without exaggerating contrast or changing form shading.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Tonal separation between stone, wood, and ground appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34], [0.45, 0.53, 0.27, 0.17]]\n    },\n    {\n      \"annotation_id\": \"control-foliage\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Vegetation clusters still contain similarly layered, fine leaf masses; a clear shift to simpler, broader masses is not evident.\",\n      \"repair_instruction\": \"Simplify existing foliage into broader leaf masses while preserving plant species, count, density, occupied cells, and footprints.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Leaf layering in the existing vegetation clusters appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.04, 0.17, 0.12, 0.18], [0.58, 0.38, 0.14, 0.13], [0.79, 0.57, 0.14, 0.15]]\n    },\n    {\n      \"annotation_id\": \"control-svg_style\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The scene remains crisply outlined, but surface marks and detailed color areas on ground, stone, and foliage are still prominent rather than clearly quieter and broader.\",\n      \"repair_instruction\": \"Use cleaner controlled contours, quieter fine surface marks, and broader flatter matte areas across wood, stone, ground, and foliage while preserving outline strength and construction.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Contour cleanliness, fine surface marks, and color-area simplification show no clear coordinated movement from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.27, 0.42, 0.46, 0.49], [0.18, 0.08, 0.24, 0.34]]\n    },\n    {\n      \"annotation_id\": \"control-gradient_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Ground and foliage still contain gradual mottled color transitions rather than clearly flatter, stepped matte fills.\",\n      \"repair_instruction\": \"Reduce color-transition complexity and use flatter, more clearly stepped matte fills without blurring silhouettes or adding lighting effects.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Color transitions across ground and foliage appear similarly mottled to those in the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.27, 0.42, 0.46, 0.49], [0.04, 0.17, 0.12, 0.18]]\n    },\n    {\n      \"annotation_id\": \"control-interior_lines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Masonry joints and prop divisions remain visible, but their interior-line prominence is not clearly increased relative to the Parent.\",\n      \"repair_instruction\": \"Increase the prominence of existing joints and material divisions without changing their construction, count, or outer contours.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Interior masonry and prop line prominence appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34], [0.46, 0.52, 0.25, 0.19]]\n    },\n    {\n      \"annotation_id\": \"control-accent_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Existing flower and foliage accents remain visible, but their coverage does not appear clearly broader than in the Parent.\",\n      \"repair_instruction\": \"Slightly broaden existing accent-color coverage on current forms without adding objects or changing hue balance or saturation.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Coverage of existing flower and foliage accent colors appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.04, 0.17, 0.12, 0.18], [0.79, 0.57, 0.14, 0.15]]\n    },\n    {\n      \"annotation_id\": \"control-rock_facets\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Natural rocks retain visible subdivisions without a clear reduction to fewer, larger planes. The house wall also lacks both broad opposite masonry faces on its runs: the visible cap and a single face do not establish the requested two-face construction.\",\n      \"repair_instruction\": \"Reduce subdivisions within existing natural rocks to fewer, larger planes. For the affected wall runs, provide a distinct continuous cap and both broad, symmetric masonry faces with readable courses and coherent corners.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Rock plane complexity appears unchanged from the Parent, and the wall still lacks the requested pair of broad opposite faces.\"\n      },\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"On the north–south side-wall runs of the house, a broad left masonry face is not clearly exposed.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"On the north–south side-wall runs of the house, a broad right masonry face is not clearly exposed.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"satisfied\",\n          \"evidence\": \"The north–south wall runs have a distinct, continuous line of cap blocks.\"\n        },\n        {\n          \"name\": \"north_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The east–west wall run does not clearly show a broad north-facing masonry plane with readable courses.\"\n        },\n        {\n          \"name\": \"south_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The east–west wall run shows a face below the cap, but not both opposite broad faces as required.\"\n        },\n        {\n          \"name\": \"horizontal_narrow_top_cap\",\n          \"status\": \"satisfied\",\n          \"evidence\": \"The east–west wall segments have a distinct, continuous cap plane.\"\n        },\n        {\n          \"name\": \"orientation_height_consistency\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The required shared combined cap-and-two-face height is not established because the opposite faces are absent.\"\n        },\n        {\n          \"name\": \"corner_junction_continuity\",\n          \"status\": \"unmet\",\n          \"evidence\": \"At the house corners, the required paired exposed planes do not continue coherently through the junctions.\"\n        }\n      ],\n      \"remaining_regions\": [[0.02, 0.02, 0.09, 0.12], [0.18, 0.08, 0.24, 0.34], [0.52, 0.77, 0.08, 0.08]]\n    },\n    {\n      \"annotation_id\": \"control-water_detail\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Ripples remain visible across the ponds, with no clear reduction to calmer water with only a few subtle marks.\",\n      \"repair_instruction\": \"Reduce subtle ripple marks on existing water while preserving its boundaries, level, and color family.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Ripple detail on the ponds appears unchanged from the Parent rather than calmer.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.68, 0.68, 0.32, 0.32], [0.00, 0.52, 0.17, 0.32], [0.68, 0.00, 0.32, 0.35]]\n    },\n    {\n      \"annotation_id\": \"control-foliage_variety\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Existing vegetation clusters remain similar in visible plant-type mix; a clear increase in distinct suitable plant types is not evident.\",\n      \"repair_instruction\": \"Increase the mix of biome-appropriate non-crop plant types within existing vegetation cells without adding vegetation or changing density and footprints.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The visible mix of plant types within existing clusters appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.04, 0.17, 0.12, 0.18], [0.58, 0.38, 0.14, 0.13], [0.79, 0.57, 0.14, 0.15]]\n    },\n    {\n      \"annotation_id\": \"control-shape_abstraction\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Existing assets retain a similar level of small shape subdivisions; a slight move toward fewer, bolder masses is not clearly visible.\",\n      \"repair_instruction\": \"Slightly simplify the shape language of existing assets within their footprints while retaining identity, function, construction topology, and meaningful joints.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The shape subdivision of existing assets appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34], [0.46, 0.52, 0.25, 0.19]]\n    },\n    {\n      \"annotation_id\": \"control-wall_height\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The house has a visible cap and masonry below it, but does not show the requested combined height formed by a cap and two broad opposite faces on every wall orientation.\",\n      \"repair_instruction\": \"Increase the combined projected cap-and-two-face height consistently across wall orientations, preserving doors, axes, anchors, and footprints.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The visible wall construction and its combined height appear unchanged from the Parent, with opposite faces still missing.\"\n      },\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The north–south house runs do not clearly expose a broad left masonry face.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The north–south house runs do not clearly expose a broad right masonry face.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"satisfied\",\n          \"evidence\": \"The north–south runs have a distinct continuous cap of stone blocks.\"\n        },\n        {\n          \"name\": \"north_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The east–west run does not clearly expose a broad north-facing masonry plane with courses.\"\n        },\n        {\n          \"name\": \"south_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"A south-facing plane is visible below the east–west cap, but the opposite broad face is absent.\"\n        },\n        {\n          \"name\": \"horizontal_narrow_top_cap\",\n          \"status\": \"satisfied\",\n          \"evidence\": \"The east–west wall segments have a distinct continuous cap plane.\"\n        },\n        {\n          \"name\": \"orientation_height_consistency\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The combined cap-and-two-face height cannot be consistent across orientations while the required opposite faces are missing.\"\n        },\n        {\n          \"name\": \"corner_junction_continuity\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The required paired masonry planes do not continue coherently through the house corners.\"\n        }\n      ],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34]]\n    },\n    {\n      \"annotation_id\": \"control-ground_detail\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Many small marks remain scattered across the natural ground, with no clear reduction in their density.\",\n      \"repair_instruction\": \"Reduce small drawn marks on natural ground while preserving open ground, crispness, and broad tonal variation.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The density of small natural-ground marks appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.27, 0.42, 0.46, 0.49], [0.72, 0.35, 0.26, 0.25]]\n    },\n    {\n      \"annotation_id\": \"control-water_depth\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The ponds show water texture, but shallow-shore and deeper-interior tones are not clearly more separated than in the Parent.\",\n      \"repair_instruction\": \"Strengthen matte shallow-shore and deeper-interior tones within the existing water color family without changing water level, banks, or ripple amount.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Shallow-to-deep color separation in the ponds appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.68, 0.68, 0.32, 0.32], [0.00, 0.52, 0.17, 0.32], [0.68, 0.00, 0.32, 0.35]]\n    },\n    {\n      \"annotation_id\": \"control-terrain_overlays\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Secondary ground-cover patches remain broadly distributed, with no clear decrease in their number or coverage.\",\n      \"repair_instruction\": \"Slightly reduce secondary ground-cover patches using existing materials, keeping them off paths and constructed surfaces.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The amount of secondary ground-cover patches appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.27, 0.42, 0.46, 0.49], [0.72, 0.35, 0.26, 0.25]]\n    },\n    {\n      \"annotation_id\": \"control-wall_faces\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The house shows cap blocks and a masonry plane below portions of the cap, but the opposite broad faces are not exposed on both wall orientations.\",\n      \"repair_instruction\": \"Expose both symmetric broad masonry faces within the combined wall height, with readable courses and a separate continuous cap, while preserving the wall footprint and openings.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Exposure of opposite wall faces appears unchanged from the Parent and remains incomplete.\"\n      },\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"A broad left lateral masonry face is not clearly visible on the north–south house runs.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"A broad right lateral masonry face is not clearly visible on the north–south house runs.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"satisfied\",\n          \"evidence\": \"The north–south wall runs retain a distinct continuous cap plane.\"\n        },\n        {\n          \"name\": \"north_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The east–west run does not clearly show its broad north-facing masonry face with courses.\"\n        },\n        {\n          \"name\": \"south_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The east–west run shows a face below the cap, but not both opposite broad faces.\"\n        },\n        {\n          \"name\": \"horizontal_narrow_top_cap\",\n          \"status\": \"satisfied\",\n          \"evidence\": \"The east–west wall segments retain a distinct continuous cap plane.\"\n        },\n        {\n          \"name\": \"orientation_height_consistency\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The requested symmetric faces within a consistent combined height are not visible across orientations.\"\n        },\n        {\n          \"name\": \"corner_junction_continuity\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The required opposite face planes do not continue coherently through the house corners.\"\n        }\n      ],\n      \"remaining_regions\": [[0.18, 0.08, 0.24, 0.34]]\n    },\n    {\n      \"annotation_id\": \"control-prop_isolation\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Existing props remain placed on their paths and clear areas, but their visual padding inside their footprints is not clearly increased.\",\n      \"repair_instruction\": \"Increase clear space around each existing prop within its assigned footprint while preserving object count, scale, anchors, and connected paths.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Visual padding around the chest, well, and cart appears unchanged from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [[0.46, 0.42, 0.25, 0.25]]\n    }\n  ]\n}",
+      "error": "The correction check returned invalid remaining-defect locations.",
+      "duration_ms": 59727
+    },
+    {
+      "id": "3cadf53a95c14c728387cb46dac516ca",
+      "created_at": "2026-10-26T21:59:34Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. two-face-wall/v1 — Broad faces: each face about 1½× the cap. Every affected wall run has a separate continuous cap and BOTH opposite masonry faces with readable courses: LEFT and RIGHT for north–south runs, NORTH and SOUTH for east–west runs. Apply only to the orientations and matching-instance scope explicitly requested; this convention does not expand the correction. Keep the faces symmetric in projected width, one shared combined cap-and-faces height relative to cells, and coherent exposed planes through corners, ends and junctions. Outlines, bevels and shadows do not count as faces. Preserve doors, cardinal axes, anchors and footprints. The selected mode governs cap-to-face proportions over the schematic reference and qualitative guide wording; keep its ratio approximate and visually judgeable rather than certifying pixel measurements.\nWall construction uses the two-face convention shown in the Wall construction target and overrides \"one consistent sprite perspective\" for walls only; ground, props, roofs and paths stay orthographic top-down.\nThe legacy checklist names narrow_top_cap and horizontal_narrow_top_cap mean a distinct continuous cap at the selected mode's proportion; they do not require the cap to be narrower than a face.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently for north-south runs, and NORTH face and SOUTH face independently for east-west runs, across the requested scope. A single visible face cannot satisfy both. Each orientation's continuous cap must remain its own separate plane. Check height consistency and exposed corner/junction continuity wherever required; use satisfied with an explanation when no relevant junction exists. If any required face or cap is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"control-outlines\",\"required_features\":[]},{\"annotation_id\":\"control-outline_hierarchy\",\"required_features\":[]},{\"annotation_id\":\"control-shading\",\"required_features\":[]},{\"annotation_id\":\"control-warmth\",\"required_features\":[]},{\"annotation_id\":\"control-material_contrast\",\"required_features\":[]},{\"annotation_id\":\"control-foliage\",\"required_features\":[]},{\"annotation_id\":\"control-svg_style\",\"required_features\":[]},{\"annotation_id\":\"control-gradient_colors\",\"required_features\":[]},{\"annotation_id\":\"control-interior_lines\",\"required_features\":[]},{\"annotation_id\":\"control-accent_colors\",\"required_features\":[]},{\"annotation_id\":\"control-rock_facets\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]},{\"annotation_id\":\"control-water_detail\",\"required_features\":[]},{\"annotation_id\":\"control-foliage_variety\",\"required_features\":[]},{\"annotation_id\":\"control-shape_abstraction\",\"required_features\":[]},{\"annotation_id\":\"control-wall_height\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]},{\"annotation_id\":\"control-ground_detail\",\"required_features\":[]},{\"annotation_id\":\"control-water_depth\",\"required_features\":[]},{\"annotation_id\":\"control-terrain_overlays\",\"required_features\":[]},{\"annotation_id\":\"control-wall_faces\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]},{\"annotation_id\":\"control-prop_isolation\",\"required_features\":[]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-outlines\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Outline emphasis [control-outlines]\",\"original_user_comment\":\"- Outline emphasis: make a clear increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (strong dark contours on standalone natural and built objects, with finer interior divisions and quiet continuous terrain) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":2,\"annotation_id\":\"control-outline_hierarchy\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Outline hierarchy [control-outline_hierarchy]\",\"original_user_comment\":\"- Outline hierarchy: make a clear increase relative to the Parent, toward clearer standalone-object contours against quieter continuous ground cover and background masses; the selected treatment remains on the more-emphasized side of Current / inherit. Trees, rocks and other standalone natural assets belong with built gameplay objects, not automatically with the background. Change relative object/background contour prominence only, not overall outline strength, detail, fill colors or lighting. Do not add subjects or props.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":3,\"annotation_id\":\"control-shading\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Shading depth [control-shading]\",\"original_user_comment\":\"- Shading depth: make a slight decrease relative to the Parent, toward flatter color planes with shallower form shadows; finish below the documented base-style level (subtle matte stepped form shading under even ambient illumination, with readable top/side planes and overlaps) with flatter color planes with shallower form shadows. Change matte form-shadow depth only; keep material colors, ambient brightness and contact shadows independent. No gloss, glow or blur. Keep directional bias separate; pronounced shared direction is not the default.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":4,\"annotation_id\":\"control-warmth\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Palette warmth [control-warmth]\",\"original_user_comment\":\"- Palette warmth: make a slight increase relative to the Parent, toward warmer earthy material hues; finish above the documented base-style level (muted warm wood and earth balanced with charcoal stone and biome colors) with warmer earthy material hues. Change palette warmth only; keep saturation, material identity and brightness independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":5,\"annotation_id\":\"control-material_contrast\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Material contrast [control-material_contrast]\",\"original_user_comment\":\"- Material contrast: make a slight increase relative to the Parent, toward clearer tonal separation between adjacent materials; return to the documented base-style level (clear material separation without exaggerated contrast). Change material-to-material separation only; keep form shading, outlines and palette relationships independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":6,\"annotation_id\":\"control-foliage\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Foliage layering [control-foliage]\",\"original_user_comment\":\"- Foliage layering: make a clear decrease relative to the Parent, toward simpler, broader leaf masses; finish below the documented base-style level (distinct leaf groups with strong standalone plant contours and quiet continuous ground cover) with simpler, broader leaf masses. Change leaf layering only; preserve plant species, count, density, occupied cells and footprints.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":7,\"annotation_id\":\"control-svg_style\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"SVG drawing style [control-svg_style]\",\"original_user_comment\":\"- SVG drawing style: make a clear increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas across environment materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, surface marks and color-area simplification across wood, stone, ground and foliage. Explicitly submitted fine controls refine only their named property and material: Surface texture may restore grain while clean contours and broad color areas remain. Historical nondefault values alone are not new fine adjustments. Preserve overall outline strength, construction, material identity, object count, geometry, ambient brightness and lighting direction. This is a drawing treatment, not a file-format control. Preserve PNG output.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":8,\"annotation_id\":\"control-gradient_colors\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Gradient colors [control-gradient_colors]\",\"original_user_comment\":\"- Gradient colors: make a pronounced decrease relative to the Parent, toward flatter, more clearly stepped matte color fills; finish below the documented base-style level (broad matte color shapes without elaborate gradients) with flatter, more clearly stepped matte color fills. Change color transitions only; keep silhouettes crisp and avoid blur, gloss, glow or new lighting.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":9,\"annotation_id\":\"control-interior_lines\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Interior-line emphasis [control-interior_lines]\",\"original_user_comment\":\"- Interior-line emphasis: make a clear increase relative to the Parent, toward More prominent interior seams; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fine or selective interior-line prominence. Adjust the strength of existing joints, garment divisions and material lines, keeping their construction and count. Outer contours and surface texture stay independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":10,\"annotation_id\":\"control-accent_colors\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Accent-color amount [control-accent_colors]\",\"original_user_comment\":\"- Accent-color amount: make a slight increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":11,\"annotation_id\":\"control-rock_facets\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Rock facet complexity [control-rock_facets]\",\"original_user_comment\":\"- Rock facet complexity: make a clear decrease relative to the Parent, toward Fewer, larger rock planes; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only a few broad natural-rock facets. Adjust crisp plane subdivisions within existing natural rocks, cliffs and continuous natural rock-wall formations only. Preserve rock-object count, separation and geological continuity; subdivisions are facets, not extra rock objects or seams between boulders. Keep silhouettes, snapped footprints and camera fixed; preserve masonry joints and wall faces. This rock-specific subdivision setting takes precedence over general shape abstraction or structural detail for rock interiors.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":12,\"annotation_id\":\"control-water_detail\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Water surface detail [control-water_detail]\",\"original_user_comment\":\"- Water surface detail: make a clear decrease relative to the Parent, toward Calmer, smoother water; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only mostly smooth water with a few subtle ripples. Adjust subtle ripple marks on existing water only, independently of other surface texture. Preserve water boundaries, level and color family; no reflections, gloss, glow, foam objects or newly added water.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":13,\"annotation_id\":\"control-foliage_variety\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Foliage variety [control-foliage_variety]\",\"original_user_comment\":\"- Foliage variety: make a clear increase relative to the Parent, toward More distinct suitable plant types; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fewer foliage types in existing plant groupings. Change the mix of biome-appropriate non-crop plant types within already occupied vegetation cells and clusters. Preserve plant count, density, gaps, footprints, paths and explicitly requested species or crop identities. Keep leaf layering independent; no additional vegetation or perimeter crowding.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":14,\"annotation_id\":\"control-shape_abstraction\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Shape abstraction [control-shape_abstraction]\",\"original_user_comment\":\"- Shape abstraction: make a slight increase relative to the Parent, toward Fewer, bolder shape masses; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only the inherited degree of shape simplification. Adjust the shape language of existing assets within the same footprints while retaining object identity, gameplay function, construction topology, meaningful joints and required wall planes. Keep texture, line strength and vector cleanliness independent; never merge separate gameplay objects or change the camera.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":15,\"annotation_id\":\"control-wall_height\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Wall apparent height [control-wall_height]\",\"original_user_comment\":\"- Wall apparent height: make a clear increase relative to the Parent, toward a higher combined cap-and-faces height in cell units; the selected treatment remains on the more-emphasized side of Current / inherit. Set the combined projected height of the cap and both faces in cell units, consistently on every wall orientation.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":16,\"annotation_id\":\"control-ground_detail\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Ground detail density [control-ground_detail]\",\"original_user_comment\":\"- Ground detail density: make a clear decrease relative to the Parent, toward Fewer small ground marks; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed sparse natural-ground surface marks. Adjust small drawn marks on natural ground only, independently of broad Ground tonal variation and texture on buildings or props. Preserve crispness and readable open ground; add no physical clutter, decorative props, moss objects, puddles or grid seams. Ground-specific detail takes precedence over general Surface texture on natural ground.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":17,\"annotation_id\":\"control-water_depth\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Water depth readability [control-water_depth]\",\"original_user_comment\":\"- Water depth readability: make a clear increase relative to the Parent, toward Clearer shallow-to-deep separation; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained water depth-color variation. Use matte shallow-shore and deeper-interior tones in the existing water color family. Adjust visual depth cues only; preserve water level, banks, footprint and ripple amount. No reflections, gloss, glow, invented submerged objects or new water; broad depth bands are not surface noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":18,\"annotation_id\":\"control-terrain_overlays\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Terrain overlay amount [control-terrain_overlays]\",\"original_user_comment\":\"- Terrain overlay amount: make a slight decrease relative to the Parent, toward Fewer secondary ground-cover patches; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only the inherited amount of overlapping ground-cover treatment. Adjust number and coverage of visual patches using ground-cover materials already present. Keep primary terrain types, gameplay footprints and biome fixed. Enforce a clear base-to-cover layer order; secondary covers never overwrite paths, doors, constructed paving or floors. Keep this independent of within-material tonal variation and fine marks.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":19,\"annotation_id\":\"control-wall_faces\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Wall side-face exposure [control-wall_faces]\",\"original_user_comment\":\"- Wall side-face exposure: make a clear increase relative to the Parent, toward more clearly exposed opposite side faces within that combined height; the selected treatment remains on the more-emphasized side of Current / inherit. Within that combined height, control how clearly both symmetric side faces are exposed while keeping their proportions balanced.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":20,\"annotation_id\":\"control-prop_isolation\",\"source_revision_id\":\"428df435687449c098698618100c4cb2\",\"locator\":\"Prop isolation [control-prop_isolation]\",\"original_user_comment\":\"- Prop isolation: make a clear increase relative to the Parent, toward Clearer visual padding inside prop footprints; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only the inherited visual padding around individual props. Adjust clear space around each existing prop inside its assigned footprint, consistently for repeated assets. Preserve object identity, count, anchors, gameplay scale and connected paths; never merge objects or force larger props into one-cell dimensions. No selection markers, halos, added tiles or rearrangement of neighboring objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status unavailable. Canvas 1536×1024, normalized to saved Parent dimensions.\nParent source 1536×1024 (identity; sha256 ff5706245581f5d413219cd01a36b714814278c4fff7f2936c66b9a19f2b4aa6).\nGenerated provider PNG 1536×1024 (sha256 46f4fee9b3cd05ebfaf1bd8fef7b8e06667c66be4e77c8fc7a8b04e67bcbb87f); identity transform to 1536×1024, scale 1×1.\nUnavailable or skipped evidence: control-outlines: no valid localized bounds; control-outline_hierarchy: no valid localized bounds; control-shading: no valid localized bounds; control-warmth: no valid localized bounds; control-material_contrast: no valid localized bounds; control-foliage: no valid localized bounds; control-svg_style: no valid localized bounds; control-gradient_colors: no valid localized bounds; control-interior_lines: no valid localized bounds; control-accent_colors: no valid localized bounds; control-rock_facets: no valid localized bounds; control-water_detail: no valid localized bounds; control-foliage_variety: no valid localized bounds; control-shape_abstraction: no valid localized bounds; control-wall_height: no valid localized bounds; control-ground_detail: no valid localized bounds; control-water_depth: no valid localized bounds; control-terrain_overlays: no valid localized bounds; control-wall_faces: no valid localized bounds; control-prop_isolation: no valid localized bounds.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.\nNo additional crop evidence is supplied for this detail pass; say so explicitly.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-outlines",
+          "status": "unmet",
+          "evidence": "Dark outer contours remain visible on the house, well, cart, rocks, and trees, but they are not clearly stronger in the Generated result than in the Parent.",
+          "repair_instruction": "Increase the strength of outer contours on standalone natural and built objects while keeping interior lines finer and terrain contours quiet.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Outer-contour strength on standalone objects appears essentially unchanged between the Parent and Generated result."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            },
+            {
+              "x": 0.45,
+              "y": 0.55,
+              "width": 0.28,
+              "height": 0.19
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-outline_hierarchy",
+          "status": "unmet",
+          "evidence": "Standalone objects have dark contours, but the Generated result does not clearly increase their prominence relative to the ground cover and background masses.",
+          "repair_instruction": "Make contours of standalone objects more distinct against quieter continuous ground cover and background masses without increasing overall outline strength.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The relative prominence of object contours against ground cover appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.02,
+              "y": 0.17,
+              "width": 0.17,
+              "height": 0.13
+            },
+            {
+              "x": 0.4,
+              "y": 0.72,
+              "width": 0.17,
+              "height": 0.18
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-shading",
+          "status": "unmet",
+          "evidence": "Form shading and shadows on the house, rocks, and props remain similarly pronounced; a clear reduction in matte form-shadow depth is not apparent.",
+          "repair_instruction": "Slightly flatten form shading and make form shadows shallower, keeping contact shadows and ambient brightness independent.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Form-shadow depth on the house and props appears substantially unchanged between the images."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            },
+            {
+              "x": 0.46,
+              "y": 0.55,
+              "width": 0.27,
+              "height": 0.18
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-warmth",
+          "status": "unmet",
+          "evidence": "The earthy ground and wood still read as muted, but the Generated result does not show a clear, consistent warmth increase across those materials.",
+          "repair_instruction": "Slightly warm existing earthy material hues while preserving saturation, material identity, and brightness.",
+          "visible_change": "uncertain",
+          "progress": {
+            "version": 1,
+            "outcome": "uncertain",
+            "evidence": "Any warmth shift in the earth and wood is too slight to establish a clear direction relative to the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.4,
+              "width": 0.42,
+              "height": 0.58
+            },
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-material_contrast",
+          "status": "unmet",
+          "evidence": "Stone, wood, and ground remain distinguishable, but the Generated result does not clearly increase tonal separation between adjacent materials.",
+          "repair_instruction": "Slightly strengthen tonal separation between adjacent materials without exaggerating contrast or changing form shading.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Tonal separation between adjacent materials appears essentially unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            },
+            {
+              "x": 0.46,
+              "y": 0.55,
+              "width": 0.27,
+              "height": 0.18
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-foliage",
+          "status": "unmet",
+          "evidence": "The vegetation retains similarly layered clusters of small leaves and colored sprigs; broader, simpler leaf masses are not clearly visible.",
+          "repair_instruction": "Simplify existing foliage into broader leaf masses while preserving plant types, counts, density, occupied cells, and footprints.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Leaf layering in the vegetation clusters appears unchanged between the Parent and Generated result."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.16,
+              "width": 0.19,
+              "height": 0.17
+            },
+            {
+              "x": 0.72,
+              "y": 0.37,
+              "width": 0.2,
+              "height": 0.19
+            },
+            {
+              "x": 0.25,
+              "y": 0.84,
+              "width": 0.16,
+              "height": 0.15
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-svg_style",
+          "status": "unmet",
+          "evidence": "The scene remains crisp, but fine surface marks and material detail remain prominent; coordinated quieter marks and broader flatter matte areas are not clearly achieved.",
+          "repair_instruction": "Across wood, stone, ground, and foliage, use cleaner controlled contours, quieter fine surface marks, and broader flatter matte color areas.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Contour cleanliness, fine surface marks, and color-area simplification show no clear coordinated change from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            },
+            {
+              "x": 0,
+              "y": 0.4,
+              "width": 0.42,
+              "height": 0.58
+            },
+            {
+              "x": 0.46,
+              "y": 0.55,
+              "width": 0.27,
+              "height": 0.18
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-gradient_colors",
+          "status": "unmet",
+          "evidence": "Ground and water still contain gradual tonal transitions; a pronounced shift to flatter, clearly stepped matte fills is not apparent.",
+          "repair_instruction": "Reduce gradual color transitions and use flatter, more clearly stepped matte fills while keeping silhouettes crisp.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The amount of gradual color transition in the ground and water appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.4,
+              "width": 0.42,
+              "height": 0.58
+            },
+            {
+              "x": 0.76,
+              "y": 0,
+              "width": 0.24,
+              "height": 0.34
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-interior_lines",
+          "status": "unmet",
+          "evidence": "Existing seams and interior divisions on the house and props are visible, but their prominence is not clearly increased in the Generated result.",
+          "repair_instruction": "Increase the strength of existing interior seams and material divisions without changing their construction, count, or outer contours.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Interior seams on the house and props appear to have the same prominence as in the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            },
+            {
+              "x": 0.46,
+              "y": 0.55,
+              "width": 0.27,
+              "height": 0.18
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-accent_colors",
+          "status": "unmet",
+          "evidence": "Existing colored foliage accents remain in similarly localized patches; broader coverage of accent colors is not clearly visible.",
+          "repair_instruction": "Slightly broaden the coverage of existing accent colors on existing forms without adding objects or changing hue balance or saturation.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Coverage of existing accent colors in the foliage appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.16,
+              "width": 0.19,
+              "height": 0.17
+            },
+            {
+              "x": 0.72,
+              "y": 0.37,
+              "width": 0.2,
+              "height": 0.19
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-rock_facets",
+          "status": "unmet",
+          "evidence": "The rocks do not clearly show fewer, larger facet planes than in the Parent. The house wall construction also lacks the requested two broad opposite faces on each affected run; visible cap-like stone rows do not substitute for missing lateral faces.",
+          "repair_instruction": "Simplify facets within existing rocks, and provide the requested continuous cap and both readable opposite masonry faces on any wall runs in scope, preserving footprints and joints.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Rock facet subdivisions and the visible house-wall faces appear unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 0.09,
+              "height": 0.16
+            },
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south house-wall run shows no broad, readable left lateral masonry face."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south house-wall run shows no broad, readable right lateral masonry face."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "satisfied",
+              "evidence": "A distinct continuous top-facing stone cap row is visible along the house wall."
+            },
+            {
+              "name": "north_lateral_face",
+              "status": "unmet",
+              "evidence": "A broad north-facing lateral masonry plane is not visible on the east–west house-wall run."
+            },
+            {
+              "name": "south_lateral_face",
+              "status": "satisfied",
+              "evidence": "The south-facing house frontage has a visible masonry plane with readable courses."
+            },
+            {
+              "name": "horizontal_narrow_top_cap",
+              "status": "satisfied",
+              "evidence": "A distinct continuous top-facing cap row is visible along the east–west house wall."
+            },
+            {
+              "name": "orientation_height_consistency",
+              "status": "unmet",
+              "evidence": "The visible south-facing wall plane has no corresponding broad face on the north–south runs, so the combined construction is not consistent across orientations."
+            },
+            {
+              "name": "corner_junction_continuity",
+              "status": "unmet",
+              "evidence": "At the house corners, cap rows meet, but the required pair of broad side planes does not continue coherently through the junctions."
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-water_detail",
+          "status": "unmet",
+          "evidence": "Water still shows scattered surface marks and ripples; a clear reduction toward smoother water is not apparent.",
+          "repair_instruction": "Reduce subtle ripple marks on existing water, preserving its boundaries, level, and color family.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Ripple detail on the visible pools appears essentially unchanged between the Parent and Generated result."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.53,
+              "width": 0.18,
+              "height": 0.31
+            },
+            {
+              "x": 0.76,
+              "y": 0.7,
+              "width": 0.24,
+              "height": 0.28
+            },
+            {
+              "x": 0.76,
+              "y": 0,
+              "width": 0.24,
+              "height": 0.34
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-foliage_variety",
+          "status": "unmet",
+          "evidence": "Existing vegetation clusters remain visually similar in plant type mix; no clear increase in distinct suitable plant types is apparent.",
+          "repair_instruction": "Increase the mix of biome-appropriate plant types within already occupied vegetation cells without changing counts, density, gaps, or footprints.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The plant-type mix within existing vegetation clusters appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.16,
+              "width": 0.19,
+              "height": 0.17
+            },
+            {
+              "x": 0.72,
+              "y": 0.37,
+              "width": 0.2,
+              "height": 0.19
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-shape_abstraction",
+          "status": "unmet",
+          "evidence": "Existing props and terrain forms retain similar levels of internal subdivision; a clear move toward fewer, bolder shape masses is not visible.",
+          "repair_instruction": "Slightly simplify the shape language of existing assets within their footprints while retaining identity, meaningful joints, and construction topology.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The shape subdivision of existing props and terrain forms appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            },
+            {
+              "x": 0.46,
+              "y": 0.55,
+              "width": 0.27,
+              "height": 0.18
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-wall_height",
+          "status": "unmet",
+          "evidence": "The house has visible cap rows and a south-facing masonry frontage, but the north–south wall runs lack broad opposing faces. The combined cap-and-faces height is therefore not increased consistently across orientations.",
+          "repair_instruction": "Increase the combined projected height of the cap and both symmetric faces, consistently on every affected wall orientation, while preserving the door and footprint.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The house wall height and face exposure appear essentially unchanged between the Parent and Generated result."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south house-wall run has no broad, readable left lateral face."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south house-wall run has no broad, readable right lateral face."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "satisfied",
+              "evidence": "A distinct continuous top-facing stone cap row is visible along the house wall."
+            },
+            {
+              "name": "north_lateral_face",
+              "status": "unmet",
+              "evidence": "A broad north-facing lateral masonry plane is not visible on the east–west run."
+            },
+            {
+              "name": "south_lateral_face",
+              "status": "satisfied",
+              "evidence": "The south-facing house frontage has a visible masonry plane with readable courses."
+            },
+            {
+              "name": "horizontal_narrow_top_cap",
+              "status": "satisfied",
+              "evidence": "A distinct continuous top-facing cap row is visible along the east–west house wall."
+            },
+            {
+              "name": "orientation_height_consistency",
+              "status": "unmet",
+              "evidence": "The visible south-facing frontage has no matching broad faces on the north–south runs, leaving the combined wall height inconsistent across orientations."
+            },
+            {
+              "name": "corner_junction_continuity",
+              "status": "unmet",
+              "evidence": "Cap rows meet at the house corners, but the broad paired faces do not continue coherently through those junctions."
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-ground_detail",
+          "status": "unmet",
+          "evidence": "Small marks remain widespread across natural ground; a clear reduction in those marks is not apparent.",
+          "repair_instruction": "Reduce small drawn marks on natural ground while preserving open ground and crispness, without adding clutter or changing broad tonal variation.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The density of small natural-ground marks appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.4,
+              "width": 0.42,
+              "height": 0.58
+            },
+            {
+              "x": 0.42,
+              "y": 0.18,
+              "width": 0.34,
+              "height": 0.37
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-water_depth",
+          "status": "unmet",
+          "evidence": "The pools have some tonal variation, but clearer shallow-shore versus deeper-interior matte separation is not evident in the Generated result.",
+          "repair_instruction": "Increase broad matte depth cues within the existing water color family while preserving water level, banks, footprint, and ripple amount.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Shallow-to-deep tonal separation in the pools appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.53,
+              "width": 0.18,
+              "height": 0.31
+            },
+            {
+              "x": 0.76,
+              "y": 0.7,
+              "width": 0.24,
+              "height": 0.28
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-terrain_overlays",
+          "status": "unmet",
+          "evidence": "Secondary ground-cover patches remain distributed across the scene in similar coverage; a slight reduction is not clearly visible.",
+          "repair_instruction": "Slightly reduce the number and coverage of existing secondary ground-cover patches while keeping primary terrain and constructed areas clear.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Secondary ground-cover patch coverage appears essentially unchanged between the Parent and Generated result."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.16,
+              "width": 0.22,
+              "height": 0.2
+            },
+            {
+              "x": 0.68,
+              "y": 0.36,
+              "width": 0.27,
+              "height": 0.23
+            },
+            {
+              "x": 0.25,
+              "y": 0.78,
+              "width": 0.4,
+              "height": 0.21
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-wall_faces",
+          "status": "unmet",
+          "evidence": "The south-facing house frontage is visible, but matching broad opposite faces are absent on the north–south runs and are not clearly present on the opposite side of the east–west runs.",
+          "repair_instruction": "Expose both broad, symmetric opposite masonry faces within the combined wall height, retaining a distinct continuous cap and coherent corner transitions.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Exposure of opposite masonry faces on the house walls appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.18,
+              "y": 0.08,
+              "width": 0.24,
+              "height": 0.34
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south house-wall run has no broad, readable left lateral face."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south house-wall run has no broad, readable right lateral face."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "satisfied",
+              "evidence": "A distinct continuous top-facing stone cap row is visible along the house wall."
+            },
+            {
+              "name": "north_lateral_face",
+              "status": "unmet",
+              "evidence": "A broad north-facing lateral masonry plane is not visible on the east–west run."
+            },
+            {
+              "name": "south_lateral_face",
+              "status": "satisfied",
+              "evidence": "The south-facing house frontage has a visible masonry plane with readable courses."
+            },
+            {
+              "name": "horizontal_narrow_top_cap",
+              "status": "satisfied",
+              "evidence": "A distinct continuous top-facing cap row is visible along the east–west house wall."
+            },
+            {
+              "name": "orientation_height_consistency",
+              "status": "unmet",
+              "evidence": "The broad visible south-facing frontage has no corresponding opposite faces on the other runs, so face exposure is not consistent across orientations."
+            },
+            {
+              "name": "corner_junction_continuity",
+              "status": "unmet",
+              "evidence": "The caps meet at the house corners, but paired broad lateral faces do not continue through the junctions."
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-prop_isolation",
+          "status": "unmet",
+          "evidence": "The props remain placed on their paths and clearings, but the Generated result does not clearly increase visual padding around individual props within their footprints.",
+          "repair_instruction": "Increase clear space around each existing prop within its assigned footprint, consistently, without changing counts, anchors, scale, paths, or neighboring-object placement.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Visual padding around the chest, well, and cart appears unchanged from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.46,
+              "y": 0.42,
+              "width": 0.08,
+              "height": 0.08
+            },
+            {
+              "x": 0.46,
+              "y": 0.55,
+              "width": 0.27,
+              "height": 0.18
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_046e242278d1e17d016adfcd8f3d0487d290a158bc73719574",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 10282,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5036
+        },
+        "output_tokens": 8478,
+        "output_tokens_details": {
+          "reasoning_tokens": 2937
+        },
+        "total_tokens": 18760
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\ab4387effd31409ab5f339aa0b8e9ebf\\3cadf53a95c14c728387cb46dac516ca.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Dark outer contours remain visible on the house, well, cart, rocks, and trees, but they are not clearly stronger in the Generated result than in the Parent.\",\n      \"repair_instruction\": \"Increase the strength of outer contours on standalone natural and built objects while keeping interior lines finer and terrain contours quiet.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Outer-contour strength on standalone objects appears essentially unchanged between the Parent and Generated result.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 },\n        { \"x\": 0.45, \"y\": 0.55, \"width\": 0.28, \"height\": 0.19 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-outline_hierarchy\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Standalone objects have dark contours, but the Generated result does not clearly increase their prominence relative to the ground cover and background masses.\",\n      \"repair_instruction\": \"Make contours of standalone objects more distinct against quieter continuous ground cover and background masses without increasing overall outline strength.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The relative prominence of object contours against ground cover appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.02, \"y\": 0.17, \"width\": 0.17, \"height\": 0.13 },\n        { \"x\": 0.40, \"y\": 0.72, \"width\": 0.17, \"height\": 0.18 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-shading\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Form shading and shadows on the house, rocks, and props remain similarly pronounced; a clear reduction in matte form-shadow depth is not apparent.\",\n      \"repair_instruction\": \"Slightly flatten form shading and make form shadows shallower, keeping contact shadows and ambient brightness independent.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Form-shadow depth on the house and props appears substantially unchanged between the images.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 },\n        { \"x\": 0.46, \"y\": 0.55, \"width\": 0.27, \"height\": 0.18 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-warmth\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The earthy ground and wood still read as muted, but the Generated result does not show a clear, consistent warmth increase across those materials.\",\n      \"repair_instruction\": \"Slightly warm existing earthy material hues while preserving saturation, material identity, and brightness.\",\n      \"visible_change\": \"uncertain\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"uncertain\",\n        \"evidence\": \"Any warmth shift in the earth and wood is too slight to establish a clear direction relative to the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.40, \"width\": 0.42, \"height\": 0.58 },\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-material_contrast\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Stone, wood, and ground remain distinguishable, but the Generated result does not clearly increase tonal separation between adjacent materials.\",\n      \"repair_instruction\": \"Slightly strengthen tonal separation between adjacent materials without exaggerating contrast or changing form shading.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Tonal separation between adjacent materials appears essentially unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 },\n        { \"x\": 0.46, \"y\": 0.55, \"width\": 0.27, \"height\": 0.18 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-foliage\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The vegetation retains similarly layered clusters of small leaves and colored sprigs; broader, simpler leaf masses are not clearly visible.\",\n      \"repair_instruction\": \"Simplify existing foliage into broader leaf masses while preserving plant types, counts, density, occupied cells, and footprints.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Leaf layering in the vegetation clusters appears unchanged between the Parent and Generated result.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.16, \"width\": 0.19, \"height\": 0.17 },\n        { \"x\": 0.72, \"y\": 0.37, \"width\": 0.20, \"height\": 0.19 },\n        { \"x\": 0.25, \"y\": 0.84, \"width\": 0.16, \"height\": 0.15 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-svg_style\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The scene remains crisp, but fine surface marks and material detail remain prominent; coordinated quieter marks and broader flatter matte areas are not clearly achieved.\",\n      \"repair_instruction\": \"Across wood, stone, ground, and foliage, use cleaner controlled contours, quieter fine surface marks, and broader flatter matte color areas.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Contour cleanliness, fine surface marks, and color-area simplification show no clear coordinated change from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 },\n        { \"x\": 0.00, \"y\": 0.40, \"width\": 0.42, \"height\": 0.58 },\n        { \"x\": 0.46, \"y\": 0.55, \"width\": 0.27, \"height\": 0.18 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-gradient_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Ground and water still contain gradual tonal transitions; a pronounced shift to flatter, clearly stepped matte fills is not apparent.\",\n      \"repair_instruction\": \"Reduce gradual color transitions and use flatter, more clearly stepped matte fills while keeping silhouettes crisp.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The amount of gradual color transition in the ground and water appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.40, \"width\": 0.42, \"height\": 0.58 },\n        { \"x\": 0.76, \"y\": 0.00, \"width\": 0.24, \"height\": 0.34 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-interior_lines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Existing seams and interior divisions on the house and props are visible, but their prominence is not clearly increased in the Generated result.\",\n      \"repair_instruction\": \"Increase the strength of existing interior seams and material divisions without changing their construction, count, or outer contours.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Interior seams on the house and props appear to have the same prominence as in the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 },\n        { \"x\": 0.46, \"y\": 0.55, \"width\": 0.27, \"height\": 0.18 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-accent_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Existing colored foliage accents remain in similarly localized patches; broader coverage of accent colors is not clearly visible.\",\n      \"repair_instruction\": \"Slightly broaden the coverage of existing accent colors on existing forms without adding objects or changing hue balance or saturation.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Coverage of existing accent colors in the foliage appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.16, \"width\": 0.19, \"height\": 0.17 },\n        { \"x\": 0.72, \"y\": 0.37, \"width\": 0.20, \"height\": 0.19 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-rock_facets\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The rocks do not clearly show fewer, larger facet planes than in the Parent. The house wall construction also lacks the requested two broad opposite faces on each affected run; visible cap-like stone rows do not substitute for missing lateral faces.\",\n      \"repair_instruction\": \"Simplify facets within existing rocks, and provide the requested continuous cap and both readable opposite masonry faces on any wall runs in scope, preserving footprints and joints.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Rock facet subdivisions and the visible house-wall faces appear unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.00, \"width\": 0.09, \"height\": 0.16 },\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 }\n      ],\n      \"features\": [\n        { \"name\": \"left_lateral_face\", \"status\": \"unmet\", \"evidence\": \"The north–south house-wall run shows no broad, readable left lateral masonry face.\" },\n        { \"name\": \"right_lateral_face\", \"status\": \"unmet\", \"evidence\": \"The north–south house-wall run shows no broad, readable right lateral masonry face.\" },\n        { \"name\": \"narrow_top_cap\", \"status\": \"satisfied\", \"evidence\": \"A distinct continuous top-facing stone cap row is visible along the house wall.\" },\n        { \"name\": \"north_lateral_face\", \"status\": \"unmet\", \"evidence\": \"A broad north-facing lateral masonry plane is not visible on the east–west house-wall run.\" },\n        { \"name\": \"south_lateral_face\", \"status\": \"satisfied\", \"evidence\": \"The south-facing house frontage has a visible masonry plane with readable courses.\" },\n        { \"name\": \"horizontal_narrow_top_cap\", \"status\": \"satisfied\", \"evidence\": \"A distinct continuous top-facing cap row is visible along the east–west house wall.\" },\n        { \"name\": \"orientation_height_consistency\", \"status\": \"unmet\", \"evidence\": \"The visible south-facing wall plane has no corresponding broad face on the north–south runs, so the combined construction is not consistent across orientations.\" },\n        { \"name\": \"corner_junction_continuity\", \"status\": \"unmet\", \"evidence\": \"At the house corners, cap rows meet, but the required pair of broad side planes does not continue coherently through the junctions.\" }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-water_detail\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Water still shows scattered surface marks and ripples; a clear reduction toward smoother water is not apparent.\",\n      \"repair_instruction\": \"Reduce subtle ripple marks on existing water, preserving its boundaries, level, and color family.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Ripple detail on the visible pools appears essentially unchanged between the Parent and Generated result.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.53, \"width\": 0.18, \"height\": 0.31 },\n        { \"x\": 0.76, \"y\": 0.70, \"width\": 0.24, \"height\": 0.28 },\n        { \"x\": 0.76, \"y\": 0.00, \"width\": 0.24, \"height\": 0.34 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-foliage_variety\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Existing vegetation clusters remain visually similar in plant type mix; no clear increase in distinct suitable plant types is apparent.\",\n      \"repair_instruction\": \"Increase the mix of biome-appropriate plant types within already occupied vegetation cells without changing counts, density, gaps, or footprints.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The plant-type mix within existing vegetation clusters appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.16, \"width\": 0.19, \"height\": 0.17 },\n        { \"x\": 0.72, \"y\": 0.37, \"width\": 0.20, \"height\": 0.19 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-shape_abstraction\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Existing props and terrain forms retain similar levels of internal subdivision; a clear move toward fewer, bolder shape masses is not visible.\",\n      \"repair_instruction\": \"Slightly simplify the shape language of existing assets within their footprints while retaining identity, meaningful joints, and construction topology.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The shape subdivision of existing props and terrain forms appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 },\n        { \"x\": 0.46, \"y\": 0.55, \"width\": 0.27, \"height\": 0.18 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-wall_height\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The house has visible cap rows and a south-facing masonry frontage, but the north–south wall runs lack broad opposing faces. The combined cap-and-faces height is therefore not increased consistently across orientations.\",\n      \"repair_instruction\": \"Increase the combined projected height of the cap and both symmetric faces, consistently on every affected wall orientation, while preserving the door and footprint.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The house wall height and face exposure appear essentially unchanged between the Parent and Generated result.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 }\n      ],\n      \"features\": [\n        { \"name\": \"left_lateral_face\", \"status\": \"unmet\", \"evidence\": \"The north–south house-wall run has no broad, readable left lateral face.\" },\n        { \"name\": \"right_lateral_face\", \"status\": \"unmet\", \"evidence\": \"The north–south house-wall run has no broad, readable right lateral face.\" },\n        { \"name\": \"narrow_top_cap\", \"status\": \"satisfied\", \"evidence\": \"A distinct continuous top-facing stone cap row is visible along the house wall.\" },\n        { \"name\": \"north_lateral_face\", \"status\": \"unmet\", \"evidence\": \"A broad north-facing lateral masonry plane is not visible on the east–west run.\" },\n        { \"name\": \"south_lateral_face\", \"status\": \"satisfied\", \"evidence\": \"The south-facing house frontage has a visible masonry plane with readable courses.\" },\n        { \"name\": \"horizontal_narrow_top_cap\", \"status\": \"satisfied\", \"evidence\": \"A distinct continuous top-facing cap row is visible along the east–west house wall.\" },\n        { \"name\": \"orientation_height_consistency\", \"status\": \"unmet\", \"evidence\": \"The visible south-facing frontage has no matching broad faces on the north–south runs, leaving the combined wall height inconsistent across orientations.\" },\n        { \"name\": \"corner_junction_continuity\", \"status\": \"unmet\", \"evidence\": \"Cap rows meet at the house corners, but the broad paired faces do not continue coherently through those junctions.\" }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-ground_detail\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Small marks remain widespread across natural ground; a clear reduction in those marks is not apparent.\",\n      \"repair_instruction\": \"Reduce small drawn marks on natural ground while preserving open ground and crispness, without adding clutter or changing broad tonal variation.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The density of small natural-ground marks appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.40, \"width\": 0.42, \"height\": 0.58 },\n        { \"x\": 0.42, \"y\": 0.18, \"width\": 0.34, \"height\": 0.37 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-water_depth\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The pools have some tonal variation, but clearer shallow-shore versus deeper-interior matte separation is not evident in the Generated result.\",\n      \"repair_instruction\": \"Increase broad matte depth cues within the existing water color family while preserving water level, banks, footprint, and ripple amount.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Shallow-to-deep tonal separation in the pools appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.53, \"width\": 0.18, \"height\": 0.31 },\n        { \"x\": 0.76, \"y\": 0.70, \"width\": 0.24, \"height\": 0.28 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-terrain_overlays\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Secondary ground-cover patches remain distributed across the scene in similar coverage; a slight reduction is not clearly visible.\",\n      \"repair_instruction\": \"Slightly reduce the number and coverage of existing secondary ground-cover patches while keeping primary terrain and constructed areas clear.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Secondary ground-cover patch coverage appears essentially unchanged between the Parent and Generated result.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.16, \"width\": 0.22, \"height\": 0.20 },\n        { \"x\": 0.68, \"y\": 0.36, \"width\": 0.27, \"height\": 0.23 },\n        { \"x\": 0.25, \"y\": 0.78, \"width\": 0.40, \"height\": 0.21 }\n      ],\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-wall_faces\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The south-facing house frontage is visible, but matching broad opposite faces are absent on the north–south runs and are not clearly present on the opposite side of the east–west runs.\",\n      \"repair_instruction\": \"Expose both broad, symmetric opposite masonry faces within the combined wall height, retaining a distinct continuous cap and coherent corner transitions.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Exposure of opposite masonry faces on the house walls appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.18, \"y\": 0.08, \"width\": 0.24, \"height\": 0.34 }\n      ],\n      \"features\": [\n        { \"name\": \"left_lateral_face\", \"status\": \"unmet\", \"evidence\": \"The north–south house-wall run has no broad, readable left lateral face.\" },\n        { \"name\": \"right_lateral_face\", \"status\": \"unmet\", \"evidence\": \"The north–south house-wall run has no broad, readable right lateral face.\" },\n        { \"name\": \"narrow_top_cap\", \"status\": \"satisfied\", \"evidence\": \"A distinct continuous top-facing stone cap row is visible along the house wall.\" },\n        { \"name\": \"north_lateral_face\", \"status\": \"unmet\", \"evidence\": \"A broad north-facing lateral masonry plane is not visible on the east–west run.\" },\n        { \"name\": \"south_lateral_face\", \"status\": \"satisfied\", \"evidence\": \"The south-facing house frontage has a visible masonry plane with readable courses.\" },\n        { \"name\": \"horizontal_narrow_top_cap\", \"status\": \"satisfied\", \"evidence\": \"A distinct continuous top-facing cap row is visible along the east–west house wall.\" },\n        { \"name\": \"orientation_height_consistency\", \"status\": \"unmet\", \"evidence\": \"The broad visible south-facing frontage has no corresponding opposite faces on the other runs, so face exposure is not consistent across orientations.\" },\n        { \"name\": \"corner_junction_continuity\", \"status\": \"unmet\", \"evidence\": \"The caps meet at the house corners, but paired broad lateral faces do not continue through the junctions.\" }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-prop_isolation\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The props remain placed on their paths and clearings, but the Generated result does not clearly increase visual padding around individual props within their footprints.\",\n      \"repair_instruction\": \"Increase clear space around each existing prop within its assigned footprint, consistently, without changing counts, anchors, scale, paths, or neighboring-object placement.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Visual padding around the chest, well, and cart appears unchanged from the Parent.\"\n      },\n      \"remaining_regions\": [\n        { \"x\": 0.46, \"y\": 0.42, \"width\": 0.08, \"height\": 0.08 },\n        { \"x\": 0.46, \"y\": 0.55, \"width\": 0.27, \"height\": 0.18 }\n      ],\n      \"features\": []\n    }\n  ],\n  \"crop_evidence\": \"No additional comparison-canvas crops were supplied for this detail pass; assessment uses the clean whole images.\"\n}",
+      "duration_ms": 64771
+    }
+  ],
+  "crops": [],
+  "crop_evidence": {
+    "version": 1,
+    "status": "unavailable",
+    "reason": "control-outlines: no valid localized bounds; control-outline_hierarchy: no valid localized bounds; control-shading: no valid localized bounds; control-warmth: no valid localized bounds; control-material_contrast: no valid localized bounds; control-foliage: no valid localized bounds; control-svg_style: no valid localized bounds; control-gradient_colors: no valid localized bounds; control-interior_lines: no valid localized bounds; control-accent_colors: no valid localized bounds; control-rock_facets: no valid localized bounds; control-water_detail: no valid localized bounds; control-foliage_variety: no valid localized bounds; control-shape_abstraction: no valid localized bounds; control-wall_height: no valid localized bounds; control-ground_detail: no valid localized bounds; control-water_depth: no valid localized bounds; control-terrain_overlays: no valid localized bounds; control-wall_faces: no valid localized bounds; control-prop_isolation: no valid localized bounds",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 1536,
+      "height": 1024
+    },
+    "parent": {
+      "sha256": "ff5706245581f5d413219cd01a36b714814278c4fff7f2936c66b9a19f2b4aa6",
+      "width": 1536,
+      "height": 1024,
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "46f4fee9b3cd05ebfaf1bd8fef7b8e06667c66be4e77c8fc7a8b04e67bcbb87f",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "46f4fee9b3cd05ebfaf1bd8fef7b8e06667c66be4e77c8fc7a8b04e67bcbb87f",
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    }
+  },
+  "disagreements": [
+    "control-outlines",
+    "control-outline_hierarchy",
+    "control-shading",
+    "control-warmth",
+    "control-material_contrast",
+    "control-foliage",
+    "control-svg_style",
+    "control-gradient_colors",
+    "control-interior_lines",
+    "control-accent_colors",
+    "control-rock_facets",
+    "control-water_detail",
+    "control-foliage_variety",
+    "control-shape_abstraction",
+    "control-wall_height",
+    "control-ground_detail",
+    "control-water_depth",
+    "control-terrain_overlays",
+    "control-wall_faces",
+    "control-prop_isolation"
+  ],
+  "error": "The correction check returned invalid remaining-defect locations."
+}

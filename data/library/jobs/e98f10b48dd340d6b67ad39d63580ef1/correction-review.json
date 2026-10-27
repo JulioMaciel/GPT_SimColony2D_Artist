@@ -1,0 +1,435 @@
+{
+  "id": "e4e36bab37d24f3f8f146813690b1175",
+  "created_at": "2026-10-27T02:00:25Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "control-texture",
+      "status": "uncertain",
+      "evidence": "overview: Generated shows additional small, crisp ground marks, but the original baseline for this control is unavailable, so the requested increase in selective material-specific surface marks cannot be confirmed.\ndetail: No additional crops are available; in the whole images, the wooden floor and work surfaces retain essentially the same fine material marks, while the added ground flecks read as separate cover patches rather than increased selective surface detailing.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Crisp small marks are more numerous across the ground in Generated than in Parent, moving toward the requested surface-texture increase.\ndetail: The requested selective material-specific surface marks show no clear increase from Parent to Generated."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.34,
+          "y": 0.18,
+          "width": 0.3,
+          "height": 0.35
+        }
+      ],
+      "repair_instruction": "Add a clear increase in sparse, crisp, material-specific surface marks to the existing surfaces without changing silhouettes, structural detail, or edge sharpness."
+    },
+    {
+      "annotation_id": "control-gradient_colors",
+      "status": "unmet",
+      "evidence": "overview: Compared with the supplied gradient baseline, Generated still has visibly mottled ground color transitions and does not establish flatter, more clearly stepped matte fills.\ndetail: No additional crops are available; compared with the named baseline and Parent, the whole result still shows shaded color transitions on the wooden walls, tree bark, and barrels rather than clearly flatter, stepped matte fills.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Ground color transitions are more mottled in Generated than in Parent, moving away from the requested flatter, stepped fills.\ndetail: The requested flattening of color transitions is not visibly advanced from Parent to Generated."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "x": 0.33,
+          "y": 0.15,
+          "width": 0.31,
+          "height": 0.38
+        },
+        {
+          "x": 0.66,
+          "y": 0.54,
+          "width": 0.19,
+          "height": 0.13
+        }
+      ],
+      "repair_instruction": "Flatten the broad ground-color transitions into simpler, more clearly stepped matte fills while preserving crisp silhouettes and avoiding added lighting effects.\nReduce color transitions across the existing materials to broad, flatter, more clearly stepped matte fills while keeping edges crisp and adding no new lighting effects."
+    },
+    {
+      "annotation_id": "control-ground_variation",
+      "status": "uncertain",
+      "evidence": "overview: Generated has more conspicuous irregular tonal marks across the soil, but the original baseline for this control is unavailable, so completion of the requested slight decrease cannot be confirmed.\ndetail: No additional crops are available; broad tonal mottling across the exposed soil remains similar to Parent, and the new small green flecks are distinct cover marks rather than a decrease in within-soil tonal variation.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Irregular tonal variation across the soil is more conspicuous in Generated than in Parent, moving away from the requested decrease.\ndetail: Broad within-soil tonal variation shows no clear decrease from Parent to Generated."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.13,
+          "y": 0.12,
+          "width": 0.72,
+          "height": 0.68
+        }
+      ],
+      "repair_instruction": "Slightly reduce broad tonal variation within the existing soil while preserving continuous ground, terrain types, paths, and the separate cover patches."
+    },
+    {
+      "annotation_id": "control-terrain_overlays",
+      "status": "uncertain",
+      "evidence": "overview: Generated visibly adds many small ground-cover patches between scene objects while leaving the main paths clear, but the original baseline for this control is unavailable, so the requested amount cannot be confirmed against it.\ndetail: No additional crops are available; the whole Generated image has visibly more small green ground-cover patches across the soil, while the constructed stone paths remain visibly clear.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "improved",
+        "evidence": "overview: Secondary ground-cover patches are substantially more numerous in Generated than in Parent, moving toward the requested increase.\ndetail: Secondary ground-cover patches are more numerous and widespread in Generated than in Parent."
+      },
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-tree_crown",
+      "status": "uncertain",
+      "evidence": "overview: The visible crown-to-trunk balance appears broadly similar between the images, and the original baseline for this control is unavailable to confirm the requested increase.\ndetail: No additional crops are available; some crowns, including the large middle-left tree, look fuller with less exposed trunk, but the small upper-middle tree and large lower-right tree retain essentially the Parent crown-to-trunk balance.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Existing trees show no clear change in crown exposure or visible trunk length between Parent and Generated.\ndetail: Some tree crowns are fuller with less exposed trunk in Generated than in Parent, though this change is not consistent across the scene."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.3,
+          "y": 0.02,
+          "width": 0.1,
+          "height": 0.14
+        },
+        {
+          "x": 0.8,
+          "y": 0.7,
+          "width": 0.19,
+          "height": 0.28
+        }
+      ],
+      "repair_instruction": "Increase crown exposure and reduce visible trunk consistently on all existing trees, including the upper-middle and lower-right examples, while preserving the overhead camera, scale, species, and footprints."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "f468808534274692869ae4d97818f3f4",
+      "created_at": "2026-10-27T02:00:27Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-texture\",\"source_revision_id\":\"2641a671ae6048cfa3b8a5d8495f8c91\",\"locator\":\"Surface texture [control-texture]\",\"original_user_comment\":\"- Surface texture: make a clear increase relative to the Parent, toward more selective, crisp material-specific surface marks; return to the documented base-style level (sparse, low-contrast selective marks). Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":2,\"annotation_id\":\"control-gradient_colors\",\"source_revision_id\":\"66466d352187425f8b8c7de9030002b2\",\"locator\":\"Gradient colors [control-gradient_colors]\",\"original_user_comment\":\"- Gradient colors: make a clear decrease relative to the Parent, toward flatter, more clearly stepped matte color fills; finish below the documented base-style level (broad matte color shapes without elaborate gradients) with flatter, more clearly stepped matte color fills. Change color transitions only; keep silhouettes crisp and avoid blur, gloss, glow or new lighting.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":3,\"annotation_id\":\"control-ground_variation\",\"source_revision_id\":\"2641a671ae6048cfa3b8a5d8495f8c91\",\"locator\":\"Ground tonal variation [control-ground_variation]\",\"original_user_comment\":\"- Ground tonal variation: make a slight decrease relative to the Parent, toward More uniform natural ground; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only subtle, quiet within-material terrain color variation. Vary broad tones within existing soil or grass, independently of fine texture and boundaries between materials. Preserve continuous ground, terrain types, paths and invisible grid; no tiled patches, checkerboards, new moss, puddles or surface objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":4,\"annotation_id\":\"control-terrain_overlays\",\"source_revision_id\":\"2641a671ae6048cfa3b8a5d8495f8c91\",\"locator\":\"Terrain overlay amount [control-terrain_overlays]\",\"original_user_comment\":\"- Terrain overlay amount: make a clear increase relative to the Parent, toward More secondary ground-cover patches; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only the inherited amount of overlapping ground-cover treatment. Adjust number and coverage of visual patches using ground-cover materials already present. Keep primary terrain types, gameplay footprints and biome fixed. Enforce a clear base-to-cover layer order; secondary covers never overwrite paths, doors, constructed paving or floors. Keep this independent of within-material tonal variation and fine marks.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":5,\"annotation_id\":\"control-tree_crown\",\"source_revision_id\":\"2641a671ae6048cfa3b8a5d8495f8c91\",\"locator\":\"Tree crown exposure [control-tree_crown]\",\"original_user_comment\":\"- Tree crown exposure: make a clear increase relative to the Parent, toward More crown and less visible trunk; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only the inherited tree crown-to-trunk visibility balance. Adjust crown-versus-trunk exposure for existing trees while keeping the established mostly overhead sprite camera, tree scale, species, grid anchors and footprints. Apply consistently to matching trees, including perimeter trees. Do not tilt the tree camera or replace foliage layering with blur.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCONTROL BASELINE COMPARISON — VERSION 1\nCarried control requests keep their ORIGINAL visual baseline. Judge completion by comparing the Generated result with the named original baseline, not by demanding another increase or decrease from the current Parent. A target already achieved in Parent is satisfied when preserved. Compare Parent with Generated only for this attempt's progress. Baselines are comparison evidence, never the starting canvas or a layout target. If a baseline is unavailable, mark that control uncertain rather than inventing relative success or failure.\n{\"source_revision_id\":\"66466d352187425f8b8c7de9030002b2\",\"control_ids\":[\"control-gradient_colors\"],\"baseline_available\":true}",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-texture",
+          "status": "uncertain",
+          "evidence": "Generated shows additional small, crisp ground marks, but the original baseline for this control is unavailable, so the requested increase in selective material-specific surface marks cannot be confirmed.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Crisp small marks are more numerous across the ground in Generated than in Parent, moving toward the requested surface-texture increase."
+          },
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-gradient_colors",
+          "status": "unmet",
+          "evidence": "Compared with the supplied gradient baseline, Generated still has visibly mottled ground color transitions and does not establish flatter, more clearly stepped matte fills.",
+          "repair_instruction": "Flatten the broad ground-color transitions into simpler, more clearly stepped matte fills while preserving crisp silhouettes and avoiding added lighting effects.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "regressed",
+            "evidence": "Ground color transitions are more mottled in Generated than in Parent, moving away from the requested flatter, stepped fills."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-ground_variation",
+          "status": "uncertain",
+          "evidence": "Generated has more conspicuous irregular tonal marks across the soil, but the original baseline for this control is unavailable, so completion of the requested slight decrease cannot be confirmed.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "regressed",
+            "evidence": "Irregular tonal variation across the soil is more conspicuous in Generated than in Parent, moving away from the requested decrease."
+          },
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-terrain_overlays",
+          "status": "uncertain",
+          "evidence": "Generated visibly adds many small ground-cover patches between scene objects while leaving the main paths clear, but the original baseline for this control is unavailable, so the requested amount cannot be confirmed against it.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Secondary ground-cover patches are substantially more numerous in Generated than in Parent, moving toward the requested increase."
+          },
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-tree_crown",
+          "status": "uncertain",
+          "evidence": "The visible crown-to-trunk balance appears broadly similar between the images, and the original baseline for this control is unavailable to confirm the requested increase.",
+          "repair_instruction": "",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Existing trees show no clear change in crown exposure or visible trunk length between Parent and Generated."
+          },
+          "remaining_regions": []
+        }
+      ],
+      "response_id": "resp_0e838701f5f520f8016ae00605c84887d2ad711a8c952fc98f",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 7636,
+        "input_tokens_details": {
+          "cache_write_tokens": 5867,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5867
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 2893,
+        "output_tokens_details": {
+          "reasoning_tokens": 2153
+        },
+        "total_tokens": 10529
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\e98f10b48dd340d6b67ad39d63580ef1\\f468808534274692869ae4d97818f3f4.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-texture\",\n      \"status\": \"uncertain\",\n      \"evidence\": \"Generated shows additional small, crisp ground marks, but the original baseline for this control is unavailable, so the requested increase in selective material-specific surface marks cannot be confirmed.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Crisp small marks are more numerous across the ground in Generated than in Parent, moving toward the requested surface-texture increase.\"\n      },\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-gradient_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Compared with the supplied gradient baseline, Generated still has visibly mottled ground color transitions and does not establish flatter, more clearly stepped matte fills.\",\n      \"repair_instruction\": \"Flatten the broad ground-color transitions into simpler, more clearly stepped matte fills while preserving crisp silhouettes and avoiding added lighting effects.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Ground color transitions are more mottled in Generated than in Parent, moving away from the requested flatter, stepped fills.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0,\n          \"y\": 0,\n          \"width\": 1,\n          \"height\": 1\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-ground_variation\",\n      \"status\": \"uncertain\",\n      \"evidence\": \"Generated has more conspicuous irregular tonal marks across the soil, but the original baseline for this control is unavailable, so completion of the requested slight decrease cannot be confirmed.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Irregular tonal variation across the soil is more conspicuous in Generated than in Parent, moving away from the requested decrease.\"\n      },\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-terrain_overlays\",\n      \"status\": \"uncertain\",\n      \"evidence\": \"Generated visibly adds many small ground-cover patches between scene objects while leaving the main paths clear, but the original baseline for this control is unavailable, so the requested amount cannot be confirmed against it.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Secondary ground-cover patches are substantially more numerous in Generated than in Parent, moving toward the requested increase.\"\n      },\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-tree_crown\",\n      \"status\": \"uncertain\",\n      \"evidence\": \"The visible crown-to-trunk balance appears broadly similar between the images, and the original baseline for this control is unavailable to confirm the requested increase.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Existing trees show no clear change in crown exposure or visible trunk length between Parent and Generated.\"\n      },\n      \"remaining_regions\": []\n    }\n  ]\n}",
+      "review_rules_version": 2,
+      "duration_ms": 35081
+    },
+    {
+      "id": "e633c56fac384e17a64f02b5282fb0f9",
+      "created_at": "2026-10-27T02:00:27Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-texture\",\"source_revision_id\":\"2641a671ae6048cfa3b8a5d8495f8c91\",\"locator\":\"Surface texture [control-texture]\",\"original_user_comment\":\"- Surface texture: make a clear increase relative to the Parent, toward more selective, crisp material-specific surface marks; return to the documented base-style level (sparse, low-contrast selective marks). Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":2,\"annotation_id\":\"control-gradient_colors\",\"source_revision_id\":\"66466d352187425f8b8c7de9030002b2\",\"locator\":\"Gradient colors [control-gradient_colors]\",\"original_user_comment\":\"- Gradient colors: make a clear decrease relative to the Parent, toward flatter, more clearly stepped matte color fills; finish below the documented base-style level (broad matte color shapes without elaborate gradients) with flatter, more clearly stepped matte color fills. Change color transitions only; keep silhouettes crisp and avoid blur, gloss, glow or new lighting.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":3,\"annotation_id\":\"control-ground_variation\",\"source_revision_id\":\"2641a671ae6048cfa3b8a5d8495f8c91\",\"locator\":\"Ground tonal variation [control-ground_variation]\",\"original_user_comment\":\"- Ground tonal variation: make a slight decrease relative to the Parent, toward More uniform natural ground; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only subtle, quiet within-material terrain color variation. Vary broad tones within existing soil or grass, independently of fine texture and boundaries between materials. Preserve continuous ground, terrain types, paths and invisible grid; no tiled patches, checkerboards, new moss, puddles or surface objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":4,\"annotation_id\":\"control-terrain_overlays\",\"source_revision_id\":\"2641a671ae6048cfa3b8a5d8495f8c91\",\"locator\":\"Terrain overlay amount [control-terrain_overlays]\",\"original_user_comment\":\"- Terrain overlay amount: make a clear increase relative to the Parent, toward More secondary ground-cover patches; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only the inherited amount of overlapping ground-cover treatment. Adjust number and coverage of visual patches using ground-cover materials already present. Keep primary terrain types, gameplay footprints and biome fixed. Enforce a clear base-to-cover layer order; secondary covers never overwrite paths, doors, constructed paving or floors. Keep this independent of within-material tonal variation and fine marks.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":5,\"annotation_id\":\"control-tree_crown\",\"source_revision_id\":\"2641a671ae6048cfa3b8a5d8495f8c91\",\"locator\":\"Tree crown exposure [control-tree_crown]\",\"original_user_comment\":\"- Tree crown exposure: make a clear increase relative to the Parent, toward More crown and less visible trunk; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only the inherited tree crown-to-trunk visibility balance. Adjust crown-versus-trunk exposure for existing trees while keeping the established mostly overhead sprite camera, tree scale, species, grid anchors and footprints. Apply consistently to matching trees, including perimeter trees. Do not tilt the tree camera or replace foliage layering with blur.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCONTROL BASELINE COMPARISON — VERSION 1\nCarried control requests keep their ORIGINAL visual baseline. Judge completion by comparing the Generated result with the named original baseline, not by demanding another increase or decrease from the current Parent. A target already achieved in Parent is satisfied when preserved. Compare Parent with Generated only for this attempt's progress. Baselines are comparison evidence, never the starting canvas or a layout target. If a baseline is unavailable, mark that control uncertain rather than inventing relative success or failure.\n{\"source_revision_id\":\"66466d352187425f8b8c7de9030002b2\",\"control_ids\":[\"control-gradient_colors\"],\"baseline_available\":true}\n\nCOMPARISON EVIDENCE ADDENDUM: Status unavailable. Canvas 1536×1024, normalized to saved Parent dimensions.\nParent source 1536×1024 (identity; sha256 d5ffdca5d2982adf13bb804a1fd4a555cd9c20919a96ce6d9ec3fbe82c31381a).\nGenerated provider PNG 1536×1024 (sha256 c4bf64304f83b16590ad0930eb79cbabccaafcff72640853f69c3e13ef17a963); identity transform to 1536×1024, scale 1×1.\nUnavailable or skipped evidence: control-texture: no valid localized bounds; control-gradient_colors: no valid localized bounds; control-ground_variation: no valid localized bounds; control-terrain_overlays: no valid localized bounds; control-tree_crown: no valid localized bounds.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.\nNo additional crop evidence is supplied for this detail pass; say so explicitly.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-texture",
+          "status": "unmet",
+          "evidence": "No additional crops are available; in the whole images, the wooden floor and work surfaces retain essentially the same fine material marks, while the added ground flecks read as separate cover patches rather than increased selective surface detailing.",
+          "repair_instruction": "Add a clear increase in sparse, crisp, material-specific surface marks to the existing surfaces without changing silhouettes, structural detail, or edge sharpness.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The requested selective material-specific surface marks show no clear increase from Parent to Generated."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.34,
+              "y": 0.18,
+              "width": 0.3,
+              "height": 0.35
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-gradient_colors",
+          "status": "unmet",
+          "evidence": "No additional crops are available; compared with the named baseline and Parent, the whole result still shows shaded color transitions on the wooden walls, tree bark, and barrels rather than clearly flatter, stepped matte fills.",
+          "repair_instruction": "Reduce color transitions across the existing materials to broad, flatter, more clearly stepped matte fills while keeping edges crisp and adding no new lighting effects.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The requested flattening of color transitions is not visibly advanced from Parent to Generated."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.33,
+              "y": 0.15,
+              "width": 0.31,
+              "height": 0.38
+            },
+            {
+              "x": 0.66,
+              "y": 0.54,
+              "width": 0.19,
+              "height": 0.13
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-ground_variation",
+          "status": "unmet",
+          "evidence": "No additional crops are available; broad tonal mottling across the exposed soil remains similar to Parent, and the new small green flecks are distinct cover marks rather than a decrease in within-soil tonal variation.",
+          "repair_instruction": "Slightly reduce broad tonal variation within the existing soil while preserving continuous ground, terrain types, paths, and the separate cover patches.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Broad within-soil tonal variation shows no clear decrease from Parent to Generated."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.13,
+              "y": 0.12,
+              "width": 0.72,
+              "height": 0.68
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-terrain_overlays",
+          "status": "satisfied",
+          "evidence": "No additional crops are available; the whole Generated image has visibly more small green ground-cover patches across the soil, while the constructed stone paths remain visibly clear.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Secondary ground-cover patches are more numerous and widespread in Generated than in Parent."
+          },
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-tree_crown",
+          "status": "unmet",
+          "evidence": "No additional crops are available; some crowns, including the large middle-left tree, look fuller with less exposed trunk, but the small upper-middle tree and large lower-right tree retain essentially the Parent crown-to-trunk balance.",
+          "repair_instruction": "Increase crown exposure and reduce visible trunk consistently on all existing trees, including the upper-middle and lower-right examples, while preserving the overhead camera, scale, species, and footprints.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Some tree crowns are fuller with less exposed trunk in Generated than in Parent, though this change is not consistent across the scene."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.3,
+              "y": 0.02,
+              "width": 0.1,
+              "height": 0.14
+            },
+            {
+              "x": 0.8,
+              "y": 0.7,
+              "width": 0.19,
+              "height": 0.28
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_031977fb9b3b18d0016ae00605f5ac87d2be42212269219889",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 8041,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5867
+        },
+        "output_tokens": 4403,
+        "output_tokens_details": {
+          "reasoning_tokens": 3337
+        },
+        "total_tokens": 12444
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\e98f10b48dd340d6b67ad39d63580ef1\\e633c56fac384e17a64f02b5282fb0f9.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-texture\",\n      \"status\": \"unmet\",\n      \"evidence\": \"No additional crops are available; in the whole images, the wooden floor and work surfaces retain essentially the same fine material marks, while the added ground flecks read as separate cover patches rather than increased selective surface detailing.\",\n      \"repair_instruction\": \"Add a clear increase in sparse, crisp, material-specific surface marks to the existing surfaces without changing silhouettes, structural detail, or edge sharpness.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The requested selective material-specific surface marks show no clear increase from Parent to Generated.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.34,\n          \"y\": 0.18,\n          \"width\": 0.3,\n          \"height\": 0.35\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-gradient_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"No additional crops are available; compared with the named baseline and Parent, the whole result still shows shaded color transitions on the wooden walls, tree bark, and barrels rather than clearly flatter, stepped matte fills.\",\n      \"repair_instruction\": \"Reduce color transitions across the existing materials to broad, flatter, more clearly stepped matte fills while keeping edges crisp and adding no new lighting effects.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The requested flattening of color transitions is not visibly advanced from Parent to Generated.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.33,\n          \"y\": 0.15,\n          \"width\": 0.31,\n          \"height\": 0.38\n        },\n        {\n          \"x\": 0.66,\n          \"y\": 0.54,\n          \"width\": 0.19,\n          \"height\": 0.13\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-ground_variation\",\n      \"status\": \"unmet\",\n      \"evidence\": \"No additional crops are available; broad tonal mottling across the exposed soil remains similar to Parent, and the new small green flecks are distinct cover marks rather than a decrease in within-soil tonal variation.\",\n      \"repair_instruction\": \"Slightly reduce broad tonal variation within the existing soil while preserving continuous ground, terrain types, paths, and the separate cover patches.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Broad within-soil tonal variation shows no clear decrease from Parent to Generated.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.13,\n          \"y\": 0.12,\n          \"width\": 0.72,\n          \"height\": 0.68\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-terrain_overlays\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"No additional crops are available; the whole Generated image has visibly more small green ground-cover patches across the soil, while the constructed stone paths remain visibly clear.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Secondary ground-cover patches are more numerous and widespread in Generated than in Parent.\"\n      },\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-tree_crown\",\n      \"status\": \"unmet\",\n      \"evidence\": \"No additional crops are available; some crowns, including the large middle-left tree, look fuller with less exposed trunk, but the small upper-middle tree and large lower-right tree retain essentially the Parent crown-to-trunk balance.\",\n      \"repair_instruction\": \"Increase crown exposure and reduce visible trunk consistently on all existing trees, including the upper-middle and lower-right examples, while preserving the overhead camera, scale, species, and footprints.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Some tree crowns are fuller with less exposed trunk in Generated than in Parent, though this change is not consistent across the scene.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.3,\n          \"y\": 0.02,\n          \"width\": 0.1,\n          \"height\": 0.14\n        },\n        {\n          \"x\": 0.8,\n          \"y\": 0.7,\n          \"width\": 0.19,\n          \"height\": 0.28\n        }\n      ]\n    }\n  ]\n}",
+      "review_rules_version": 2,
+      "duration_ms": 49907
+    }
+  ],
+  "crops": [],
+  "crop_evidence": {
+    "version": 1,
+    "status": "unavailable",
+    "reason": "control-texture: no valid localized bounds; control-gradient_colors: no valid localized bounds; control-ground_variation: no valid localized bounds; control-terrain_overlays: no valid localized bounds; control-tree_crown: no valid localized bounds",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 1536,
+      "height": 1024
+    },
+    "parent": {
+      "sha256": "d5ffdca5d2982adf13bb804a1fd4a555cd9c20919a96ce6d9ec3fbe82c31381a",
+      "width": 1536,
+      "height": 1024,
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "c4bf64304f83b16590ad0930eb79cbabccaafcff72640853f69c3e13ef17a963",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "c4bf64304f83b16590ad0930eb79cbabccaafcff72640853f69c3e13ef17a963",
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    }
+  },
+  "disagreements": [
+    "control-texture",
+    "control-ground_variation",
+    "control-terrain_overlays",
+    "control-tree_crown"
+  ]
+}

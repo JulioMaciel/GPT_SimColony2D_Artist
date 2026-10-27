@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0c1a6c322f318ea8016ae0bfe29c9887d29b881bda3155b404",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7153,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 691,
+    "output_tokens_details": {
+      "reasoning_tokens": 219
+    },
+    "total_tokens": 7844
+  },
+  "image_usage": {
+    "input_tokens": 2069,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 469
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2412
+  },
+  "revised_prompt": "Generate exactly ONE transparent PNG creature sheet, 768x512, with exactly three equal horizontal cells in one row, no borders: NORTH back view on left, EAST true right-facing profile in center, SOUTH front view facing viewer on right. Refine the exact parent identity: one adult male ancient tortoise, same recognizable head-to-body proportion, compact scale, body anchor and shared alignment in every view. Unclothed wild tortoise with a large domed weathered shell, short thick neck, blunt beaked head and broad compact shell/body mass. Keep the three depictions consistent as the same individual. The north view is a genuine rear view with shell scutes and rear neck/head from behind, not a mirrored front. East is a true profile looking right. South is directly front-facing with symmetric shell and visible eyes.\n\nApply clean, controlled crisp dark SVG-like contours, quieter and fewer fine surface marks, broad flatter matte earthy color areas, modest simple cel shading. Keep the existing shell construction and species identity, preserving broad shell scute segmentation and restrained weathered character while simplifying microtexture. Compact readable forms, subtle natural color variation, no excessive textural noise. Preserve the parent’s proportions, pose scale, lighting, and view alignment.\n\nFeature targets on every view: NO nose or snout/nasal detail at all; NO mouth line, opening, beak seam, or oral detail; NO teeth, fangs, or tusks; NO eyebrows; NO ears; NO hands; NO scars; NO tattoos; NO waist division. Keep the recognizable blunt beaked head shape as a smooth closed featureless beak silhouette without any mouth or nose markings, and preserve the existing eyes. No arms, legs, feet, paws, claws, or hidden limbs. Do not imply limbs with shell edges, body projections, cuffs, or any other forms. No clothing, no weapons, no props.\n\nCenter each full creature within its equal cell with even transparent margins; keep each view compact and similarly scaled. Transparent background, alpha. No scenery, ground, cast shadows, labels, text, UI, borders, visible guides, or extra subjects. Exactly one creature identity shown in these three views only.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\4f12527bd151481298384e5bfe23cfe7\\bda60620c8ba43258ae14158d09ef69d.json",
+  "generated_at": "2026-10-27T15:13:56Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_091b6a73a341e023016add558f3a4487d296a5db858923ee75",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 13646,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1377
+    },
+    "output_tokens": 1507,
+    "output_tokens_details": {
+      "reasoning_tokens": 448
+    },
+    "total_tokens": 15153
+  },
+  "image_usage": {
+    "input_tokens": 4377,
+    "input_tokens_details": {
+      "image_tokens": 3305,
+      "text_tokens": 1072
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 4720
+  },
+  "revised_prompt": "REQUIRED REDRAW — generate a fresh complete reconstruction of the current Orchard Border Village scene, not an edit that traces the old pixels. The confirmed missing outcomes are: taller fieldstone walls with BOTH distinct opposite masonry faces and a continuous separate cap; fewer, larger facets in natural rocks; and all requested refinement treatments below. Rebuild the wall geometry throughout every matching wall run in the Parent, including vertical north–south and horizontal east–west runs, while holding the orthographic camera, world grid, cardinal axes and footprints fixed. Use the Parent as the scene reference for identity, arrangement, palette and unrelated content. Return one PNG at exactly 1536×1024.\n\nDepict a paused dark medieval fantasy colony-simulator environment, environment only. Reconstruct the same coherent playable orchard border village: at upper left a roofless single-level half-timber cottage with stone floor, visible entrance, plain bed/table/storage and selective damage; adjoining cider yard with functional wooden cider press, separate harvest baskets and barrels; muddy cart lane running horizontally across the middle with clear connected footpaths; a repairable handcart in its own snapped space beside the route; sparse compact apple orchard rows, low cardinal fieldstone enclosures, a lower-left canvas/harvest supply area, hay bales and crates. Preserve the Parent's overall placement and counts of trees, props, walls and built elements. Keep walkable gaps, quiet open ground and perimeter breathing room. Apples subdued. No people, animals, UI, labels, text, markers or added decorative objects.\n\nCRITICAL WALL RECONSTRUCTION: replace the old thin/flat wall treatment with raised, coherent fieldstone wall runs. Every matching wall orientation in the Parent must show one continuous distinct cap plane and BOTH opposite substantial masonry faces, with readable stone courses: LEFT and RIGHT faces on every north–south run; NORTH and SOUTH faces on every east–west run. Each face must read as a real plane with visible masonry courses, not an outline, bevel, shadow, seam, or thin edge. Keep the two faces symmetric in projected width, each roughly equal in visual prominence to the cap, with one shared clearly increased combined cap-plus-faces height relative to ground cells. Carry the planes coherently through corners, ends and T-junctions. Keep wall runs cardinal, on their existing whole-cell anchors and footprints, and retain doors/openings. Walls alone use the supplied two-face construction perspective; ground, roofs, props and paths remain mostly overhead orthographic. Do not preserve the deficient wall pixels or reduce walls to one visible side.\n\nApply the requested refinements visibly while preserving unrelated scene content: use clean controlled crisp SVG-like contours, broad flatter matte color areas and clearly stepped fills; make surface marks fewer and quieter than in the Parent, below the baseline's already sparse mark level, never blur or smear. Outer contours should be slightly clearer/stronger than the Parent yet still lighter and finer than the style guide's strong baseline contours; keep interior seams slightly less prominent than the Parent without removing construction joints or reducing their count. Simplify foliage layering to broader leaf masses while maintaining each existing plant's identity, count, density, occupied cells and gaps. Within already occupied plant groups, increase the variety of suitable existing non-crop plant types without adding plants or crowding. Slightly broaden muted existing accent colors on existing forms only; add no blossoms, fruit or decorations. Make compact contact shadows lighter. Make natural ground slightly more tonally uniform, with fewer small ground marks and fewer secondary ground-cover patches; maintain continuous soil/grass, paths, existing terrain and clear layer ordering, no checkerboard or tile seams.\n\nReduce natural rock interior facet complexity clearly: existing rocks only, fewer larger broad crisp geological planes; preserve their count, separation, continuity, silhouettes, snapped footprints, and do not alter masonry. Slightly simplify existing shapes into bolder masses without changing identities, construction topology or gameplay function. Existing trees: expose more crown and less trunk, consistently, preserving compact mostly-overhead crowns, species, size, anchors and footprints. Make matte form shading more evenly ambient with slightly less face-orientation bias, and retain light compact contact shadows. Make props more visually isolated within their current footprints using clear padding, without relocating, resizing, merging or changing neighboring objects. No water is present: do not add water. No new objects, terrain features, plants, rocks or perimeter crowding.\n\nMuted charcoal stone, weathered warm timber, subdued olive and forest greens, restrained burgundy and dull ochre; readable midtones, dark medieval mood, crisp masonry joints and plank divisions, quiet natural ground. Even ambient illumination, subtle stepped matte shading, no elaborate gradients, shine, glow, long cast shadows, or photographic noise. Fixed mostly top-down orthographic map, north–south vertical and east–west horizontal, square ground cells, shared invisible grid with all objects snapped; no grid lines, isometric projection, horizon or camera tilt. Preserve the Parent's scene arrangement except where rebuilding the targeted wall geometry and internal material treatments requires reconstruction. PNG output, no other output.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\2d9537555a5945c09a98dc49db46b279\\abb53d04f5b14e20b7add72d84ab367e.json",
+  "generated_at": "2026-10-25T01:03:51Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

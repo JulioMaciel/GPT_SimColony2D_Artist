@@ -18,8 +18,8 @@ const BASELINE = {
   deferredControlCount: 16,
   checklistItems: 5,
   appliedControlKeys: ["wall_height", "wall_faces"],
-  referenceImages: 6,
-  archivedReferenceImages: 9,
+  referenceImages: 5, // New scene requests exclude the creature master sheet.
+  archivedReferenceImages: 8,
   reviewAssessments: 2,
   reviewDisagreements: 9,
   width: 1536,
@@ -170,7 +170,7 @@ function seedV2(fixture: ReturnType<typeof setup>) {
   return { scene, parent, targets, annotations: annotationsData.annotations };
 }
 
-test("Cathedral 30 V2 refinement freezes five corrections and sends six reference images", async () => {
+test("Cathedral 30 V2 refinement freezes five corrections and sends five scene reference images", async () => {
   const fixture = setup();
   try {
     const { scene, parent, targets } = seedV2(fixture);
@@ -277,6 +277,7 @@ test("Cathedral 30 V2 replay checks five submitted items in parallel and retries
         return {
           annotation_id, status: "satisfied", evidence: `${pass} confirms the requested outcome in the clean result.`,
           repair_instruction: "", remaining_regions: [],
+          visible_change: "unchanged", progress: { version: 1, outcome: "unchanged", evidence: "The requested feature is unchanged between the identical fixture images." },
           ...(target ? { features: target.required_features.map((name) => ({ name, status: "satisfied", evidence: "This requested plane is visible." })) } : {}),
         };
       }) });
@@ -303,7 +304,8 @@ test("Cathedral 30 V2 replay checks five submitted items in parallel and retries
     assert.equal(submittedImages, BASELINE.referenceImages);
     assert.equal(firstChecks.length, 2);
     assert.deepEqual(fixture.store.find("jobs", job.id).correction_review?.assessments?.map((assessment) => assessment.pass), ["overview", "detail"]);
-    assert.equal(fixture.store.find("jobs", job.id).correction_review?.status, "passed");
+    assert.equal(fixture.store.find("jobs", job.id).correction_review?.status, "passed",
+      fixture.store.find("jobs", job.id).correction_review?.error);
 
     const store = fixture.reopen();
     const retriedInputs: unknown[][] = [];
@@ -325,6 +327,7 @@ test("Cathedral 30 V2 replay checks five submitted items in parallel and retries
         return {
           annotation_id, status: "satisfied", evidence: `${pass} confirms the requested outcome in the clean result.`,
           repair_instruction: "", remaining_regions: [],
+          visible_change: "unchanged", progress: { version: 1, outcome: "unchanged", evidence: "The requested feature is unchanged between the identical fixture images." },
           ...(target ? { features: target.required_features.map((name) => ({ name, status: "satisfied", evidence: "This requested plane is visible." })) } : {}),
         };
       }) });

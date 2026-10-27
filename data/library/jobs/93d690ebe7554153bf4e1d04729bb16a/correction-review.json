@@ -1,0 +1,419 @@
+{
+  "id": "c4f99477f11445fc88cd8174ee55ace6",
+  "created_at": "2026-10-27T01:14:42Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "2967b000669b4fd18062c74d64f7a4a9",
+      "status": "unmet",
+      "evidence": "overview: Sleeve-like fabric still covers or suggests arms, and garment fabric still extends below the belt in all three views.\ndetail: The back, profile, and front views still show sleeve-like cloth covering or suggesting arms, and tunic fabric continues below the belt in every view.",
+      "visible_change": "unchanged",
+      "progress": {
+        "version": 1,
+        "outcome": "unchanged",
+        "evidence": "overview: Arm-covering fabric and below-belt garment hems remain visible in all three views, with no meaningful reduction from the Parent.\ndetail: Arm-covering cloth and garment fabric below the belt remain about as prominent in all three views as in the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.06,
+          "y": 0.53,
+          "width": 0.06,
+          "height": 0.22
+        },
+        {
+          "x": 0.24,
+          "y": 0.53,
+          "width": 0.06,
+          "height": 0.22
+        },
+        {
+          "x": 0.07,
+          "y": 0.81,
+          "width": 0.22,
+          "height": 0.07
+        },
+        {
+          "x": 0.4,
+          "y": 0.54,
+          "width": 0.08,
+          "height": 0.21
+        },
+        {
+          "x": 0.42,
+          "y": 0.8,
+          "width": 0.18,
+          "height": 0.08
+        },
+        {
+          "x": 0.7,
+          "y": 0.53,
+          "width": 0.08,
+          "height": 0.22
+        },
+        {
+          "x": 0.89,
+          "y": 0.53,
+          "width": 0.06,
+          "height": 0.22
+        },
+        {
+          "x": 0.71,
+          "y": 0.81,
+          "width": 0.22,
+          "height": 0.07
+        },
+        {
+          "x": 0.056,
+          "y": 0.568,
+          "width": 0.064,
+          "height": 0.188
+        },
+        {
+          "x": 0.225,
+          "y": 0.562,
+          "width": 0.07,
+          "height": 0.198
+        },
+        {
+          "x": 0.065,
+          "y": 0.801,
+          "width": 0.222,
+          "height": 0.078
+        },
+        {
+          "x": 0.4,
+          "y": 0.552,
+          "width": 0.127,
+          "height": 0.208
+        },
+        {
+          "x": 0.419,
+          "y": 0.796,
+          "width": 0.186,
+          "height": 0.083
+        },
+        {
+          "x": 0.697,
+          "y": 0.537,
+          "width": 0.078,
+          "height": 0.234
+        },
+        {
+          "x": 0.885,
+          "y": 0.537,
+          "width": 0.059,
+          "height": 0.234
+        },
+        {
+          "x": 0.703,
+          "y": 0.799,
+          "width": 0.241,
+          "height": 0.08
+        }
+      ],
+      "repair_instruction": "Remove the fabric covering or suggesting arms and the garment fabric below the belt in all three views. Keep clothing confined to the torso and ending at the belt/waist; preserve the hat, hair, face, belt, colors, identity, and view alignment.\nRemove the cloth over or suggesting arms and remove all garment fabric below the belt in all three views. Keep clothing confined to the torso and ending at the waist."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "7300a058b5374214aa21f51e7582826b",
+      "created_at": "2026-10-27T01:14:43Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Outfitted creatures and base bodies use one horizontal row with equal cells. COMPLETE CLOTHING SHEET EXCEPTION: equipment=\"all\" uses exactly one PNG with three direction columns and five equal category rows, top to bottom: headwear, torso clothing/armor, cloak/mantle, apron/outer vest, belt/pouches. Isolate each category in its own row with no body; absent categories stay transparent. This asset layout overrides single-row instructions in source briefs or guides. Never copy the multiple subjects or the front-first order from the reference collage. All views must use the SAME source identity, gender, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins, except equipment assets show garments only with no creature, body, head, hair, face, skin or mannequin. No scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across direction cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}, and features ([]). Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion, generic visible change, and progress are separate: an already satisfied outcome can be unchanged, and a changed result can regress. Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"2967b000669b4fd18062c74d64f7a4a9\",\"original_user_comment\":\"it is not just the arms and legs that should not be visible, but also part of the cloth that go over them should also not be included on the drawing\",\"user_clarifications\":[],\"reviewed_instruction\":\"In all three views, remove the cloak fabric that extends over or suggests arms, and remove the lower garment fabric that extends over or suggests legs. Keep the clothing confined to the torso and ending at the belt/waist; preserve the hat, hair, face, belt, colors, identity, and view alignment.\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "2967b000669b4fd18062c74d64f7a4a9",
+          "status": "unmet",
+          "evidence": "Sleeve-like fabric still covers or suggests arms, and garment fabric still extends below the belt in all three views.",
+          "repair_instruction": "Remove the fabric covering or suggesting arms and the garment fabric below the belt in all three views. Keep clothing confined to the torso and ending at the belt/waist; preserve the hat, hair, face, belt, colors, identity, and view alignment.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Arm-covering fabric and below-belt garment hems remain visible in all three views, with no meaningful reduction from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.06,
+              "y": 0.53,
+              "width": 0.06,
+              "height": 0.22
+            },
+            {
+              "x": 0.24,
+              "y": 0.53,
+              "width": 0.06,
+              "height": 0.22
+            },
+            {
+              "x": 0.07,
+              "y": 0.81,
+              "width": 0.22,
+              "height": 0.07
+            },
+            {
+              "x": 0.4,
+              "y": 0.54,
+              "width": 0.08,
+              "height": 0.21
+            },
+            {
+              "x": 0.42,
+              "y": 0.8,
+              "width": 0.18,
+              "height": 0.08
+            },
+            {
+              "x": 0.7,
+              "y": 0.53,
+              "width": 0.08,
+              "height": 0.22
+            },
+            {
+              "x": 0.89,
+              "y": 0.53,
+              "width": 0.06,
+              "height": 0.22
+            },
+            {
+              "x": 0.71,
+              "y": 0.81,
+              "width": 0.22,
+              "height": 0.07
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_0995ac87be8d0361016adffb4c66c087d2a64dd05f57611078",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 3966,
+        "input_tokens_details": {
+          "cache_write_tokens": 2540,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2540
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1648,
+        "output_tokens_details": {
+          "reasoning_tokens": 1162
+        },
+        "total_tokens": 5614
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\93d690ebe7554153bf4e1d04729bb16a\\7300a058b5374214aa21f51e7582826b.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"2967b000669b4fd18062c74d64f7a4a9\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Sleeve-like fabric still covers or suggests arms, and garment fabric still extends below the belt in all three views.\",\n      \"repair_instruction\": \"Remove the fabric covering or suggesting arms and the garment fabric below the belt in all three views. Keep clothing confined to the torso and ending at the belt/waist; preserve the hat, hair, face, belt, colors, identity, and view alignment.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Arm-covering fabric and below-belt garment hems remain visible in all three views, with no meaningful reduction from the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\"x\": 0.06, \"y\": 0.53, \"width\": 0.06, \"height\": 0.22},\n        {\"x\": 0.24, \"y\": 0.53, \"width\": 0.06, \"height\": 0.22},\n        {\"x\": 0.07, \"y\": 0.81, \"width\": 0.22, \"height\": 0.07},\n        {\"x\": 0.40, \"y\": 0.54, \"width\": 0.08, \"height\": 0.21},\n        {\"x\": 0.42, \"y\": 0.80, \"width\": 0.18, \"height\": 0.08},\n        {\"x\": 0.70, \"y\": 0.53, \"width\": 0.08, \"height\": 0.22},\n        {\"x\": 0.89, \"y\": 0.53, \"width\": 0.06, \"height\": 0.22},\n        {\"x\": 0.71, \"y\": 0.81, \"width\": 0.22, \"height\": 0.07}\n      ]\n    }\n  ]\n}",
+      "review_rules_version": 2,
+      "duration_ms": 31749
+    },
+    {
+      "id": "997b3691f26e494fa3b742d4720b1dcf",
+      "created_at": "2026-10-27T01:15:15Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Outfitted creatures and base bodies use one horizontal row with equal cells. COMPLETE CLOTHING SHEET EXCEPTION: equipment=\"all\" uses exactly one PNG with three direction columns and five equal category rows, top to bottom: headwear, torso clothing/armor, cloak/mantle, apron/outer vest, belt/pouches. Isolate each category in its own row with no body; absent categories stay transparent. This asset layout overrides single-row instructions in source briefs or guides. Never copy the multiple subjects or the front-first order from the reference collage. All views must use the SAME source identity, gender, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins, except equipment assets show garments only with no creature, body, head, hair, face, skin or mannequin. No scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across direction cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}, and features ([]). Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion, generic visible change, and progress are separate: an already satisfied outcome can be unchanged, and a changed result can regress. Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"2967b000669b4fd18062c74d64f7a4a9\",\"original_user_comment\":\"it is not just the arms and legs that should not be visible, but also part of the cloth that go over them should also not be included on the drawing\",\"user_clarifications\":[],\"reviewed_instruction\":\"In all three views, remove the cloak fabric that extends over or suggests arms, and remove the lower garment fabric that extends over or suggests legs. Keep the clothing confined to the torso and ending at the belt/waist; preserve the hat, hair, face, belt, colors, identity, and view alignment.\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status available. Canvas 768×512, normalized to saved Parent dimensions.\nParent source 768×512 (identity; sha256 4591266c8d3c16454eb0aff7ca67b5603805cf696b1c98796c4641c7b67a725a).\nGenerated provider PNG 1536×1024 (sha256 ee405e7a520a4add0efa4f9a0486437ee163ba8ed00572b292a572e96cc991d0); resize transform to 768×512, scale 0.5×0.5.\nCrop 2967b000669b4fd18062c74d64f7a4a9/sheet: comparison bounds {\"x\":0,\"y\":133,\"width\":768,\"height\":379}; This crop follows the current Parent marker across the sheet. Confirm the requested feature in the clean whole images.; parent crop sha256 da1a6ed42e0cbe637f2d1c13410363355c45c1b8cb0ff52ffb4868406097faf7, result crop sha256 56a0411e2c4bf5a7729e1548e1886707a4c743a8941c0cb5c989d4bae52eac7b.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "2967b000669b4fd18062c74d64f7a4a9",
+          "status": "unmet",
+          "evidence": "The back, profile, and front views still show sleeve-like cloth covering or suggesting arms, and tunic fabric continues below the belt in every view.",
+          "repair_instruction": "Remove the cloth over or suggesting arms and remove all garment fabric below the belt in all three views. Keep clothing confined to the torso and ending at the waist.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Arm-covering cloth and garment fabric below the belt remain about as prominent in all three views as in the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.056,
+              "y": 0.568,
+              "width": 0.064,
+              "height": 0.188
+            },
+            {
+              "x": 0.225,
+              "y": 0.562,
+              "width": 0.07,
+              "height": 0.198
+            },
+            {
+              "x": 0.065,
+              "y": 0.801,
+              "width": 0.222,
+              "height": 0.078
+            },
+            {
+              "x": 0.4,
+              "y": 0.552,
+              "width": 0.127,
+              "height": 0.208
+            },
+            {
+              "x": 0.419,
+              "y": 0.796,
+              "width": 0.186,
+              "height": 0.083
+            },
+            {
+              "x": 0.697,
+              "y": 0.537,
+              "width": 0.078,
+              "height": 0.234
+            },
+            {
+              "x": 0.885,
+              "y": 0.537,
+              "width": 0.059,
+              "height": 0.234
+            },
+            {
+              "x": 0.703,
+              "y": 0.799,
+              "width": 0.241,
+              "height": 0.08
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_0942e3e191e3f778016adffb6c80bc87d28c3a43995bf23037",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 5321,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2540
+        },
+        "output_tokens": 1776,
+        "output_tokens_details": {
+          "reasoning_tokens": 1305
+        },
+        "total_tokens": 7097
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\93d690ebe7554153bf4e1d04729bb16a\\997b3691f26e494fa3b742d4720b1dcf.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"2967b000669b4fd18062c74d64f7a4a9\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The back, profile, and front views still show sleeve-like cloth covering or suggesting arms, and tunic fabric continues below the belt in every view.\",\n      \"repair_instruction\": \"Remove the cloth over or suggesting arms and remove all garment fabric below the belt in all three views. Keep clothing confined to the torso and ending at the waist.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Arm-covering cloth and garment fabric below the belt remain about as prominent in all three views as in the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\"x\": 0.056, \"y\": 0.568, \"width\": 0.064, \"height\": 0.188},\n        {\"x\": 0.225, \"y\": 0.562, \"width\": 0.07, \"height\": 0.198},\n        {\"x\": 0.065, \"y\": 0.801, \"width\": 0.222, \"height\": 0.078},\n        {\"x\": 0.4, \"y\": 0.552, \"width\": 0.127, \"height\": 0.208},\n        {\"x\": 0.419, \"y\": 0.796, \"width\": 0.186, \"height\": 0.083},\n        {\"x\": 0.697, \"y\": 0.537, \"width\": 0.078, \"height\": 0.234},\n        {\"x\": 0.885, \"y\": 0.537, \"width\": 0.059, \"height\": 0.234},\n        {\"x\": 0.703, \"y\": 0.799, \"width\": 0.241, \"height\": 0.08}\n      ]\n    }\n  ]\n}",
+      "review_rules_version": 2,
+      "duration_ms": 33621
+    }
+  ],
+  "crops": [
+    {
+      "annotation_id": "2967b000669b4fd18062c74d64f7a4a9",
+      "rect": {
+        "x": 0,
+        "y": 133,
+        "width": 768,
+        "height": 379
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\93d690ebe7554153bf4e1d04729bb16a\\checks\\c4f99477f11445fc88cd8174ee55ace6\\2967b000669b4fd18062c74d64f7a4a9-sheet-comparison-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\93d690ebe7554153bf4e1d04729bb16a\\checks\\c4f99477f11445fc88cd8174ee55ace6\\2967b000669b4fd18062c74d64f7a4a9-sheet-comparison-result.png",
+      "parent_sha256": "da1a6ed42e0cbe637f2d1c13410363355c45c1b8cb0ff52ffb4868406097faf7",
+      "result_sha256": "56a0411e2c4bf5a7729e1548e1886707a4c743a8941c0cb5c989d4bae52eac7b",
+      "inherited_locator": false,
+      "view": "sheet",
+      "localization": "sheet_locator",
+      "localization_note": "This crop follows the current Parent marker across the sheet. Confirm the requested feature in the clean whole images.",
+      "parent_source_sha256": "4591266c8d3c16454eb0aff7ca67b5603805cf696b1c98796c4641c7b67a725a",
+      "result_source_sha256": "ee405e7a520a4add0efa4f9a0486437ee163ba8ed00572b292a572e96cc991d0",
+      "parent_comparison_sha256": "4591266c8d3c16454eb0aff7ca67b5603805cf696b1c98796c4641c7b67a725a",
+      "result_comparison_sha256": "2239de8ed6c8bf9d03db84f2274716eb582c3bd7381f1de520da414dc97db37d",
+      "parent_transform": {
+        "method": "identity",
+        "source_width": 768,
+        "source_height": 512,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 1,
+        "scale_y": 1
+      },
+      "result_transform": {
+        "method": "resize",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 0.5,
+        "scale_y": 0.5
+      },
+      "parent_original_width": 768,
+      "parent_original_height": 512,
+      "result_original_width": 1536,
+      "result_original_height": 1024
+    }
+  ],
+  "crop_evidence": {
+    "version": 1,
+    "status": "available",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 768,
+      "height": 512
+    },
+    "parent": {
+      "sha256": "4591266c8d3c16454eb0aff7ca67b5603805cf696b1c98796c4641c7b67a725a",
+      "width": 768,
+      "height": 512,
+      "transform": {
+        "method": "identity",
+        "source_width": 768,
+        "source_height": 512,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "ee405e7a520a4add0efa4f9a0486437ee163ba8ed00572b292a572e96cc991d0",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "2239de8ed6c8bf9d03db84f2274716eb582c3bd7381f1de520da414dc97db37d",
+      "transform": {
+        "method": "resize",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 0.5,
+        "scale_y": 0.5
+      }
+    }
+  },
+  "disagreements": []
+}

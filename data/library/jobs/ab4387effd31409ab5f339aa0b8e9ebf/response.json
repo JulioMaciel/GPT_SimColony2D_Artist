@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_06ef8f2f35b0a10f016adfcd26ecd087d280a8886e12824474",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 14622,
+    "input_tokens_details": {
+      "cache_write_tokens": 1395,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1395
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1221,
+    "output_tokens_details": {
+      "reasoning_tokens": 334
+    },
+    "total_tokens": 15843
+  },
+  "image_usage": {
+    "input_tokens": 5778,
+    "input_tokens_details": {
+      "image_tokens": 4864,
+      "text_tokens": 914
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 6121
+  },
+  "revised_prompt": "Refine the supplied Parent image, Haunted Moor · 36, as the sole starting canvas. Return one PNG at 1536×1024. Keep the same scene identity and composition: roofless stone shelter upper-left with visible doorway and furnishings, central old supply court, plain provision chest, repairable handcart, shallow stone well, connected cardinal worn paths, dark peat pools, sparse heather and compact leafless trees. No characters, creatures, UI, text, labels, selection markers, ghosts, floating objects, fog veil, emitted light, new props, or new vegetation. Preserve object counts, identities, footprints, snapped anchors, cardinal axes, walking routes, water boundaries and level. The requested edits are chiefly drawing treatment and the shelter wall geometry; redraw those targeted wall planes as needed rather than preserving their current defective geometry.\n\nShelter masonry correction: every visible north–south wall run must have a distinct continuous cap and BOTH opposite masonry faces, left and right, with readable courses; every east–west run must have a distinct continuous cap and BOTH opposite faces, north and south, with readable courses. Faces must be real broad planes, symmetric in projected width, each approximately 1.5 times the cap width; do not substitute bevels, seams, shadows, or a single lateral face. Keep one consistent combined cap-and-faces height across orientations, increase apparent wall height relative to the parent, and make both faces clearly exposed within that height. Show coherent planes through corners and ends. Preserve the shelter footprint, cardinal alignment, wall cell anchors, visible entrance, and door opening; the doorway replaces its wall cell. Keep faces within the assigned footprint and do not block the path. The wall target is geometry evidence only, not a source of labels or styling. Apply the two-face construction only to the shelter’s existing masonry walls.\n\nApply the requested refinement controls: stronger, clearer overall outer contours than the parent, with standalone trees, rocks and built objects outlined strongly and comparably, while continuous terrain/background cover remains quieter; separately increase the relative contour prominence of standalone objects. Keep fine internal divisions finer than silhouettes. Use clean controlled crisp SVG-like contours, quieter fine surface marks and broader flatter matte color areas across wood, stone, ground and foliage. Flatten color transitions into clear stepped matte fills and reduce form-shadow depth slightly, with even ambient light, readable planes and small contact shadows; no gloss, blur, glow or shared directional light. Warm earthy material hues slightly while retaining muted charcoal masonry, gray-olive moor, restrained burgundy heather and legible midtones. Keep clear but not exaggerated separation between materials. Increase prominence of existing interior seams/joints and broaden coverage of existing accent colors only on existing forms; add no decorations or objects. Simplify foliage to broader, less-layered leaf masses, while making the existing plant groupings more distinct in suitable plant types without increasing plant count, density, occupied cells or perimeter crowding. Slightly bolder shape language without changing asset identities or construction topology.\n\nNatural rock treatment: on existing loose rocks only, reduce subdivisions to fewer, larger crisp facets; preserve every rock’s count, separation, geological continuity, silhouette, footprint and placement. Do not turn rocks into masonry or alter shelter wall courses. Natural ground: noticeably reduce tiny ground marks and secondary ground-cover patches, retaining open quiet readable gray-olive peat and existing terrain types; no grid seams, checkerboard, puddles or added clutter. Existing water: calmer and smoother with only a few subtle ripples, but clearer matte shallow-shore versus deeper-interior tones in the same dark blue-green family; preserve banks, boundaries, level and footprint, with no reflections or gloss. Increase clear visual padding around each existing prop within its footprint without moving, shrinking, merging, or rearranging props.\n\nKeep the fixed orthographic mostly top-down colony-simulator view, square ground cells, north–south vertical/east–west horizontal, square grid alignment and image axes. No isometric view, horizon or perspective tilt. Preserve the parent’s distinct scene layout and useful construction details; simplify texture and style as specified, not the gameplay objects. Keep the moor’s dark medieval mood with readable midtones and restrained matte form shading. Crisp gameplay-scale readability.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\ab4387effd31409ab5f339aa0b8e9ebf\\9fe34b2562fd4b25a401af173b374d39.json",
+  "generated_at": "2026-10-26T21:58:31Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

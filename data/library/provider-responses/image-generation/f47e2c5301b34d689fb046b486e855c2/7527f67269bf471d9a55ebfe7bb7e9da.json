@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0f1225f6b6671a76016add5732273887d2808e042132d12b3f",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7057,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 868,
+    "output_tokens_details": {
+      "reasoning_tokens": 389
+    },
+    "total_tokens": 7925
+  },
+  "imageUsage": {
+    "input_tokens": 2076,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 476
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2419
+  },
+  "revisedPrompt": "Generate exactly one polished PNG character-sheet image with transparent alpha background, 768x512 composition. Exactly ONE adult male high elf scout identity shown three times in a single horizontal row of three equal-width cells, left-to-right: NORTH = true back view facing away, EAST = true right-facing profile, SOUTH = front view facing viewer. Same character, scale, proportions, head position, body anchor, color palette and outfit in all three views. Each full figure centered in its cell with generous even transparent margins; no overlap.\n\nCompact stylized fantasy pawn in the shared master character-sheet drawing language: clean dark crisp outer contours slightly stronger than ordinary fine interior seams, earthy muted colors, selective interior linework, modest matte cel shading, readable compact forms, adult and elegant. Refined narrow male elven face, pale warm skin, swept-back pale blond hair in broad coherent locks, long pointed elf ears are specifically ABSENT in all views. No separate eyebrow marks at all. Eyes remain visible and unchanged, dark simple eyes. Very subtle but visible small nose detail and very subtle minimal mouth line; no teeth, fangs or tusks. No scars and no tattoos. Restrained expression.\n\nScout clothing: light brown leather vest over the compact torso, short earth-toned olive-brown cloak draped over shoulders and upper back, practical leather belt with small simple pouches. Keep gear tasteful and coherent across views; cloak is short, ending around mid-torso, and vest and belt are visible. Back view shows back of hair, cloak and vest; profile is clearly right-facing; front view shows face and outfit. Garments form a compact torso-only silhouette and must not suggest limbs.\n\nStrict anatomy: no arms, no forearms, no hands, no legs, no feet, no paws. No sleeves, dangling cuffs, gloves or boots. Smooth compact pawn body concealed by torso clothing; no visible waist division or separate pelvis. No weapons, shields, ammunition or quivers. No environment, ground, cast shadow, props, UI, labels, text, grid, cell borders or guides. Transparent background, not black. Strongly preserve consistent alignment across the three views, with north a genuine back view and east a genuine right-facing profile.",
+  "imageToolCallIds": [
+    "ig_0f1225f6b6671a76016add5736ff9087d2bf0826c9d4315649"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0f1225f6b6671a76016add5736ff9087d2bf0826c9d4315649",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one polished PNG character-sheet image with transparent alpha background, 768x512 composition. Exactly ONE adult male high elf scout identity shown three times in a single horizontal row of three equal-width cells, left-to-right: NORTH = true back view facing away, EAST = true right-facing profile, SOUTH = front view facing viewer. Same character, scale, proportions, head position, body anchor, color palette and outfit in all three views. Each full figure centered in its cell with generous even transparent margins; no overlap.\n\nCompact stylized fantasy pawn in the shared master character-sheet drawing language: clean dark crisp outer contours slightly stronger than ordinary fine interior seams, earthy muted colors, selective interior linework, modest matte cel shading, readable compact forms, adult and elegant. Refined narrow male elven face, pale warm skin, swept-back pale blond hair in broad coherent locks, long pointed elf ears are specifically ABSENT in all views. No separate eyebrow marks at all. Eyes remain visible and unchanged, dark simple eyes. Very subtle but visible small nose detail and very subtle minimal mouth line; no teeth, fangs or tusks. No scars and no tattoos. Restrained expression.\n\nScout clothing: light brown leather vest over the compact torso, short earth-toned olive-brown cloak draped over shoulders and upper back, practical leather belt with small simple pouches. Keep gear tasteful and coherent across views; cloak is short, ending around mid-torso, and vest and belt are visible. Back view shows back of hair, cloak and vest; profile is clearly right-facing; front view shows face and outfit. Garments form a compact torso-only silhouette and must not suggest limbs.\n\nStrict anatomy: no arms, no forearms, no hands, no legs, no feet, no paws. No sleeves, dangling cuffs, gloves or boots. Smooth compact pawn body concealed by torso clothing; no visible waist division or separate pelvis. No weapons, shields, ammunition or quivers. No environment, ground, cast shadow, props, UI, labels, text, grid, cell borders or guides. Transparent background, not black. Strongly preserve consistent alignment across the three views, with north a genuine back view and east a genuine right-facing profile.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0f1225f6b6671a76016add5732273887d2808e042132d12b3f",
+    "object": "response",
+    "created_at": 1792890674,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792890701,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0f1225f6b6671a76016add57330dcc87d2afdab97deafc16a4",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VdNoBPh57jMwhBMuRzhNSW4XKGoFFkOkB-IQEMPiXsOAVlIQzPMZdriw7ewVNviRrd3GpbR_OH0lNWSHGnP0xHN3u6Ub5okTLMPSteeCPnAMnCSzgpncQixb4F_GLYiNG6wBvae9SglmEGXWqCaRjwllh7jbpRfp0FlBm-wZrM8kBv0kRsXpOVF3Cug48Q97A8VEzxH_k-wJ7uXQveRKcKkRlDssDI8E2XR9GSsqn-IHg2nz026e1amDTBAgoqBo89g1ff0gN_p7jjEACJQldNHXIk_ucNSCfjCjx9g0Oig9KdvHQ4eG72MhkdZ03kfiH7gILkQwt4iLCMk8iWHmqGFzeJHS2MW7_1ERRNcZy43IFh_9YgcV8qD44wqvSUvsQrz65zOzzHgbxrdsdEYagJGCxiCrmUrFv_Gloqc2USYYS3ozzdEmlqRL0P2LFpxTGCEto7hu0TW3P6z269gA2DFPf2Asxg6Ziekrv3Mk0oxcPLA9DzID6L_013P-FImY38YKCvUecT19ii0Ti0zfeIKCNLV4mef14Tw5RYLqcvnTYQqj5WI1a119-Zch5GWYHgW131XmJlitzyIKanWZPpdMf6vZONKyxnV1jk3gXaS41W13OYO_jmkCkzEXAKjsycSqGmy-cLq-lftVkL6t8670eszvYDTIglTmTwFyF_VIUTXkbjemAgIbTmydxvPK2-ZiOCus_oHicfjEMkJRc3FRaR_taVNe52FDCSWErfMpP02l_vsPL3vghBIf5g9f-dc7RtV4pH0bignGqjJJ_n0YADY1v5FdPEOk_DLnhf78dOUtuipQ45e-Ten0k1uW-_pKEzKQQWMxRGqc83bYMHFR8NJHvTqOAzzJqqgRrRnWVHEG9pMF2jnYPLoL61mfGYjByKhEVp7INv-VetFqSWr0RA7Lh4AZ5Ekt2XbaBKHW6vKJHn61_ZunarM1sVTt9tRdL_KxZZGtEYY5uDQmBm08CUVB-bS7bmNsTYE8rtpiAkpCTLSlxck_jYgi36TzSkb20nnKl_hKMKjOBpBgLpLapKnUu5OTvDJYmGyZxvCf2l_V4gl9_6ARSry48hwrff5_D_pZpQVEjOXc4QJy02lU1sXIZCuqZ7Z5-unG-7XAJkm6uUjXyI7u7NV7ai9_kjedQ6X6nZJRjvyvoIZ7jERHuUHJmEHVHzulrGFZ1P_csBp5A_C-L_Fo1rHTA-CF5rFXcGRaEyXDTE4doVWNffqzohReoNBFVPJ9T7RVHCX0qTNjIUx_e3VcfIPX0FaoPFPDfMaUFq75Ta7X8esAaV_q0bSiurSfTE_Kwvbpb-aZ1nc948plKZ0NEieTyqLCtWCDvOPnvJB_5nAppw1uLkyIV31AfgAMMNdHe0anfqw9K0aEDBXr5EIjUAICuqIQh0jpFVqRbrWixg7YAlKdTBLwnNTBgFKgtWsQirIe333h8cv0pYt-ugRjqgSr-RZh4ZDi-YBhbiI_ogl1SqPeM0WjAT-v58fKQAvPTeM8KmGe5gqT-4ySCEB0yImtm1Jc3IyOFNC_33Csw42k6lOHgf_yOnBhliFP_cl8wD3JQPSlSN0Nii8Z6p4Y3H5eOmKi0Rd_EIjx04VurNo_eSkMBKxoSlZwwrLXxnjBgpeXWJXnG3XgvNhjfWGxdjNvwbycHXP8jOq5cXA47tjdBdGv5gxoqvtua1-tghMVSuLlY_sTaLB_DSo91aHPTVGDUrhIRHi5HqV2fHalBuZFnwnNdUVBWHkyFw_VLnUKHQJOe3bE7-Ua03FPthLf65Y-uW48XNXdfvJNjoSbpvJJBkxX-iRcrXItJGOZuziglw3JCj0KQvYjJHjSPUUVQo2mruFNID2bKtmr7R2jGKtvmrHge4ET96JjekItHDxSxDk55Am7oEeFJDykAimq61gwl9gnO13955EUn_eLRXt0BaUX_q1W6k7nWfG8mmtLziCa7BgHQGfLup1tqhBy1t6RsXNynl5wLk014IIJXfK_0VAFT1m3x6BohzamgndtJ_zOKko7Ox4weVHztGScfVPfvpq8g1XUkU7mgYd9oLGh7dTZMw3t2qs709n4hF3Emk4eaHBfo6Je_VuQTpfzLQFNvSTSHNs7hIh5x1_e3lVOGo_c2foUXM_AfD1MqS_B2_JvsIQCb4rC_SXgNAn_b_HToV6x0vt0dsrtzn1JeD2ZEtH7VXxl6h9z1uI7pX2hcDxWiNPxOJJRxG2BqJ-zAwdvswKM6lc1q3NTHrseapJAEe8F3IffOoOTyFYLmhBtGUbj8TF7r64kon1Av1ubaDby_4iOOJ9jNP1KFIgBEOMkCMx0PBuVjAzEOwX7EaYewhxIhacdIcVaEpMKLvxE40mv-UF7hJZq8tijp0t7Z6Xo6uKnfEE3dbWoIYgXuKmx7y9azvK1hptFTKqhaoIl3KPjOS4MZ3eKNgr0HZ0R3WJNEvaBTDhaViUazrrQWzw4T049iDnR7WnNCDwPkB3mznlgpCAn9QRSL7CmobqmaAq7Wh2iG8mzIO-W2uFg0KrFMdcQHZqF2B9nJpI41BGOD8esWHqaA42l89I46e-FSTLYxxYbqmG78X3QZB9oE0SfqCogct1QrP2O4_v_jKFz-BRWfMliFcPpCwaJR2yaKkWiX4lHy08khz4QzW_lA0a5W4v9B9qaJJjEIBvtYadsX32ijCaaZrSFzWo8pVSTHxmrWpBx3mTFp7Gfc3E8y8gLmgoptEe_GGWHeuTkg4goHBueFMVlT7mgEvYYJkKLW9aMAYFdmgmfjHCJyeBqPxuqfI26gXtHl_WAKNTLS8fAzn6vFJFju2ye11BR7XJw0OnG_yikSvosGHwRr4TYNpqPdTrwrPv0CXeoLOM7V5U0PFDYNDb1layKLa7gqLZlHyivY_iTMfLbUCTleCVaLhvyVdZpzvBdrKim7XpyyZVfVJbCK64NbY6KRbH-Xey0ykebXSszwDaUbLDQ9r0vb-QLjHfZHzxxHnNg2Tcwvp39WkbekFKgwW3gctVaZUJaDfvw2MOLWj_lV0-rwN0-Pv8ocCkYM1ifpBLrZlZU9dowfpIsAq8B7tq1p73AB7GCjrDyy0cmo8-PiezluVXVEr6yOd3cyn7GcqD1TghTHUXMOT6cndRhESctA42Wc0-47vhDq2aMnh4uB6BYv0zjXBbRpiHn88ISU7MiJ8LTyOSIFY7BOMIyS6qwOPVEBLCPgf2hkgvwAJQ2pQKTIi9C56UVXzuUlPWpVqXo7Rj3TBMbXiw4xQ3RtOHkRcPPYY75fTFPN-hwy19pBKZbU3ta1XjbckWYeUaZ-rbNI2lTS1PhsypizIjH4dX436qNQcEXwp7YH9HS3CivH-YgBF9_SVgXQjkC2FzH8g7OYS7mcb7l7qfm4_O7m9ffOR5ThpTMcxrtrpGZ83gas3OUqznRoBaDsIO3r2fCz0MXXFkJZm3Ys2NVA6g2SEiCfg00E8kIb365rgC8_PPcwt9hiup2DHVfqStDuMEP-QUdt-eQ3pZ-XWzxUbYn69C3Z8JEMPIBN2ibQ3KZfExDcU_sU7MxZ3lzljzl9Vp9MX34nr-yMfU4cmNMkaqo2bigosPhowdtxgu-wvEwqaVsw5pfMB4weocDmOtRodP_xQCQqofMoMz5nRPieam3sWmhzS03w3QHi1CGi9oa1QJ2QU4x7u-hVIBS5Fu_uur-EG6i77CT8kM_Q8pGrKoe35Stum1tRs3nP3BPOAmJ9vNSPqVdHEmhyMSgX3SJP3gI3731KJnBxqp_2iG8n636h_-2G8JUAJx_DuTwHTw52SgiJ99fy1tN6ys8s-ZZyQBFOdgb_5uxsOeXVP79k60Pgi5Qkht17wdzedvsqOtaP0h8AY5PUsoePOFpDie88CIf-r7ZEIrw-Un5qDdK57_87UcgXELsu9ZCAOu29UxHEj-KPSTaVwTB8ZmZxNC9hCi01H4tecnayvRL61X1tjUSVGuvpu9oZ0iOXDXx-LpIh7hJdKVZearSTxpdyos1dk4AZjH2WX_xrDgtTZ6itrBHiFUeWfMvqH2gSbKgbK6tk6n2d0PJaEZRBrLzzB9XsojkKhUVD5kLBg-bOkT6LTa6BLm7PLyodHAQn2HB8BdFy6jlP2W8oCY12NaECwDra78UpnRULknPwr1G4nWeIRDfDwWjK4G2qFjiEHDAsu-DbRrg8nPCRyvkJtvYuSNktKMNjRPjcTppAIuMaqpJKMfiqDhb_wLDqZRIf3NaV8jmeEhQ6Sa9TbliqZWpwsWAZHTC0LNAfdEzdCKsz8SbUtc7pQXi5vzkyim6FV299_WRp8u6HEyaf3u_8rdnmnAVWs6IUJqG_JmEmCcX5-SWRyBhGT9rTX5q22Qf9WO0Zdztwji_nhc1oTKZrSB3bQKkCjPG08ubVYl0sF5A2YJMrWyl18q5kdl7Zvz6d8LVIRpBQZdx6JhgM7OFI88IKL_nMemfmrCnlvjnnRCdibILz01TMSItmULT6aDJSaC68vSF1X_T4sg4YBJj6uApaZW7K97-KHn2nMvsk3bJY-GIPqudGSkTc-AdinYcR5xQPrC5J9T-kNavHnORO990pHjSh7Ap1JVrdi92MLliQqKHKr65v30Zt-_inKuymzwKQbJVilPp8Y3VMw8_f6mEAenMF7bRxcTCLzDB2okPoNnxWSbMSF9IqjkjaR0hcyQrthnOQB9BHdqCaxSiovTJ4vlXL2P5Dt7qeaO-cyuDNcnh6QdMGZYOwk2zwTvGdw6hDnjvV-IRdMRQu5FT2A9F1urK_ENV9YsYaK35bPV6BH2nvkoEkINUwa10TnYti8Qi2AhA1XMb3DHydCgR02RLqaE3ajeWSM3a0XC43_s4UPFY62Ejhh4Wtb1A9JcDIjhrcc_M4a-Jf6524SIw0Fqr6IIJ3Y_Xk3Ttzcv36vxrBwuJkJ36ZuyUW-zh0xeo12T_x4KS-Xq_M5cnjsFSqxAX9cAzJL9uQJm_gHiHHM-zntkBSRI9att7leI_ZNKIVYexVsX93MTF5aRIxy4TzZOZG39faP0wA6wIyTek8EwH60tJWUAs0O8zfE7QIZUU_Mi6SIOpEd-jFgiolpIz5NiEs2Wof_9LbVYZG5za7xa0dgWbh6jern0p6NPBZv4rTIGkaFj6N0BTI1s2sTPLEyToxx1cZ0-CW7ALEXzbMCfAFSf03qnTlANQoln2X3EEKQ38fnAhB1pWQ_G7h78BFvlgBKxugU7HcRhi1SBJ5KrTms7BFu4ESbf89fHc3ULouhUKCj9vwANSrSuw2M6J5_riAndN68ncz5Zh3_BfpqM81Uryyb4-BobKnks9VrPdVvrxAphnP0-HBHoarubC1escAdOFgYmfvR1H-ChsHuYEcGsvng49UWKsO34Jlu-OzXcSKs8QgxfMKlXaI6Rw-xx4g05AT6LGkuIzVY2rH0wbRbf6HpgRfO3qwwK2VKLTC02cIQvOomrt9C24Wao1KVU_W7eVnfUeynVw9FSEXoK0TxSVs6hHCkNctiEuLvp_ulypktpwh5u_r_rmvlAMHlrkYtk0U5Ys6LK9UqiNH4MFhlF92M1c8h94lRT_PWbi-3cyS-qQRd3BXnt-zzVFjuHt89nBv8Hjz6tAg8kmUdtCWNj0XwOr4rI0qKyyNQBWuugEsmUJaQ9Y9s3PZ3tjTWsWK9PrNU3OYL4nEyz-l3R3eq-XMSMKCO8r3dY7R5M17XV9PByoVLXWKnsaWGQLQD2BWmlxQkrRuZlieehcePHKxGSza_f6ioExZspUK4MG-2PI6Zje1KzqJBUWLBAQ90YwN8-vnJibYbUOecAUMDKeOrdAweThiZ1MplNdQZ7PjWpqMBHKxqiYfvWiVc_1aM2bmskn62-lFgLwlJ43OmahHAo8O-byxWozmlk9vRQZTDpNGBQv5LD3ad2smu0LElRtJFrll5SUpKsweRH0nY9vp8l3j7eafQVDEOKHQB-NK7XKkOwa_P9WdMiBy_xo_D1JaoBb4xPuhdVyKKbSXtoZz9zeMp793UD-oprOvGZoAKusEWisH9269Njo7FDoI2N3yajB-WH2oQhBSfuQsbotw35xBspI_UFehQ5Vd6f38DffzYHaUKA6mw3WhGBOJEj2KRn03pkItj5oBJhwh1CKR2It49wAjJzzPPCEf-htmbpNO12YVwAWhAkC4XtCEKr202BhzvgZTR31ROlQmn_ZEeL4OxuAU2E",
+        "summary": []
+      },
+      {
+        "id": "ig_0f1225f6b6671a76016add5736ff9087d2bf0826c9d4315649",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one polished PNG character-sheet image with transparent alpha background, 768x512 composition. Exactly ONE adult male high elf scout identity shown three times in a single horizontal row of three equal-width cells, left-to-right: NORTH = true back view facing away, EAST = true right-facing profile, SOUTH = front view facing viewer. Same character, scale, proportions, head position, body anchor, color palette and outfit in all three views. Each full figure centered in its cell with generous even transparent margins; no overlap.\n\nCompact stylized fantasy pawn in the shared master character-sheet drawing language: clean dark crisp outer contours slightly stronger than ordinary fine interior seams, earthy muted colors, selective interior linework, modest matte cel shading, readable compact forms, adult and elegant. Refined narrow male elven face, pale warm skin, swept-back pale blond hair in broad coherent locks, long pointed elf ears are specifically ABSENT in all views. No separate eyebrow marks at all. Eyes remain visible and unchanged, dark simple eyes. Very subtle but visible small nose detail and very subtle minimal mouth line; no teeth, fangs or tusks. No scars and no tattoos. Restrained expression.\n\nScout clothing: light brown leather vest over the compact torso, short earth-toned olive-brown cloak draped over shoulders and upper back, practical leather belt with small simple pouches. Keep gear tasteful and coherent across views; cloak is short, ending around mid-torso, and vest and belt are visible. Back view shows back of hair, cloak and vest; profile is clearly right-facing; front view shows face and outfit. Garments form a compact torso-only silhouette and must not suggest limbs.\n\nStrict anatomy: no arms, no forearms, no hands, no legs, no feet, no paws. No sleeves, dangling cuffs, gloves or boots. Smooth compact pawn body concealed by torso clothing; no visible waist division or separate pelvis. No weapons, shields, ammunition or quivers. No environment, ground, cast shadow, props, UI, labels, text, grid, cell borders or guides. Transparent background, not black. Strongly preserve consistent alignment across the three views, with north a genuine back view and east a genuine right-facing profile.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0f1225f6b6671a76016add574d556c87d2aa66667c6194acfc",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VdN3RpHAfRrX0gdcxXd17NEnmRU7bBfCMgLUXIB3AeRQjICjT-x69w5XhFdMhQ20wc7Q2XJIGK63aZO4rrR3TovPN4JLRJyU5sZZpnZRqrSMPYFZCXfCDneYu1FVSTfQeqDIPVlMH1buHpw2gAbmm5j-Ny32YASq0LVisz8PYqKrbR3guKZ4feXfNzNfAahjV_EFyJ_E1MQIOXwV3k3QDzUWESFFp_UZyMXJpUFfOd5lz9WQ_RnnSYQvT1icMztX4MaMqbzao2eA8mFoxwJUJXKM-yZIB4fiMjXq4RiQVBPvXwo4H_byWcFJoB9a-Z1uyPOa-prG2HfrTODkkTF6I-nbQ5XjzZhzvdp0ACazihhJMRUXmlFJe_sANCyp-ZNkzl6aY3ziJ72_TkKZBQRbtnXW20KUpmBert_lzGesZlkthaAvVbeJpsHRNKGb8CrGEb2XyUMD1EktaL2P86z5yxTcSwjD23DUmLbY6hEL0GAxsGLGrj6zJ-5C6Lu4s8KMDttDOH3Q7wp-vG5y96CTtIAsCzyNOf1Ul0jELT1R3t2LAqrLlj9t3mCXImeghGtIceXqmOzBoPDmAm79rhHtahbaiDBgVIPyh3R8Dd_RDXh_iMPjX6Pwrn2s09F8Fnnu7skyMQ7HxcP8NhaCYtYkKlfKCUbg6RqWZE3BtmcZu2SDLYwGvK1BPEZtaPSpbGhWePtTc1wMVusZpvBIu0yURJx-5E7_3UUGV562qu38iXx6dpf2nRt1jriFYQouAw6pvkLSMSm5-sIedSDo_a910TMTSeSnEDqJL6RQarRGYvR__mCA79ImKGvDl9_IdgO9zozWA63_5SlHh4E5_QVuMoe6rQx5r329J8RpZvpBoSx8S-BL1XSYVohe23H31YlWAab_8f_DZEv_7X9jQvCjJiIdTZeH41-We0UHHBNjcAYq0Dv8dFnB66sMTQmociBLz4kt5d-qjdARWoKjxx7wFsi0SYBrCmbrAIc7ud9BicWrvw3KQg7r-R0ykH3uD56ZVlFGn7dxm_nEwxo_sj1-toVHSkyTBPkP9Vx050S5hhLJZhRsFPA-s4Z1Hjcu1lmVXGphf0Hxntt_EZbrpYs2ShKzC9Tljc_JSV5GPjj5r0oFZHVL0T2ZUp01Rtodbr7qwfN62t818ZrV-nZfQvFnCi0Koad2evDekZk9SpizYPM3YO9bMrbo2GSZ90m1pPe3o5KsvJOxSAB23R--O1Wmu0OxzxB0_0s-YExGffVRS-eVzZ-4hteg4QUhwVmP9DEHKjaSw0EJa5-USb3ElbMGFMdqU_hJdU-ZVXVT7PmnewOfWusjiqybFAwo86JXtn2ydLCq16Rdv4mFeBW0P_Z1ryyw8nOMYUMTil6xA6mECQ30BSyHVl0aUfoiLAcJq0NnrGeR_HariXZ5Y1xyqyDu0i4ZaR0Bvp3wndgs1hwxZ8F1TRdqEyTZ53_2aIsy8Da8uGjuPIGCoa0ZAgLJcb1NG4srRFyx1gJAc714koh0dqxjmJITr6ufdaFqt2co4RjUv-1YfArZjIbW3YscvkVafNEJA8Gfq5M8H4KYXsvBRzxaouFleVcC5qB0Cs4fsSTp8OCq5i7IO6nBZD8hJL1EXS-ao0sM2On6HPRtiUv6i98JHAU7mUOKtNl1lyiQhml7Y95ew_82-yromJmVk0DK6vbVrEPd8vmwDdhnDu-h7dpYbpwZz0T9l05m6qmXs9ty05m_yLr3kMQ2m2S_V5lKwWEWC5TAtz6XcMp1SA2fP15IXS3-5-4fB3xZbP6uXveZ2Ywi4CdUSsxLJ9JS5qj0BaBc7CC4vTa47INf8bNEujIoPd3wt7aNcH22XxuQkwxZYknsNv8wC-DqqDYFEsjv4ash1CbwdmNk1xK2EY184K2JMoOa4feAgWh7asXv_-s_kpg8hIwfC6FMmY6cqSLfp-23vm0FIXFhQCT9WBCgfPjW9H4hzWBD_yOFY9EE33VqeyNyW7x7DPsPUXV6eOwr68q1zLfsRxVMja9tAYOg8IW9LFJ2M-Yr4jfEasQjGtTA9YA2F306yOjsEG6Ms1dnFm4Rexp3ftGwKX5Kk-H6maAfB8=",
+        "summary": []
+      },
+      {
+        "id": "msg_0f1225f6b6671a76016add574dece487d288d7b18fb8a9ad4d",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2076,
+        "input_tokens_details": {
+          "image_tokens": 1600,
+          "text_tokens": 476
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2419
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7057,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1191
+      },
+      "output_tokens": 868,
+      "output_tokens_details": {
+        "reasoning_tokens": 389
+      },
+      "total_tokens": 7925
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

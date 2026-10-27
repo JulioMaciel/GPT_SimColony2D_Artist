@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0aef91d18cae5b46016adffdf122b087d2b7321273392776ea",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7769,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 892,
+    "output_tokens_details": {
+      "reasoning_tokens": 390
+    },
+    "total_tokens": 8661
+  },
+  "imageUsage": {
+    "input_tokens": 1385,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 489
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1728
+  },
+  "revisedPrompt": "Generate exactly ONE PNG creature sheet, 768x512, transparent background (true alpha). Exactly one adult female halfling pawn identity shown in three equal-width horizontal cells, ordered LEFT TO RIGHT: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front facing viewer. All three views share identical identity, outfit, palette, proportions, scale, head position and body anchor. Full figures centered within their own cells with even transparent margins; no visible cell borders or guides.\n\nIDENTITY: adult female halfling battlemage, small rounded compact pawn silhouette, curly hair, warm presence, practical layered homespun clothing. Larger head relative to a shorter compact adult body, consistently across all views; clearly adult, not childlike. Use a simplified compact silhouette with broad readable outfit masses. Battlemage outfit: layered dark earthy robes with a reinforced high collar, modest restrained arcane embroidery, broad saturated accents on existing robe details, practical homespun fabric. Plain, clean, intact materials with very sparse surface marks. Hair is broad, smooth grouped curls. Add no hood or accessory that obscures identity. Keep garment construction matched across views.\n\nSTYLE: use only the reference collage's drawing language, never copy its characters, garments, weapons, or layout. Clean smooth dark outer contours, finer faint interior seams, earthy but richer saturated colors, restrained matte shading with clear cel-step transitions, crisp hand-rendered finish, compact readable forms. Soft rounded facial planes. Keep adult proportions.\n\nSTRICT FEATURES, apply identically in every relevant view: show simple eyes, but NO nose or snout, NO mouth or mouth opening, NO teeth/fangs/tusks, NO separate eyebrow marks, NO ears, NO hands, NO scars, NO tattoos. Do not imply these features. No arms, forearms, legs, feet, paws, breasts, nipples, genitals, underwear, or visible waist/pelvis division. Outfit fully covers the compact body; robe is a continuous closed body mass, with no sleeves, cuffs, gloves, boots, or dangling limb-like shapes. No weapons, shields, ammunition, quivers, props, jewelry, scenery, ground, cast shadows, labels, text, UI, or extra characters. Transparent background only. Preserve a true back view in NORTH and a genuine right-facing profile in EAST.",
+  "imageToolCallIds": [
+    "ig_0aef91d18cae5b46016adffdf6e39487d2906b6f31ad73b101"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0aef91d18cae5b46016adffdf6e39487d2906b6f31ad73b101",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly ONE PNG creature sheet, 768x512, transparent background (true alpha). Exactly one adult female halfling pawn identity shown in three equal-width horizontal cells, ordered LEFT TO RIGHT: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front facing viewer. All three views share identical identity, outfit, palette, proportions, scale, head position and body anchor. Full figures centered within their own cells with even transparent margins; no visible cell borders or guides.\n\nIDENTITY: adult female halfling battlemage, small rounded compact pawn silhouette, curly hair, warm presence, practical layered homespun clothing. Larger head relative to a shorter compact adult body, consistently across all views; clearly adult, not childlike. Use a simplified compact silhouette with broad readable outfit masses. Battlemage outfit: layered dark earthy robes with a reinforced high collar, modest restrained arcane embroidery, broad saturated accents on existing robe details, practical homespun fabric. Plain, clean, intact materials with very sparse surface marks. Hair is broad, smooth grouped curls. Add no hood or accessory that obscures identity. Keep garment construction matched across views.\n\nSTYLE: use only the reference collage's drawing language, never copy its characters, garments, weapons, or layout. Clean smooth dark outer contours, finer faint interior seams, earthy but richer saturated colors, restrained matte shading with clear cel-step transitions, crisp hand-rendered finish, compact readable forms. Soft rounded facial planes. Keep adult proportions.\n\nSTRICT FEATURES, apply identically in every relevant view: show simple eyes, but NO nose or snout, NO mouth or mouth opening, NO teeth/fangs/tusks, NO separate eyebrow marks, NO ears, NO hands, NO scars, NO tattoos. Do not imply these features. No arms, forearms, legs, feet, paws, breasts, nipples, genitals, underwear, or visible waist/pelvis division. Outfit fully covers the compact body; robe is a continuous closed body mass, with no sleeves, cuffs, gloves, boots, or dangling limb-like shapes. No weapons, shields, ammunition, quivers, props, jewelry, scenery, ground, cast shadows, labels, text, UI, or extra characters. Transparent background only. Preserve a true back view in NORTH and a genuine right-facing profile in EAST.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0aef91d18cae5b46016adffdf122b087d2b7321273392776ea",
+    "object": "response",
+    "created_at": 1793064433,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793064466,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0aef91d18cae5b46016adffdf1c98487d2867df6512ee248b2",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_4Sg5S0-2pYyyxkIr_5-iF2FROYHM_htqLO2S09Q5hN3Y6V5GtTpHVJWiWwaUsEuO9QJ0n2FuF-51Sw7bg1ub85nGzy2SZA1whEzQG5Wh8TDEpK_KWz7IVoTsGvaog6buGDxrgb--yg1wVax2swdkgQNrkBwhdUCaxgbrsuLwV6gTNShiAyw8IqOkQwIcs6zeish1Sjxk6vm1qT9bT05-1jjyx3PbGiL8UomKLkG2BQcJEdOz0UM6L114jE9EctQNMgsCNEQ71rAQ0t69VXCAwG3HUMsIUQflMZfrzESHGl_CmqspviQ7ZJUAoXXt5M4CoQKZv-4o1bVGtCHD7iFsOF2r35szE3xz5Rq4qn-3Oe0SAR4rI2ufUxTcs3Qz3S3-AFBC_SU2X-vXPTodWECLzGRVfUeGSV_A1E7QW994wMqN31oZGy1Rz4RnCmK3asOGey6zcJKfRHVk_4KiaU9O5ZQTsQQID48mV418to3dPrdkzweZV7pDLk2UutgXuwzkdNRYY_ZSLkKgK_i-YMWrngAnGPZ6d4KSIyeUDud1dlXJkpN5cdEygyHg5TCqE6vU2O3AHJPGtrLCKD10DOgG4sw3AHp6nWMs9Kzx95kE_MhdZIqP32yvN8y0XFdTORyYoIkqw75CmBSTidghHF8C0hINHWgezdOcYoQ0oUhQTW9d-z1UcQLRSBZ74a9aieC-JEyeqqiJmp9LXZqjaQ0lepGm8IJt7Y6nNnk7UTfPNKNJGqr-xID-iUi91JClduSv2z-h_kRJXDwBZftkdNi2V-dCw-btOuTSpztqDndHmjJyiBrbhaWkeOroQ49BOX31UUzAtkQsgZP6jtxBcboDvp-uKqrrfhc5VxZnN0Ed3EDTw6bIKJdMCdJ6IbxNy_fipy4DOUjPMgGwFoSfFz9t34lJroq9eS5XmITJXC7XGKa8ms2fej2iXzGmtktPISZ7I5gyNZ3LmymigcAPhDARjpi1wiGJmdS0iSkQ4hxqMB7wYuiUUzOhPHz-J476gwuFVs8rEoODmGZ44Dvh75TnEmWXSf2N8jGCvkPNeCKz90Ldbi_dlqSOLCVaO9KSe0roqySMcDtkDB5H0h8qyxBIBppZiVu-iFYgl97Cu6-ixmDdFMuwo83QywMIVkrP6mbFDfh6QK754GN8LdzuOl6PFBxdmzPNWMB5nve5AVe45Js038cb-TNw-VQN-d2BToaOHYdZzELS6HUAXNsUp-PvmmUs4v5-Qu4NlQlkX2Pp1DCVvykTghHnpm8JtF-de5MOLj3m8fPxxeh3zdUk1n-CKbl2-FZe-QCjNRaDb7MtotCQH_455yh7iPpwXnBYYhco59DtoVBVQn6t6wAvFI5pjpU2FagpGlfO4PaAHl_allfksMf6I0WUtxY0EzeGkr3_qTrHgidmawt_H6gtB6WLXcronom2ZnSyuDMjpbT2LM7TNt1Uh7JJcvcQycAOXeBSPitUya-Vy6bDqmWnu0Q0UTEeqZ4R4Gnvt9e64-utD2MGSdtm6BscIN-1PvdgOb4jo4uuzA58Xhq2Oq_q2qnO1fv869OThcL3IBuhXbC7GJsqV79u_bswh3AIX0fHH6enIzRs-v9jOeAhWaTeyWJgzWsrOiW9stMHL_yT78b6o1dH-KsaGq-ODhwvk9dOXNV_S46aPkZRdlaJdXhjv2ZGMZZfvCDfpvW-gC92Zp20H2caikKXih7f4CE1gHx3TzYg-gqa6S6F71Nzh3RcMlEjvAxgkn7p7qKclVUJ0lGsSSDn4nZeWaNQThl7CUKsKwR6M9UYoWgKlJS5eBVFkKMSQq4ft6d4X76Bc4i8vc9o4GCouMQxHHdsUVu1hQKNOMCMlq0r-ZuuasMgYEz1qTQGJnU0wBgaYMWP5yk3GLbY1byu8qA2p-63BNHcrOZ3d1F__lj-VLrSoUnzhnz1ov5BNcnjQBe7yS-_5TEh_7huvHjov-3qCmib9VcxBJjGHl6WhqPKjKapaHH-v_UxgH_Y3qKi1_iUW8_35Lgau_KIidswHkln1wKkMd4g9aEHeuE1PUIwSZVMW3LouMRko9K70Napqk82K6FyC_iYB8G6CsWs6oBKqQBybKguWdWfbWxb_j9KqEmiwhai2fsMwczFnqmM1jYMB72vVgEK2nkD1zvDx96kc6S4fYx2Mkjxa-92WfZ_imjt9EoZNH2g1aHg_-LZv_E5b-tFYeZ8o3V7kC_odGl_0QhznPLinLBFHPMT6OzOWbCnYirUsb8xTauPC8WGwZmOl0IaUJhz6_YO8fnkwbw33ZhwOlpj7Mm3segI_PmXUA6nMtwj_HFOwSa4kZfJk1HNqXvEzPCzSCEbD_kth8zOU-MRcPP1LxUhmJDsF5lQOOs3xWcaIkdbCLO89WTYcP9WBJSttNKUBIE7EzmACRNBCYDf-1lS8wNeikvboW_rHie7g9BtbJ3deSbOA1Iz6tY6KaYwPD8fOPUW0L-Y2c-QvOGDJPaYULEUYnX5hrSa-Itrlpggmq2CH04r8wfWJ0AhL827C0xDxINm-4piEHJagzRDl2J5XjluuENyA_sahA6mPi54M9-4SSpCh01-xz_NvZCIZG2BTcVEJO4-vYHmuWSSe-drXaikOWNj7CIXBuKGP95lnet-qKDlIHvjl3woHx_HH5Vul3AN3vRrkoiSH65AWmrDv8tUtXaMvo0NKDtnpJfItM_h2wNWkJvWEY-OHXuvXQZdF7_1FG25mX6N81YvYmrlSWcXUQ7T4jC8dWHJY9zD9SBXwOlxYqYlqmSCtBUXM5P4nNArAxdRDEMyq6XzaqehFry3JXiR0t2xdY9nJqGECIVn6ALPQFo7NzjM7L0L0rmjnRRHobWfeqxMlKOdnpqEb0myCvVQsRbg8aa2gADSz7Bubl2YqAEHyamg9SqfS0G92vEoyo1cHA1oEyV4L81PdMcPpDVdLIUM78GugXOEosA_0oD7Ty3cAfSsuYqrZAK9eNkQodDNFkJX6rp2qVASbhqofxoDygdYLCQfBhIzhQhw9OxBhMjOrmXEAMuUTa8yIUpvPtlL4Sl-wXxwNFboFtAN5rsShL34hsgMzaq2O3XtBGA6bsAZvRdAJ59iI4ORTb6PlUPLlkJEoE8PJA3TFdOKqYPa6F2l_QyeTTwrBVtNv5OGy9BvGaxayRGona8xFkSl9cj2DWi-WYc4ti2rvEp_FJ2rKOAbMgCHUsAlyzEWjgX83AOh97DgSZaaK9EzLMxC8xiORaAHBoVxeU92q60YMfiVXgrmNhsbVIDWTJQB9_raxNLxHCo473bbPQL8iKd2EN8vI-TaECJi3gifwgB_2m56zDo5OE6MBqg1elipl0ie9nd5luluBq3bXZ8ryKwSfGRSksEO1vWIf9eq4ARIwjVM06wnB5e0r32Fg9aA3eYaBXGLAFM9Q6jfIwLRkaeaEWjDBr_jUsYTE2GyDxJ-277KQ14DoyYTGBzG-VM70uMtTAGZqAhp7Ng2NZelYceUGdc2hHMw9BZa6JUANfJnYKnTHkTdm5mjtQynFWxD8vwy4h6zOMWAoPWUM-xn7G03kHf7lie2rmqZM1NEPa5P6uuD-lsJiMQC4kIn7zARMxQMxdG0pytqV9RPaARn_EEFZ_3p34pyFxtDv_YHHUy9TIu1QrJJjC-L7lLMqs6WuuxDHyZo6N3tWSDThUsB0DPM_G6RAVCt3EgV9gc9q3COhBzBq8DRqz5BVpRDIO5_HhT_fD3vAoRog6P7bxcYXcFR-1bUmX7n-kvGaZkDheyCi23qkK-3ilG8CXs1o0jeDoV759YKo13MVpMNuMvzTYXEEF9yOP79vQr3iW_umF9IMbH5PbjxoayK50XaM8TUZ6riSaXvFIBQmrPlEGi25xazN8uBwxnSLXrLmfg-Bk786Yo0wieXx9A97RcEtY-J605MkyrTr9KmO-BxFEPUUbuuEGdug0k8Pp-68hedWnKT0eg90LnfgVTrwHTH7o6vy-VjtipB0hjSzpLGerLGhxmelCzAMsbB2FVT03nV50xVCxAbEQz9rqTLEsSlF6yBnJ46JOQE2IJM3BlreFZ_WDt_aKjK0dJ6JsPO17Alg464bStEKOx9ogSNIz2zSESMB7HhMXpW9qjJA7uSiLthCv3K846u08sEIFYdT-1V3MFFZmO7bhMH15Ji51sQDvc4V7_onn9UrBX85KOMM7AHglkVN_9Oj5uQFjL8-6r-cuEGI9i1KvIZu-cXI4VDsGbh8QFSEWfdd1CwjtQ9kFyGUxqK4v9rxIZLn4BANthFEgbjzS0z6dprzIxhzFPltXWl5E7SdQel2ntx03R2XOjBL2o661Kx6qSe_Z1AQySQSQ0ZUG1nwHkRmYgx14j5zS2SKzAscU5Nj3Id-HoF1i-1Re8KFUzd9oC2ZRbdHH5TlSYLg2LblABOLRKKpAuFGC_-JYXkY_Jhl_WfdgHznhiSGngyRNA4BMDUCc4BK-DYDObCaLDEIaOWHqnfDjG-UMj8ccQYevuL9K2qdtw6Q_JcamnAXAVYVzvQdy6U9tEV-1wDmgUDSp1YV8HvF0eh5fD2nswFtLVeg0SHfiIorhQB4jqFlmjQmN-K9mwxMe5NF0OTsXthNcWksJAstqAqXuIhRG_1seqjw714gsHJyIXmGwmMJ9JSr1fr7umVC2jQJnnnlSVaJ46Uqox95KG6ozUdm3GTORuye7MV1EjfG2lMj3PZ9vT8z0uf79TaysHRT82Tn_tSPnr716JP7W9Nne-j6B-orUpbPrcymanRk_f1EOffbJK4s_D6l7f7JglOLJ44VPD08b_eTL332q70gsozBCTA6OXaqFSFOl7YfCkz_Kk-3z7xzRSuma4PLc8ryKTnmm-5r6W_KLDDdeQe2PYSXeaNx6QszZShXxPx2hbTLIEFrTCBSp94Pv0_fzW0J55ik-yb5fq8xDXQ_Gy9RZGFOpqVofPO5CowzFyRr0LP0RMlBnvbV8oMI95aiMzkR2VLNjGWXB7UsijZcUju6Oot0VTgjBlwJ37dfRJDhzwQV6KZprhR0Na72tb1vlTyR5LG3nu4g-MeSQCRuUCOznb9hRJxAqcrTRWJ5OP1cPhAyQ7kvahOGQRz5NMWqihwrnm1QRlYfXOnluLPvg1C7bxJiD5qvbIHQbeKToa5e8HRE0xnyABb95cCczna4fgjst28SMT5DvmgpQ-7mWhIeivOMsF7vksXNYEr5x6DaeAla-qxCCmS9YI2sM15bd_U1fpIdYa872ltQldnZm1k6WBl7Bvyot4-92XKEj7mab5HvXF7SgdZuAyJkzzD5z2Qf8ELt613leg__Lcw4Q28AQDi1k9nyObOp0aoa1ZnwifS5_kTuMSQNxm-pdJzMfFqoqC1zATyqC",
+        "summary": []
+      },
+      {
+        "id": "ig_0aef91d18cae5b46016adffdf6e39487d2906b6f31ad73b101",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly ONE PNG creature sheet, 768x512, transparent background (true alpha). Exactly one adult female halfling pawn identity shown in three equal-width horizontal cells, ordered LEFT TO RIGHT: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front facing viewer. All three views share identical identity, outfit, palette, proportions, scale, head position and body anchor. Full figures centered within their own cells with even transparent margins; no visible cell borders or guides.\n\nIDENTITY: adult female halfling battlemage, small rounded compact pawn silhouette, curly hair, warm presence, practical layered homespun clothing. Larger head relative to a shorter compact adult body, consistently across all views; clearly adult, not childlike. Use a simplified compact silhouette with broad readable outfit masses. Battlemage outfit: layered dark earthy robes with a reinforced high collar, modest restrained arcane embroidery, broad saturated accents on existing robe details, practical homespun fabric. Plain, clean, intact materials with very sparse surface marks. Hair is broad, smooth grouped curls. Add no hood or accessory that obscures identity. Keep garment construction matched across views.\n\nSTYLE: use only the reference collage's drawing language, never copy its characters, garments, weapons, or layout. Clean smooth dark outer contours, finer faint interior seams, earthy but richer saturated colors, restrained matte shading with clear cel-step transitions, crisp hand-rendered finish, compact readable forms. Soft rounded facial planes. Keep adult proportions.\n\nSTRICT FEATURES, apply identically in every relevant view: show simple eyes, but NO nose or snout, NO mouth or mouth opening, NO teeth/fangs/tusks, NO separate eyebrow marks, NO ears, NO hands, NO scars, NO tattoos. Do not imply these features. No arms, forearms, legs, feet, paws, breasts, nipples, genitals, underwear, or visible waist/pelvis division. Outfit fully covers the compact body; robe is a continuous closed body mass, with no sleeves, cuffs, gloves, boots, or dangling limb-like shapes. No weapons, shields, ammunition, quivers, props, jewelry, scenery, ground, cast shadows, labels, text, UI, or extra characters. Transparent background only. Preserve a true back view in NORTH and a genuine right-facing profile in EAST.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0aef91d18cae5b46016adffe1091ac87d2ace0c3f53c70f131",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_4SOkgIiVcuKL9KRpKXS47WCgG9KGKCtHjd0Q_-Cs_63bTWEx9l9xqjrj_rvLD7V9LO3HLlyGMzfnKyKUDwnQkDi5EmIGt5Cfl7pu936JuowSdGXTTQliRkS9B3aV6-onAtKPh04jgM34hfPKOwSKrfqMi4pZpGGbFkdR7bCzhGao8kJ3S3sWopM-W1oumpyy7SfloXxuJmaphjRfDaqwnNYZ7dWIF3-EsyUAtdu-ZZBL617OcJhBsytIxt3Yq1dxigUiz9Fp66aoylKVWupyARTkvtT5O2NqbKWmI1XC0I41HMT8-qZjZOqM8cALYxo294Ja49cpnOx7A0efxudofL0XexCm9EU24j-hqwBlHKBd1mMIaqNkIcF8HdH-2KQz1dIcdfPY3enk-8dmQy4X30GbNQLWOUAii5xjQnjAkarjY1_Kbw9mD5V7sAheI1vLCR8QHJ9G_qDulIvhJI4_R0XbcJDt6kI9981YZsKTjSoZAO1-OOc46LARbfMHS0RWv_nWxqjSPA6_PkgVD5jcTIkJchlmXW4wk-fPWvgY5GZiS38xGX6EqGUK1pjDsAnAR8UArpBlK4Ul9JaUZGTaHU1clVSh3yEIzJTL8ZRf-HY8NhGmvZhavgw-6tU0hpK2uf2oxGu4GHHYguJyySntuB8zlAaVonXagANjqISkQo3PSMmpozzQqK-Kpf8VrUaUlAPPJBEWiQFVMZgTlO7Yq2SuTOqKCzuDOaoy9s8U6eQ6UwAS9lJT7V_2boOtAUzMhItvQNZaHyeXYJnKk5bLSTHGHl05D9DkTA9QtPbfxLmwQ9XFVXqMSvZKLr0DQtBjAmUSNjir0TMAizBuR-g8ZMhVg_LY76v_b7BzsmFIvK6oIvGjW-J9SbLiy3SorDOGSMrR92eL7fsvCMBLE-L4fcT1ZY1ex1gfagAOWqdrT4st3m3WOYVdB23U7nMmLssd4g-ilLuaRSdE9QtXEiMwlVndkVoA6CnLS82r31epzUz7YB1cBVQk7W3EV-6BivkYNVfnCiYQgDVihv2Vkg1r0Dg_zLVGHpju89Cui99nisg3XCoby_R0lkJXw-iSDJLazkrNgaMSZyfj1NJSutxck1VFM_iaQkAbPOlFHOTYLEBIyyEGRChlv3QTH01CbMcwXuzXtrCqFaLw_i-YFu2kBG7VR9owaJYu2jJWHBykFfbjhd7bpDxGuolj8O8w3qRs47AR6W-zCv0yL1b0p7vGKIfUBV1mNsJ-LsxA3-ab039_frCwKWnRFWSxTXShkQDllCBdq7lS-JJAgnLKxeI1ZhJQlb8x8XWdcUpU48MgsRAU3CU9FwxkCpVfN3sG0nTojThE8s0r6DTRg845ucNP4qjVMZPu53F6z36E-XI0vvmZrEZL353U2C4J2x4CxxxRB0pJuqS4jqhx_-CxwGOb5KCvudZ3E_Uo6quQzrzgjQcDKmGAio5RR9hTG8ORpjPyfaTvvx0ZYrpB21JrZ2tpcjh9ZH-0pTawKa6kxKKA-oAXetG4iMInTeIW8I6YJd_Ncbc3ltabEVSAth1AiOTZqV5a9ehQHLo7oYEJgFiCCcBxDVDulsq8jD2SyjEUs4qQeylhAEJX-ICgdgXtgColHxUOf1v-FHGp-26rEcZDN5zQFdrVzmNN9FTqfmZBtXJR4aGMRDy_pwljY3sMsfPlCvLQrZ9MN73fMd527G0Tm3mXkAArsAuJvj42G2cjl2SQshDG8T-kl7HdC72ReoBiwLb403pIPaXQf96cGeBxqI2By5hVRi-Qohh8dVGJMCQXyPEHfkd32Oqwt7VtnAxLP_I2OzZIcasugWJRenYrujO_HcG0JBlBIuMlTEZcZK5kRdlXEb71xFcJ9GLRpseGK-q6PFCQZgZ3wIbMbepHhvYuhAKzATVJdJy5gszoCkWOhiVmI9ccmfPCItpUhRAu4Jr9IBJ8KxVkV4i2hwOvbRRbvSKxhevWNduT-PzVvcB1ObUcRypV4MPMRD-anHttIsdyx2ZPGMpqX08eKGMlrZiPTAH6JRFD24T_rAvMgIh2W7RTTwZz3mKyqgeplN_2ML8FOw32qO-gJXQj35CJBIYBDxP2trt8gp6dclNOvH1L0f9rYZp8VDi7Lx7HjG_qnVMKSwJvtV-GNzZ4D1mc0-z26jHqlo6mPSXuWIjfP5v2J5Rs84ALWUezkF0ktEwPq_bJ0vLZtmUHDWNWP2MgK01wB9u64df4M_t68-z_NDw7JIiNoKgMZDbVdAyeoq1z0qLpGScBdipS2Twn_iB8mxxi0Ybboyiw__kNWspGXsnY9XL88ayVr1J_NZToU5ysWcWTfTqVvQS7hVkZx2i5kyMRI6Ow1pWXrBkUbyIKtW6zdCk7xcjo2oj8KfvzxdKvo_eNi1SdzRCV0FsMwzgLjhNEfdjXaFJmPj96se1dtRuL_BhjmRDjFNP0sOJkqw2iYkkOW6uBuJJXdY8_XvH6ap3KhqKIZELeQBrds8yWbG0kzEvMCS9N_lPwCr_51qoLAO5DAzfiYU9O0TOIWu2hkvCyewTy-8o1i3kXUR5UZMP9RAZyMjzh1cOg7vrKKwx3TxTdOQqsCU6_mHE0IWYws2Nskn1AX-1SwsP4GXr2soBmLpQIi4RPMDsVezgunqj9dEBpnEREp6NMI5EJAkPncR2CUkFjP2wbGNFND_kvIVw1qY",
+        "summary": []
+      },
+      {
+        "id": "msg_0aef91d18cae5b46016adffe1205b887d2a1f931e95bb473c3",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1385,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 489
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1728
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7769,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 892,
+      "output_tokens_details": {
+        "reasoning_tokens": 390
+      },
+      "total_tokens": 8661
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

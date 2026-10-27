@@ -1,0 +1,640 @@
+{
+  "id": "87272b6ea1374dc198ca91f88a7c436c",
+  "created_at": "2026-10-27T01:34:45Z",
+  "status": "uncertain",
+  "corrections": [
+    {
+      "annotation_id": "control-outlines",
+      "status": "uncertain",
+      "evidence": "overview: Outer contours are darker and substantially bolder than in the Parent, making the silhouettes clearer.\ndetail: The correction check omitted the preservation checklist.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Outer-contour emphasis increased from the Parent to the Generated result.\ndetail: No progress evidence."
+      },
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-saturation",
+      "status": "uncertain",
+      "evidence": "overview: The Generated result has richer, more saturated earthy colors, especially in the red mantle and warm metal surfaces.\ndetail: The correction check omitted the preservation checklist.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Palette saturation increased from the Parent to the Generated result.\ndetail: No progress evidence."
+      },
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-texture",
+      "status": "uncertain",
+      "evidence": "overview: Prominent mottled surface marks remain across the armor, hair, and red mantle in all three views; they are not quieter than in the Parent.\ndetail: The correction check omitted the preservation checklist.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Surface texture marks became more prominent from the Parent to the Generated result, away from the requested reduction.\ndetail: No progress evidence."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.08,
+          "width": 0.33,
+          "height": 0.81
+        },
+        {
+          "x": 0.36,
+          "y": 0.08,
+          "width": 0.29,
+          "height": 0.82
+        },
+        {
+          "x": 0.67,
+          "y": 0.08,
+          "width": 0.32,
+          "height": 0.81
+        }
+      ],
+      "repair_instruction": "Reduce and quiet the mottled surface marks on the armor, hair, and mantle across all three views while preserving crisp edges and structural detail."
+    },
+    {
+      "annotation_id": "control-accent_colors",
+      "status": "uncertain",
+      "evidence": "overview: Existing red accents are visibly broad and prominent on the mantles across the three views.\ndetail: The correction check omitted the preservation checklist.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Coverage and prominence of the existing red accents increased from the Parent to the Generated result.\ndetail: No progress evidence."
+      },
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-line_cleanliness",
+      "status": "uncertain",
+      "evidence": "overview: Contours appear smoother and more uniform while retaining crisp, hand-rendered edges.\ndetail: The correction check omitted the preservation checklist.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Contour smoothness and uniformity increased from the Parent to the Generated result.\ndetail: No progress evidence."
+      },
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-matte_transitions",
+      "status": "uncertain",
+      "evidence": "overview: Broad smooth shading and soft lighting transitions remain visible on the armor and mantles instead of flatter fills with clearer cel steps.\ndetail: The correction check omitted the preservation checklist.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Matte shading transitions became broader and softer from the Parent to the Generated result, away from the requested flatter treatment.\ndetail: No progress evidence."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0.08,
+          "width": 0.33,
+          "height": 0.81
+        },
+        {
+          "x": 0.36,
+          "y": 0.08,
+          "width": 0.29,
+          "height": 0.82
+        },
+        {
+          "x": 0.67,
+          "y": 0.08,
+          "width": 0.32,
+          "height": 0.81
+        }
+      ],
+      "repair_instruction": "Flatten transitions within the existing matte fills and define clearer cel steps across the armor and mantles; do not add glow or alter silhouette edges."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "16091826b94f4587b18a53ce18b77175",
+      "created_at": "2026-10-27T01:34:46Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Outfitted creatures and base bodies use one horizontal row with equal cells. COMPLETE CLOTHING SHEET EXCEPTION: equipment=\"all\" uses exactly one PNG with three direction columns and five equal category rows, top to bottom: headwear, torso clothing/armor, cloak/mantle, apron/outer vest, belt/pouches. Isolate each category in its own row with no body; absent categories stay transparent. This asset layout overrides single-row instructions in source briefs or guides. Never copy the multiple subjects or the front-first order from the reference collage. All views must use the SAME source identity, gender, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins, except equipment assets show garments only with no creature, body, head, hair, face, skin or mannequin. No scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across direction cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}, and features ([]). Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion, generic visible change, and progress are separate: an already satisfied outcome can be unchanged, and a changed result can regress. Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"control-outlines\",\"original_user_comment\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"}\n{\"annotation_id\":\"control-saturation\",\"original_user_comment\":\"- Palette saturation: make a clear increase relative to the Parent, toward richer, more saturated earthy colors; finish above the documented base-style level (muted earthy color relationships adapted to the biome) with richer, more saturated earthy colors. Change saturation only; keep hue balance, brightness and lighting independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Palette saturation: make a clear increase relative to the Parent, toward richer, more saturated earthy colors; finish above the documented base-style level (muted earthy color relationships adapted to the biome) with richer, more saturated earthy colors. Change saturation only; keep hue balance, brightness and lighting independent.\"}\n{\"annotation_id\":\"control-texture\",\"original_user_comment\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\"}\n{\"annotation_id\":\"control-accent_colors\",\"original_user_comment\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\"}\n{\"annotation_id\":\"control-line_cleanliness\",\"original_user_comment\":\"- Line cleanliness: make a clear increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Line cleanliness: make a clear increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\"}\n{\"annotation_id\":\"control-matte_transitions\",\"original_user_comment\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\"}CREATURE VISUAL REVIEW CONTRACT — VERSION 1\n\nReturn one top-level creature_visual_checks object: {version:1,views:[...]}. Return exactly one entry for each applicable view, in NORTH/EAST/SOUTH order: north, east, south. This checklist covers only the submitted boundary correction, preserved features named in its contract, and actively submitted slider targets. Do not grade deferred controls, infer success from slider values, or declare the whole creature compliant.\n\nFor each view include boundary only when that view is listed in the repair contract. Its boundary object must include status (satisfied, unmet, uncertain), progress ({version:1,outcome:improved|unchanged|regressed|uncertain,evidence}), evidence (specific parent/result observations), and evidence_basis. The completion status and direction of progress are separate. In overview use evidence_basis whole_sheet. In detail use paired_closeup only when that view has paired clean Parent/result close-ups attached; otherwise use whole_sheet_only or insufficient and mark boundary uncertain. A close-up is detail evidence, not native provider pixels.\n\nFor each repair-contract view include preservation as exactly one item per listed preserved feature, with feature, status (preserved, preexisting_noncompliance, regressed, uncertain), and evidence. Compare the clean Parent and result: preexisting_noncompliance means the same defect was already present and was not materially worsened; regressed means the feature became newly defective or materially worse; preserved means no material loss. Do not propose repairing inherited defects as part of this correction. Leave preservation empty outside the requested repair views.\n\nFor every applicable view include active_targets as exactly one item per submitted control with control_key, target, status (satisfied, unmet, uncertain), and evidence. Check each target in the actual result across that view; sliders are requests, not evidence. Use [] where there are no submitted controls.\n\nFROZEN REVIEW SCOPE\n\n{\"repair_contract\":null,\"submitted_controls\":[{\"annotation_id\":\"control-outlines\",\"control_key\":\"outlines\",\"label\":\"Outline emphasis\",\"target\":85,\"instruction\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"},{\"annotation_id\":\"control-saturation\",\"control_key\":\"saturation\",\"label\":\"Palette saturation\",\"target\":40,\"instruction\":\"- Palette saturation: make a clear increase relative to the Parent, toward richer, more saturated earthy colors; finish above the documented base-style level (muted earthy color relationships adapted to the biome) with richer, more saturated earthy colors. Change saturation only; keep hue balance, brightness and lighting independent.\"},{\"annotation_id\":\"control-texture\",\"control_key\":\"texture\",\"label\":\"Surface texture\",\"target\":-6,\"instruction\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\"},{\"annotation_id\":\"control-accent_colors\",\"control_key\":\"accent_colors\",\"label\":\"Accent-color amount\",\"target\":20,\"instruction\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\"},{\"annotation_id\":\"control-line_cleanliness\",\"control_key\":\"line_cleanliness\",\"label\":\"Line cleanliness\",\"target\":6,\"instruction\":\"- Line cleanliness: make a clear increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\"},{\"annotation_id\":\"control-matte_transitions\",\"control_key\":\"matte_transitions\",\"label\":\"Matte color transitions\",\"target\":-10,\"instruction\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\"}]}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-outlines",
+          "status": "satisfied",
+          "evidence": "Outer contours are darker and substantially bolder than in the Parent, making the silhouettes clearer.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Outer-contour emphasis increased from the Parent to the Generated result."
+          }
+        },
+        {
+          "annotation_id": "control-saturation",
+          "status": "satisfied",
+          "evidence": "The Generated result has richer, more saturated earthy colors, especially in the red mantle and warm metal surfaces.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Palette saturation increased from the Parent to the Generated result."
+          }
+        },
+        {
+          "annotation_id": "control-texture",
+          "status": "unmet",
+          "evidence": "Prominent mottled surface marks remain across the armor, hair, and red mantle in all three views; they are not quieter than in the Parent.",
+          "repair_instruction": "Reduce and quiet the mottled surface marks on the armor, hair, and mantle across all three views while preserving crisp edges and structural detail.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "regressed",
+            "evidence": "Surface texture marks became more prominent from the Parent to the Generated result, away from the requested reduction."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.08,
+              "width": 0.33,
+              "height": 0.81
+            },
+            {
+              "x": 0.36,
+              "y": 0.08,
+              "width": 0.29,
+              "height": 0.82
+            },
+            {
+              "x": 0.67,
+              "y": 0.08,
+              "width": 0.32,
+              "height": 0.81
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-accent_colors",
+          "status": "satisfied",
+          "evidence": "Existing red accents are visibly broad and prominent on the mantles across the three views.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Coverage and prominence of the existing red accents increased from the Parent to the Generated result."
+          }
+        },
+        {
+          "annotation_id": "control-line_cleanliness",
+          "status": "satisfied",
+          "evidence": "Contours appear smoother and more uniform while retaining crisp, hand-rendered edges.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Contour smoothness and uniformity increased from the Parent to the Generated result."
+          }
+        },
+        {
+          "annotation_id": "control-matte_transitions",
+          "status": "unmet",
+          "evidence": "Broad smooth shading and soft lighting transitions remain visible on the armor and mantles instead of flatter fills with clearer cel steps.",
+          "repair_instruction": "Flatten transitions within the existing matte fills and define clearer cel steps across the armor and mantles; do not add glow or alter silhouette edges.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "regressed",
+            "evidence": "Matte shading transitions became broader and softer from the Parent to the Generated result, away from the requested flatter treatment."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0.08,
+              "width": 0.33,
+              "height": 0.81
+            },
+            {
+              "x": 0.36,
+              "y": 0.08,
+              "width": 0.29,
+              "height": 0.82
+            },
+            {
+              "x": 0.67,
+              "y": 0.08,
+              "width": 0.32,
+              "height": 0.81
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_084f19d58c636f6b016adfffffb54c87d2b722883a454185e1",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 5922,
+        "input_tokens_details": {
+          "cache_write_tokens": 2582,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2582
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 3585,
+        "output_tokens_details": {
+          "reasoning_tokens": 1727
+        },
+        "total_tokens": 9507
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\a6c11bc9f4754e7ea59a4ef366216164\\16091826b94f4587b18a53ce18b77175.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Outer contours are darker and substantially bolder than in the Parent, making the silhouettes clearer.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Outer-contour emphasis increased from the Parent to the Generated result.\"\n      },\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-saturation\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The Generated result has richer, more saturated earthy colors, especially in the red mantle and warm metal surfaces.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Palette saturation increased from the Parent to the Generated result.\"\n      },\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-texture\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Prominent mottled surface marks remain across the armor, hair, and red mantle in all three views; they are not quieter than in the Parent.\",\n      \"repair_instruction\": \"Reduce and quiet the mottled surface marks on the armor, hair, and mantle across all three views while preserving crisp edges and structural detail.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Surface texture marks became more prominent from the Parent to the Generated result, away from the requested reduction.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.08, \"width\": 0.33, \"height\": 0.81 },\n        { \"x\": 0.36, \"y\": 0.08, \"width\": 0.29, \"height\": 0.82 },\n        { \"x\": 0.67, \"y\": 0.08, \"width\": 0.32, \"height\": 0.81 }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-accent_colors\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Existing red accents are visibly broad and prominent on the mantles across the three views.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Coverage and prominence of the existing red accents increased from the Parent to the Generated result.\"\n      },\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-line_cleanliness\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Contours appear smoother and more uniform while retaining crisp, hand-rendered edges.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Contour smoothness and uniformity increased from the Parent to the Generated result.\"\n      },\n      \"features\": []\n    },\n    {\n      \"annotation_id\": \"control-matte_transitions\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Broad smooth shading and soft lighting transitions remain visible on the armor and mantles instead of flatter fills with clearer cel steps.\",\n      \"repair_instruction\": \"Flatten transitions within the existing matte fills and define clearer cel steps across the armor and mantles; do not add glow or alter silhouette edges.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Matte shading transitions became broader and softer from the Parent to the Generated result, away from the requested flatter treatment.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        { \"x\": 0.00, \"y\": 0.08, \"width\": 0.33, \"height\": 0.81 },\n        { \"x\": 0.36, \"y\": 0.08, \"width\": 0.29, \"height\": 0.82 },\n        { \"x\": 0.67, \"y\": 0.08, \"width\": 0.32, \"height\": 0.81 }\n      ]\n    }\n  ],\n  \"creature_visual_checks\": {\n    \"version\": 1,\n    \"views\": [\n      {\n        \"view\": \"north\",\n        \"preservation\": [],\n        \"active_targets\": [\n          { \"control_key\": \"outlines\", \"target\": 85, \"status\": \"satisfied\", \"evidence\": \"The back-view silhouette has stronger, darker outer contours than the Parent.\" },\n          { \"control_key\": \"saturation\", \"target\": 40, \"status\": \"satisfied\", \"evidence\": \"The red mantle and earthy armor colors appear richer and more saturated than in the Parent.\" },\n          { \"control_key\": \"texture\", \"target\": -6, \"status\": \"unmet\", \"evidence\": \"Mottled marks remain prominent across the hair, mantle, and armor.\" },\n          { \"control_key\": \"accent_colors\", \"target\": 20, \"status\": \"satisfied\", \"evidence\": \"Broad, prominent red accents cover the existing mantle.\" },\n          { \"control_key\": \"line_cleanliness\", \"target\": 6, \"status\": \"satisfied\", \"evidence\": \"The outer contours appear smoother and more uniform while remaining crisp.\" },\n          { \"control_key\": \"matte_transitions\", \"target\": -10, \"status\": \"unmet\", \"evidence\": \"The armor and mantle still show broad, soft shading transitions rather than flatter cel steps.\" }\n        ]\n      },\n      {\n        \"view\": \"east\",\n        \"preservation\": [],\n        \"active_targets\": [\n          { \"control_key\": \"outlines\", \"target\": 85, \"status\": \"satisfied\", \"evidence\": \"The profile silhouette has stronger, darker outer contours than the Parent.\" },\n          { \"control_key\": \"saturation\", \"target\": 40, \"status\": \"satisfied\", \"evidence\": \"The red mantle and earthy armor colors appear richer and more saturated than in the Parent.\" },\n          { \"control_key\": \"texture\", \"target\": -6, \"status\": \"unmet\", \"evidence\": \"Mottled surface marks remain prominent on the hair, armor, and mantle.\" },\n          { \"control_key\": \"accent_colors\", \"target\": 20, \"status\": \"satisfied\", \"evidence\": \"The existing red mantle accents are broad and prominent.\" },\n          { \"control_key\": \"line_cleanliness\", \"target\": 6, \"status\": \"satisfied\", \"evidence\": \"The profile contours appear smoother and more uniform while remaining crisp.\" },\n          { \"control_key\": \"matte_transitions\", \"target\": -10, \"status\": \"unmet\", \"evidence\": \"Broad, soft shading transitions remain visible on the armor and mantle.\" }\n        ]\n      },\n      {\n        \"view\": \"south\",\n        \"preservation\": [],\n        \"active_targets\": [\n          { \"control_key\": \"outlines\", \"target\": 85, \"status\": \"satisfied\", \"evidence\": \"The front-view silhouette has stronger, darker outer contours than the Parent.\" },\n          { \"control_key\": \"saturation\", \"target\": 40, \"status\": \"satisfied\", \"evidence\": \"The red mantle and earthy armor colors appear richer and more saturated than in the Parent.\" },\n          { \"control_key\": \"texture\", \"target\": -6, \"status\": \"unmet\", \"evidence\": \"Mottled marks remain prominent on the mantle, hair, and armor.\" },\n          { \"control_key\": \"accent_colors\", \"target\": 20, \"status\": \"satisfied\", \"evidence\": \"Broad, prominent red accents cover the existing mantle.\" },\n          { \"control_key\": \"line_cleanliness\", \"target\": 6, \"status\": \"satisfied\", \"evidence\": \"The front-view contours appear smoother and more uniform while remaining crisp.\" },\n          { \"control_key\": \"matte_transitions\", \"target\": -10, \"status\": \"unmet\", \"evidence\": \"Armor and mantle fills retain broad, soft shading transitions instead of clearer cel steps.\" }\n        ]\n      }\n    ]\n  }\n}",
+      "review_rules_version": 2,
+      "creature_visual_checks": {
+        "version": 1,
+        "views": [
+          {
+            "view": "north",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 85,
+                "status": "satisfied",
+                "evidence": "The back-view silhouette has stronger, darker outer contours than the Parent."
+              },
+              {
+                "control_key": "saturation",
+                "target": 40,
+                "status": "satisfied",
+                "evidence": "The red mantle and earthy armor colors appear richer and more saturated than in the Parent."
+              },
+              {
+                "control_key": "texture",
+                "target": -6,
+                "status": "unmet",
+                "evidence": "Mottled marks remain prominent across the hair, mantle, and armor."
+              },
+              {
+                "control_key": "accent_colors",
+                "target": 20,
+                "status": "satisfied",
+                "evidence": "Broad, prominent red accents cover the existing mantle."
+              },
+              {
+                "control_key": "line_cleanliness",
+                "target": 6,
+                "status": "satisfied",
+                "evidence": "The outer contours appear smoother and more uniform while remaining crisp."
+              },
+              {
+                "control_key": "matte_transitions",
+                "target": -10,
+                "status": "unmet",
+                "evidence": "The armor and mantle still show broad, soft shading transitions rather than flatter cel steps."
+              }
+            ]
+          },
+          {
+            "view": "east",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 85,
+                "status": "satisfied",
+                "evidence": "The profile silhouette has stronger, darker outer contours than the Parent."
+              },
+              {
+                "control_key": "saturation",
+                "target": 40,
+                "status": "satisfied",
+                "evidence": "The red mantle and earthy armor colors appear richer and more saturated than in the Parent."
+              },
+              {
+                "control_key": "texture",
+                "target": -6,
+                "status": "unmet",
+                "evidence": "Mottled surface marks remain prominent on the hair, armor, and mantle."
+              },
+              {
+                "control_key": "accent_colors",
+                "target": 20,
+                "status": "satisfied",
+                "evidence": "The existing red mantle accents are broad and prominent."
+              },
+              {
+                "control_key": "line_cleanliness",
+                "target": 6,
+                "status": "satisfied",
+                "evidence": "The profile contours appear smoother and more uniform while remaining crisp."
+              },
+              {
+                "control_key": "matte_transitions",
+                "target": -10,
+                "status": "unmet",
+                "evidence": "Broad, soft shading transitions remain visible on the armor and mantle."
+              }
+            ]
+          },
+          {
+            "view": "south",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 85,
+                "status": "satisfied",
+                "evidence": "The front-view silhouette has stronger, darker outer contours than the Parent."
+              },
+              {
+                "control_key": "saturation",
+                "target": 40,
+                "status": "satisfied",
+                "evidence": "The red mantle and earthy armor colors appear richer and more saturated than in the Parent."
+              },
+              {
+                "control_key": "texture",
+                "target": -6,
+                "status": "unmet",
+                "evidence": "Mottled marks remain prominent on the mantle, hair, and armor."
+              },
+              {
+                "control_key": "accent_colors",
+                "target": 20,
+                "status": "satisfied",
+                "evidence": "Broad, prominent red accents cover the existing mantle."
+              },
+              {
+                "control_key": "line_cleanliness",
+                "target": 6,
+                "status": "satisfied",
+                "evidence": "The front-view contours appear smoother and more uniform while remaining crisp."
+              },
+              {
+                "control_key": "matte_transitions",
+                "target": -10,
+                "status": "unmet",
+                "evidence": "Armor and mantle fills retain broad, soft shading transitions instead of clearer cel steps."
+              }
+            ]
+          }
+        ]
+      },
+      "duration_ms": 35480
+    },
+    {
+      "id": "85e4ffc48b994b699cecb535cb1862b6",
+      "created_at": "2026-10-27T01:35:22Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Outfitted creatures and base bodies use one horizontal row with equal cells. COMPLETE CLOTHING SHEET EXCEPTION: equipment=\"all\" uses exactly one PNG with three direction columns and five equal category rows, top to bottom: headwear, torso clothing/armor, cloak/mantle, apron/outer vest, belt/pouches. Isolate each category in its own row with no body; absent categories stay transparent. This asset layout overrides single-row instructions in source briefs or guides. Never copy the multiple subjects or the front-first order from the reference collage. All views must use the SAME source identity, gender, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins, except equipment assets show garments only with no creature, body, head, hair, face, skin or mannequin. No scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across direction cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}, and features ([]). Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion, generic visible change, and progress are separate: an already satisfied outcome can be unchanged, and a changed result can regress. Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"control-outlines\",\"original_user_comment\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"}\n{\"annotation_id\":\"control-saturation\",\"original_user_comment\":\"- Palette saturation: make a clear increase relative to the Parent, toward richer, more saturated earthy colors; finish above the documented base-style level (muted earthy color relationships adapted to the biome) with richer, more saturated earthy colors. Change saturation only; keep hue balance, brightness and lighting independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Palette saturation: make a clear increase relative to the Parent, toward richer, more saturated earthy colors; finish above the documented base-style level (muted earthy color relationships adapted to the biome) with richer, more saturated earthy colors. Change saturation only; keep hue balance, brightness and lighting independent.\"}\n{\"annotation_id\":\"control-texture\",\"original_user_comment\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\"}\n{\"annotation_id\":\"control-accent_colors\",\"original_user_comment\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\"}\n{\"annotation_id\":\"control-line_cleanliness\",\"original_user_comment\":\"- Line cleanliness: make a clear increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Line cleanliness: make a clear increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\"}\n{\"annotation_id\":\"control-matte_transitions\",\"original_user_comment\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\"}CREATURE VISUAL REVIEW CONTRACT — VERSION 1\n\nReturn one top-level creature_visual_checks object: {version:1,views:[...]}. Return exactly one entry for each applicable view, in NORTH/EAST/SOUTH order: north, east, south. This checklist covers only the submitted boundary correction, preserved features named in its contract, and actively submitted slider targets. Do not grade deferred controls, infer success from slider values, or declare the whole creature compliant.\n\nFor each view include boundary only when that view is listed in the repair contract. Its boundary object must include status (satisfied, unmet, uncertain), progress ({version:1,outcome:improved|unchanged|regressed|uncertain,evidence}), evidence (specific parent/result observations), and evidence_basis. The completion status and direction of progress are separate. In overview use evidence_basis whole_sheet. In detail use paired_closeup only when that view has paired clean Parent/result close-ups attached; otherwise use whole_sheet_only or insufficient and mark boundary uncertain. A close-up is detail evidence, not native provider pixels.\n\nFor each repair-contract view include preservation as exactly one item per listed preserved feature, with feature, status (preserved, preexisting_noncompliance, regressed, uncertain), and evidence. Compare the clean Parent and result: preexisting_noncompliance means the same defect was already present and was not materially worsened; regressed means the feature became newly defective or materially worse; preserved means no material loss. Do not propose repairing inherited defects as part of this correction. Leave preservation empty outside the requested repair views.\n\nFor every applicable view include active_targets as exactly one item per submitted control with control_key, target, status (satisfied, unmet, uncertain), and evidence. Check each target in the actual result across that view; sliders are requests, not evidence. Use [] where there are no submitted controls.\n\nFROZEN REVIEW SCOPE\n\n{\"repair_contract\":null,\"submitted_controls\":[{\"annotation_id\":\"control-outlines\",\"control_key\":\"outlines\",\"label\":\"Outline emphasis\",\"target\":85,\"instruction\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"},{\"annotation_id\":\"control-saturation\",\"control_key\":\"saturation\",\"label\":\"Palette saturation\",\"target\":40,\"instruction\":\"- Palette saturation: make a clear increase relative to the Parent, toward richer, more saturated earthy colors; finish above the documented base-style level (muted earthy color relationships adapted to the biome) with richer, more saturated earthy colors. Change saturation only; keep hue balance, brightness and lighting independent.\"},{\"annotation_id\":\"control-texture\",\"control_key\":\"texture\",\"label\":\"Surface texture\",\"target\":-6,\"instruction\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\"},{\"annotation_id\":\"control-accent_colors\",\"control_key\":\"accent_colors\",\"label\":\"Accent-color amount\",\"target\":20,\"instruction\":\"- Accent-color amount: make a clear increase relative to the Parent, toward Broader areas of existing accent colors; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only restrained or occasional accent-color coverage. Change accent-color coverage on existing forms using the current material and master palette. Keep hue balance and saturation independent; add no decorations, garments, blossoms, fruit or other objects.\"},{\"annotation_id\":\"control-line_cleanliness\",\"control_key\":\"line_cleanliness\",\"label\":\"Line cleanliness\",\"target\":6,\"instruction\":\"- Line cleanliness: make a clear increase relative to the Parent, toward smoother, more uniform contours; the selected treatment remains on the more-emphasized side of Current / inherit. This replaces only fixed slight hand-inked contour variation. Adjust contour smoothness only, independently of outline thickness and interior-line emphasis. Preserve silhouettes, joints, construction, feature shapes and cell alignment; keep artwork crisp and hand-rendered.\"},{\"annotation_id\":\"control-matte_transitions\",\"control_key\":\"matte_transitions\",\"label\":\"Matte color transitions\",\"target\":-10,\"instruction\":\"- Matte color transitions: make a clear decrease relative to the Parent, toward flatter fills with clearer cel steps; the selected treatment remains on the less-emphasized side of Current / inherit. This replaces only fixed broad fills with modest stepped matte shading. Adjust transitions within existing matte color fills only. Preserve silhouette edges, material colors, shading depth, feature shapes and even ambient light; no gloss, blur, glow, bloom or extra light sources.\"}]}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status unavailable. Canvas 768×512, normalized to saved Parent dimensions.\nParent source 768×512 (identity; sha256 0095dd5776e081af7c02ab56896de17f51ae8dcfdca446eb12ad41b02102800d).\nGenerated provider PNG 1536×1024 (sha256 54ae452ef1c4938ae95a408ef4d02009f2d53586bad74118ea49dc36b0b039e7); resize transform to 768×512, scale 0.5×0.5.\nUnavailable or skipped evidence: control-outlines: no valid localized bounds; control-saturation: no valid localized bounds; control-texture: no valid localized bounds; control-accent_colors: no valid localized bounds; control-line_cleanliness: no valid localized bounds; control-matte_transitions: no valid localized bounds.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.\nNo additional crop evidence is supplied for this detail pass; say so explicitly.",
+      "status": "failed",
+      "corrections": [],
+      "response_id": "resp_0d5e316d78afbee6016ae0002317dc87d2a8e9da7756fafe15",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 6332,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2582
+        },
+        "output_tokens": 4106,
+        "output_tokens_details": {
+          "reasoning_tokens": 1857
+        },
+        "total_tokens": 10438
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\a6c11bc9f4754e7ea59a4ef366216164\\85e4ffc48b994b699cecb535cb1862b6.json",
+      "response_text": "{\n  \"comparison_evidence_note\": \"No additional paired close-up crops were supplied; the assessment uses the clean whole Parent and Generated images.\",\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Outer contours are visibly darker and heavier in the result than in the Parent, making the silhouettes clearer across all three views.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Outer-contour strength increased from the Parent to the result.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-saturation\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The result's red cloak areas and warm armor accents look richer and more saturated than the muted colors in the Parent.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Earthy palette saturation increased from the Parent to the result, especially in the red cloak.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-texture\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Prominent mottled surface marks remain visible on the armor and red cloak in all three views; the result does not clearly quiet them relative to the Parent.\",\n      \"repair_instruction\": \"Reduce the visible mottling and surface marks on the armor and cloak across all three views while keeping edges and structural details crisp.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Conspicuous mottled surface marks remain at a similar level from the Parent to the result.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.02,\n          \"y\": 0.44,\n          \"width\": 0.31,\n          \"height\": 0.43\n        },\n        {\n          \"x\": 0.36,\n          \"y\": 0.43,\n          \"width\": 0.27,\n          \"height\": 0.45\n        },\n        {\n          \"x\": 0.68,\n          \"y\": 0.43,\n          \"width\": 0.31,\n          \"height\": 0.45\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-accent_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The red accent remains concentrated on the existing cloak areas; those areas are more saturated, but there is no clear broadening of accent-color coverage compared with the Parent.\",\n      \"repair_instruction\": \"Broaden the coverage of the existing red accent on the cloak forms in all three views without adding objects or changing hue balance.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Existing red accent coverage remains similarly confined to the cloak areas from the Parent to the result.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.02,\n          \"y\": 0.49,\n          \"width\": 0.3,\n          \"height\": 0.31\n        },\n        {\n          \"x\": 0.37,\n          \"y\": 0.51,\n          \"width\": 0.25,\n          \"height\": 0.32\n        },\n        {\n          \"x\": 0.68,\n          \"y\": 0.51,\n          \"width\": 0.3,\n          \"height\": 0.31\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-line_cleanliness\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Contours appear smoother and more uniform in the result than in the Parent, while the silhouettes and internal construction remain crisp.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Contour smoothness and uniformity increased from the Parent to the result.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-matte_transitions\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Broad soft shading remains across the armor and cloak, and the result adds conspicuous surrounding glow; the existing fills have not become flatter with clearer cel steps.\",\n      \"repair_instruction\": \"Flatten transitions within the existing material fills and use clearer matte cel steps; remove the added glow while preserving the material colors and shading depth.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Matte fills did not become flatter, and broad soft transitions and glow are more conspicuous in the result than in the Parent.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.02,\n          \"y\": 0.44,\n          \"width\": 0.31,\n          \"height\": 0.43\n        },\n        {\n          \"x\": 0.36,\n          \"y\": 0.43,\n          \"width\": 0.27,\n          \"height\": 0.45\n        },\n        {\n          \"x\": 0.68,\n          \"y\": 0.43,\n          \"width\": 0.31,\n          \"height\": 0.45\n        }\n      ]\n    }\n  ],\n  \"creature_visual_checks\": {\n    \"version\": 1,\n    \"views\": [\n      {\n        \"view\": \"north\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 85,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The back-view silhouette has stronger, darker outer contours than in the Parent.\"\n          },\n          {\n            \"control_key\": \"saturation\",\n            \"target\": 40,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The back-view cloak red is richer and more saturated than in the Parent.\"\n          },\n          {\n            \"control_key\": \"texture\",\n            \"target\": -6,\n            \"status\": \"unmet\",\n            \"evidence\": \"Visible mottling remains on the back-view cloak and armor, without a clear reduction from the Parent.\"\n          },\n          {\n            \"control_key\": \"accent_colors\",\n            \"target\": 20,\n            \"status\": \"unmet\",\n            \"evidence\": \"Red accent coverage remains concentrated on the same cloak areas rather than broadening.\"\n          },\n          {\n            \"control_key\": \"line_cleanliness\",\n            \"target\": 6,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The back-view contours look smoother and more uniform than in the Parent.\"\n          },\n          {\n            \"control_key\": \"matte_transitions\",\n            \"target\": -10,\n            \"status\": \"unmet\",\n            \"evidence\": \"Broad shading remains on the back-view materials, which have not become flatter with clearer cel steps.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"east\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 85,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The profile silhouette has stronger, darker outer contours than in the Parent.\"\n          },\n          {\n            \"control_key\": \"saturation\",\n            \"target\": 40,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The profile cloak red and warm accents look richer and more saturated than in the Parent.\"\n          },\n          {\n            \"control_key\": \"texture\",\n            \"target\": -6,\n            \"status\": \"unmet\",\n            \"evidence\": \"Mottled marks remain visible on the profile armor and cloak without a clear reduction from the Parent.\"\n          },\n          {\n            \"control_key\": \"accent_colors\",\n            \"target\": 20,\n            \"status\": \"unmet\",\n            \"evidence\": \"Red accent coverage remains similarly confined to the profile cloak.\"\n          },\n          {\n            \"control_key\": \"line_cleanliness\",\n            \"target\": 6,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The profile contours look smoother and more uniform than in the Parent.\"\n          },\n          {\n            \"control_key\": \"matte_transitions\",\n            \"target\": -10,\n            \"status\": \"unmet\",\n            \"evidence\": \"Broad soft transitions remain on the profile armor and cloak rather than clearer, flatter cel fills.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"south\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 85,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The front-view silhouette has stronger, darker outer contours than in the Parent.\"\n          },\n          {\n            \"control_key\": \"saturation\",\n            \"target\": 40,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The front-view cloak red and warm accents look richer and more saturated than in the Parent.\"\n          },\n          {\n            \"control_key\": \"texture\",\n            \"target\": -6,\n            \"status\": \"unmet\",\n            \"evidence\": \"Mottled marks remain visible on the front-view armor and cloak without a clear reduction from the Parent.\"\n          },\n          {\n            \"control_key\": \"accent_colors\",\n            \"target\": 20,\n            \"status\": \"unmet\",\n            \"evidence\": \"Red accent coverage remains similarly confined to the front-view cloak.\"\n          },\n          {\n            \"control_key\": \"line_cleanliness\",\n            \"target\": 6,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The front-view contours look smoother and more uniform than in the Parent.\"\n          },\n          {\n            \"control_key\": \"matte_transitions\",\n            \"target\": -10,\n            \"status\": \"unmet\",\n            \"evidence\": \"Broad soft shading remains on the front-view materials rather than flatter fills with clearer cel steps.\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+      "review_rules_version": 2,
+      "error": "The correction check omitted the preservation checklist.",
+      "duration_ms": 39015
+    }
+  ],
+  "crops": [],
+  "crop_evidence": {
+    "version": 1,
+    "status": "unavailable",
+    "reason": "control-outlines: no valid localized bounds; control-saturation: no valid localized bounds; control-texture: no valid localized bounds; control-accent_colors: no valid localized bounds; control-line_cleanliness: no valid localized bounds; control-matte_transitions: no valid localized bounds",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 768,
+      "height": 512
+    },
+    "parent": {
+      "sha256": "0095dd5776e081af7c02ab56896de17f51ae8dcfdca446eb12ad41b02102800d",
+      "width": 768,
+      "height": 512,
+      "transform": {
+        "method": "identity",
+        "source_width": 768,
+        "source_height": 512,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "54ae452ef1c4938ae95a408ef4d02009f2d53586bad74118ea49dc36b0b039e7",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "d9a9f90749fd264d54c43f1b7ed80a1d62de3f0e83b22f1045602a217cb2abdb",
+      "transform": {
+        "method": "resize",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 0.5,
+        "scale_y": 0.5
+      }
+    }
+  },
+  "disagreements": [
+    "control-outlines",
+    "control-saturation",
+    "control-texture",
+    "control-accent_colors",
+    "control-line_cleanliness",
+    "control-matte_transitions"
+  ],
+  "creature_visual_checks": {
+    "version": 1,
+    "views": [
+      {
+        "view": "north",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "outlines",
+            "target": 85,
+            "status": "uncertain",
+            "evidence": "overview: The back-view silhouette has stronger, darker outer contours than the Parent."
+          },
+          {
+            "control_key": "saturation",
+            "target": 40,
+            "status": "uncertain",
+            "evidence": "overview: The red mantle and earthy armor colors appear richer and more saturated than in the Parent."
+          },
+          {
+            "control_key": "texture",
+            "target": -6,
+            "status": "uncertain",
+            "evidence": "overview: Mottled marks remain prominent across the hair, mantle, and armor."
+          },
+          {
+            "control_key": "accent_colors",
+            "target": 20,
+            "status": "uncertain",
+            "evidence": "overview: Broad, prominent red accents cover the existing mantle."
+          },
+          {
+            "control_key": "line_cleanliness",
+            "target": 6,
+            "status": "uncertain",
+            "evidence": "overview: The outer contours appear smoother and more uniform while remaining crisp."
+          },
+          {
+            "control_key": "matte_transitions",
+            "target": -10,
+            "status": "uncertain",
+            "evidence": "overview: The armor and mantle still show broad, soft shading transitions rather than flatter cel steps."
+          }
+        ]
+      },
+      {
+        "view": "east",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "outlines",
+            "target": 85,
+            "status": "uncertain",
+            "evidence": "overview: The profile silhouette has stronger, darker outer contours than the Parent."
+          },
+          {
+            "control_key": "saturation",
+            "target": 40,
+            "status": "uncertain",
+            "evidence": "overview: The red mantle and earthy armor colors appear richer and more saturated than in the Parent."
+          },
+          {
+            "control_key": "texture",
+            "target": -6,
+            "status": "uncertain",
+            "evidence": "overview: Mottled surface marks remain prominent on the hair, armor, and mantle."
+          },
+          {
+            "control_key": "accent_colors",
+            "target": 20,
+            "status": "uncertain",
+            "evidence": "overview: The existing red mantle accents are broad and prominent."
+          },
+          {
+            "control_key": "line_cleanliness",
+            "target": 6,
+            "status": "uncertain",
+            "evidence": "overview: The profile contours appear smoother and more uniform while remaining crisp."
+          },
+          {
+            "control_key": "matte_transitions",
+            "target": -10,
+            "status": "uncertain",
+            "evidence": "overview: Broad, soft shading transitions remain visible on the armor and mantle."
+          }
+        ]
+      },
+      {
+        "view": "south",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "outlines",
+            "target": 85,
+            "status": "uncertain",
+            "evidence": "overview: The front-view silhouette has stronger, darker outer contours than the Parent."
+          },
+          {
+            "control_key": "saturation",
+            "target": 40,
+            "status": "uncertain",
+            "evidence": "overview: The red mantle and earthy armor colors appear richer and more saturated than in the Parent."
+          },
+          {
+            "control_key": "texture",
+            "target": -6,
+            "status": "uncertain",
+            "evidence": "overview: Mottled marks remain prominent on the mantle, hair, and armor."
+          },
+          {
+            "control_key": "accent_colors",
+            "target": 20,
+            "status": "uncertain",
+            "evidence": "overview: Broad, prominent red accents cover the existing mantle."
+          },
+          {
+            "control_key": "line_cleanliness",
+            "target": 6,
+            "status": "uncertain",
+            "evidence": "overview: The front-view contours appear smoother and more uniform while remaining crisp."
+          },
+          {
+            "control_key": "matte_transitions",
+            "target": -10,
+            "status": "uncertain",
+            "evidence": "overview: Armor and mantle fills retain broad, soft shading transitions instead of clearer cel steps."
+          }
+        ]
+      }
+    ]
+  },
+  "error": "The correction check omitted the preservation checklist."
+}

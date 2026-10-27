@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_027cf962a7c67fb4016ae00517ec7487d29eb31e115390a46a",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 16024,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1195
+    },
+    "output_tokens": 809,
+    "output_tokens_details": {
+      "reasoning_tokens": 269
+    },
+    "total_tokens": 16833
+  },
+  "image_usage": {
+    "input_tokens": 7642,
+    "input_tokens_details": {
+      "image_tokens": 7065,
+      "text_tokens": 577
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 7985
+  },
+  "revised_prompt": "Refine the supplied Parent image as the sole starting canvas and return exactly one 1536x1024 PNG. Keep this exact paused-game scene: the centered roofless timber resin-workroom, visible south entrance, interior furnishings and work equipment, separate preparation bench outside, resin casks, woodcutting block and stacked logs, connected cardinal paths, same trees, thorn shrubs, dead trees, quiet open ground, and overall placement/scale. Preserve the fixed orthographic mostly top-down camera, square world grid alignment, cardinal axes, object footprints, silhouettes, construction details, and all unrelated features. No characters, UI, text, labels, selection markers, supernatural effects, glow, or new props.\n\nPrimary requested edit is the drawing treatment: make a pronounced improvement from the Parent toward cleaner controlled crisp SVG-like contours, quieter fine surface marks, and broader flatter matte color areas, coordinated across wood, stone, natural ground, and foliage. Preserve strong readable object outlines, plank divisions, timber joints, hardware, masonry boundaries, broad leaf groups and rock/wood material identity. Do not blur, smear, soften, or add photographic noise.\n\nApply the submitted fine controls precisely: (1) Surface texture: selectively increase only crisp, material-specific marks relative to the Parent where useful, but keep the final finish below the documented base-style level: sparse, low-contrast, fewer and quieter marks overall. No grainy or uniform weathering. Keep edges and structural detail crisp. (2) Gradient colors: clearly reduce gradients relative to the Parent; use flatter, more clearly stepped matte fills and broad simple color areas. Change transitions only; no blur, gloss, glow, or new lighting. (3) Ground tonal variation: increase broad, muted tonal patches over the existing continuous dark soil/grass, on the more-emphasized side of Current/inherit. Vary broad tones within existing ground materials independently of fine texture and material boundaries. Do not create tiled patches, checkerboards, grid seams, new moss, puddles, or surface objects; keep the established path and ground continuity intact.\n\nMaintain muted charcoal, weathered warm wood, olive/forest greens and restrained burgundy; even ambient illumination, legible midtones, subtle matte stepped form shading, and gameplay readability. Preserve the existing accessible, connected walking routes and the scene's identity. Keep the soil quiet despite its broadened muted tonal variation, keep foliage compact and separated, roots within tree footprints, and avoid crowded perimeter growth. No layout change is requested. Output PNG, not SVG.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\fa069e3af43e487ca7725faed7b35cb8\\6439384debb243bb9289a87215938374.json",
+  "generated_at": "2026-10-27T01:57:08Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

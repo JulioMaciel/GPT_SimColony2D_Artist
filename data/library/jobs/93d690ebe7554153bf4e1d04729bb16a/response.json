@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0db40d6a9d4776a7016adffb26043087d28beef4dddf42694c",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8153,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 833,
+    "output_tokens_details": {
+      "reasoning_tokens": 312
+    },
+    "total_tokens": 8986
+  },
+  "image_usage": {
+    "input_tokens": 3352,
+    "input_tokens_details": {
+      "image_tokens": 2816,
+      "text_tokens": 536
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3695
+  },
+  "revised_prompt": "Generate exactly one PNG creature sheet, 768×512 aspect ratio, transparent background, no text, no labels, no cell borders. A single adult female high-elf farmer shown as three aligned views in equal-width columns, left to right: NORTH (true back view, facing away), EAST (right-facing profile), SOUTH (front, facing viewer). Same identity, proportions, clothing, colors, scale and head/body anchor in all views. Full compact figure with even margins.\n\nSTYLE: refined fantasy character-sheet illustration, clean dark contours, earthy olive-brown and straw colors, selective interior lines, modest matte cel shading, readable compact forms, detailed woven straw texture and homespun fabric, consistent polished drawing language.\n\nIDENTITY AND OUTFIT: adult female high elf with narrow face, swept pale-blonde hair, subtle elegant trim, and a broad woven straw farmer hat with dark olive band and tied ribbon. Homespun dark olive-brown torso tunic and a plain brown work belt with small simple buckle. Keep the same hat/hair outfit across all three angles. The correction is crucial: absolutely no cloak, cape, shoulder drape, sleeves, sleeve-like shapes, arm-shaped fabric, lower robe, skirt, trousers, or cloth extending below the belt. Clothing must be a simple compact torso-only garment that ends exactly at the belt/waist. No limbs of any kind: no arms, hands, legs, feet, paws, or implied limbs. No dangling cuffs. Below the belt the compact body terminates cleanly, with no lower body or garment visible. No weapons or props.\n\nFEATURE CONTROLS apply exactly in every relevant view: NO EARS AT ALL (remove pointed ears completely, including back and profile); NO hands; NO tattoos; NO teeth or fangs. Keep eyes. Give her clearly defined prominent separate eyebrows; a clearly defined prominent nose; a clearly defined prominent mouth line, without teeth and without changing the expression elsewhere. Add one clearly readable, prominent healed scar on her left cheek in the front view, with consistent placement visible in matching profile; no wound or gore. North back view must be a real back view, not mirrored front. East is a true right-facing profile. Maintain consistent alignment and scale across the three columns.\n\nTransparent background only; no scenery, ground, cast shadow, props, UI, labels, text, guide marks, or visible grid. Do not include any additional characters.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\93d690ebe7554153bf4e1d04729bb16a\\09269c2bd5354ddd9445a7501eb9c6c6.json",
+  "generated_at": "2026-10-27T01:14:40Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

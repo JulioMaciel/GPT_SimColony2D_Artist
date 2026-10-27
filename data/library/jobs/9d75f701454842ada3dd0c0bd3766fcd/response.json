@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0ef504c2c68635ac016add4ba7b2d487d29dbc80a882cdf179",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7980,
+    "input_tokens_details": {
+      "cache_write_tokens": 1180,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1180
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1618,
+    "output_tokens_details": {
+      "reasoning_tokens": 611
+    },
+    "total_tokens": 9598
+  },
+  "image_usage": {
+    "input_tokens": 1886,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 990
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2229
+  },
+  "revised_prompt": "Create exactly one PNG environment illustration, 1536x1024, landscape 3:2. Scene: “Storm Coast · 32” — a dark medieval-fantasy coastal stronghold viewed as a paused 2D colony-simulator map. Use the supplied master style image only for its muted earthy palette, crisp dark-fantasy contour hierarchy, readable grouped shapes, broad matte colors, and modest cel-shaded construction language; do not include or imitate any characters from it.\n\nCOMPOSITION / SUBJECT: A compact, orderly coastal watch-fort built on a rocky headland, with the sea occupying the rightmost third and lower-right edge. The fort and its connected walking route form one coherent playable scene: a small roofless stone watch-house with a visible open interior, a compact walled yard, a clearly visible functional wooden entrance door, and a stone path running from the doorway through the yard to a small timber landing/pier at the coast. Keep the path connected and unobstructed. Add a modest, readable group of gameplay-useful props only: a simple workbench or supply chest in the yard, and a practical mooring winch or bollards at the landing. No purely decorative clutter. Add broad irregular rock formations and a few clearly separated low plant groups on the headland; restrained wind-tossed coastal grasses, not crowded perimeter foliage. Calmly suggest a stormy coast through dark muted blue-green water and a few crisp subdued wave/ripple marks, not dramatic weather effects. The image should read clearly at gameplay scale.\n\nLOCKED CAMERA AND GRID: Fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground cells stay square. No isometric view, no horizon, no perspective convergence, no tilted map. Architecture, doors, path edges, pier, and rectangular props align to cardinal image axes. Use one invisible shared square grid, consistent cell size and origin; all objects including perimeter rocks and plants have whole-cell footprints and snapped anchors. Keep regularity pronounced: orderly spacing and deliberate arrangement, while natural silhouettes remain irregular inside their assigned footprints. Do not draw grid lines, footprint boxes, checkerboard terrain, or cell-boundary seams. Shoreline and rock boundaries have restrained natural bends, not conspicuous square steps.\n\nARCHITECTURE: Roofless furnished cutaway only. Make the watch-house construction rich and clearly readable, with broad stone blocks, masonry boundaries, interlocking corners, timber joints, plank divisions, a narrow continuous capstone plane on every wall run, and thin, distinct lateral wall faces: left and right faces on vertical runs; north and south faces on horizontal runs. Faces show short readable block courses, remain low-profile and thin, never overpower the cap or hide adjacent cells. Keep cap and faces within assigned wall footprints. Clearly distinguish the top cap plane from the darker side planes; a dark edge or shadow alone is not a substitute for a visible side plane. Walls follow straight cardinal cell rows/columns, and the visible door replaces a wall cell. Keep the cutaway interior legible without roofs, upper floors, support clutter, or extra unneeded furnishings. Small hardware is modest and slightly reduced: only necessary functional fasteners, no ornate metalwork. The pier is simple practical timber construction with visible joints and board divisions.\n\nSTYLE CONTROLS: Dark medieval-fantasy game illustration, clean crisp SVG-like contours, broad flat matte areas. Structural detail is clearly increased: readable component divisions, joints, masonry boundaries, capstones and broad rock facets. Surface texture is reduced and quiet: only sparse low-contrast selective marks; no grain, stippling, photographic noise, smeared overlays or blur. Outer contours are crisp but lighter and finer than the strongest baseline dark outlines; preserve clean silhouettes and keep interior divisions fine. Slightly darker overall midtones, with all materials still readable and even ambient illumination. Slightly deeper, distinct matte stepped form shadows for readable overlaps and top/side planes; shadow edges crisp and controlled, compact contact shadows only. Softer tonal separation between neighboring materials than a high-contrast treatment, while retaining clear material identity. Muted charcoal stone, weathered warm timber, subdued olive and forest greens, restrained burgundy/ochre accents, subdued storm-water blue-green. No pronounced shared directional lighting bias, no local light source, glow, halo, bloom, cast illumination or long shadows. Keep continuous terrain quiet and surfaces matte.\n\nEXCLUSIONS: Environment only: no people, characters, creatures, wildlife, UI, labels, writing, symbols, selection markers, or visible grid. No extra buildings, dense clutter, giant sprawling trees, ornamental carvings, decorative bands, dramatic waves, rain streaks, lightning, glow, vignette, or cinematic lighting. Preserve the game-map readability and connected walking space.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\9d75f701454842ada3dd0c0bd3766fcd\\3fb3935e60c54e199de7168691e21f05.json",
+  "generated_at": "2026-10-25T00:21:34Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

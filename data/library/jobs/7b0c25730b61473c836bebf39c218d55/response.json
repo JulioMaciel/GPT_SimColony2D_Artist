@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0fac78723beb8d57016add5687f22c87d2a89191c1086e72b4",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7711,
+    "input_tokens_details": {
+      "cache_write_tokens": 1191,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1191
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 984,
+    "output_tokens_details": {
+      "reasoning_tokens": 402
+    },
+    "total_tokens": 8695
+  },
+  "image_usage": {
+    "input_tokens": 1465,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 569
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1808
+  },
+  "revised_prompt": "Create exactly one polished PNG creature sheet, transparent background, landscape 768x512 target format. One adult male high-elf scout pawn shown in exactly three equal-width cells in one horizontal row, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). Same exact identity, adult proportions, scale, head position, body anchor, outfit, colors and alignment in all views. Full figures centered in each cell with even transparent margins. No cell borders, labels, writing, UI, scenery, ground, cast shadows, props, weapons, shields, ammunition or quivers.\n\nDrawing language guided by a hand-painted fantasy character-sheet collage: clean dark smooth contours, earthy muted colors, compact readable pawn-like forms, selective fine interior seams, modest matte cel shading with clear flatter color steps, broader smooth grouped hair, low surface texture, restrained decoration, clean intact materials, bolder outer contour and fainter interior lines. Strongly simplified, compact adult silhouette with a somewhat larger head and shorter body; preserve a clearly adult high-elf scout, not juvenile. Slightly rounded gentle facial planes, simple restrained facial marks, soft calm expression, crisp hand-rendered finish.\n\nThe elf has a narrow elegant face, long swept-back pale ash-blond hair tied in a simple low tail, and restrained elegant trim. Feature controls are absolute: NO NOSE at all, NO MOUTH / mouth line / opening at all, NO TEETH, NO EYEBROWS, NO EARS (including pointed ears), NO HANDS, NO SCARS, NO TATTOOS, NO WAIST DIVISION or separate pelvis. Keep the eyes visible and consistent; do not let omission of other facial features remove or alter the eyes. Do not add brows or incidental nose/mouth marks. Retain elf identity through narrow face, swept hair, refined styling and outfit, without ears.\n\nOutfit: simple light brown leather sleeveless vest with a short muted earth-toned cloak draped over the shoulders, practical understated belt integrated over the lower torso, subtle restrained elegant trim. Outfit covers the entire compact body down to a rounded bottom edge, with no exposed lower abdomen or separate pelvis. Belt must not create a body/waist division. No sleeves, cuffs, gloves, detached hands, arms, forearms, legs, feet or implied limbs. The body is a compact limbless pawn-like torso mass; garments follow the same body silhouette and do not suggest hidden limbs. Keep any cloak folds close to the torso, not hanging like limbs. In the north/back view show the rear of the swept hair and cloak; east shows a genuine right-facing profile; south shows front. No extra characters.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\7b0c25730b61473c836bebf39c218d55\\49814c0d8e454fcda1fa4d607f9f1978.json",
+  "generated_at": "2026-10-25T01:07:51Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

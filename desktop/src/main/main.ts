@@ -37,6 +37,7 @@ import { CREATURE_WEIGHTS, isCreature, normalizeCreatureWeights } from "../share
 import type { Command, CommandMap, Settings, Weights } from "../shared/types";
 import { persistedLibraryPath, prepareRuntimeProfile, resolveLibraryPath, resolveRuntimePaths } from "./app-paths";
 import { defaultRandomOptions, loadRandomOptions, validateRandomOptions, type RandomOptions } from "../shared/random-options";
+import { normalizeAppearance, type AppearanceSettings } from "../shared/appearance";
 const windowsAppId = "com.stronghold.artstudio.electron";
 if (process.platform === "win32") app.setAppUserModelId(windowsAppId);
 
@@ -73,6 +74,7 @@ let config: {
   weights: Weights;
   creatureWeights: Weights;
   randomOptions: RandomOptions;
+  appearance: AppearanceSettings;
   windowBounds: WindowBounds | null;
   windowMaximized: boolean;
 } = {
@@ -81,6 +83,7 @@ let config: {
   weights: { ...DEFAULT_WEIGHTS },
   creatureWeights: { ...CREATURE_WEIGHTS },
   randomOptions: defaultRandomOptions(),
+  appearance: normalizeAppearance(undefined),
   windowBounds: null,
   windowMaximized: false,
 };
@@ -102,13 +105,19 @@ function reviewStore() {
 try {
   if (fs.existsSync(configPath)) {
     const loaded = JSON.parse(fs.readFileSync(configPath, "utf8"));
+    const creatureWeights = normalizeCreatureWeights(loaded.creatureWeights);
+    // Profile settings are defaults for new work: migrate their old waist target to
+    // the new zero-means-none contract. Revision targets retain a legacy marker so
+    // refinements can preserve the old waist definition and its visible placement.
+    delete creatureWeights._legacy_waist_definition;
     config = {
       libraryPath:
         resolveLibraryPath(loaded.libraryPath, runtimePaths.repositoryRoot, defaultLibraryPath),
       rememberKey: loaded.rememberKey !== false,
       weights: normalizeWeights(loaded.weights),
-      creatureWeights: normalizeCreatureWeights(loaded.creatureWeights),
+      creatureWeights,
       randomOptions: defaultRandomOptions(),
+      appearance: normalizeAppearance(loaded.appearance),
       windowBounds: validWindowBounds(loaded.windowBounds),
       windowMaximized: loaded.windowMaximized === true,
     };
@@ -262,6 +271,7 @@ function settings(): Settings {
     weights: config.weights,
     creatureWeights: config.creatureWeights,
     randomOptions: config.randomOptions,
+    appearance: config.appearance,
     godotLibraryPath: godotPath(),
     canImportGodot: fs.existsSync(path.join(godotPath(), "library.json")),
     secureStorage: secure(),
@@ -368,7 +378,7 @@ async function command<K extends Command>(
       studio.ensureIdle();
       const p = input as CommandMap["deriveCreature"]["input"];
       const source = store.revision(p.revisionId);
-      const scene = store.deriveCreature(p.revisionId, p.action, p.equipment);
+      const scene = store.deriveCreature(p.revisionId, p.action);
       changed();
       studio.generate({ sceneId: scene.id, parentId: "", targets: source.targets, note: "", annotationIds: [] });
       return scene.id;
@@ -408,6 +418,8 @@ async function command<K extends Command>(
           p.focusAnnotationId,
           p.controlChoices,
           p.includeStyleChanges,
+          p.wallMode,
+          p.controlScope,
         );
       else {
         const scene = store.scene(p.sceneId);
@@ -434,16 +446,23 @@ async function command<K extends Command>(
       const p = input as CommandMap["deriveTerrain"]["input"];
       if (typeof p.guideData !== "string" || !p.guideData.startsWith("data:image/png;base64,") || p.guideData.length > 26 * 1024 * 1024)
         throw Error("The selection locator must be a PNG.");
-      const scene = name === "deriveWalls" ? store.deriveWalls(p.revisionId, p.points, Buffer.from(p.guideData.slice(22), "base64"), p.description)
-        : name === "derivePaths" ? store.derivePaths(p.revisionId, p.points, Buffer.from(p.guideData.slice(22), "base64"), p.description)
-        : store.deriveTerrain(p.revisionId, p.points, Buffer.from(p.guideData.slice(22), "base64"), p.description);
+      const scene = name === "deriveWalls" ? store.deriveWalls(p.revisionId, p.points, Buffer.from(p.guideData.slice(22), "base64"), p.description, p.regions)
+        : name === "derivePaths" ? store.derivePaths(p.revisionId, p.points, Buffer.from(p.guideData.slice(22), "base64"), p.description, p.regions)
+        : store.deriveTerrain(p.revisionId, p.points, Buffer.from(p.guideData.slice(22), "base64"), p.description, p.regions);
       studio.generate({ sceneId: scene.id, parentId: "", targets: config.weights, note: "", annotationIds: [] });
       return scene.id;
     }
-    case "redrawLatest":
-      return studio.redrawLatest(String(input), isCreature(store.scene(String(input))) ? config.creatureWeights : undefined);
+    case "redrawLatest": {
+      const p = input as CommandMap["redrawLatest"]["input"];
+      const sceneId = typeof p === "string" ? p : p.sceneId;
+      return studio.redrawLatest(sceneId, isCreature(store.scene(sceneId)) ? config.creatureWeights : undefined,
+        typeof p === "string" ? undefined : p.sceneSampleIds);
+    }
     case "retryJob":
       studio.runJob(String(input));
+      break;
+    case "recoverCorrectionReview":
+      studio.recoverCorrectionReview(input as string);
       break;
     case "checkCorrections":
       studio.checkCorrections(String(input));
@@ -498,6 +517,14 @@ async function command<K extends Command>(
       const next = validateRandomOptions(input);
       atomicJson(configPath, { ...config, randomOptions: next });
       config.randomOptions = next;
+      changed();
+      return true;
+    }
+    case "saveAppearance": {
+      const appearance = normalizeAppearance(input);
+      atomicJson(configPath, { ...config, appearance,
+        libraryPath: persistedLibraryPath(config.libraryPath, runtimePaths.repositoryRoot) });
+      config.appearance = appearance;
       changed();
       return true;
     }
@@ -688,6 +715,7 @@ async function command<K extends Command>(
         p.comment,
         Buffer.from(p.guideData.slice(22), "base64"),
         p.targets,
+        p.regions,
       );
       if (!["ready", "applied"].includes(annotation.status)) studio.analyzeAnnotation(annotation.id);
       return annotation.id;
@@ -809,6 +837,7 @@ else {
             ...store.data.revisions,
             ...store.data.references,
             ...store.data.annotations,
+            ...store.data.jobs.flatMap((job) => job.references),
           ])
             for (const field of ["image_path", "thumbnail_path", "guide_path"])
               if (typeof record[field] === "string")

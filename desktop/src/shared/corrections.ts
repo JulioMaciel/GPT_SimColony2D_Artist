@@ -34,6 +34,11 @@ export function automaticRepairNeedsReview(review: CorrectionReview, submittedId
     ? corrections.some((item) => item.status === "uncertain")
     : review.status === "uncertain" || corrections.some((item) => item.status === "uncertain");
   const unmet = corrections.filter((item) => item.status === "unmet");
+  const creatureNeedsReview = review.creature_visual_checks?.views.some((view) =>
+    view.boundary?.status === "uncertain" || view.boundary?.progress.outcome === "regressed" ||
+    view.preservation.some((item) => item.status !== "preserved") ||
+    view.active_targets.some((item) => item.status !== "satisfied"));
+  if (creatureNeedsReview) return true;
   if (uncertain || disagreements.length > 0 || corrections.some((item) => item.status === "uncertain")) return true;
   if (!unmet.length) return false;
 
@@ -82,6 +87,7 @@ export function sameCorrection(a: AnnotationSnapshot, b: AnnotationSnapshot) {
     item.revision_id,
     item.image_hash || "",
     item.points || [],
+    item.regions || null,
     item.comment,
     (item.turns || []).filter((turn) => turn.role === "user").map((turn) => turn.text),
     annotationInstructionSource(item) === "user_edited" || ["ready", "applied"].includes(item.status) ? item.instruction : "",
@@ -122,10 +128,14 @@ export function currentUnresolvedCorrections(
 
 // A confirmed missed edit needs a different generation strategy, including when
 // continuing older saved jobs that predate strategy/progress metadata.
-export function refinementStrategy(parentJob: Job | undefined, annotations: Annotation[], note = ""): NonNullable<Job["generation_strategy"]> {
+export function refinementStrategy(parentJob: Job | undefined, annotations: Annotation[], note = "", focusedOnly = false): NonNullable<Job["generation_strategy"]> {
   if (!parentJob || parentJob.correction_review?.error || parentJob.correction_review?.status === "failed") return "edit";
   const pending = currentUnresolvedCorrections(parentJob, annotations).filter((item) => item.status === "unmet");
   if (!pending.length) return "edit";
+  if (focusedOnly && annotations.length === 1 && usesWallSideTarget(annotations[0], note) &&
+    pending.some((item) => item.annotation_id === annotations[0].id)) return "masked_edit";
+  if (parentJob.automatic_correction?.stop_reason === "review_required" &&
+    automaticRepairNeedsReview(parentJob.correction_review!, new Set(reviewRequests(parentJob).map((request) => request.id)))) return "edit";
   if ((["stalled", "no_improvement", "regressed"].includes(parentJob.automatic_correction?.stop_reason || "") || parentJob.generation_strategy === "masked_edit") && [...annotations, ...(parentJob.control_requests || [])].some((annotation) =>
     usesWallSideTarget(annotation, note) && pending.some((item) => item.annotation_id === annotation.id))) return "masked_edit";
   return "redraw";

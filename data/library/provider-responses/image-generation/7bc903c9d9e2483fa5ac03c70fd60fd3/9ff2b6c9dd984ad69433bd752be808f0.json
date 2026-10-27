@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_02f53e5b591fd603016adffd76ee3487d2ad88ec55ca1e365c",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 8768,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 1106,
+    "output_tokens_details": {
+      "reasoning_tokens": 484
+    },
+    "total_tokens": 9874
+  },
+  "imageUsage": {
+    "input_tokens": 3453,
+    "input_tokens_details": {
+      "image_tokens": 2816,
+      "text_tokens": 637
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3796
+  },
+  "revisedPrompt": "Generate exactly ONE transparent-background PNG creature sheet, 768x512 composition, exactly three equal-width horizontal cells in one row, with one same adult female high elf farmer identity shown left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Match identity, scale, head position, body anchor, colors, outfit and alignment across all views. Full figures, compact torso-only pawn silhouettes, evenly margined inside each cell. Clean dark contours, earthy palette, selective interior lines, modest matte cel shading, refined readable anime-inspired fantasy illustration, restrained adult expression and elegant, readable facial planes. Use the supplied parent as exact identity/composition evidence and master collage only as style evidence; do not copy any other characters or anything else from the collage.\n\nIdentity: adult female high elf, narrow face, pale warm skin, swept/softly tied-back ivory-blonde hair with broad readable locks, straw farmer hat with dark olive band, homespun dark olive-brown tunic with restrained elegant trim and a plain brown work belt with simple buckle. Preserve her existing cheek scar in the same location on the matching visible face views. Outfit colors and identity should match in all three views.\n\nPRIMARY CORRECTION: remove all fabric that covers or suggests arms, including sleeve-like shapes or cloak-like shoulder extensions; remove all garment fabric below the belt. Clothing is strictly confined to the compact torso and ends exactly at the belt/waist. No cape, cloak, skirt, lower tunic flap or dangling fabric. The belt remains. Do not imply hidden limbs through sleeves, cuffs, gloves, boots or garment silhouettes. No arms, forearms, hands, legs, feet, or paws. No weapons.\n\nApply exact feature targets consistently: nose prominent and clearly defined (5); mouth line clearly defined and prominent (5), calm neutral expression, no teeth; separate clearly defined prominent eyebrows (5); NO ears visible at all (0), even though elf; NO hands (0); scar clearly readable and prominent, same placement on visible face views (5); NO tattoos (0); no waist division, lower abdomen, pelvis, or anatomy (waist definition 0). Teeth/fangs entirely absent. Preserve the eyes and hair. Keep species identity through face, hair, and elegant design despite absent ears. Adult, nonsexualized.\n\nNorth is genuinely the back of the same figure, showing the back of the straw hat, tied ivory-blonde hair, and torso-only tunic ending at belt; do not mirror the front. East is strict right-facing profile with the same hat, nose and mouth profile, visible scar if naturally visible, and torso-only outfit ending at belt. South is frontal with prominent nose, mouth, eyebrows and the same cheek scar. Use no scenery, ground, cast shadow, props, text, labels, borders, UI, or visible guides. Background must be transparent.",
+  "imageToolCallIds": [
+    "ig_02f53e5b591fd603016adffd7e9b7c87d290d63a97f8d44226"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_02f53e5b591fd603016adffd7e9b7c87d290d63a97f8d44226",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly ONE transparent-background PNG creature sheet, 768x512 composition, exactly three equal-width horizontal cells in one row, with one same adult female high elf farmer identity shown left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Match identity, scale, head position, body anchor, colors, outfit and alignment across all views. Full figures, compact torso-only pawn silhouettes, evenly margined inside each cell. Clean dark contours, earthy palette, selective interior lines, modest matte cel shading, refined readable anime-inspired fantasy illustration, restrained adult expression and elegant, readable facial planes. Use the supplied parent as exact identity/composition evidence and master collage only as style evidence; do not copy any other characters or anything else from the collage.\n\nIdentity: adult female high elf, narrow face, pale warm skin, swept/softly tied-back ivory-blonde hair with broad readable locks, straw farmer hat with dark olive band, homespun dark olive-brown tunic with restrained elegant trim and a plain brown work belt with simple buckle. Preserve her existing cheek scar in the same location on the matching visible face views. Outfit colors and identity should match in all three views.\n\nPRIMARY CORRECTION: remove all fabric that covers or suggests arms, including sleeve-like shapes or cloak-like shoulder extensions; remove all garment fabric below the belt. Clothing is strictly confined to the compact torso and ends exactly at the belt/waist. No cape, cloak, skirt, lower tunic flap or dangling fabric. The belt remains. Do not imply hidden limbs through sleeves, cuffs, gloves, boots or garment silhouettes. No arms, forearms, hands, legs, feet, or paws. No weapons.\n\nApply exact feature targets consistently: nose prominent and clearly defined (5); mouth line clearly defined and prominent (5), calm neutral expression, no teeth; separate clearly defined prominent eyebrows (5); NO ears visible at all (0), even though elf; NO hands (0); scar clearly readable and prominent, same placement on visible face views (5); NO tattoos (0); no waist division, lower abdomen, pelvis, or anatomy (waist definition 0). Teeth/fangs entirely absent. Preserve the eyes and hair. Keep species identity through face, hair, and elegant design despite absent ears. Adult, nonsexualized.\n\nNorth is genuinely the back of the same figure, showing the back of the straw hat, tied ivory-blonde hair, and torso-only tunic ending at belt; do not mirror the front. East is strict right-facing profile with the same hat, nose and mouth profile, visible scar if naturally visible, and torso-only outfit ending at belt. South is frontal with prominent nose, mouth, eyebrows and the same cheek scar. Use no scenery, ground, cast shadow, props, text, labels, borders, UI, or visible guides. Background must be transparent.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_02f53e5b591fd603016adffd76ee3487d2ad88ec55ca1e365c",
+    "object": "response",
+    "created_at": 1793064310,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793064348,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_02f53e5b591fd603016adffd78025087d2a4596f86ca597f75",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_2cGSJkfY4fb0vEURwxwIiMgtaZjrRRYz_H_24SHWikcYiCgDpX9UANo5O_vYDBI1i_STJ857bgfwAq7dwbD_QwZdBhbRQLwXagl7VCfZTd4L4ve-kVEgCmMGH0rwBVf9w1f4lGjScfOOp8pyDcze4PCeLyGLC38SRyLJ1t_ojCZqXwNp1cqpJVv5zdnxb2Cyo_Dr49Nmr4Bp6hYiosKuwFwr2oH1pJKgDd7gVYdsMVt6bBeFWm4AWfEqY8TD3EBisQgT0v8_R5ClR2VNJWq11AiCfARjSz1TcQ1hb1kwlQYFjjCluAFArhFi_3okNCAHecbvN_ml8kCz173vgBecHThn-U6uB_FuKlal1tVzA8aFGtP27JF82vZ9r_IMufzGFUCgpCdRwoONvSrTAgqQNnVIi4UvXncrfYjRlWQwdK0xS7FmgKE7L3eGEBXkkvPRWKgSeuLBrC-JpTvxN0KiVg4IHyo-r6ZSH7S_lMdtWqT3Z6CMpH10Nd9GV_w-Ai4MCkJd56075rsmLcJr2LuWFi2hmHd4-vj2YHBY99RqKc9d5c_VtIQNKtyyAsu2Uz8WqSey6lP9sGxWCc7LVBHyihcCGaSs4XEUUBuj-wKW4lVDDlpMfvdglU726BuRwOPOZhwQ088BfOGUeYnmlUJl-pQuAThNFr0eTsJBIpefXNUKb6NSgm0NvvIOFYDq0Ubg4s7RqNM62hghiJKeMDPuKWFua5oDs9uayqX0FM5GfArW7JLMrVElvL5oRClbwd0tUK8C9OFJg0X-z12TL5uoOgcYZ-QLzSS6FabL4bF4ogQj4_LUVxW0Nzew_9v96xgx20slqkMzqJaDIGWjVsV-2FCO7Q3Qiq9AMf3xw2TRDRcT_zf-WMBEtTIxaSBdT_aNpZJhK3NlOgYl614XzOcW7W8S38744gaWqVE1UNvT4SXYFTYei-ThvWjOWNh0R9jCDMMx6vFrAOMZONJX7oiEypeYYT_H6MgPXpKm1bc3IjkHnpaagIufBPqYML-QrqstWtL29HamEDenE4zT2sarvsJJiWEzdSf9hF16DWX3SX1op_BPCE30rOmf2c-FcekIkGTh55G7t6-XTLwh3X_dEatoWdchKbzk6Yzq7G4m8OZvNq-FPonOc2O9Uiik4G5HyZuggVP-lIPaIINmK8ymsD14Cq7yTGcb-k7D4pCDxJ_pgvhWMX3JuOiaEM6pq7vv7e8bBEi_xU1cDqGxyY2wIuMvmajlr0NO2Nsfd_gclt1fTJ09tmLDIuDgZjZVGJIMou-seqviTLcyIQx1QjJ2EV8III848lYGFxi8-YR_CbfBsJqmNbwz2CHXwVHgBaDDMMlf9XbmdYpymMoc3dRd6-zhz0gNlodlX2tvU7XpDlq8ZpTmn3cIomgvAaLcBcnzJMOfuXG86Mj36L_FaKnGlEjzkWGJnebwU_We3WG1qwoMh1OLRU562_6Zz1GmMXucHQd4uuUnJ5f-_nG2W7AqY6W4iMp1hLkR0pt3osehwNKZWmFsJcwNkk0PD6DiCG-UKqerqFxE99QPseL5aMXgayY52oxLPvapOivKdKTUyMYgDRLXyWTq-7PCpacFxFeeL3CbNQoPzDX6kx1XOY7oP2VL8RXxf-Qk0B4vx8XmBDvv2vqKXl1Rt0PalQr62J_ttUd8gPFnH95CNt00tpUYtUVzYhiOyBM33cM1JRW9x7FroislVGyqT_udSrDai9AOQL8Rc3M84Om6LnIo6FKaOmVa_jRipQUgle2QymcNWzRU8O7t4ymEcmDx8Aw6gqE2tBScSXG744B-nMb7W2P1m_dXh7lYIWqR7xvoVnf1KGEgwRRg9tpkL53w8bfFimUEvO9504QxDUHX6GdtP2kqiXno1RBMP1_jjvvCHILG5UWPZ4awPOX1Ik0OcOmiwNIKffUM3yrOJ9NEpSXzZv_2-cWEGCXznQLQzY31M5ND-49e7rF_e7BAedUciRcUc2Q5Lvvrk4Kn3xh37DnIdfPM1bwwIfUrpGnVJ7TpVsebNbKmF3OmF2AeU_1f7Ts44kTb5fg1hb6GPY_4Q6vNrEjsQVhvtqv25F_24ZzLaXJ7e3utuiw3znTMFcu7fuLZB8OAP-SiGXi2d3y0pbZeYRM0eIFsacJ70t4aGxVeyWHuaSxF3aHP29wJGrw4GTkHtNCI3-ik-qdoVh6Mc5JpfLQZss9QkCrcZao63Skfdk2KQSrWk_fyclFTM0p71iuaE7YDvRYmOZ4P45w3Ao_DM8bZXKe0nRW1qSbaKzdVJMW-nZbRc8wuDDuicNNDbnFyX3t9fqTaDGr48UeAE9f6mA5yMdmev_gdWNXi_emkWr2C67qdDnLbjPbSw7VPCEeiSoUMN11MAq7GyksztZtPZK9xT6sf4CwAFLCa_X-7cH_FK29-dy9Y4DW8yJV06_FKIioNmpM0YBGgm5SOYxr8vKYL0F_XKcjkes8IZhjax5WQyb4ra9v28YJVBL31y3l75JUch5qFpU7Y-YvXDgCzhYE_-EJqPCkbXWTg3AAwzgwQ9I42aGNO3ejXFShxFj2g1x3CbkGLgE_kv9nzL78M-oArLA-treRwJxNG9AqXx2XoWqBsAxgkj8Itt4-Bn600eiyCJM7s9oljPy-lJXe8p97LL15UekH8xpB60dcjMlThXrZFS6CRULRRJrui-Uvhl92eQovubmh3Y985XlJ7NjTEueiQCxOKlChnRMXzAN7I76ZfE0fJI23xjjDE6-UKANYLA3di7uuyfKE9fSr7h4IyVFbEX5FLom-if5faEFaYGM4IU1kcn8jTN9h3uw35Jb4SIZ4EDXN0K0CZV-hBN_l8DGGMgFRMrat4f1Cg2taCqzNcfaFbwcvUkEwhUb4D8ptNNndj99ObK3ppvpxMdCqQxHzIlwr3cprFSTZxJYhFNOSVkiNfjLZGZV7qKlI7QM7dSdJFHP3fguWB95GYCaumUHNRZKqviRh_W2i4hfY9xRtHyoRyPwJX8ey031d0vNeH27fITYHSroVX-aNrTds9aEygTc-L6Kc8bTucJm04Xe7543PAHmkNLtXDkT5Q_ifyS9VaWQclv2xQVY_edecLPMJv6bAAjC7PcanpEM-lb3_miNYHWISB7VuPQGxwdS8gIDk1x_gyzc0PzFzcuCMNCKKaTni3uVujwpoHjfJkxExAcUmuarOeGGDl0HSEXU8dliVV3bgToDnEi1G0eLVF3L0x0JD5zQdN-GUzvfU9QuuGZny6RYGYCZ50LaVUEl_L0BftNrV9wdzFFa3gJh_tnjYUFu0bokfYHURydy9aU29n5IkaYBE96Z3cDFx9Xu7qjfkeZ6r-HhEEy4HUfdsviWNN-4vNsZvw1mT0LKLYL9PYn40xS-VD65pYwoO1hqrceKHMfkw4hXedM7ZoWjxxrY4w7VF4e7CD8q_S5YzIXqjKTAS3i_dNrPfCuXlY27EPe5JWTRJvnjVsc6fbHHCHiERLZoAF7NMCKluuKjA2HWRNWHrsXJEZsKZb82Q-6QDk1n4Z_ONHPk5sP7iIKqQgAzd4FiAZs3WqgwZQj7d5aAqAsQF3cVvmEjxBWDDWXLHVjLc570pUtPyiNQ36OfAdNxD-nSveeq99z2MfTS_OLo_OWwscPPdSe7vEmEiqy5hj_8vwHuyWb08ahhsUQsyElr-MuFLfN7oyJKA-j9PEt1gScylisTKmb7k2AowFYIC_Y0u1sQNfX3zuu9OrUqCpL6PbJjstgAu28Tq9RRfeWE5oRIcvKqoxZx1syVn9LU9I-lkiAh_N5IyJrrbubWsqzMQFpLo0dcojMp9fRaILZWnRpuIn7IMlvf1gWUBkgSkcKsHjluWAnH8R-GARMATHNgk9fmdZ0Gf_6dw-FhWR_7cvbyieMa-14TI9cqkiSd7cHYpWF0FYP49zqk1tAAkLHbTeJc1IOrj0tLHcBgxf0oifO8jItixasD3IQf8OU2REzVFOY5ozVcux39KjpbbdWkN7XcAsVS7ZajjGSvma_F0K522ZhrdI1mF5er1oDyEex5N7H5JSfc98tcJsaYAd1yY0mWXmeWQ1NHxu1R47J7v6UY1TCn8Jke00oHB3y0g2ovEzuxRx1iXFhZWhPPDQ3fkQ2-CUc_t0Dx-FSonY03Qskwqj4vOaIxVlwZ-BAMlInv5ns89rCxk4Vn02F72IJ-ei6Gh-AlSEPb1zEjA5D5RSZ8dD6TeakvLHAN8D7Plp_0WmmAfkxNfkOnlnS85U6Ge3Hpykag2E6JWjho00Ynhg6V5J_wpFJ2Sk-InsDuY3s6w9Bh-7RnM60qc6sZlY4gY6jilf2RsoSbxVXtk24JdLayWO1Oo5CFdU7AGPnhwYjT1lLcgnD_9R43-oYS6DyqKVlx84U8_iSGTCfvr_I5Z17wTOlPMESzgXF-bDXbYFUsrdo6DwDqGW-nF5_hv5v207rBRAwhFiwUKSBYLSOGo39gA_0t5fpV3YLBYghiv1QLN4XUcDPa6n_RGjG85-G4ztrZbpjE0BMUsV3jHpsyWa2TZY8i9VtFMUCzEIleFYOj3cmlx32XUJDUseC83RN0Gl62QuF2cNVxiNuLbei3tBMJrfckMivRiGHzK-dQHB-8cNdRYezHif-LhFi4Al7lwGpVwsJHmzzvjsFG7buzSLxUY7QrFS5Hvd8jfEp7gyRoiMK2rqhQU_nJsDBF6DEZ_WHzJP_mK79plavEgPUsPpKG535qOWvolzRUD6h4L4CkrpzSFyT83u1Q4LciMcglzEL2-dzGEzSdLr8Ory0XC0X7VLAmHs3S7qxSiGJg6FX368elZcntfzIbFFq8d57ObEl3g2TLhbBZk0KmvRQACF0ycJ9soXnJpuw5Fl8ZRAlJ2JiDT-7FQLy0hsTfeUQTw9T-Etw0ZBLYg6PeErDeWHmwnfRtTtxRjIWzHxM2l9KyiDPCIvZsyR9sIlbYEs5L-MImYMO6nFCicHjNCm7EUEREUJCosSFVdbuvjZvnyqeYjwV-RkIF-aKcyE4may4TuweAjmbABNPuJammXVeuKjkrFqhfDh1V6upu7uEAjg0gsN8gjTLTGhwTGNVV2GOWPmQUb7nHewJzAdlceVaRFdOUTuYbbR6jTcMsFxcy_BKh3U8I3ZJBsm4kD-pMkYhq9oAF_kOy-mVpe13j3BOx94DDbEuLAeqC0-LbNuGDh4Zzt1Mp4UvkeUUFJlSFE8MpgDSfr6rQTAVsSrB1ShqDEKyEPaZ3G2VBYHe_1D4R5J0h9XCvazp2o-LGPLcIOmz1pp8bUrJaLN7qubYfg1iXRFk4C8HEAvZb015Fzp9UP5XiKa5tx5gGRO1-QjtdvYbgDJEJPQo96Lp_hdovFkMZrzzat9FJ49A9jqR0peC3nHb2MB1S4vIQH3epSgJLHh4XigP038e9-cm6y5YLZm-mEFTSIj9PPkt17RAHGVkzzH1ngJeDIMB2bLRBfQefN2_JR_b_RbXJ21b3kS2EdFN1GhvHlFYC2tbkVG1DYmK2iMZC3jsvKwTEUnsk2SYKX_zaUxhW7MzLoJI9C71lRgwPO9CqFDR2Iv9UZPQ36ZUz5MdAxAr5GWJBYOwMQzex1Wa3Ag7Rwwkqu1o19Q8rbTNeRywwVBK4gRJGmlZCATqCTb92TaHKJG83v84f9UwzvmtaB4vDRIhVKzYdrsETitdm3yO7LBPgaDem6MEnQKlonUBUDf8ZD15JoQkSqZWOi7QEOzRjFkQlagKv7CzORybiphIfYhGFKIeFVHfbm49RYb0hj81TVEwC_e5txCqKtrW2DkbJYz1ykIsp4SJjyeK4WCPyaxhpkCDGlidTJvL09Z_zhqEAH60py_Sl0NqDDCoXQdxWXjXHeniEzZ5a3AQ3ZPslzxF1dTUrJgc4VKtJP6buJKtFmp14-0xchcb4ysteP0fTpfP7bfEylCFusHpvCSIwhHLt3l4qLcNJllpOyalDlvmVy0NEvERzt0Zw5dXGXOIipy4H73AKnWTbJ5iWMrihi4OQMoA-VDOGc_VRVyjxF-Z299iCxK3vO5TkTjKsBPO3ScJmuvyL4NGZjSDIXlP2Qiy1Ce1IsE-9qPIVX18rTa0Q4WSl5RyfZL5EcHs-Zcc0IrVgjhzKGJJ78yK7BItIo7uwlM27HlybcFUoYRtikMSLcM6W3-_ct7mZYltV13Z8bQnmSS-fjMGbkgbfrM9n4drfVtcEd2HU1fsNpytMNlvO-1HydUxL5ZEgH_h23o9GRIiEq04Nv66KvCYVN1AR22rE5k30VPYgbw4zqcd63Ua-iWuVlEx421XlXVxI4vFydjWISZAwkO_P4e8l3Dblg2jwz0r0jzYbtWArufG0HeKL3qATsKgvkVsm32izNH0YiKYPJj9VU7-d8V9uZVyDH_sGq6Tb1MQE3s3Dtoz0pHlvj_7II4naBFi6aMHSCOdNUeNi33bBaB3roDTMf2MYIcvnTG7YI8QJzWMvpX96zJhIe3ReNVh3QAk7f19nFIGglRO0xC_O7GcFsBAOSYc6KUz51vQsDwSaCeZu7jQF9S56RtT1lzNGKsX7-RaWvwPpbjGZ6KU4-q3YVLwvIECdl8uZUn5cLzTl6dhBcs8I4UcwjQ1-IAhIG_zDi6y7PO_esOTvSa6NGP8uh97-7QEur_mKS-JTPrXPDfUao3ybRpwvsDgC7boGJZ4RCEuV7lnbuYmvJDBE2xpT9AihdkS5q0wNXFeDmt8rHjn7uIoEASq8UMIEgrOmibiPsaooKPYV1pXpU1ZQdX-qMeKvNC4XhZraVNdUunvFIg2jHjR0ET0pVkDEGeVAlHFXqvxfFavew42LJCO_Srumrnh6uo-UcJnFfI4bGnptBKcvM0uOeMeDlBCizy8hPNJ_6fMu3GFUtbtrB_Ud61p4ysP6OCVNXN-4NAhzuNL27CSHN19-PpMxYeLp7tW5MYnrcCwF8M8myCc9BDpVMmJZ8eMjLfpZ2We4XBxrw3kBxMkbecV9PbVhX3d-Oq5gS2-G5K2BYhAT0eu4Y3rVCd6hIfAjQo-Z1i2Ggzt25IMqC3Zpt9ARWFB2_cDtI5YiETsYmQmtfOztsPZJO_APAUrObBDY-kEb3GfzkNeKEjQA1g-uOuKM7E7T64UoZAl0Z17fQoMQNdOtkXXkkGDQrZ8RV7FDBFHWho3aYqVa1tnadFaqssQBulFRd5KJbSB1usSTvgSWjbTZrk5i12nu_c7N9hzlug8=",
+        "summary": []
+      },
+      {
+        "id": "ig_02f53e5b591fd603016adffd7e9b7c87d290d63a97f8d44226",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly ONE transparent-background PNG creature sheet, 768x512 composition, exactly three equal-width horizontal cells in one row, with one same adult female high elf farmer identity shown left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Match identity, scale, head position, body anchor, colors, outfit and alignment across all views. Full figures, compact torso-only pawn silhouettes, evenly margined inside each cell. Clean dark contours, earthy palette, selective interior lines, modest matte cel shading, refined readable anime-inspired fantasy illustration, restrained adult expression and elegant, readable facial planes. Use the supplied parent as exact identity/composition evidence and master collage only as style evidence; do not copy any other characters or anything else from the collage.\n\nIdentity: adult female high elf, narrow face, pale warm skin, swept/softly tied-back ivory-blonde hair with broad readable locks, straw farmer hat with dark olive band, homespun dark olive-brown tunic with restrained elegant trim and a plain brown work belt with simple buckle. Preserve her existing cheek scar in the same location on the matching visible face views. Outfit colors and identity should match in all three views.\n\nPRIMARY CORRECTION: remove all fabric that covers or suggests arms, including sleeve-like shapes or cloak-like shoulder extensions; remove all garment fabric below the belt. Clothing is strictly confined to the compact torso and ends exactly at the belt/waist. No cape, cloak, skirt, lower tunic flap or dangling fabric. The belt remains. Do not imply hidden limbs through sleeves, cuffs, gloves, boots or garment silhouettes. No arms, forearms, hands, legs, feet, or paws. No weapons.\n\nApply exact feature targets consistently: nose prominent and clearly defined (5); mouth line clearly defined and prominent (5), calm neutral expression, no teeth; separate clearly defined prominent eyebrows (5); NO ears visible at all (0), even though elf; NO hands (0); scar clearly readable and prominent, same placement on visible face views (5); NO tattoos (0); no waist division, lower abdomen, pelvis, or anatomy (waist definition 0). Teeth/fangs entirely absent. Preserve the eyes and hair. Keep species identity through face, hair, and elegant design despite absent ears. Adult, nonsexualized.\n\nNorth is genuinely the back of the same figure, showing the back of the straw hat, tied ivory-blonde hair, and torso-only tunic ending at belt; do not mirror the front. East is strict right-facing profile with the same hat, nose and mouth profile, visible scar if naturally visible, and torso-only outfit ending at belt. South is frontal with prominent nose, mouth, eyebrows and the same cheek scar. Use no scenery, ground, cast shadow, props, text, labels, borders, UI, or visible guides. Background must be transparent.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_02f53e5b591fd603016adffd9b782087d2a061df34a0615904",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_2cZhyiZQ0NO-Px1wEq5ZkWyjRb6geR4Mi3tm5eegcbzGwZA3X74V57Yya7CuA9xp66XlT7S_5zxbfYvFtERdRzRsFJbNA0o1JWJ25wYHbUEK7z7EHrUXKpCmtPnWKpB-lOmIEUh5U77xXMobQvDoqGQPlzWJD0K9ND-A7cPe2tRVq3-2k2aMg3CmuQHJ9Jn7b97Jxuk6EkqJEZqNXlDI6hcFLurKqogVZdSjntSzGoFnEniVTyYnXe51dW3h2J6__YvS-ikNUcaSoQDcmZEtiFLUs9uwh6UWgRgklRAxhhOc5qVa4hCtcgLaW45nOXPue2MuWukzBCdyXjRkCrx3OCPizIHNFj0uG750j7HmV6RBr2H7swqjFoVa_CD_EURbgG24-bjV5eO_h20Bhf8k671-4yaPdAReZQ1VTF4kO7lyydzNQgmsuZQpTtdT8ZVVlluM0eJJBVjK80vo75MBYX2BpSpO9wOtcmUbTjBbcK7qoFy86RHDDwz7l0nbiy8DjKIkPzN-7MqG5cRihpf_jF-I7gH08aMO6z15EccjRddzi3RbV7auaOmB5-j4YTv1JeBc_HDgPwsdMKfgiEfzjXknBmoZCvtCX5dEVK-hFjHlyppcQUoycHQe-ncw1FFOpf80CIPMZwrd-MJF68cokVUP8rLzYBFGtqZ4m6GcRmR5a-yMTyHq3kXNgTXA4IAEdLY5LJUmkvOnj97z5pBcrOQQxvHVwwEDgbVs1loIzV-RGgn9g9US_Sxi0nLZma5M9l3EsRPIpmlJ21a6geZ4DZsK53zJ83X1io8jXDt19-Cnt5xLd5bv_oAbOUXa_J3Z-UClgYyj-xiYOyiDdZO5zrT3uQgbrF40R0TxwY85IRy3tOJdBDKFv8s2lxQMVDl8jHQHqj5qhsXrLmy3SCbW-m1KilzgpxgqMd_UBuZ_9mOThFE3JjRyn3POlfccixAu1JdYAmhxBpI5geeFqwokUtD9kV3it5oUN8I0vHwGW9j9H0FNGsXZw22QZVOKQKmlrlclxZmPxAfkWuQ-Iz9CbB5FW0kIA14Ck_pJXzxVV6XW4j4BLWbO-0jh94gAnAYqo8WaTe-g8gsLklBIR82oJ5uiDGwP1v3FEIw1pwN4rS__sQ8hM8M1xo0lLpZFm-zgesXC15Eq9RIFOpl1QOdmsYyxTiEJ6LvqSMDFox-peXss4WWaKhAsCmMngUsOFKvMUFVtImnzwEKFmU8JuWgsN4RdV9IYcIiKYvIOV5tYqLRW8eboV2KPx5ullUWHas7MkQlzfycfJikQMtVdaQp07F78MO0hmkbrgLLMWn6RLuqbh6SvcmKU1d24uF62enqJcEyttZsaGbqnGFPeGJ1BAuKZiWAZWC16nXKEQZVMRBj8Os7vaf1290DJSM3MlSaxEgkrHGx16oQqntrejRouzk_Rcfg699-g4QDk3oAse54lgbXiDqz24vY08r6yph-dSt8-8wS-lAiNsfmX9T4nobSX_S85S1oV9orokQ1nytbRPHGX3a9uOV-oEoFjbEtLp9z7lS15M3CqQtCNAvu_sZg_Camj4auTPf7ePXvVCbs49Ql3iVhPEnMSshm97R5aTXeG1PQGcdskknjohKIi4r-GnKYmWirYe9KPu8QPPOhYGyadeHS2K_agHGtGPtvodAzCG3dk8o9dRMJDpulcap-wrKCdDElioeSfyGys6g8uBTw4X71iStuZRDFesmitdShoX1tts25Kx1hhKBxcm7eekp3QD6wdq3mGVRSveqawwmMta-cw4f36JFibGZBkl2dZNShfXVMIMwIHk00EloHzZwJB2fSx7a-hjS-ZDcSImph95a4-CsoiY0B7qdg7JGQjQ7A7akqs6AAgB-exbWqSfWGUSO9KwktNl2Lyux-aDvulmJ7Fpmtrrpp7ZgzAXEXufo1kKZ6rBwS7kHUN6tM328b1e-Y90udQXUc7sY5OE=",
+        "summary": []
+      },
+      {
+        "id": "msg_02f53e5b591fd603016adffd9c19cc87d28a09c391408426a4",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 3453,
+        "input_tokens_details": {
+          "image_tokens": 2816,
+          "text_tokens": 637
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 3796
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8768,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 1106,
+      "output_tokens_details": {
+        "reasoning_tokens": 484
+      },
+      "total_tokens": 9874
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0aef91d18cae5b46016adffdf122b087d2b7321273392776ea",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7769,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 892,
+    "output_tokens_details": {
+      "reasoning_tokens": 390
+    },
+    "total_tokens": 8661
+  },
+  "image_usage": {
+    "input_tokens": 1385,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 489
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1728
+  },
+  "revised_prompt": "Generate exactly ONE PNG creature sheet, 768x512, transparent background (true alpha). Exactly one adult female halfling pawn identity shown in three equal-width horizontal cells, ordered LEFT TO RIGHT: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front facing viewer. All three views share identical identity, outfit, palette, proportions, scale, head position and body anchor. Full figures centered within their own cells with even transparent margins; no visible cell borders or guides.\n\nIDENTITY: adult female halfling battlemage, small rounded compact pawn silhouette, curly hair, warm presence, practical layered homespun clothing. Larger head relative to a shorter compact adult body, consistently across all views; clearly adult, not childlike. Use a simplified compact silhouette with broad readable outfit masses. Battlemage outfit: layered dark earthy robes with a reinforced high collar, modest restrained arcane embroidery, broad saturated accents on existing robe details, practical homespun fabric. Plain, clean, intact materials with very sparse surface marks. Hair is broad, smooth grouped curls. Add no hood or accessory that obscures identity. Keep garment construction matched across views.\n\nSTYLE: use only the reference collage's drawing language, never copy its characters, garments, weapons, or layout. Clean smooth dark outer contours, finer faint interior seams, earthy but richer saturated colors, restrained matte shading with clear cel-step transitions, crisp hand-rendered finish, compact readable forms. Soft rounded facial planes. Keep adult proportions.\n\nSTRICT FEATURES, apply identically in every relevant view: show simple eyes, but NO nose or snout, NO mouth or mouth opening, NO teeth/fangs/tusks, NO separate eyebrow marks, NO ears, NO hands, NO scars, NO tattoos. Do not imply these features. No arms, forearms, legs, feet, paws, breasts, nipples, genitals, underwear, or visible waist/pelvis division. Outfit fully covers the compact body; robe is a continuous closed body mass, with no sleeves, cuffs, gloves, boots, or dangling limb-like shapes. No weapons, shields, ammunition, quivers, props, jewelry, scenery, ground, cast shadows, labels, text, UI, or extra characters. Transparent background only. Preserve a true back view in NORTH and a genuine right-facing profile in EAST.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\48874d789716410db5270b886e4c2d0b\\4a500e04e7664a4b947ac48b2e959813.json",
+  "generated_at": "2026-10-27T01:26:34Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

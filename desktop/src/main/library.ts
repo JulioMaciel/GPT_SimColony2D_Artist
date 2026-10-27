@@ -3,7 +3,8 @@ import { MAX_AUTOMATIC_CORRECTIONS } from "../shared/corrections";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 import { annotationIdentity, branchAnnotations, includesAnnotation, uniqueAnnotations } from "../shared/annotations";
-import { WALL_TARGET_ID, WALL_FEATURES, wallConventionText, type WallConvention } from "../shared/wall-target";
+import { highlightBounds, validHighlightRegions } from "../shared/highlight-grid";
+import { WALL_TARGET_ID, WALL_FEATURES, wallConventionText, isWallMode, type WallConvention, type WallMode } from "../shared/wall-target";
 import { catalogRules, parsePreferenceReviewV2, type FrozenRuleCatalog } from "./rules";
 import { pendingControlRequests } from "./control-outcomes";
 import { chooseRandomSceneSetting } from "./random-scenes";
@@ -12,7 +13,7 @@ import { terrainRect, TERRAIN_SIZE } from "./terrain";
 import { validPathSourceSize } from "./paths";
 import { PATH_LAYOUT, PATH_SHEET_SIZE, PATH_TILE_SIZE, PATH_TILES, PATH_WIDTH } from "../shared/paths";
 import { WALL_LAYOUT, WALL_CAP_WIDTH, WALL_TILES, WALL_WIDTH } from "../shared/walls";
-import { CREATURE_FORMATS, CREATURE_RULES, MONSTER_CONCEPT_SAMPLES, creatureBrief, creatureName, isCreature, normalizeCreatureWeights, resolveCreature, PROFESSIONS, EQUIPMENT_SLOTS, type CreatureInput } from "../shared/creatures";
+import { CREATURE_FORMATS, CREATURE_RULES, EQUIPMENT_SHEET_FORMAT, MONSTER_CONCEPT_SAMPLES, creatureBrief, creatureName, creatureSheetLayout, isCreature, normalizeCreatureWeights, resolveCreature, PROFESSIONS, EQUIPMENT_SLOTS, type CreatureInput } from "../shared/creatures";
 import { creatureFeatureValues, withGlobalCreatureFeatures } from "../shared/creature-features";
 import type {
   Annotation,
@@ -36,13 +37,14 @@ import type {
   CreatureRepairContractV1,
 } from "../shared/types";
 import { MAX_STYLE_ANCHORS, STYLE_ANCHOR_TOPICS } from "../shared/style-anchors";
+import { SCENE_SAMPLES, SCENE_SAMPLE_ROLE, validateSceneSampleIds } from "../shared/scene-samples";
+import { environmentReferenceDirection } from "../shared/reference-policy";
 import {
   DEFAULT_WEIGHTS,
   MAIN_MODEL,
   IMAGE_MODEL,
   normalizeWeights,
   SETTINGS,
-  RANDOM_SCENE_VARIATIONS,
 } from "../shared/art";
 export const now = () => new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 export const id = () => randomUUID().replaceAll("-", "");
@@ -351,7 +353,7 @@ function validate(data: Library) {
         roster: [[design.species, identity.name, identity.description]],
         professions: [[design.profession, identity.profession_name, "Custom", identity.profession_description]],
       } : undefined);
-      if (design.asset === "equipment" && !EQUIPMENT_SLOTS.some(([key]) => key === design.equipment)) throw Error("A creature equipment slot is damaged.");
+      if (design.asset === "equipment" && design.equipment !== "all" && !EQUIPMENT_SLOTS.some(([key]) => key === design.equipment)) throw Error("A creature equipment slot is damaged.");
     }
     if (
       typeof scene.title !== "string" ||
@@ -766,6 +768,16 @@ export class LibraryStore {
       )
         this.commit(() => {});
       this.recover();
+      // Create new active guide versions; keep historical requests and guide text intact.
+      for (const guide of [...this.data.guides]) {
+        if (guide.scope === "creature" || guide.scope === "scene" && isCreature(this.scene(guide.scene_id)) ||
+          this.guide(guide.scope, guide.scene_id)?.id !== guide.id) continue;
+        const text = environmentReferenceDirection(guide.text);
+        if (text !== guide.text) this.saveGuide(text, guide.scope, guide.scene_id, {
+          reference_scope_policy: "creature-master-only/v1",
+          summary: "Removed the legacy character-sheet dependency from scene art direction. Other preferences preserved.",
+        });
+      }
       for (const guide of this.guides("")) if (!guide.rules)
         this.saveGuide(guide.text, guide.scope, guide.scene_id, { refresh_catalog: true, summary: "Indexed existing preference sources and scope; instruction text preserved." });
       return;
@@ -1048,6 +1060,8 @@ export class LibraryStore {
       throw Error("Unknown guide scope.");
     if (scope === "scene") this.scene(sceneId);
     else sceneId = "";
+    if (scope !== "creature" && !(scope === "scene" && isCreature(this.scene(sceneId))))
+      text = environmentReferenceDirection(text);
     const current = this.guide(scope, sceneId);
     if (current?.text === text && !source.restored_from_id && (!source.refresh_catalog || current.rules)) return current;
     const origin = source.source_annotation_id ? { kind: "highlight" as const, id: String(source.source_annotation_id) }
@@ -1082,7 +1096,9 @@ export class LibraryStore {
     random?: boolean;
     practice?: boolean;
     settingId?: string;
+    sceneSampleIds?: string[];
   }, randomOptions = defaultRandomOptions()) {
+    const sampleIds = validateSceneSampleIds(input.sceneSampleIds || []);
     if (!validAspect(input.aspect))
       throw Error("Use WIDTHxHEIGHT with each dimension from 64 to 16384.");
     let biome = "";
@@ -1100,16 +1116,16 @@ export class LibraryStore {
         if (input.settingId && !selected) throw Error("This scene setting is unavailable. Choose an enabled setting.");
         biome = selected?.name || chooseRandomSceneSetting(this.data, Math.random, randomOptions.scenes);
       }
-      const variation = RANDOM_SCENE_VARIATIONS.find((x) => x.biome === biome);
       input.title = input.practice
         ? `Style practice · ${biome}`
         : `${biome} · ${this.data.scenes.filter((x) => x.random_scene).length + 1}`;
-      const selected = !input.practice && randomOptions.scenes.options.find((row) => row.name === biome);
-      input.brief = selected ? randomSceneBrief(selected, input.brief) : `A dark medieval fantasy ${biome.toLowerCase()} environment with distinctive architecture, natural features, connected walking paths and a small group of readable props.${variation ? ` ${variation.brief}` : ""} Choose a coherent subject. Keep this scene subject fixed through refinements.`;
+      const selected = (input.practice ? defaultRandomOptions() : randomOptions).scenes.options.find((row) => row.name === biome);
+      if (!selected) throw Error("This scene setting is unavailable. Choose an enabled setting.");
+      input.brief = randomSceneBrief(selected, input.brief);
       input.tags = [
         input.practice ? "style-practice" : "random-scene",
         biome.toLowerCase().replaceAll(" ", "-"),
-        ...((selected ? selected.inspiration : variation?.inspiration) ? [`inspired-by-${(selected ? selected.inspiration! : variation!.inspiration).toLowerCase().replaceAll("'", "").replaceAll(" ", "-")}`] : []),
+        ...(selected.inspiration ? [`inspired-by-${selected.inspiration.toLowerCase().replaceAll("'", "").replaceAll(" ", "-")}`] : []),
       ];
     }
     if (!input.title.trim()) throw Error("Give this scene a name.");
@@ -1123,6 +1139,7 @@ export class LibraryStore {
       aspect: input.aspect,
       accepted_revision_id: "",
       random_scene: !!input.random,
+      scene_sample_ids: sampleIds,
       ...(input.random ? { random_setting_id: randomOptions.scenes.options.find((row) => row.name === biome)?.id } : {}),
       style_practice: !!input.practice,
       biome,
@@ -1172,22 +1189,21 @@ export class LibraryStore {
     this.commit((data) => data.scenes.push(scene));
     return scene;
   }
-  deriveCreature(revisionId: string, action: "body" | "equipment" | "opposite", equipment?: string) {
+  deriveCreature(revisionId: string, action: "body" | "equipment" | "opposite") {
     const revision = this.revision(revisionId), source = this.scene(revision.scene_id);
     if (!isCreature(source) || !source.creature) throw Error("Choose a creature version first.");
     if (!["body", "equipment", "opposite"].includes(action)) throw Error("Unknown creature action.");
     if (source.creature.asset === "equipment") throw Error("Choose a body or outfitted creature to create variants.");
     if (action !== "opposite" && source.creature.kind === "wild") throw Error("Base body and clothing extraction are for pawns and monsters.");
     if (action === "equipment" && source.creature.asset !== "outfitted") throw Error("Extract clothing from an outfitted creature.");
-    const slot = EQUIPMENT_SLOTS.find(([key]) => key === equipment);
-    if (action === "equipment" && !slot) throw Error("Choose one clothing piece to separate.");
     if (hash(this.image(revision.image_path)) !== revision.sha256) throw Error("The source creature image changed outside the library.");
     const design = { ...source.creature, source_scene_id: source.id, source_revision_id: revision.id,
       ...(action === "opposite" ? { gender: source.creature.gender === "male" ? "female" as const : "male" as const }
-        : { asset: action, equipment: action === "equipment" ? equipment : undefined }) };
-    const suffix = action === "opposite" ? design.gender : action === "body" ? "Base body" : slot![1];
+        : { asset: action, equipment: action === "equipment" ? "all" : undefined }) };
+    const suffix = action === "opposite" ? design.gender : action === "body" ? "Base body" : "All clothing";
     const scene: Scene = { ...source, id: id(), created_at: now(), updated_at: now(), creature: design,
       title: `${creatureName(design)} · ${suffix}`, accepted_revision_id: "", random_creature: false,
+      aspect: action === "equipment" ? EQUIPMENT_SHEET_FORMAT : source.aspect,
       tags: [...new Set([...source.tags.filter((tag) => !["male", "female", "outfitted", "body", "equipment"].includes(tag)), design.gender, design.asset])],
       brief: `${source.brief}\nDERIVED ASSET: ${suffix}. The structured creature specification overrides the source gender and asset type.`,
     };
@@ -1195,6 +1211,19 @@ export class LibraryStore {
     this.commit((data) => data.scenes.push(scene));
     this.addReference(scene.id, revision.image_path, "Source creature — identity, alignment and clothing");
     return scene;
+  }
+  sceneSampleReferences(sceneId: string, ids: string[]): Reference[] {
+    return validateSceneSampleIds(ids).map((sampleId) => {
+      const sample = SCENE_SAMPLES.find((item) => item.id === sampleId)!;
+      const imagePath = path.join(this.resources, "references", "scene_samples", sample.file);
+      const bytes = this.image(imagePath, 18 * 1024 * 1024);
+      const dimensions = pngHeader(bytes);
+      if (dimensions.width !== sample.width || dimensions.height !== sample.height)
+        throw Error(`Scene sample ${sample.number} has unexpected dimensions. Rebuild the app resources.`);
+      return { id: sample.id, sample_id: sample.id, created_at: now(), scene_id: sceneId,
+        role: SCENE_SAMPLE_ROLE, title: `${sample.number}. ${sample.title}`, sample_note: sample.note,
+        image_path: imagePath, width: sample.width, height: sample.height, sha256: hash(bytes), detail: "high" };
+    });
   }
   monsterConceptReferences(sceneId: string): Reference[] {
     const scene = this.scene(sceneId);
@@ -1230,20 +1259,23 @@ export class LibraryStore {
   crop(bytes: Buffer, rect: PixelRect) {
     return this.codec.crop?.(bytes, rect);
   }
-  deriveTerrain(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string) {
-    return this.deriveSurface("terrain", revisionId, points, guide, description);
+  deriveTerrain(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string, regions?: NormalizedBounds[]) {
+    return this.deriveSurface("terrain", revisionId, points, guide, description, regions);
   }
-  derivePaths(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string) {
-    return this.deriveSurface("path", revisionId, points, guide, description);
+  derivePaths(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string, regions?: NormalizedBounds[]) {
+    return this.deriveSurface("path", revisionId, points, guide, description, regions);
   }
-  deriveWalls(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string) {
-    return this.deriveSurface("wall", revisionId, points, guide, description);
+  deriveWalls(revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string, regions?: NormalizedBounds[]) {
+    return this.deriveSurface("wall", revisionId, points, guide, description, regions);
   }
-  private deriveSurface(kind: "terrain" | "path" | "wall", revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string) {
+  private deriveSurface(kind: "terrain" | "path" | "wall", revisionId: string, points: import("../shared/types").Point[], guide: Buffer, description: string, regions?: NormalizedBounds[]) {
     const revision = this.revision(revisionId), source = this.scene(revision.scene_id);
     if (isCreature(source)) throw Error(`Choose ${kind} from a drawing in Scenes.`);
     if (typeof description !== "string" || description.length > 4000) throw Error(`Keep the ${kind} description within 4000 characters.`);
     const rect = terrainRect(points, revision.width, revision.height, kind);
+    if (regions !== undefined && (!validHighlightRegions(regions) || points.length !== 4 ||
+      highlightBounds(regions).some((p, i) => Math.abs(p.x - points[i].x) > 1e-9 || Math.abs(p.y - points[i].y) > 1e-9)))
+      throw Error("The selected tiles do not match the highlighted region.");
     const bytes = this.image(revision.image_path, 18 * 1024 * 1024);
     if (hash(bytes) !== revision.sha256) throw Error("The source image changed outside the library.");
     pngHeader(guide);
@@ -1256,7 +1288,7 @@ export class LibraryStore {
     const template = kind === "wall" ? this.codec.wallTemplate!() : kind === "path" ? this.codec.pathTemplate!() : undefined;
     if (template) this.codec.inspect(template);
     const selection = { source_scene_id: source.id, source_revision_id: revision.id, source_sha256: revision.sha256,
-      points: structuredClone(points), crop: rect, description: description.trim() };
+      points: structuredClone(points), ...(regions ? { regions: structuredClone(regions) } : {}), crop: rect, description: description.trim() };
     const scene: Scene = {
       id: id(), created_at: now(), updated_at: now(), module: "scenes",
       title: `${source.title} · ${kind === "terrain" ? "Seamless terrain" : kind === "wall" ? "Tiled walls" : "Tiled paths"}`,
@@ -1452,8 +1484,11 @@ export class LibraryStore {
     focusAnnotationId = "",
     controlChoices?: Record<string, ControlChoice>,
     includeStyleChanges?: boolean,
+    wallMode?: WallMode | "",
+    controlScope?: string,
   ) {
     this.scene(sceneId);
+    if (wallMode !== undefined && wallMode !== "" && !isWallMode(wallMode)) throw Error("Choose a supported wall mode.");
     if (this.revision(revisionId).scene_id !== sceneId)
       throw Error("The version belongs to a different scene.");
     for (const annotationId of annotationIds) {
@@ -1480,6 +1515,8 @@ export class LibraryStore {
       focus_annotation_id: focusAnnotationId,
       ...(controlChoices ? { control_choices: structuredClone(controlChoices) } : {}),
       ...(includeStyleChanges !== undefined ? { include_style_changes: includeStyleChanges } : {}),
+      ...(wallMode !== undefined ? { wall_mode: wallMode } : {}),
+      ...(controlScope !== undefined ? { control_scope: controlScope } : {}),
     };
     this.commit((data) => {
       data.refinement_drafts = data.refinement_drafts.filter(
@@ -1511,6 +1548,8 @@ export class LibraryStore {
     wallConvention?: Job["wall_convention"],
     controlIntent?: ControlIntentV1,
     creatureRepairContract?: CreatureRepairContractV1,
+    wallMode?: WallMode | "",
+    correctionOnly = false,
   ) {
     const scene = this.scene(sceneId),
       parent = parentId ? this.revision(parentId) : undefined;
@@ -1548,6 +1587,7 @@ export class LibraryStore {
         revision_id: annotation.revision_id,
         image_hash: annotation.image_hash,
         points: structuredClone(annotation.points),
+        ...(annotation.regions ? { regions: structuredClone(annotation.regions) } : {}),
         comment: annotation.comment,
         instruction: annotation.instruction,
         instruction_source: annotation.instruction_source,
@@ -1583,6 +1623,8 @@ export class LibraryStore {
       note,
       prompt,
       ...(wallConvention ? { wall_convention: structuredClone(wallConvention) } : {}),
+      ...(wallMode !== undefined ? { wall_mode: wallMode } : {}),
+      ...(correctionOnly ? { correction_only: true } : {}),
       ...(imageTreatmentExperiment ? { image_treatment_experiment: structuredClone(imageTreatmentExperiment) } : {}),
       ...(promptStructure ? { prompt_structure: structuredClone(promptStructure) } : {}),
       ...(correctionCheckPolicy ? { correction_check_policy: structuredClone(correctionCheckPolicy) } : {}),
@@ -1799,6 +1841,7 @@ export class LibraryStore {
     comment: string,
     guide: Buffer,
     targets: Weights,
+    regions?: NormalizedBounds[],
   ) {
     const revision = this.revision(revisionId);
     if (
@@ -1817,7 +1860,10 @@ export class LibraryStore {
           p.y > 1,
       )
     )
-      throw Error("Draw a valid region and add a comment.");
+      throw Error("Select a valid region and add a comment.");
+    if (regions !== undefined && (!validHighlightRegions(regions) || points.length !== 4 ||
+      highlightBounds(regions).some((p, i) => Math.abs(p.x - points[i].x) > 1e-9 || Math.abs(p.y - points[i].y) > 1e-9)))
+      throw Error("The selected tiles do not match the highlighted region.");
     if (hash(this.image(revision.image_path)) !== revision.sha256)
       throw Error("The original image changed outside the library.");
     const area =
@@ -1827,15 +1873,15 @@ export class LibraryStore {
           return sum + p.x * q.y - q.x * p.y;
         }, 0),
       ) / 2;
-    if (area < 0.00005)
-      throw Error("Draw a larger region to highlight the issue.");
+    if (area < (regions ? Number.EPSILON : 0.00005))
+      throw Error("Select a larger region to highlight the issue.");
     pngHeader(guide);
     const image = this.codec.inspect(guide);
     if (image.width !== revision.width || image.height !== revision.height)
       throw Error("The region guide must match the original image dimensions.");
     const equivalent = uniqueAnnotations(this.data.annotations.filter((annotation) => annotation.scene_id === sceneId && includesAnnotation(annotation)))
       .find((annotation) => annotationIdentity(annotation) === annotationIdentity({ revision_id: revisionId,
-        image_hash: revision.sha256, points, comment: comment.trim(), turns: [] }));
+        image_hash: revision.sha256, points, regions, comment: comment.trim(), turns: [] }));
     if (equivalent) return equivalent;
     const annotationId = id(),
       label = `Region ${String(this.data.annotations.filter((x) => x.revision_id === revisionId).length + 1).padStart(2, "0")}`;
@@ -1854,6 +1900,7 @@ export class LibraryStore {
         "region-guide.png",
       ),
       points,
+      ...(regions ? { regions: structuredClone(regions) } : {}),
       comment: comment.trim(),
       label,
       region_label: label,
@@ -1967,12 +2014,7 @@ export class LibraryStore {
             } : {}),
             ...(isCreature(this.scene(revision.scene_id)) ? {
               creature: revision.creature || this.scene(revision.scene_id).creature,
-              sheet_layout: {
-                directions: ["north", "east", "south"],
-                cells: ["north", "east", "south"].map((direction, index) => ({ direction,
-                  x: index * revision.width / 3, y: 0, width: revision.width / 3, height: revision.height })),
-                anchor_convention: "Shared body center and baseline in each equal cell; artwork alignment requires visual verification.",
-              },
+              sheet_layout: creatureSheetLayout((revision.creature || this.scene(revision.scene_id).creature)!, revision.width, revision.height),
             } : {}),
             provenance: {
               source_image_path: revision.image_path,

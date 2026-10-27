@@ -1,0 +1,197 @@
+{
+  "responseId": "resp_0341e47f444a437f016adff71ccf5487d2be64e8d8e62e2227",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 15369,
+    "input_tokens_details": {
+      "cache_write_tokens": 1195,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1195
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1850,
+    "output_tokens_details": {
+      "reasoning_tokens": 940
+    },
+    "total_tokens": 17219
+  },
+  "imageUsage": {
+    "input_tokens": 4918,
+    "input_tokens_details": {
+      "image_tokens": 3993,
+      "text_tokens": 925
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 5261
+  },
+  "revisedPrompt": "Create exactly one PNG image, 1536x1024 landscape, an original paused-game environment illustration titled Cursed Woodland: an abandoned medieval-fantasy woodland resin camp. Environment only: absolutely no characters, creatures, UI, text, labels, icons, selection markers, glowing effects, or screenshot/reference layout copying.\n\nCAMERA / GRID: fixed orthographic mostly top-down colony-simulator view, north at top, east right, square ground tiles, no isometric projection, no horizon, no perspective convergence, no tilted map. Use one consistent invisible square construction grid and snap every object including perimeter vegetation to whole-cell footprints; align all architecture, paths and rectangular props to cardinal axes. Do not draw grid lines, tile seams, boxes, checkerboard terrain or square ground patches. Keep shapes within their footprints. Use a small consistent sprite front-face perspective only to communicate wall height. One coherent playable location, orderly spaced composition, clear open walking room.\n\nLAYOUT: The focal centerpiece is a single-level roofless timber resin workroom near the center of the scene, rectangular and aligned to the image axes, with a plainly visible south-facing entrance door replacing its wall cell. Show the full interior from above: simple plank floor, structural timber frame and joints, readable substantial walls with a narrow cap and noticeably taller, broad visible side faces; show both opposite face planes on every horizontal and vertical wall run, consistently, with clear inner/outer surfaces, block/plank courses, proper corners and no wall run diagonal. Do not let walls obscure the room or cover neighboring cells. A plain functional preparation bench inside or just outside the doorway, with clear access to its working side. Outside the south entrance, a continuous straight cardinal packed-earth hauling path with right-angle connections reaches all work stations. Include a few sealed resin casks grouped separately on snapped footprints and a separate woodcutting block; leave clear standing space at each object's usable side, no object-to-object merging. Put the bench, casks and block in a legible, practical arrangement along/across a small clearing connected by the path. Each prop is an independent object with visible padding inside its footprint. Make the door unmistakable. Keep the path unobstructed and connected, and leave quiet open ground around the work area.\n\nWOODLAND: a few compact twisted woodland trees with broad, exposed crowns and minimal visible trunk, each snapped into its own footprint, roots contained within that footprint. Include separated compact thorn shrubs in small, distinct groupings with gaps and quiet open ground between them. Give existing plant groupings a slightly more varied mix of biome-suitable plant forms, but do not increase crowding, plant count or density. Broad simplified leaf masses, distinct leaf groups, clear standalone silhouettes; restrained burgundy leaves among subdued olive and forest greens, plus a few selective dead branches to imply a curse. Do not add flowers, fruit, extra plants, fences, rubble, unrelated props, or crowd the perimeter. No supernatural effects. No water, snow, crops or terrain formations. Keep natural soil continuous, dark and quiet with very few tiny ground marks, minimal broad tonal variation and only sparse existing ground-cover patches; no moss objects or physical clutter.\n\nART STYLE: dark medieval fantasy game illustration, crisp controlled SVG-like contours rendered as PNG, strong clear dark outer contours on standalone trees, shrubs, built objects and props, finer but clearly readable interior construction seams. Clear object/background contour hierarchy: standalone assets prominent, continuous ground quiet. Warm, slightly richer and more saturated earthy material colors, but maintain dark readable midtones and charcoal stone details. Warm timber, dark brown packed earth, olive/forest foliage and restrained burgundy accents. Substantial readable construction divisions and joints; plain functional furniture and modest hardware, with few small hinges/bolts. Broad flat matte color areas, clean edges, sparse extremely quiet surface marks, no grainy noise, no stippling, no blur. Matte, flatter stepped color planes and shallow form shadows; even ambient illumination with very little shared face-orientation bias, subtle top/side separation, crisp compact grounding shadows that are lighter rather than heavy. No local light pools, cast lighting, glow, halos, bloom, dramatic directionality, glossy highlights or elaborate gradients. Natural rock not needed. Keep the clearing highly legible at gameplay scale and the entire scene coherent, calm, dark and playable.",
+  "imageToolCallIds": [
+    "ig_0341e47f444a437f016adff727b6d487d2bf3c305217c016a2"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0341e47f444a437f016adff727b6d487d2bf3c305217c016a2",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Create exactly one PNG image, 1536x1024 landscape, an original paused-game environment illustration titled Cursed Woodland: an abandoned medieval-fantasy woodland resin camp. Environment only: absolutely no characters, creatures, UI, text, labels, icons, selection markers, glowing effects, or screenshot/reference layout copying.\n\nCAMERA / GRID: fixed orthographic mostly top-down colony-simulator view, north at top, east right, square ground tiles, no isometric projection, no horizon, no perspective convergence, no tilted map. Use one consistent invisible square construction grid and snap every object including perimeter vegetation to whole-cell footprints; align all architecture, paths and rectangular props to cardinal axes. Do not draw grid lines, tile seams, boxes, checkerboard terrain or square ground patches. Keep shapes within their footprints. Use a small consistent sprite front-face perspective only to communicate wall height. One coherent playable location, orderly spaced composition, clear open walking room.\n\nLAYOUT: The focal centerpiece is a single-level roofless timber resin workroom near the center of the scene, rectangular and aligned to the image axes, with a plainly visible south-facing entrance door replacing its wall cell. Show the full interior from above: simple plank floor, structural timber frame and joints, readable substantial walls with a narrow cap and noticeably taller, broad visible side faces; show both opposite face planes on every horizontal and vertical wall run, consistently, with clear inner/outer surfaces, block/plank courses, proper corners and no wall run diagonal. Do not let walls obscure the room or cover neighboring cells. A plain functional preparation bench inside or just outside the doorway, with clear access to its working side. Outside the south entrance, a continuous straight cardinal packed-earth hauling path with right-angle connections reaches all work stations. Include a few sealed resin casks grouped separately on snapped footprints and a separate woodcutting block; leave clear standing space at each object's usable side, no object-to-object merging. Put the bench, casks and block in a legible, practical arrangement along/across a small clearing connected by the path. Each prop is an independent object with visible padding inside its footprint. Make the door unmistakable. Keep the path unobstructed and connected, and leave quiet open ground around the work area.\n\nWOODLAND: a few compact twisted woodland trees with broad, exposed crowns and minimal visible trunk, each snapped into its own footprint, roots contained within that footprint. Include separated compact thorn shrubs in small, distinct groupings with gaps and quiet open ground between them. Give existing plant groupings a slightly more varied mix of biome-suitable plant forms, but do not increase crowding, plant count or density. Broad simplified leaf masses, distinct leaf groups, clear standalone silhouettes; restrained burgundy leaves among subdued olive and forest greens, plus a few selective dead branches to imply a curse. Do not add flowers, fruit, extra plants, fences, rubble, unrelated props, or crowd the perimeter. No supernatural effects. No water, snow, crops or terrain formations. Keep natural soil continuous, dark and quiet with very few tiny ground marks, minimal broad tonal variation and only sparse existing ground-cover patches; no moss objects or physical clutter.\n\nART STYLE: dark medieval fantasy game illustration, crisp controlled SVG-like contours rendered as PNG, strong clear dark outer contours on standalone trees, shrubs, built objects and props, finer but clearly readable interior construction seams. Clear object/background contour hierarchy: standalone assets prominent, continuous ground quiet. Warm, slightly richer and more saturated earthy material colors, but maintain dark readable midtones and charcoal stone details. Warm timber, dark brown packed earth, olive/forest foliage and restrained burgundy accents. Substantial readable construction divisions and joints; plain functional furniture and modest hardware, with few small hinges/bolts. Broad flat matte color areas, clean edges, sparse extremely quiet surface marks, no grainy noise, no stippling, no blur. Matte, flatter stepped color planes and shallow form shadows; even ambient illumination with very little shared face-orientation bias, subtle top/side separation, crisp compact grounding shadows that are lighter rather than heavy. No local light pools, cast lighting, glow, halos, bloom, dramatic directionality, glossy highlights or elaborate gradients. Natural rock not needed. Keep the clearing highly legible at gameplay scale and the entire scene coherent, calm, dark and playable.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0341e47f444a437f016adff71ccf5487d2be64e8d8e62e2227",
+    "object": "response",
+    "created_at": 1793062684,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793062724,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0341e47f444a437f016adff71f5f8487d292bd9212f66696cf",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_dEQ2jkaMHUYW75Gd4OMT2wxYGEcKotJusGzhz8VvWvxI_e19PBhzCUnGfzRG7Zv6PPY9m-HAQbDoMYyDeLqOst1uvZYjk7IIa6DOsNPPNEl2C6mvh3L4TcoHk4lR7q3zWYThBNj8XdDy6tJpBctSoTJZZapGNA71oioYTxtH5mW1dVBWCpjGCBfc9TAlbrZGI1RtGBQAmuRk_Xvkgbp3BA79XU8W5pnNy04PKuuYn_L9VKTTpcE9h1EpINBXlzADOIddHDfVAuAtA0b1TNtwVOlQ5hAJDTA5AtqcJHIeJWl8aUlsk7NA2Lz8H6IEE5V9hV3t6P0SmTQk6bUvkVGEXhwXkNiceFgZqa4DjGae7vDOHhbK7mVfgB7X0aovN0lWKw5lMrkttfnejJ-E2aY2W_Q5R5XbXuImUnb2KledQu2cH__pDONrWXJ7KY9DxYFT8WGJ94RmWuk_66HhcLsT-RNtwwy894LHwi5FSnokLgKcIws-7_cBvlm9GIibDvIEp5x3CsBCmg3H33kDCs7H6iysf-08ZaV_m6Oc4bEjGZhlGFCdjc6HFR1970K213pFdqEOChq2_3fxAJPlXLrOToYTZNx-SKQugG1HGqHtaw-Pvtbq6V5UTtwlSISSKA0vv4P9LyaeVQIDkvi9NtaiB1pc0-yoPr818IMeDQxzz6GFC32vQMooPYD6Joo3f0e3p4PVz76Rp8D0eOJ43Bm1t7T6E2yJIvb-UIhDNlzEjvAc9I4ZApH936qYZRiCZ8395keBRJpCh_VSdxY_VQfkf4H80TuhQ3omAEcjpFG0CxVh5mZb_AJkOjJEGZrIZxAHlaQUzvntH2q44RtnozQ5K3OT6jfYpHPFFNM4zPJWrWuK4p8g4yLw57tocOiofLQ3ze5cLEs4UB-UxKD8Sx8hvUymPD5SubCRVPvIOAkmmNmzIlgTwJ3WBiprz4oBqrG_zUtqEW8qVmSOr9bseX_t8ZNf3b6GiGJrNTrLvkMx1FHo4dYZZSReDlEKrKp3RYCxXLYJt1-o2NvSf3fwuoBFFm2Bxd_zG1heez6RzBYLihZvOCvz_nF-niCC4X1VlXZSOD78toZsYNRy0eizM9K1zDReSQckqzYozX0sEShp1hDWl7xX1E_n5f3fZbtm-g4jzECDAAW2AB4K4yAdoa0rx_oRM7K5X2a-GQfeBu7zi_VqCBD2QOgaA9HS9FHLzsb2qiMG5OZg1TQgF-WiJ5a6BdKsU69xqZwpHKonjayrAgDKqOEXWylqbqMGZ64a__fKBvFem4l50ZLiiB1eptk8d3AfVlJpY4LbD4MI9nRwpwD26X63JkoplLGiAqs_tWcDLF-qbuak08ruIOlYB9jKKWP7E2BRipdFYoVoJ8HraS8a2aopHfXLNLH_IQY9kNkmkX4hiS2ONuMxTlJPoUdb4YT3uIweLh3wKWSjSa66tztk-BVrjsDuHwBQN47XPO6Y3xGWivAKt02g52XGmABpGgJZhdXJf8uF0Z8kknYlVJyXhQM-H36lOaEcO0wSIxi02PclChtL9khwP396C8rHP5N_g7E6SlV41ZyNNL3KmLkAWs1y4nBwe_UT6kYs-Tt-URZ_c-Qf8NTPpghfxi8EdDDM0ycHjjFlXhTtJoZQh6yRosFst9-hJpgVJTkMtwOX-Offf9317C_Fld9kAbeSJDs3IW03wzS0d61Ijoal9BJl9KhdY9I7KkOdUwfQdh4YFEQOnwZEfnEmDmi2lY8JJRvdJoytLD-cBGaALTU0DM5Xj2IXXaKmQcPYbLVvkbKgcckEgo6VnE36Q1ULdVgIL2tu-mo9XYUliJfa7oy0LURYg8IsZg5VKM-ItNP-6YY1HtrHul_rUnKo4PJjPxty_o_nOP4K-WwZOSG4BwRvH8iaAjmp4S5NQMCTRn-CyTgbphvLInEFMgC5CabRSLAVpjxq6D85QnV__nYtD8QwGEDAu8q3R3PtIBpqIpkUD_bNc6MztsQkc48BevlxdEtPd6PiG0BNfhZjMGcfjd8DjAKpREL8KHjQSFP6eRpV1w8gZmCWegdjaWlrL2qjcgKLaml-byA3sw3SsPladSwOJEAkYu6XI2v3JEe7xtLPFcenxJ88j7R2FXWxL9r1njPnj3r2_iTLkC8BLOTcVq6-jN6gjWU1_yX0xVyPffijq3-7TnjULHWd3LYdid6hUZUh1NMUHySr7SIzPiugD0Fzg2lld2EkeKWJGzGaKest5DGuijCJrhCgJdQIvHQnbcdVuLLKdWydvVVOS7aNkU7wdNd4GjDHxXzLQq3bG6Vbuxcw8LQcvv4xGAYVtJBOf3vX6fnUAG2x7OvriThTgG_xIA68JXBYVnugxBbn9n1TXwFDeqhq6WUpOwWdyEHw1uupP5qE8qFxqsig0wzwjc8c7Kq-JIfHjrJPpYtdwkdjsA8nJ0Km7KotRrDm_4v-MG3IQw83Fqb9W-Ozr_rNeE6eYnhS_N9_hG30PNKR34mEoyg-D2Bb7aQ8d9Wyh0T8zgrdwjCXRvC24aRJzkpJfNckRVc5cdSiL93Y4grvsXXox8aQ25QP1ntdYM2KYnG1HyN46I3l0aQnTSsAdoPWKUM2oJMwYJ7Kz1pbFM3GMhgWO1V5uC1-xpZt0u_R-GgA___j9oN8OQIsZv5FNPaDyKZGNDv5UbogoM4z1BjriCJDBLbBpJXXtHisa98cTGDB14lMBW5IVGXbezRMJzWTAiWdMrsmBNjUtSonHkJaXdOJUQOl7mA_x3UKFOITuGVxj955MJAc-i6tdhRZBIjF95nYxmXcLjBrUXJt_vdK5im0QfcXRbAnimfW2bVegFculu7NJ-ggcUomKP3PI9fRCtl1QGse-PvXuxn9QpugkQSEFonJB6GDVJEB-ElK_HTFrnMHXvDq9TukNH1M1fNwgnDusjIrIQfp9khIjIhBQVcbk3NhgFgueRQDasuo0aWfV4Stl3mo8wI7SkKJ5i7PzE8BJTQIK2iOMr7cGw2sUgaGrcsvjRM7DP9EkFzYgybo8MjWOQCsFmCs23u0DRH-JzYjMSj6tpt0dj7wU-GkPrMSz26_0CkHJyn16EAvTvnDmYPJBvsHW-RoGP2Lnr1eAGMuSHTSIAf5z7aZu-oppsLWy0jx_T3GNRHV6ZEVEV4DHoUd5CGLHdoYMEEOSRBv1UD9b8q6WuW9-I8IfnHn57h8KGMDdnFcg0DhvxZH7dGQqiimILrQvcrFgRdKYuMHrBWXGxqB26XzgA4lqHrTbkaBQR_3Ogtzxtj3UYxjvoRz8dhVRomOwhlx2miL5HnoEc0ZXXgA87hsTT7prCgIBrDg86h-HduVecckuvho97zoShf_oqWxeuQCgRAPaYPnsDnFDMuov8WL6Vmzyo4EvY6NdPRwZ46ik9xyYlBht-Ryfn4hzmBQxmZtJ2wwVcM832l6svw6e46oCipxH3we7LzVeSR8hR0Q3wZd6oUBWWW54DybRFc1zdtQY4MveZMXnJ5ev1n104-996i5m07LMVXZfH1fGpTP-6ctaQ6m45OdabNlUg2IJL2YtLx0iuhs4dATQedMu4-ZpDIDFUA20lcNHlfw-dtbd4lYG9F4U8EJidvs5XOvVREwG6jOAJcGvDp-Q0wI5WUEqW0Nvfi_SHzC2MLhXUB78V2qdBrd4MKn4hnrLpjeVe6N8s-PlBRUgug15lkDnO0x9F8rN6EI0k3strjYO3Pa97vci52kvFylU-z1-azBMcip6AN3pEhNWk-OFDkT2fF5Oxf17AHPTFtivq1n4Jccui6RTfqqAIOnm23kqNvYzZ8VEKhZkbHCfIZYk7lBWbSnfnfPVXgywqxHE2GV10UDdw6OxFuNysoGxySaQNgcWh7JkSkr5pyWLdR_kLzLy9a1Wmopg0JW2RX8g_9zbSP4RNxsTbhZsFZZ7weHiUW5TcxWuAPb4PAapbVulR1FXbJ4fIgO43wz1iC2Y_2sL238n0ftwpnx9rwo1hqZj7f67_fMr2jysvp63IxAUK7zxBQO6_vr9mRA95Sz0T1BkSmZ98l6HQdmjwBajocjNY255_b5vpMg62QappUkgwA58VT55B9BA8CEpf2mZ3W3OPHUEVezg8HuAfW9pZOP_BfYfM97jLke8r-LHPwILNp0_w7U4N9UCSobfkm4IcxotWAiQ_at7SJ4Ko_7ihXSeSJr9Rsr-Jva94pwkEz2CeGGNeYxwXsP6ODgqzhAIyW4H5par0HpEaWJBXb0-n9mXXcDCSVunDAOyjOH_8DelxZl57RUMyg3afEKFfiYU4W_NfXDtOMsCPcRvq4Kl4KaKhvMQqp3QyDiE_1FWGnKpH4qEzq3Ni9uV7fMSHTo03NhDMrztt7iZ636yY4sOzZ3JYgcHkNL1L5O41wBZggNOGieh-5Cvrav_4KTdaENOaxDZssEj4_9oo6HJEr3XVvTIiHUBBsbFz655XyJrjVYEDbquIHs97mafEP3yRenpwOqLbqxeoCrUBm53S_YTtQ-NtY0f51unV2lPt6W4H6RvaU3SwIoMGT0T--Tiuwjgi1EVXBr2sjeICIaiuDcZtuvSlz1uI6b8dsS8yBKZ6Ff_Y4Y_ppGdLxEHZlb7DnitCoUhWGA8basaU24ROkbzLD1WjRXYPhXCqvp_3PLwV9pKf4x5CjtCukCAQa7C4LXTXckHTbZckkgNwWplAqrUQDGs24-blF0Z-8aVIYHapwcLtyIeT8yEnFj1XJUmUmk5LGDxkZd8-EPGmS5gPjd2Kx6A-2_uc3ZJkOVqKXgj4AcwBLYQH_QH357negCWjw5dLLmSAjLv6YBpFYaK4BAKt3TytlFiXTDdVTjt4LzkWNSGE87dhBhQwsGkRUKRIlfj4gOqHduAAAev0PZ7Mh0lgFx5mAaPYqOBd2HPeAo8hZIvF2mTJ56W2wjKXNhS73vEumSccJEH6uo2lONFtrKMpfjGOl0YrKyXGHi0yIzJ5R08HzsGuJ7DoVXr__E1CaXbZAZqF_4KVK4nstciukE4uK1n3TYM23FvXq73visQ6u0JZwvCBHQrm8JBR5gO6bpOXCBIZEldSYjnHwrroZBPValg3npqYMxhp2LdxMnvEaJT_w3zrotTrgC_FS36eqTRSejhshFJ_2WQwAtbKfO57-nCvcBsLyxaOz33B_rHs38MoAv02324yVtk_yZ34SrIW_oJ41F4HoE3I_8izFw8INy68Nbf1TEGrIf6FKwbCaDncYvujuN8nLJaFqoEhNeKaTRbHi_AI2o43DUBQwQ0eVeNZJyt12Auh5gI-QCsakwSyHA-ftAPkW0sxmwZMlK--22UDBDF-FQjG9k2E-iNC03t3FgFRS8Fr3E1IVikFFhGs_QtDxWf8aG5VtKss0Owmo0BfWESN3B-jJlGsnGcqIdw0Agc7OaIQe_8nCWvK8K0N0GqFRH8N_EhFJ7kV0g7qZKY8eqydbIM6x8yIPtsu3z53u9_8M-QJibOKi3KaUMr9zpwrZz1RErrwBgGh4HxBuijDoWQokx320roU8u2tv-xQcnOWgyxKRFjJ12HFSEsAF6w3V6sgYXW8ZL-vNQ04RCg19a_lFbHyLhzOFbDNy7KscLZ9EDG_dD_iGWM1oojYpnfFl9VHMUhfHlcBlfmqsidK465k-YC75XFduMEeKIlfgQ8p1o0PLJCZG-1hMSyagfGh7pEtBrIl7H_sfthyyq17-ngilMjywxUi04678WRf7sTkVw9y5RHyHv_Px3nBhWAXfLVsP-co1VphmFh24vrNK8698qrzKKmmo7J82EQifDS5px6YaBrh7TjH35GYObkcKcAiLLxePHTjLODQCCc6AVgBxz4Ep8vb_4n3jZ9JQz8zW2CxllpQCdN6-O8nN-UwYvtq2OA52zF82ToN7KLrPy0o3uU6TKWdENNG7YzUUgno0gilJTdkZN4IBdD3dGilXdvWgQ3Q2c0U5Ol2lAI4gT8caQzc5nXCS4hnxjLnw-TTxNLTW0kQTO01L_OeK0YeWx3drel0xblPiks2LA82OcVW_3FEeY-eSOkrnfYlj1gJR54bxsx7b9He6hxtE4HclcZZGnkyb_QYePJKAWkzgmjJ_Bk0NKx4gO8QWwFtVgnA7eukXjKUcokw89ffcJkXIoY1V_8eKc9SFeBwObMnii6YyT8Uuvv59qf3fm9oFEseRLh5owViBeEORIhpzVcppYYSYszyXIuXeyKf-fW5gH-ogt75ZHKWkv0BM1si_Psw8mS5dvo7zgZycWI76TbpRFVz93m-AR84_qYgDT7WvBV8-ak5FmC7NNQ3iyVt3WqCYFWSTtd28ckG-XYCKZesqZh31kyeYIhla1TPY-sRa5oDrMcKTwU9J2_hYsmdepHKS5SincF2AU-oAsl9F87O_Kwn6xjADZjSCiRL1cKNQ-UgiQPgdOK-OwrtTSHtaaN8T_Kb8LCssjuYO2YlZrgKi8lwMh4Pz-oO2-qdhKAqDWO-vuZfUwmq1Zrnn9oYSOz9f0utixxANiiMlb5NjeUuCv3ToAhlKQIprK1oJvMH2SvkDeOzweiKMRaLf6CugrM3cqi4LXGuV8GeIEObC_kFqHqlTpxGdlA395MNuLXyjFzyu3Q9SLtheLN4N5dq8k8SbfoO_o2lZZbYPQwrewsKTQ8a-A3M1Bkdkl5Fy40zsh3XPdjxMhJhXLVIPgWRRbXEMvfoSBp8wuZcNs1YRLHC_atB1711xunK7tZQsSw14lxfBc05Hk08HOgq7jdR0aD5l9yY4YfnRHv8K1yq3i6e8pejqPnpz2GiFbsc4F9JiiZ0jreScMvpp-yI1FBcSvKj-GBYWHg1WmX3oBRING6gBXJdSpsMOE3FLMM-l9EuhTE19oAmVKCy3zvK84vLavPOZvN0iNFZWr-uunVn0Q4yLT-d1tx_iUKSPgN92xbM7nsMEPLzKqbgcAss3XseL396xJQOA24cNieaBM9xD7VXFb69jWqfnRsypTuarowLe-cRd-tvZLmcTx3TI2SIsfuNbrf8WtUDC2gwaFeo5u2Rk2G_ZlsnuneMGaEuSl9tMoS7200rJ9RfYU5Yh-Kzl64pfMBGQ4KFyBsh_q7hYOkqUtyOD1W8QZYPNhiC6mmXeqb04jDsTvqDTMknKzLdCbnkmF_bKOF6p7b_KdkJNmaQYO_lai-CWKI6EGUGsoR7PgaEvhk6WNLwAf-MfBKKVQSlhTcjxsvEaOYn-jQx_ZPHw3iwbmSkeqW0As834shtuCWjD13JDCUjRy_M4qAKN-UBPyo2LcHYqgLPVOdpEE5mVk0t6Q1zauPmktRhWhRHLQTehxkKU48_QyOMdIKlV0ROEXrAdsiyGXnjB344Ihxfusrd5Elc5UkzpK7PCsy9vU04LA6upPOo9Td1mAenRoHzqUygWjFoJwFxlAZr1gAjoDUHhwAjfhpVTjWZPqEBGtgvmltuqQ-zfUfruomoCw8k_yykB97VR8bwR4Xs6Qn8SW64UZUik1bXvJKC9dVXMyTuauVHlrXjGAg-BMFrznvtCnJInKTPYb5rQw6LTdYbdmAQlOPEsXEm8gGKWaGNB9bgrxSQ1mOXK-nKO9QWnqm9t2IpQyE0Us8WJZ5hXNAM7UXk3AjZZXfnYwOX9ISAYqXKt1IrTXDVSzjUOFU4C2p-SWsK_b7samZEloEnAq5mhVlyYuCWJVS_SY2ErIGCtbKC1389rEW_v8PdgoWS_xcRA-2i_PFMyhbIF9_E3hCtHBc_FrcZSmH4bXQywj_r0Gkc-fVVK9Dr2hrk7gDFmjyqMsPVdzOEVtY2J9f1vTYhyq2t7tiiUs1VaBy_5ahV0O8AjYxuqoL2xIqE7BiKqumr3KRkpV6OMeg_Hx8eS26fMdXnGMmnooOpBSB3EkJAKDqml7pyYFc5IAGxHVJUb1Bg1H1_TXMx80PMpoaNg1A=",
+        "summary": []
+      },
+      {
+        "id": "rs_0341e47f444a437f016adff723fed887d297d485890505d74c",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_dEJuu8bZ8qUIBUKe2VAPeNbRnnZSMsb6vPIsdojD4Q71Q94nBhT7PAPAxHbz9BRWtruVj4E-UIj5y1chTcs5JPa24nxWEXSj_F07A003A3d4E3vMe-UG0RwdWZhuSiaowfBZZ1fsCA9yTIUEq7mcpwhjegQ511-6mzKgFFbD4H32yZYDm79IM6uzHR5aysjuH5FW_498E6BB3HWloORqdXGhQTbtmzInX7XSo4WA9qSRUS9Z-pTnz_PawF_Ue7E5TDEKNnz-ZrV_G8XY91tlAblAiubE3VAOpwVGAOlAWmILQM3jXrS8r-DbnNr_ieUDahweFZLV1K-CGz3muUc038Y2Vrk0UvseOXpi_GzZxPWRxqnFLVFHwiEZ4IGsfhLYJ9LalDmnFh3acgHWYEBXNcPidu1lTduDl8IG9VDPLNqHxopbdfJ8ZnezfJ3ZtBc8TRvcMZih0qHcpzcnex5gLU7MHMrNVAkvMk8aVIQwoREsk2dCIkJHadXpUQJQxtGvKF2s8Y-wlJuZF9pVne1b5qlt2dhWNqi-Q-A0NeexPe6MRw3IRJ-n1NyXKWTwOpaBbyj6PEVfE7DKeR9KqjLh521HPMN_OtxTMfyYuD1dJ_kuNfrhStKqR3IN-lpa_hPFCaNqqTzQbEWktyd1hyQ7N-emN9QaULSjiicD3yzrssWTc_2fBW3bvV0ZETt3ydnByYGmQ6MsL4cIA50-ovRieXjwUO6to1fJXJSASeHnLvbHeHZ5-Hp0FY-FBcH5uh2xsGHS8h3AXB57xS-7jFZrMFyz43bQpFOsotV1wxv2rn2w0SEkyMIIqsvlRCw7-URZXMErvBzlIeSamLiqDGnPGEGgKH4qt-5OArktmewgW2QHnQ-aFv4u5KZYyeskP81McWKbJ3UO0cNwGcW1NCu4nT5VgICydnHl9jRPMy0fiHjQbQyCdI_coRl6Je65JeuslRccAQn_zKsFjk_VgObJ6QMYgc1VkA08gVDe_HpS_hwYXCn4sDonBVKHbAKorVzN_J0dhfoPBuPSu3TLZmAnjV5MmfV8i9Gi_tSdlVcod6qOpvynTCiY90Akt4sLbruBuhO2Mro6SNM_lGeCpDs3wb0JwEKytEgdmOSI8bnLonul78IYqpDPshtJOK0OhDamgsGIW26ZhJo3DNQaDyXcaZxV6Sl5TvlzqzDvxMbfL1RBAgI8VfY0zW-Dwps8nRzVYX8iLO7bDCmQ-__BjOzAzJ8gbFMhu5ROGr9l3NSEWo4imyZ1H93o9xR14LnNSlTF5l83oc3Gvh4dJ97nm99TsRs0WDnZPnNKBCGGZ_-mKft7yGc7DnvAqDgRaGevZMbBb8_zM9agMEkwSOWhv_VrVncUWXfFg5bU6ndcZGzf6MDLuXX8CbhjcdhmvWo-WJkU1HMXd_Y2YFnbkVmi9sUG67aPu2wwsVTzAIHLDlln3s5jST6DHG--Th83_N3uyZasdcjo9bcq51sFtnOPSoF4JwgasTFTW8MfRm5vUwj95Rt19NoELBWszyr5Sn7PJS-hkoN-mg6xqOLmhNuJbcleFWK1WzjNZPKEiBqJr4g2_CAYgW0Cl4NgzCsz10LEry1BmEgLHsZn5y9Q3ArY5KA9roDo4fxdl8UU1p1xDe_DQXRLJLg2-1qvz0f6l90RWGkXfeizfLEJUCy9fLziS1iUCtFC_HLN6UgUljMMVKpGCPetKzPVM2JyiFurcj923ZlqiLYrAfM3IjdVFNOHq1zIGnL9GJwe-kdjCUGgxYIIRWa6jUCkoE_8EGBt5WNWY3cdf5CzRV1dKjRvzIJilGaYC7vSqcQi5uMk8aHxLRPBbd3naGgLOILJksYLF5wDhqQQkwdTuBTHsg92EciAlce8mCeGL3MkmvjDgiEbYb-PRq932Kkg9Le25Et_wSmoZWsuXJm3EEul0jm_VPV4RcTdyVjZ2JMMjwdPkIP6G2O7G0CyLj0zY_r7QQw7Z0kgdRnsZ2z-xa-3A7BKJVJohGN7nwy5mu16WF46nxWB_TSqpc16BFlE2hyKxDXJ6mVFS1aJxaUkjjL_N59N3Ph_emNxFpQXFXotc_8krNMktMbG1Snb4jyEjNC_awIdC_UpB1y_awGDnCdZzuNry7koIwa9NojBUakwjiS7VXO5oEA8wjPZy1XY6rlwMngcrBDot7NtAx2ISiX8nuSpFuBaA_EYMn8SArEOYhiBhgz7pJNL0Il_CVQ-I3igAWhFRRj3e-rcM9prsCc2itDXXtGZ6GdT6eCbTyuhOyOL-PR55egJeOJ1ED-gGvYr-vDEHpqwKHdr7IjE9dxlOho3tJqAG3OuYMtGFOSK7_SvkmP67_CSwMRIaHZ4mFYF1Tj0YrbwDTA_av3FW_74h6dUD_a61tXS1UrAH0n2Sqrkb-HvnpKlIfMJWybbljxIcDeNcs8KK6kNdIsAKIzHHqFOiXywiXaT4uwxWRfh3VvmIX86or6VD9_9J4fZtNATad1lj8HThnjMLsr2lsBMQSxiUUVGv59Pql0F_xUqUrB3GhB4UEz0zqnPtvL2786lkDvcU1lSzs6_9TNwHVo4fX9BSYZxt7KXbEHCeXtHkwWAnIZPkoXDFC3W9i_4L4FiB1oFSUUokWD-xjmaHb4NENgA2XE0ifEaLG7eI0SmOM4cG88idMgDIGdRehoDB7dy5tHVKUMGi6XPsLsbN7DdC5mMrGihT7mvJFZCLSmf7f_O_esYZZfoGbkcn0ytqgJW3b9T6IQjtLWHbLcljFDmNk0MbViAN5RO8uawHA7zWHH7lJzrhZ-3yCaKXVLWucI1-aycD1zYT-eTpLinPZvlWK4T6akY9Z7puEicuMw3NmKdksuIr8JT2_8GtdRks5oxXlACd9eVpV0XSlkDOiofkUpH8KM62wQ51KeTJyQJHK0GKDxp-qUHD60acw9Q6c1cbrqyEWM-uM14t86CwjkCMCbrND2gLZP4UQ4V6GoB9XAgMVMxHuB2gCyxCJ8oiGwD5woJ1KU7KTLUDSjikha0Ng7PUCrPclGAmTnMn8LRBrKEsbunxN5cXS-viNp-CaRnP7O0cKl9qxtnZ-7pxdId_8OZxpE8sMROmAyy1bIktEjpaoIsnIoaZ4uh3IiH5dJaaMnmFXdfHaKhMBVSQsvrL-h1IbXaFGOEUoG1G9eiOjeL3hlVYNl5L2dlY-ZSXm77VAUBBD7EzCiuvRdS4zkhb5oK9oPkaNfstGz3OnyDZRgULo0KkHVGVrr5nIqqLcN0Q2sqAkdlRGEETR44SoOz6zON5_s0XZ3acYLpY1PQk0x_g4YO7FhqSKt5TsmaNSGs9BIQ8CpSJFCEYZrMETRteR3lwVMta_JC7dZYe8UBr_8iCO4osOImP7Sar1b_1v17An5fEaskDxFmDkSqz3WZzqxVmrsTzery6k831mE4KENaZQ3wGyEjbhNJ_iesnVcC3hVEc862Z4IZXmanXZ6uw40BwiCtIpvhPbd2yxqnvxGHeG26CjdvGXlvoPJI5KL_4nk1jKpP8nQFJ3uqWQH8dm7h8ZvstPrjlskEimxnzE-WN-ZRBk_MausXdndkGYvSYRKiTU6quQvp5JzkcaMKYPOF3UhbFNafyB9_2Wg3OMmpgTXIX1wv-wm_yJBssJjnE-JFagqzWqY50Gr5izbjuLso3q55h7Tm0xpCaM6WmEO0Gk6aoneQXzibat5W-LD8O4wGOmxyXSzFRWVVYqirWgLESQ7nlj18GDdqoS53Evnn4_cQU4sq4U_kOzJz9_XguBff1gvSEmxwNN1nhXZoylAtCkO0iW4yYHSSiRt1DKXP8qPCJTLgQzVS7QewA00LKSwVRvwMogbuUFnygUMmNeaG0tiJrWJKBxD190M3PRmNrtMb6mPFsOtTHOthZSjR90TCwEI03SuV_0hPBW5WCzL7p43hSNPSeEGWwQXhbiiCrsl7Qm6NqX9-chxt2hw5P_kZCMrznWswvW1AtT3T22HTqHfIqtTCEhuEfr4-MM7o8Irp9TZdB6ig6ZNA7g2NK5PyMjaqvkekbzxLx1zeHOHglp6xAi0frwJXpw4uwaxGWqYLGgeUcv24EsNjLqWaBKVjJVDzYdLzVk50f7JhezZ2Ku6YMmMHO0IqRkvxYzZ4Zrn-fNMTOdS7qw46G8jH32QhQjQguuINFr_73c4OOAbCgaGcvGyYcgfeXjc2-8uJ_6B_hAy8h_kcGWFISAMmBvQ051-NsGj9ZB1WJMofltKMcCGmBffAPK3dgVrKen5VLBWiU_o_mfnXARRp7Ig4YEn7ZD6-F4q3EV_jFMNslrNz_WffZ1g1-n8vh3yjdb_FiTwyqzwwJynnObazrH7pffE90fV6AYfIR7X2pImh-acY5BIl43jv_1R1lDswofTphTZf9pXQNt5WP6zYLQMIbC4gVHX8oX4bmdbjpQFlg0VfxNnLj5KOnfYTec2OUm5smjibwwAR_gJzg4KnYZgLC2MRL5RD-ibeHnrHarN2P2LgA0S_0gB5qdWDZgkk0YyRUxBC83YtphZD5h2w4QdXTW5SAQAblPU4Jh--rkiS4hyw23Lj360fqerSUScOlUDtDbKOghw7JHLYMraYUOq7G97VNh8MPLwbcnhoufVK-2jB4mAjuj8uBtrgRMegwh8Orc_RIWMaB--lj79EC0xoaQP3JD8p8IKh6AKOCfkrHRgW9zSRbouYh2SJ2Y6aexVVIyi5eKSvJU3yFEBO5pIb-fCwXjeSVdvlrKd_q00nkm585ddbw03u_hTDWIsBQ70qH51h-HYllMa8KWCigTNX29tLUGJ8sJtKbpVwEZcvPTAJvUQivAZrrpd1Vzj1nopSKZA-AImlrmPpscq03Zbu-TnVvdgdNFP2d00xkhaVwJdfn7Z--BNf6sjhi3tQ6fNSUeWs3C0NaM0k8q5J8hSHja3nDm40yzN--0tKIHYUU8rDBkei4gbjdEGWszskgpCM4BqK2pK5AbLoZUSVWtCAj5cIsUxFgsuBsPZA0VzqPM3xm7UZ59ourTKo2Fh9FUWBodToeRSoiStrw9QcsvfQgQcipf7ERCX7Jp-Q6o9zAmr3dWhoGI12eEu-6hY1X3t_-f1mRzQnmdzwCQnxWQDpBjI_5_0LCgIF4C3fLXeV6ncFG7ULtCZf0Q4-GdkSrYb0S0bz6-0FZqPTAkNwo6chuHsHMytJf3tOfONW4xtA-kAv8cHB8bjUYCgQg1wHR5gHBwQ7Kd_K9qernoyTICn2vXsiO4YU9xnGA1r6HiCnHrUq69QYsHHSr5HtQTwaIHxC8FRDhGYEbE6KDpPj04F_9aOAoNhVe_qlO0luj3pl6lZEBq-0BOAfGyQRnl29bInjGK4v0uDqYWw-MB0-9JTKqLkqxT-yY1TpP-ocjTc_OA1JyvskoXnf5irV4FcG7T5uNLb6aCbvmVrunaC0-i2qx-FbUmh8spgEOXSt5kntXlVXHKJ4d8aLGWRu9gsGbkV77l1O0qAOuPDJI5wqM64XV0siJsU6kTBgkLMuBTRakrqha1bzVkbglHISqBKgBE0kuPHxYKr_WefR_9FcW5bfpN8DY4Z3buZ7QQxYfisLeOmHl-qLijPpfOpXUPOMrx10zy3NIEqWlCZbM5Mo3O8_13WnmqjkvaweEYcsh-C3A45o3HUtvxomDfQ8-IrUYTzfmc7ZIRJeXeQiqIRY0DuUzBelbq5BgbzALNOgxgQ1WcpPlY7rGRW5e8XbIDBcHHELX3iXwKv2MhYSXogm1ciUBc3xFKIJt-FDCo61dYfPLc7RbuVLg8u7mVJUAQMj9Z7XG-0pneXq1cu02fJVB2E4YnFZ02I7r0NDhXSgZylIJ-0ldvSRTWKm8dzdufsJs1BkpQL-50b793diWDZcIor0EUT2-hpQJSm-Ejk6yNOEpbW1bejV-y5nlVNuOSqB1xV2X_264NNMvoBdv2mtZWh9fhfgd12xEedm9zPg5oGIXu-0T14lzDIvixt28tVVG1ob0KAzaFXRNe7e9tioKNIH3t_cQRWMFdT5WyKQod5W2MCLOCOO0Q6snWGtJkILlTe6qP88JMggO-jZwW_VRRNPhMEGkFk4vjtjADsb0r_5utkzBZecLEDRXNCHISmPep3Nhe-kvmawLWCIhQKvtUJdf3ipjIrAl-gEyInnIiNrd6m4oE4oWF7YaNzT4CIRoQA22T_xgri0jtgyizhm2l79JTPSR-uxl7W3RtcxwuNCOCNfwLIdngberwugidhj5g3AMso_f95D9OUX8pcziAi-G2i3k9AatFOX28ud56bhEqboTn_qVqFxf-uBDXy6XG3Fc90Xlj1yKGVgFUt_qsFQP_9d6VDECreCy8uQoI9Go5mpaYJ4d71VRYW7BSDGub1UeKTae0XskpPGOW4Nok9xjVIw1X8UmFGmDbW6M4zZsb-w9aX5VInXSo7SI2LGxxfYCXVeX87eKCOp0GCtW9wDHXKeCc23YrCGUtGA11zwDOIhB_OfPxVK-iaENfrREaMFliZTegefKMIqlKiv9eqBpQ0X5IMnFxOiDo0Dzog9FzqumwnYPnAOPDKoZ34SDsSIvN9ayb_wJLNPLQ-iDgWKa21hupuLH7pgx0p07jXb_MDsvYM2Ehoh9MjZ2vrGEBAhV2eeNsbFDkPgDk70CN73keHivdKmoRsVQJHpvFKpnOEZINdrUQUs-v78xZPDqCGUSasGWj0LF0srbRyCfYZ3q8AJeCowedODu9IkVAbgE04kBXfE1JNEVBbvKhHs9t6QIxuSQkFaCLRuHB9gpt-SGdCN05iNlvcpdU1B66PKJHCPhWCevfs4LRQqfvIIEuN-6jyvvCTqBaOpULUbYKprEOGdM_MFOxBCZyo224SjF5sU0ED40IXd9rf1BEBVs35MYzkjy3x4miHTHv2IqQfwpv0Sty_P-5ZNHDSmmp8x2HLheKdYrHd1eeV4BwTqtoza_zybJ38l8_AZ1ZP5agHT0qVPxy3OrzhU5fOIkbuWWfQMfqby2dyO7SOnMyLd4xCSoMjh_4DtTjbI8=",
+        "summary": []
+      },
+      {
+        "id": "ig_0341e47f444a437f016adff727b6d487d2bf3c305217c016a2",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Create exactly one PNG image, 1536x1024 landscape, an original paused-game environment illustration titled Cursed Woodland: an abandoned medieval-fantasy woodland resin camp. Environment only: absolutely no characters, creatures, UI, text, labels, icons, selection markers, glowing effects, or screenshot/reference layout copying.\n\nCAMERA / GRID: fixed orthographic mostly top-down colony-simulator view, north at top, east right, square ground tiles, no isometric projection, no horizon, no perspective convergence, no tilted map. Use one consistent invisible square construction grid and snap every object including perimeter vegetation to whole-cell footprints; align all architecture, paths and rectangular props to cardinal axes. Do not draw grid lines, tile seams, boxes, checkerboard terrain or square ground patches. Keep shapes within their footprints. Use a small consistent sprite front-face perspective only to communicate wall height. One coherent playable location, orderly spaced composition, clear open walking room.\n\nLAYOUT: The focal centerpiece is a single-level roofless timber resin workroom near the center of the scene, rectangular and aligned to the image axes, with a plainly visible south-facing entrance door replacing its wall cell. Show the full interior from above: simple plank floor, structural timber frame and joints, readable substantial walls with a narrow cap and noticeably taller, broad visible side faces; show both opposite face planes on every horizontal and vertical wall run, consistently, with clear inner/outer surfaces, block/plank courses, proper corners and no wall run diagonal. Do not let walls obscure the room or cover neighboring cells. A plain functional preparation bench inside or just outside the doorway, with clear access to its working side. Outside the south entrance, a continuous straight cardinal packed-earth hauling path with right-angle connections reaches all work stations. Include a few sealed resin casks grouped separately on snapped footprints and a separate woodcutting block; leave clear standing space at each object's usable side, no object-to-object merging. Put the bench, casks and block in a legible, practical arrangement along/across a small clearing connected by the path. Each prop is an independent object with visible padding inside its footprint. Make the door unmistakable. Keep the path unobstructed and connected, and leave quiet open ground around the work area.\n\nWOODLAND: a few compact twisted woodland trees with broad, exposed crowns and minimal visible trunk, each snapped into its own footprint, roots contained within that footprint. Include separated compact thorn shrubs in small, distinct groupings with gaps and quiet open ground between them. Give existing plant groupings a slightly more varied mix of biome-suitable plant forms, but do not increase crowding, plant count or density. Broad simplified leaf masses, distinct leaf groups, clear standalone silhouettes; restrained burgundy leaves among subdued olive and forest greens, plus a few selective dead branches to imply a curse. Do not add flowers, fruit, extra plants, fences, rubble, unrelated props, or crowd the perimeter. No supernatural effects. No water, snow, crops or terrain formations. Keep natural soil continuous, dark and quiet with very few tiny ground marks, minimal broad tonal variation and only sparse existing ground-cover patches; no moss objects or physical clutter.\n\nART STYLE: dark medieval fantasy game illustration, crisp controlled SVG-like contours rendered as PNG, strong clear dark outer contours on standalone trees, shrubs, built objects and props, finer but clearly readable interior construction seams. Clear object/background contour hierarchy: standalone assets prominent, continuous ground quiet. Warm, slightly richer and more saturated earthy material colors, but maintain dark readable midtones and charcoal stone details. Warm timber, dark brown packed earth, olive/forest foliage and restrained burgundy accents. Substantial readable construction divisions and joints; plain functional furniture and modest hardware, with few small hinges/bolts. Broad flat matte color areas, clean edges, sparse extremely quiet surface marks, no grainy noise, no stippling, no blur. Matte, flatter stepped color planes and shallow form shadows; even ambient illumination with very little shared face-orientation bias, subtle top/side separation, crisp compact grounding shadows that are lighter rather than heavy. No local light pools, cast lighting, glow, halos, bloom, dramatic directionality, glossy highlights or elaborate gradients. Natural rock not needed. Keep the clearing highly legible at gameplay scale and the entire scene coherent, calm, dark and playable.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0341e47f444a437f016adff74482c887d2a875bddfe28fd366",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_dEgwZHpSHdJCRGwF9s1vRLRUgEB0X9CvKqdyeOYc951kF--noCWwMmjfjVaGq9Ovrv5d4g6JAVAtlViaXikRi7LWAqjFzBQmyWl1Bw3xcqF44FWe9eMccrVmNZcwASg0vyfqkEMwEgt6bvCEqWxYTIKoMFuFRT8XJNV_5Q7vlvKFOZjSakqwsA4u5aoiKKqgvex6P4c-qfI6C8dTcAyVjmrphamLJeTWTYK9mCMHB-XdpS1ajws4uu3II3Hn_Hw3fEPwt_u4Z4jcGXTtEYseqg5bCuKl3yX_30p2qyJh96KP0hGMbREAaV7_quCeavZChUxSd0tu18ZoV-vAx0TkC4qzY25oSKuybzOGttMZwZDrln5Pbd5USCpOr326CJ-4lY_jgb7nyCU7kl5UbzhltxkTDRBqTe0Bx895xD2BCZa2CdPSof2ZHJkZ9R6KkQb2OwI5SUZBY0Mrgpfndj3w1VAhZEZqdlbSg-6z2OJy3Rv9Bt7RknRNrI6hjhmJeNnjqsSolI2vgUIc1AkUy7zAx-tJReooPw23BGqkQNp1Jc0ju_zGlU0XV5-kCka-zf1wpMuAPmmQcCuCa6xRyMp9XPTpLEe455sWGqTPwQfysfBPKnYIn_vPG-IK3ZhU9Oe951fi3So8Dvlqc-YXtOvefhWblYnCaip8Sp64aXLdPPR4F0tquOeEcSS9tDZDMtGZ65VfBXE9u0UMjhH6yejytoHKZ8uhnyaRGCtRcGTq_cwo6J7gu_9SDb_dp9MwGdcmwYt_LySDx6jQsl5kSJMImuy-lZYS8hq-I5mfBnYXOcTwlaqr5CstWe5iNl2uUDRzHaTiKA43hMGK2yKTRZHZ18AQCkZSlNVTxOPYxif4cqZtH7d5fWojHLC639InJYcrFZ7yGFa7Ccav7CFn2HZ1v4iKvL5E2VXWpHrJx7T0L6XBeYRqARYk6OJuzmOvumGP7cijniDe_jJF_aSqABXCaIXv6vx1vT4Twnlma1uZYHvyO6Ya8Iagquh6Ob85KcqwgjzFy4uCZ7knDo-x-eOv-tf03ri8vVXzzf0RKcuQRwtT7b63bXIjIJWPtEThQTn6IK3aXguPSEv4HkB3ym6m8a4RexmdVoZXpnTiShBQb9wy7vO-Y3ZeXV6WsuxmZPMxpDDUpbfkigNP1SQAlTCteiiGylxDjvjptEebhk3YHnMk3YYKFosg72epQiSrziPR6FpsadiC2JCiPZ5Lvsf5d9khOumvsNoX1Igb5MovqgT3NKYAvUgTe6-SP9zcYzSVwp3kiA2-cdIKpV056fg3K0UzenowM3lgtrlhr_gKf--yOPnbuK88BJA9dzyAuF3z7bQaiI4x4TG73ouVLEwqRe1-lkAt0K2z4RiXqFQDFzECp6kLf1mfV8i2zX7UlCxcyC9gIj1RN3rETU65XDHKYN5gwLAPNWOwA3gyZEZR7NHYZ3dpeJVh6BrEeEe4DakmMCOU-mdKHqzMaKtM4PzwVTS3QvvBBJmZ5j9eTv97fGITbjQr2MbnUMXYVIs8qpXs1tX8Ypmnrpz_9q3YCbiuAdKexDjv-NB59mSDi3oVbNaAEZocgA0992GnWxiWbQKeFK8kl4JEGNoY4ztJ98T092gA==",
+        "summary": []
+      },
+      {
+        "id": "msg_0341e47f444a437f016adff744ac7087d2aaed0fabeb183bd9",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 4918,
+        "input_tokens_details": {
+          "image_tokens": 3993,
+          "text_tokens": 925
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 5261
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 15369,
+      "input_tokens_details": {
+        "cache_write_tokens": 1195,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1195
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1850,
+      "output_tokens_details": {
+        "reasoning_tokens": 940
+      },
+      "total_tokens": 17219
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0a8eb9150c3bfae1016ade434b09cc87d284b1234ccd282a78",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 13729,
+    "input_tokens_details": {
+      "cache_write_tokens": 1180,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1180
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1540,
+    "output_tokens_details": {
+      "reasoning_tokens": 331
+    },
+    "total_tokens": 15269
+  },
+  "imageUsage": {
+    "input_tokens": 5190,
+    "input_tokens_details": {
+      "image_tokens": 3970,
+      "text_tokens": 1220
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 5533
+  },
+  "revisedPrompt": "Generate exactly one PNG image, 1536x1024. New environment scene: “Snowbound Barrow Approach.” A single coherent playable location from a paused dark medieval fantasy colony-simulator game, environment only. No people, characters, creatures, UI, text, labels, selection markers, or decorative unrelated content.\n\nCAMERA / GRID — fixed and non-negotiable: orthographic mostly top-down gameplay view, no isometric projection, no horizon, no perspective vanishing point, no tilted map. North–south vertical and east–west horizontal; square ground cells remain square. Architecture and rectangular props align to cardinal image axes. Use one invisible square construction grid with consistent origin and cell size. Every object, including every perimeter tree, shrub, urn, stone, and rubble, has whole-cell footprint and snapped ground anchor; matching assets use consistent footprint and anchor conventions. Do not draw grid lines, footprint boxes, checkerboard terrain or ground seams. Paved route uses whole-cell widths and exact right-angle turns/intersections. Keep the whole route and approach connected, open, and unobstructed.\n\nCOMPOSITION: orderly, carefully spaced layout. Feature a low continuous snowbound burial mound as the main focal landform, with a clearly visible, unmistakable stone entrance in the front-facing/south-facing side. The mound reads as one continuous low earth-and-stone mass, not a building and not a row of separate boulders. Show a distinct doorway opening, dark recessed interior, and simple structural stone doorway blocks/jambs; entrance is clear and walkable. A cardinal paved stone route connects this entrance to a small ritual court, with a plain functional offering slab and a few separate sealed burial urns, each a searchable-container-sized gameplay prop in its own snapped footprint. The offering slab is plain, not ornate. Keep urns visually distinct and individually accessible. Snow forms broad muted continuous patches on open terrain around the route and mound, not checkerboard tiles or isolated squares. Add a few compact separated evergreen pines in clear groupings with open gaps between them, including at the perimeter; no perimeter crowding. Include only restrained existing natural ground cover appropriate to a snowbound biome. Preserve plenty of quiet open ground. No torch, glow, fire, characters, or unrelated props.\n\nSTRUCTURE / MATERIAL: crisp readable medieval construction, charcoal-gray stone, subtly warm earth and weathered wood only if functionally present, muted olive/forest winter greens, natural cool snow. Mound and nearby natural rock tops are prominent overhead planes with short side faces. Natural rock has a few large simple crisp facets, not many small facets, and preserves geological continuity. For constructed stone doorway blocks and any matching wall runs: consistently taller apparent wall faces, with narrow top caps and distinctly wide visible actual side faces; show BOTH opposite masonry side faces in each orientation, including left and right on vertical runs and north and south on horizontal runs. These are genuine separate readable side planes, not merely dark edges, seams, or shadows. Maintain one shared apparent height across both horizontal and vertical runs; preserve footprint, wall width, corners, and clear doorway. Stone blocks, capstones, block courses, and meaningful joints are legible and orderly. Structural detailing is clearly readable but functional and restrained; modest existing hardware only where appropriate, fewer tiny fittings. Do not add ornament, emblems, carvings, decorative bands, or clutter.\n\nDRAWING LANGUAGE / PALETTE / LIGHT: match the supplied master character sheet's disciplined shape design, clear dark outline hierarchy, muted earthy relationships, and matte cel-shaded illustration language, adapted to a winter environment; style samples inform only functional medieval construction proportions and compact evergreen silhouettes. Clean controlled crisp SVG-like contours, broad flat matte color areas, simplified bold shape masses, and very few quiet low-contrast selective surface marks across stone, ground, and foliage. Keep edges crisp; no blur, smear, photo noise, stippling, or elaborate gradients. Use somewhat richer earthy colors than the base guide without changing hue balance, brightness or lighting independently; slight warmth in earthy material hues, while snow remains natural muted cool gray-white and stone charcoal. Keep adjacent-material separation slightly softer while materials remain clearly legible. Slightly darker overall midtones while retaining readable gameplay detail. Use even ambient illumination, subtle but more distinct matte stepped form shading, readable top/side planes and overlaps, and compact crisp contact shadows that are lighter in darkness and do not become long cast shadows. Reduce shared face-orientation bias so illumination feels even. No light sources, highlights, glow, bloom, halos, or localized light pools. Make outer contours slightly lighter/finer than very heavy outlines but still strong, crisp and prominent for all standalone natural assets, with interior seams quieter/fainter. Broader coverage of existing accent colors only, no new decorations or objects.\n\nGROUND / FOLIAGE: maintain continuous natural terrain and snow with more uniform broad ground tones, fewer tiny ground marks and less secondary ground-cover patch coverage; preserve terrain boundaries, open ground, paths, and material identities. No surface clutter, puddles, checkerboard, or grid seams. Use a few distinct suitable existing non-crop plant types across already occupied plant groupings without adding vegetation, increasing density, filling gaps, or changing footprints. Simpler broader leaf masses, distinct group silhouettes, compact evergreen crown-forward overhead sprites with less visible trunk; keep tree scale modest and grid-fit. Natural boundary contours within assigned cells should feel less rigidly stepped and more natural, while all placements and anchors stay snapped and all geological continuity remains intact. Shadows crisp, compact and light.\n\nEnsure reduced-gameplay-scale readability, visible stone entrance, clear connected paved walking route, separate urn containers, low continuous mound, broad muted snow patches, compact spaced pines, and all cardinal/grid requirements.",
+  "imageToolCallIds": [
+    "ig_0a8eb9150c3bfae1016ade434f0b0087d289ca9e037d0252e5"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0a8eb9150c3bfae1016ade434f0b0087d289ca9e037d0252e5",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG image, 1536x1024. New environment scene: “Snowbound Barrow Approach.” A single coherent playable location from a paused dark medieval fantasy colony-simulator game, environment only. No people, characters, creatures, UI, text, labels, selection markers, or decorative unrelated content.\n\nCAMERA / GRID — fixed and non-negotiable: orthographic mostly top-down gameplay view, no isometric projection, no horizon, no perspective vanishing point, no tilted map. North–south vertical and east–west horizontal; square ground cells remain square. Architecture and rectangular props align to cardinal image axes. Use one invisible square construction grid with consistent origin and cell size. Every object, including every perimeter tree, shrub, urn, stone, and rubble, has whole-cell footprint and snapped ground anchor; matching assets use consistent footprint and anchor conventions. Do not draw grid lines, footprint boxes, checkerboard terrain or ground seams. Paved route uses whole-cell widths and exact right-angle turns/intersections. Keep the whole route and approach connected, open, and unobstructed.\n\nCOMPOSITION: orderly, carefully spaced layout. Feature a low continuous snowbound burial mound as the main focal landform, with a clearly visible, unmistakable stone entrance in the front-facing/south-facing side. The mound reads as one continuous low earth-and-stone mass, not a building and not a row of separate boulders. Show a distinct doorway opening, dark recessed interior, and simple structural stone doorway blocks/jambs; entrance is clear and walkable. A cardinal paved stone route connects this entrance to a small ritual court, with a plain functional offering slab and a few separate sealed burial urns, each a searchable-container-sized gameplay prop in its own snapped footprint. The offering slab is plain, not ornate. Keep urns visually distinct and individually accessible. Snow forms broad muted continuous patches on open terrain around the route and mound, not checkerboard tiles or isolated squares. Add a few compact separated evergreen pines in clear groupings with open gaps between them, including at the perimeter; no perimeter crowding. Include only restrained existing natural ground cover appropriate to a snowbound biome. Preserve plenty of quiet open ground. No torch, glow, fire, characters, or unrelated props.\n\nSTRUCTURE / MATERIAL: crisp readable medieval construction, charcoal-gray stone, subtly warm earth and weathered wood only if functionally present, muted olive/forest winter greens, natural cool snow. Mound and nearby natural rock tops are prominent overhead planes with short side faces. Natural rock has a few large simple crisp facets, not many small facets, and preserves geological continuity. For constructed stone doorway blocks and any matching wall runs: consistently taller apparent wall faces, with narrow top caps and distinctly wide visible actual side faces; show BOTH opposite masonry side faces in each orientation, including left and right on vertical runs and north and south on horizontal runs. These are genuine separate readable side planes, not merely dark edges, seams, or shadows. Maintain one shared apparent height across both horizontal and vertical runs; preserve footprint, wall width, corners, and clear doorway. Stone blocks, capstones, block courses, and meaningful joints are legible and orderly. Structural detailing is clearly readable but functional and restrained; modest existing hardware only where appropriate, fewer tiny fittings. Do not add ornament, emblems, carvings, decorative bands, or clutter.\n\nDRAWING LANGUAGE / PALETTE / LIGHT: match the supplied master character sheet's disciplined shape design, clear dark outline hierarchy, muted earthy relationships, and matte cel-shaded illustration language, adapted to a winter environment; style samples inform only functional medieval construction proportions and compact evergreen silhouettes. Clean controlled crisp SVG-like contours, broad flat matte color areas, simplified bold shape masses, and very few quiet low-contrast selective surface marks across stone, ground, and foliage. Keep edges crisp; no blur, smear, photo noise, stippling, or elaborate gradients. Use somewhat richer earthy colors than the base guide without changing hue balance, brightness or lighting independently; slight warmth in earthy material hues, while snow remains natural muted cool gray-white and stone charcoal. Keep adjacent-material separation slightly softer while materials remain clearly legible. Slightly darker overall midtones while retaining readable gameplay detail. Use even ambient illumination, subtle but more distinct matte stepped form shading, readable top/side planes and overlaps, and compact crisp contact shadows that are lighter in darkness and do not become long cast shadows. Reduce shared face-orientation bias so illumination feels even. No light sources, highlights, glow, bloom, halos, or localized light pools. Make outer contours slightly lighter/finer than very heavy outlines but still strong, crisp and prominent for all standalone natural assets, with interior seams quieter/fainter. Broader coverage of existing accent colors only, no new decorations or objects.\n\nGROUND / FOLIAGE: maintain continuous natural terrain and snow with more uniform broad ground tones, fewer tiny ground marks and less secondary ground-cover patch coverage; preserve terrain boundaries, open ground, paths, and material identities. No surface clutter, puddles, checkerboard, or grid seams. Use a few distinct suitable existing non-crop plant types across already occupied plant groupings without adding vegetation, increasing density, filling gaps, or changing footprints. Simpler broader leaf masses, distinct group silhouettes, compact evergreen crown-forward overhead sprites with less visible trunk; keep tree scale modest and grid-fit. Natural boundary contours within assigned cells should feel less rigidly stepped and more natural, while all placements and anchors stay snapped and all geological continuity remains intact. Shadows crisp, compact and light.\n\nEnsure reduced-gameplay-scale readability, visible stone entrance, clear connected paved walking route, separate urn containers, low continuous mound, broad muted snow patches, compact spaced pines, and all cardinal/grid requirements.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0a8eb9150c3bfae1016ade434b09cc87d284b1234ccd282a78",
+    "object": "response",
+    "created_at": 1792951115,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792951150,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0a8eb9150c3bfae1016ade434c09a087d2987cc8f1d49cb936",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3kNu1Y95aMnqGOzhf13G67tiSBmYIQK1d3z9QlQC5I0lpMf-dYGl19H2PvAF25QhQdYHiL-HgHFBffhmfPRy-wEp9pVNpkN_LuuQCo3aiec6ukVon3FZsNb17C0CUKylLqj_SCk_rEdQhphNmJaKhnYONJmbS9xYGxBTlbVecT7-oB5jaQALm2HDAaZRZYFIxlENS8r4k5lWzV3INFRHRhR73H7B2ZsXFvcBlx5uHqhkYTodr1_kq0qvSnGo-BTHZNiXy3D_wPQHvG5mwsDsTPz3yNgHyqWKirnf1QPiy4OnXKdkTleb1aIsAGjFRe6LEpwfRE-9mJORxmQ2AFAyyCjuO15fBU9Rh7X3Pv1vHnZd9LcvpEvjn6fixOzscouG6FKnpPDwBudD61InN3QTBRrs-T0mLYeF7dEg4Hh99-YB7idNowlDY7F0iz8ZlZnNcbe_8qprEcfalNC7jn6ZTj3kkbIZNFRX8rvMqdD3QL0w_0ZmTjXDeF20fMA2lbLlmmvhj7VQE5qWI9-ufobfqtiBpk4B-_Tkeau1dAjzOpYLT8-xADg4eHoyGVhnljXNG1pXqUmXA0sEoPzd5lKKV4fc5jcj1rlSMzBkrXC1uvGwMiK0-ZhR3tUxmIKvdBi9PMbZQKRdcHmt0Xc7Fpe0Bl9G3xsqu3xEfVReIdoZ6utlEUP4zPCTYdVo-y0iQWJybW58shzZGob1f2ipH3sOJztVyZwWCcdtIedXHJx0esn8f_u6ADeTp2yhlCYWqgSqzN7I44nMEhatYFy76vH1eOx2MT4OO52lN6YKgiILb6LtVG3hwI8jiRwNZnoU3IFGHlfSHBo9XI0LH6Wy6oiYgfijt6I9kT4lfJyrdyhlUoMRXKMkYyCpPctcYPz5SPNQ1OtONecNwjnxoe-6x-_-YueJOUARN_-cp1oLlXgCp0ORCBr3uKdZzMP-oucXqGQd7YyCS-Gd949MJUY9kI2R18A5SRInGBi_XymHg5JAY-w5q3m6E2PgtBPEbS_PRs03DPOIDFvX46BJN11sclmwcOpbuPZdrJRpoftMAve8x85GsSq065t82vXRaXEcLt7FrkDHehAPIH9v7iJLjpd9uIIB3zQOs5zClC7g7_SAem8cfoqSNLhLOHWjJWCxEcZi1n7W5FuZm3Cslr0zW_a3lQBZnXQJPBP62OUazpDS4YRiwKFMmzLaVqscm1eArc-6p9Tek__nFfpPOWbNmOTRHlfaiZSstwIlv51vxU791wLN3WdIpXTiD2mqkHk6I-Fh8sBvBYQ_2cXa-WRRn6w2Ki0Ng2Dc4PWprbGMP7yGC_uYDSfurE4mjrpt-69-ixfOp29NjRBr_77x7Gvz6NgNBZ-PFANS5XXyVnHiWadKyrDZrR98176LUsg_SGmxqYj0FV-EpCLCm_KBmtEUeyeYOQ-KEdNQ1wdAWv_DSzV8kLiiwo58eBozZlr4Ex72kHh9W_5Aea2mtRDzEA27XYf-JPu731dYUkkJWXWhsmzWW-oqTzs-Hz3SoY4MOD_Ys7w2-aM_anasFm424OtR1YuEKqWJ2oKr-LKOmKZ_OqK93cawQUdeU0FIu40fFgLqBn6oL33dpjalxk-H7_z78IEbvQnLq8wWRa11NinRw2emqax3qk1FkpFnU4rTeFQ4I3LeAdKrAqC7AtwbBSbZISWGi7bBxW6OqG6m57s9lXH5FRxdgAi16_s9hKZe0O0N-wsgj3gf18yRNLQVDdZrZS__zmkywTLs7WVFZ6B3I6cRzIIR1LVTi7UFkmAsLQvGrp2RaBAlbKovVs5TtwJKrEjMtNFNRaLZsvPcNiFEh1TW0lVGmYeIt4MVw5MSoTuuxIT6BTdBoeRAgN-jlW0iG3BVSsiQzGqthMHRPVLVMhttMk9ocOh8N8LS-aN_4tzMDnPtQlVDS6r3x0On5raGoOxA3lyZkLXRlCZ0UuI6llj8j7fqv_ZLm9ALgyJKZu_3X5Y_kLjrnWYWN47gEK3TK_TwYY-dN1PyQRQY_lrDXlqmm3WH-KiTHGbp3LCMirwcWFlRpWzebG3fagdJNp8Jawt4F_dRiKCimOcrl8d0JKbmH3m8IUYt1cCwNA-9jeGTthkrj2ntsuDwV3OBRRV8B0DD4ruo8B5nlFmOvra_LOxbixLeA_cKGEDjxVXBudPAEDcxUxCFNDfl7PBK5gzaYXpwHmcGJIKFPhT7eWHLHb-1hRPlm20LGAQsTrR9u65udp__86Cs2qymXX6Iet721Z60hFgfrXGYIrw3aXRuqkeoBsRbVOGjoXnM8Tl-xiFokMWGQrz_KMLNB5mN2IbCYQg_p6KyxXax6bkz-9Bow1Ku2Hwgtt4XQvMoczS9EaDBWLIxlAfzge9EMUtmqxKj2sIk2C4-9DT15mdIOX2avyB28iv8hmtEXtaVleW9jNnRub5qIR_2_lb4-IaJJ6Y93vb7mvuXbv_QcoTa0L2yXZac_LXecisxHpNOh62Pde2HAecvPeBfbSuegjifIH5vP8gyzdC6xSBVY3nn_9bqVqWVg0PBBHmRUUS0O_Ags1cuQZ-ImzsloUj692ufKSgZ9tNdoStlOT9av_M2Sjmkr6TDtnyw63vMui-kEZwn4Bd4xFOl9oIS7jcpdcxhQEU2q1_OQMrAjV_8wzivbEhQmodPD-a_bl7zmtWaU58-Dio-7PHzdD9c_DZ_fAeUXGdF1bioGoktZZktMbulo23kNEfpDonrCA9m66CmhQ3Bv0DttbuXAuFYD4coYwD_OEKMzHnO7LzWAkWnsOGDO6u27vm8WZnXsbfyWwDPK30BThTifD1Pyo09zIBoCK_0IPf43JAwbQ960a1Sk9R267MZmDsaLNBGuRjNg9jo5Ivn9rAdKA1ahZv4x3IsHOAQBPGc4NpvazrB3RtPfyd-YGRRIRTGjJOGQuz5Lz_CGETG5x8zHSrsoXzEGpGXOuQYKyQLQdxAo58LPCp0RfTybBL6C9iKXu0LBPLiKJuKzduAptYouVN5rUXUgcxGJmpba0SjYsd8j0BHjx9kCKlaT7ENabnn497_iDkWJoLcnttRgwTz1sZipKMZhYeh-mXOoJzJtyDZ6ZnJfIjwhOlwp-OpbI5s3lOXxcG7neK8ds8CbIaCqCfOGFO7WB7TDf2eGbLu_QsnIYbT5Z3R1JNRe_xiEVqhFoXU8GCTKAJn6aX7QWwrz7IRaPR5M_8DNo4BieQMUM7Cq_zFQAYat3xtO2pQsC7jA_dEHsdKrgKIDXIlBOwAoijnlNZcdzMcyJkHi-8Tlfx2OQ5ycg540RzqDHXS_v6MJog6m9sqHHCQocpfiQoIvKbwQB-15mDL3zVxp_3K4_lhdAUlEyLqn4yDL33lIuLM_3n5MDsIeKv8sI79JBJry6EuOK0MRp8hfO77uO_C9cGv43LSB_y09sg1SoL6IFt94oXzjJQpUPFIMjJKz8eQwWm9fHoXpc0IbgapGDa8FWDyOnVhoTTR-Mr2FmIjxvJgpnOUxnEuiGN1dTZ0pplYqd1b9gAfdTR-AY9I2PLAO8yfyoziqFhtBK66KQxanbV2LnZplfzOzw7H0TUOR3mSsgu99bOEu0wo-ixpP-yMvc6SaqRCc-Tyd1GK373Iup_aK9eJZAb3lBdrKeabEmVqH9Nmma6Cl6VSGu9aCbKcOFOeeL1IOJJ4CPHL6VySEE9GOptATgpagPfEJBDopImWvzUQMfApjTxKojqmDLPiRWultQ05pEEYRsz0aFqjl4rjUlepLBgAoWbn8sjQGITr8RL46WsTinqT_ElM8j1pqVCHYV3bmicz24zkvtwRilomCb2mazt684Iv7MV2SCgRwtmPL0YNTD3HsoV-fGCYAWJvGsxS79bOWmeGdWsZ5cr6uEhQCi2rZj0XLsfPVinuMu8seHpAzv6WophMrXvzlERp74oWmCvrcYiiLW5WbJJL4yJw-PaJXA1k3zUDA5ceF1Wzb7KQNPS_9sFVgz9XiKkC0BvDjgbc_nSIbwLRt4qbr_XxJ04n6z8vUB5gQaCAqjt8Rv0Ibbt8sAsukGK78naKTDy4BYt9E7gKP5AwelTNiENXHmu0U1THs2_061dpFqSWwSVDGwVJPIq8g2PmRYkF17fz3uSgn4VcHj3h5BrhpCqDcHhZnqByeHa-j9ZOn13JmdWm6bgD0R7XUuPUJPOoKO-hNuGIUYh5-C_Q_MEXFrWbU26tLQXvJZ04rMCMt1xthO9fHLGSAE9YvUGC5P3ebuhXe-0JP11Z0nC4IzaVGDfKs5siOjZQQqMuyX4xXgz3lpecZ2u2h3GjXSPpupq6QtoJ6kYUjsMQX3LEbv5WqBeQ_b7al-hFkJ6U19nt6MalWHq9seASQuQTQ_tHNa2aE0VFR_yw16F_WgMC7P4G20ig8-6yu6zbsml9JcoI2XDlHLjyOQjiAQKsXLx98aPX7AD4daZVpq3-8sXSyqPb3UXsOFNYQVyR_NDqo7wJEklruKHbKOrBEo_IPa075rhHjcdue4fumX1zVysQNVMWV3SXmyz9OyGNsIPoZKrRiraMF8_aEtCdcCHwFtBSg2IDJn3LxyDelLdhifA2pG6hcc5aMSqi_nN0GHM5fovNQTBvcd0Af_tn6ucpoyl3FUcZTHqzLA27WULPfNISbajyA5tBH6i6jUvY5HVQsw8iMSgSSGU0nkBmLPhnDKk7-JMXSRAIMXY9r_hClTxRs72vUGKx8ucSNGHwbcl_a7xxZaSdVs9PmC6wwzI-CDV7SZJqf2zDLQwLDG6wQ55u_FwqQERDMgZs1s9TTzHw1HcLZi5G_dOWeDtzdXBwrZCzKucl6nxk14lksUf9niwFGbd3Y9h-q_LuupA74ZIiDhaP82fhXvSP9raCJr-mD7cT_VBaVrkYIQbgEdt_VD5VkUqZzulir2MbqUsfB0egoZEs6I9xhHctUlftb3sosqFnmqYUVzM6tQmnUyGha2JyZ9LUyRzamAoPeisogMbz3G6RZmUdjzzZs_WR_j8FaB69aCNEKepW7UROFFv3e6mHteoB4kp1JfjF-WCEw8S0i06r0Wj0yWWpQwusMzwA51Yn-vEH3u-ub8i8KUoMOMV7zbI_jix1sZtLEj04O-wqHybglAgF_cbWY0pWh-JDvBP6oafE1GtCLYow97gU-0w6qqpk5C4ih4i3JH9JmoB_qQvT1zGtm-wjTK_X3UEMv8mqrp1ZhuH0_yd82YOEbVOKlviuUGqZV4ZuMxMwHKEajlAwMS2EDuUt3grJuLm3joZb8NrI4kQWCKApoKch59-48B7PiYQaiPLwBM8kMpvu1pTl-DK6R3FlZbAEDk_o_IjNogfp05PbNO-mvuY1EayYvBIRxmOViYez826IxRA2LqdZN3nlJ8Kqa7g_Wvy59Iiq32uxrLt0ZQCd7upRdYq3I-sTo08kmuzjHgbL3ws0ntst2nrbk1H6A6gukX4UIMoPzBIO_kQrfQlh_zpPrXCZTVbMvyd0VIJUydEHTXGJB1ZQsMU5-Jn_Edep8a0xn0LWFRa9h4ZeQK8FSg9PslZ20ixncOIkNnT5E_h7PjpJVGhHdLpTGHVBjrfr3EdZCrNtEiK59Kzhk2Ha3NNb5G7PtSS88Kf7pVeMdYHHwO_ugB_F-fum9zi-bMLpCxwVJaZ00SKXTD0T4h0Nct93JCWlPHaOWKIN4tOQZ8rM5R3Fog-7EHknOFjyMrjGRcZnKtbYEOs5KbBI5RgwN-47H5EBrY0jtJzkjMXN5oPjX2FVae9KHezNM9WTeJqSLgK9x2jI9A-xC1JWhhJ0waRarnxhw6LBpsqLvmuNcW3cxEFW756kQ6sRqs7H-TaXusutkPk8L4ujUnnqjYnxfzENPkLtkb8Kh2rX85Vwv-HQwGX2zHzAr2fJeF5Ca-pMvotvpU0G7SSirouC6eCCThnwAm8MvpWzqnTa3h52CVup-OAmvdjpzO1dWPef9TBlJ73i0n-bEAm_8xdbx1xbZtTMNTr7DXD_1Tf-s6I=",
+        "summary": []
+      },
+      {
+        "id": "ig_0a8eb9150c3bfae1016ade434f0b0087d289ca9e037d0252e5",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG image, 1536x1024. New environment scene: “Snowbound Barrow Approach.” A single coherent playable location from a paused dark medieval fantasy colony-simulator game, environment only. No people, characters, creatures, UI, text, labels, selection markers, or decorative unrelated content.\n\nCAMERA / GRID — fixed and non-negotiable: orthographic mostly top-down gameplay view, no isometric projection, no horizon, no perspective vanishing point, no tilted map. North–south vertical and east–west horizontal; square ground cells remain square. Architecture and rectangular props align to cardinal image axes. Use one invisible square construction grid with consistent origin and cell size. Every object, including every perimeter tree, shrub, urn, stone, and rubble, has whole-cell footprint and snapped ground anchor; matching assets use consistent footprint and anchor conventions. Do not draw grid lines, footprint boxes, checkerboard terrain or ground seams. Paved route uses whole-cell widths and exact right-angle turns/intersections. Keep the whole route and approach connected, open, and unobstructed.\n\nCOMPOSITION: orderly, carefully spaced layout. Feature a low continuous snowbound burial mound as the main focal landform, with a clearly visible, unmistakable stone entrance in the front-facing/south-facing side. The mound reads as one continuous low earth-and-stone mass, not a building and not a row of separate boulders. Show a distinct doorway opening, dark recessed interior, and simple structural stone doorway blocks/jambs; entrance is clear and walkable. A cardinal paved stone route connects this entrance to a small ritual court, with a plain functional offering slab and a few separate sealed burial urns, each a searchable-container-sized gameplay prop in its own snapped footprint. The offering slab is plain, not ornate. Keep urns visually distinct and individually accessible. Snow forms broad muted continuous patches on open terrain around the route and mound, not checkerboard tiles or isolated squares. Add a few compact separated evergreen pines in clear groupings with open gaps between them, including at the perimeter; no perimeter crowding. Include only restrained existing natural ground cover appropriate to a snowbound biome. Preserve plenty of quiet open ground. No torch, glow, fire, characters, or unrelated props.\n\nSTRUCTURE / MATERIAL: crisp readable medieval construction, charcoal-gray stone, subtly warm earth and weathered wood only if functionally present, muted olive/forest winter greens, natural cool snow. Mound and nearby natural rock tops are prominent overhead planes with short side faces. Natural rock has a few large simple crisp facets, not many small facets, and preserves geological continuity. For constructed stone doorway blocks and any matching wall runs: consistently taller apparent wall faces, with narrow top caps and distinctly wide visible actual side faces; show BOTH opposite masonry side faces in each orientation, including left and right on vertical runs and north and south on horizontal runs. These are genuine separate readable side planes, not merely dark edges, seams, or shadows. Maintain one shared apparent height across both horizontal and vertical runs; preserve footprint, wall width, corners, and clear doorway. Stone blocks, capstones, block courses, and meaningful joints are legible and orderly. Structural detailing is clearly readable but functional and restrained; modest existing hardware only where appropriate, fewer tiny fittings. Do not add ornament, emblems, carvings, decorative bands, or clutter.\n\nDRAWING LANGUAGE / PALETTE / LIGHT: match the supplied master character sheet's disciplined shape design, clear dark outline hierarchy, muted earthy relationships, and matte cel-shaded illustration language, adapted to a winter environment; style samples inform only functional medieval construction proportions and compact evergreen silhouettes. Clean controlled crisp SVG-like contours, broad flat matte color areas, simplified bold shape masses, and very few quiet low-contrast selective surface marks across stone, ground, and foliage. Keep edges crisp; no blur, smear, photo noise, stippling, or elaborate gradients. Use somewhat richer earthy colors than the base guide without changing hue balance, brightness or lighting independently; slight warmth in earthy material hues, while snow remains natural muted cool gray-white and stone charcoal. Keep adjacent-material separation slightly softer while materials remain clearly legible. Slightly darker overall midtones while retaining readable gameplay detail. Use even ambient illumination, subtle but more distinct matte stepped form shading, readable top/side planes and overlaps, and compact crisp contact shadows that are lighter in darkness and do not become long cast shadows. Reduce shared face-orientation bias so illumination feels even. No light sources, highlights, glow, bloom, halos, or localized light pools. Make outer contours slightly lighter/finer than very heavy outlines but still strong, crisp and prominent for all standalone natural assets, with interior seams quieter/fainter. Broader coverage of existing accent colors only, no new decorations or objects.\n\nGROUND / FOLIAGE: maintain continuous natural terrain and snow with more uniform broad ground tones, fewer tiny ground marks and less secondary ground-cover patch coverage; preserve terrain boundaries, open ground, paths, and material identities. No surface clutter, puddles, checkerboard, or grid seams. Use a few distinct suitable existing non-crop plant types across already occupied plant groupings without adding vegetation, increasing density, filling gaps, or changing footprints. Simpler broader leaf masses, distinct group silhouettes, compact evergreen crown-forward overhead sprites with less visible trunk; keep tree scale modest and grid-fit. Natural boundary contours within assigned cells should feel less rigidly stepped and more natural, while all placements and anchors stay snapped and all geological continuity remains intact. Shadows crisp, compact and light.\n\nEnsure reduced-gameplay-scale readability, visible stone entrance, clear connected paved walking route, separate urn containers, low continuous mound, broad muted snow patches, compact spaced pines, and all cardinal/grid requirements.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0a8eb9150c3bfae1016ade436ddc7487d2bdebd58257ec8524",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3kNug4dU-NJIgIt2lU4Cql8_confnFZDFOssyp5J8EaLyQmfVMgNgxcEEYKjW_UIXPMLVZv_r6t0iX_PUUGtbuPieBPVct_zNP1KX8BdNngnDefhLlN_agHE8Hx7rBhrSqG6IN2WjaYlYiibdjVyni0uJlaHtGJoReUSYYXkwIVEkvH9e7MsLlWrRwWHWNfAW_ZC8vuOqbPdbmHY_klm-E-z4IxSP_4eTFZ5mI0eIvlp-DV48rdB8BzpGp8mTVEMZ5Ias7ycQVTcGf8EKYI14-SDs5BEg8xqWmAkeNFtXKqTbO2u_RF9ICLL22Q1PgsvflIXrWW-ZN6HZKvYzCPGdFwf2c5uqBfFQsWTl5WVJTDgvgegqh5Gdu1-kBkB7ttcBDXTh_k172VZOamsuAfcNjYXsuWhd6mFDvmjpfolS9eISk554e_TIN4A5P6qmJ-FEf75Ce8RDq1-dB6FsZPRNDTKkMi5OcuwWxBJLU2EUebKqdrbwnLZnrHzxaEAJzhezjpNSrvHHORCoT3YfgBUIVM7tt8cFGxgq3xWr_y73JTuxDZETIN43xlRDWitrWeA0PsA3L088ihMyopT-myrd28OwRdZtnP1ETDJfKH4qLoege0AuqV-pFp26Y7OAf-REDN3kc1v8aeLWmOVZWJphrLox79Dnd55NrWMfdbAowo9sPHfRZknbBU8904uNyagrMDroR5iOjCXiRtK1IjhfrX2OxEqOIBhWH8OTlDGaBX-gpEdKo3atjqT0vjub-0IXQPvLeaqi0I0m1khRQ4MWcchBfWlwqtjhK9K-d3kKYY4r3toLvZaYA3Q7QL0ZgYSWi-xuSRo3XU38bGCo-vch2i0gTwoObCEfqrIA-xU2YCdZ7wc1oLoiNfKQ3N89HUiOM8LqPfyRGnQHiLGnAGa09WMc_sjoKtKB-GVHTDO7_9kZ-ryVaEFIUz0i0vK2asiEXn7BaHaZTqnxyQQlX1dwiC4DXUmUXWzK7EqF__Fm-8g-4IMntxAMdADJqHpyME_m29goXJSpDzIJ_OcAtI-sfjFlzToXF7h8X2y1Yt9EMfDUFamG9ohoLLGHVtBJYhhCbEJJwI26dMRDFzm4FcWxcUIYn6bnENdTE7b8St72vLRKOu9GxYkwwHRa7C-2C0Cdp7F4AtqW_b9N6Xwdgi570-qdoohp9QjUOiZ9yqnG4RbCXz2DdhUSYA4n0m4hKMKPt9ovMkDKxT39-KwZ-zqkULdY5h5A1iSy7ezcvr4VbVqXr1Kf-gnQjyPqxRSi8rVnmdUbvGFmW2W83K2UF-YbwgYCgjsum5vgR3-MdsRdQxDYyZejzABGsVypFPPda1P4exaIg1NVbQhTQcQx87ctSXQ4RnbnHozUQKdI_lUlBY45aPGYg2WoSf_yK7vBDVkDAj92NEzT4GI_8jX9oezqpKGZdO_YVWA_9Cs1dnyD3Klq1HUSMSGBgw5MJEtxFy66TCAEiyIgLuRmZlWKhDAxlP4M4E3SGHu-qlyzuG8zOCAbEfe8TBBau1gVv2qo3_rDQiYNTtRfWcblpoF7U8C0eBU6Q==",
+        "summary": []
+      },
+      {
+        "id": "msg_0a8eb9150c3bfae1016ade436df88887d2a34024db916a3ec5",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 5190,
+        "input_tokens_details": {
+          "image_tokens": 3970,
+          "text_tokens": 1220
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 5533
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 13729,
+      "input_tokens_details": {
+        "cache_write_tokens": 1180,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1180
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1540,
+      "output_tokens_details": {
+        "reasoning_tokens": 331
+      },
+      "total_tokens": 15269
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

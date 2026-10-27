@@ -30,9 +30,9 @@ export function annotationInstructionSource(annotation: Pick<Annotation, "instru
   return annotation.instruction_source ?? "generated";
 }
 
-export function annotationIdentity(annotation: Pick<Annotation, "revision_id" | "image_hash" | "points" | "comment"> & Partial<Pick<Annotation, "turns">>) {
+export function annotationIdentity(annotation: Pick<Annotation, "revision_id" | "image_hash" | "points" | "comment"> & Partial<Pick<Annotation, "turns" | "regions">>) {
   return JSON.stringify([annotation.revision_id, annotation.image_hash, annotation.points,
-    annotation.comment.trim(), (annotation.turns || []).filter((turn) => turn.role === "user").map((turn) => turn.text)]);
+    annotation.comment.trim(), (annotation.turns || []).filter((turn) => turn.role === "user").map((turn) => turn.text), annotation.regions || null]);
 }
 
 /** Keep history intact; prefer the analyzed copy of an equivalent included request. */

@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0fcb60c507e0c1fd016adffe4e243087d2b1ac0efbcac564f4",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 8149,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 548,
+    "output_tokens_details": {
+      "reasoning_tokens": 166
+    },
+    "total_tokens": 8697
+  },
+  "imageUsage": {
+    "input_tokens": 1985,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 385
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2328
+  },
+  "revisedPrompt": "Create exactly one transparent-background PNG creature sheet, 768x512 target format, three equal-width horizontal cells, with exactly the same adult female halfling pawn shown left-to-right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Maintain identical normalized scale, head position, body anchor and alignment across cells. A small rounded adult halfling identity with a broad, large head relative to a short compact body, curly dark brown hair in broad smooth readable masses, earthy warm palette, clean dark contours, crisp smooth hand-rendered lines, modest flat matte cel shading. The creature is a BASE BODY: remove every item of clothing and all armor, robes, collar, cape, belt, jewelry, embroidery, accessories and undergarments. Show only hair and one smooth continuous sexless mannequin body mass, head joined to short compact torso, no waist division, no pelvis separation. No breasts, nipples, genitals, anatomical nudity details, underwear, arms, forearms, hands, legs, feet or paws. No implied limbs. Keep body silhouette simple, rounded, compact, adult rather than childlike. On the front and profile faces, retain simple dark eyes, but NO nose, NO mouth, NO teeth, NO eyebrows and NO ears whatsoever; no markings, scars or tattoos. Back view is genuinely from behind, with curly hair mass visible and no face. East profile faces right. Strong clear outer contour, faint sparse interior lines, flatter cel fills and rich but restrained earthy saturation. Isolated artwork only, centered in each cell with even transparent margins. No scenery, ground, shadows, props, labels, text, borders, guides or background. Exactly three views, one identity; no extra figures or objects.",
+  "imageToolCallIds": [
+    "ig_0fcb60c507e0c1fd016adffe51c9b887d281ab89efee61ad2f"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0fcb60c507e0c1fd016adffe51c9b887d281ab89efee61ad2f",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Create exactly one transparent-background PNG creature sheet, 768x512 target format, three equal-width horizontal cells, with exactly the same adult female halfling pawn shown left-to-right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Maintain identical normalized scale, head position, body anchor and alignment across cells. A small rounded adult halfling identity with a broad, large head relative to a short compact body, curly dark brown hair in broad smooth readable masses, earthy warm palette, clean dark contours, crisp smooth hand-rendered lines, modest flat matte cel shading. The creature is a BASE BODY: remove every item of clothing and all armor, robes, collar, cape, belt, jewelry, embroidery, accessories and undergarments. Show only hair and one smooth continuous sexless mannequin body mass, head joined to short compact torso, no waist division, no pelvis separation. No breasts, nipples, genitals, anatomical nudity details, underwear, arms, forearms, hands, legs, feet or paws. No implied limbs. Keep body silhouette simple, rounded, compact, adult rather than childlike. On the front and profile faces, retain simple dark eyes, but NO nose, NO mouth, NO teeth, NO eyebrows and NO ears whatsoever; no markings, scars or tattoos. Back view is genuinely from behind, with curly hair mass visible and no face. East profile faces right. Strong clear outer contour, faint sparse interior lines, flatter cel fills and rich but restrained earthy saturation. Isolated artwork only, centered in each cell with even transparent margins. No scenery, ground, shadows, props, labels, text, borders, guides or background. Exactly three views, one identity; no extra figures or objects.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0fcb60c507e0c1fd016adffe4e243087d2b1ac0efbcac564f4",
+    "object": "response",
+    "created_at": 1793064526,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793064554,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0fcb60c507e0c1fd016adffe4ec2ac87d284f346df24189bb2",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_5q2Ne04DkdoS4Jyh3c0Ulh_TIPmYnMhU0ts0vIBCrw4kasppL6hGcGomSq4dB8G-uke5z3maKl_jvUP4_Q8PWNBNKZKBQaUvxOYiajm8kNwoDKb0_xn4bePA39xTA8YkFbwV50LFGwmRS_tIJHWkb6lriAKtVbNcVMk7CNAjEt9V3Wm1cdDR7ubORC-wd1_RL9VmhGI8BnF2-le4FCqAGwtAyttbtvRgtx-zpaS9wcAilCFUT7vKm2e5bZzgoEFE2-EmoJ8Y2bnwXAUO6AuOrUTfk1MYLATD_lCi2igox7O8n1ljSaH496oJ5lnDFOG_aIteQcV32R5nfrCku5p2MoeJaW1GlTBlcGWTMTiDUtBy_z4AXpIfvT2r-7jFtDccYCF-ZHTvh0QxANesDoMGh6F-0zBo-BPk996WAiid0kp7gOE30OVPCpGF8LN3CxspP8b3U0eP8mlfdYi-mq_LHi_TBZRIwmX8zd4SCXEJwF_IpPO8wv4fyWvzYqGX0u19tjbR-_TxMIaKELYJHfHlv0oeJg7beikrurzHqn-ol2QJou_ZjjVVIlDL40rydmD9AjvLL-Q8NCd3Ko7JzxQBaBYTHt7iqLehjWiyIaTQQVffEoOkdS9ilu_gQQouvX_8iUK0wQUnIAXhD4-meQ07YzfLKOYwLuoUstPqhp8xxl65nK444ekg9RzGUUFWrMBYhHoT-pM5O2CapBj7I5rTPxSuG_M9zfY1FpDxk6PlL9K6Sb-tPHbTQ9Vv-_zVR9nayO0kfRGrdcFF0McL8WM7ZjBA_lvcrEmashxPAfMrl4yWap5n8VCUZPRY49DsbDo6RoIzbCrveleSFiiS3p2p_og6l8n5Y7bom07f_yUyxTaAGYn61PRDyL-sALQ2E66vb5hXtPhFV8OrflHZMgE0P5MSCi_6VvumJU3cMQoBsq7wK3-o1u-D7y9rgHfI527mbIFpJ_gcxNo6zLMDzW5KAUtGQZ195PW2aNQUgmcpvqlF5cZLKceTVqTSFqCSYjZPsgjbGLSjain2OU_Sffo4bCIcA9NawwWiQY2yuwitZKtQuFn7mjG9pEOIAaq88foKOEAXBLMFrTjFkerXOF9sb6A0qGRxi62sea8mADYRhBg1DTZeBOFB8lvXnJG61wlEm3EM0EDog3vW0vXZxvuAnfh2d5t3wHJA_rUqO-kIY8uCr_Z6BTKMsOYUvqUF4FW3dVjzy_wHu-KZ6ps_jiBCH6eIQGdU__hzK4qfL5rwo9eTUf-9Kxc5lqhQjKoYIklBQar8JSLBDqi9xMc_Ub90xISzCP4y1-nEJQOtmsqbQItLv0btnBjTt-SveR9Qu_OR6xljKumnF2F4cSuKCUI2Y3ZxdOIQZS6oqgmQhY_DN_VlJzDfqquuEG6s5DoQ8C1-v3Q4_1zB6jJJNSngyMEMXkmspvekveMDnDnq8xh0aC9ADHgqBnijeaWkE0e8C8y55BR-HOiJOXc07ClU7jL_1iWZaCS1PnibwYTbUrBPeZS9MwvyH5qaXMuoRXYwbWlaolPSSJK3MDltFebh-lsu7mYmegonca8k1R4ahSYAGf93BGR0gl1_s_BSCcJ2wW8QoAlhhSv353gZM9RCrfB7eAGyagQyhqQB2iN-nIowvGwAOW3zAoZ5Qd2Le4438_lGbZCUpi-WQRnW2FG2AkwCs1e6GCSr8MQBMFFHdMVZcWnAk3R6vELsyHmXo2sKLyICeDwIN7r9CzY8c3VN3Px0c2Npe6XBS4XTlXvFjsrKDwFov4C2mok7L2YcNf9OqsVwFxTXfdy2z55U7mCK1MOYB-NnMqg3YyFNPdXUD2uWb0C-SNYm5sf9LRXg7PHOaQ7j0YVLHkTavhZ-pfURbsde5qgmnmCRQdhJS0bUHjsb8pd0cK3jhz02ie-8-13na5CLNKHwiTm6pFGcQo_3WyUVnT4HP0dmYTJw1bm12K2ZITL4AI1i6nFAqjvd_CTAua7YAMerF4lftrcracHDatf9bkvDgpnDq2gDF_4wk8i7XVkLULbixya0hrwoDrsZnG2C_wOxgHlWZhVSXk-WbPj1fWn-0FFkO9IbnLeYbRQiVCuPN6OTJaFMNvC8YfRXIgjicTeGlCxRqaSHuNsp-bUwiU3ZEnr9_aVzh_iWAkMSEFRAEiOoBz4cuGnyqyURcrqEf06yAnJQ2hMuNuRWdH8NK2JQnjmuCG8iNvCovHmNx1Wj9W4LTQRdBFEWGMb-iwe9r7xQl-QNnl-dTrAA1yHrcCJkfgPQT_INxRpPGQveWfdJqxKD34qQd6Ej1jkMVjam3Ld9Px2ZHlH1F1r5CGeryd_UkpyG6R8r5hpkVBnOmvno-OzjUYq_nXLy-TTg-eZhhbDSmHLAPf3UWguqiAgajv6UZ0DKFD6Q6sWiQV7jYPRACwnjCN8A8SOqFQqdL5s_G_WcY0F4VJJyq_BtOrbRmCpOXSkLEWjChr0z6pmX08wejh9UOsDBzhoDX8r-neeLCIVDHyaSwxCQWqm4aqAgZIiSJjiqQMj-0djHNHmUbYzkx0WDOAwN_8_nyhavhxeDKGeT4CdmVo1VIbsfbCIdp1jxOgpr9be-QIIVyIC4OpHyeUU5bwD3PEvgjmL-qUpvoAT0tSZPCbYnHMGS0R1mCLcerzWFcOMYFb1ETS7v_xICYQ-nLmhaCARPZiRkvq-nTkQBibVhsBhLz2VEBYb3H8mEKvqFYDTiEunn9p7o_n_m7sDYH-_7-wi4BsV8fRWYbvH1UW3MCyjClhXFogOFCpQ9q8FFJyVE-erbTdebxEmw0Yq_qAPpVp1plcPfI-05f50iLiGAX629zQ-8lak_MkoHT861lyaBoBIg739dOXh7Gd0K5tOpad35P-kQjpR6lYJoXPMqXNnexzPX9C5iAYvqKMOpCq3ZDcjltVeb_LrI8iXsKQTvFSwLlutmDhrDC8gnWeMjxys_I9G-kkA9FeayFIrW6tc3parl8iAsEJxdWq7IYKehYK2g_B80H3DYJ_8k0j4_WSecQXCYLaeYyLO4W0eRmMz2wbyCFjcCgpVeQUzIRCXCDRxREWPg6Ul6H3WSAP4GidoeY4IdNBK0nByMijpULi2wPm577qt8e4oqWWJInaTcvvowOSTd48zUycETHH4K8WnITAmLkKW4iHyk0K3EcQvRkvoW7_4Sfzx-iRr0R2Uk3dTk2cXgNf0JCV0mcZV3mfHAXk59O4C6w8FCfwYHzw9hdpkxhQwq6oRLZNiGBDsFd6vPoyqkwH7DNzo8dKkx4fw7jtpBkLDkqHaH0XDpTXl9MfosydfJFtvAXYQT2MiXKt0_Bdtahf6mflvHcvycrarmI20ElB9U5qPG0_cF5OOoQVmza2ZJdWK3ngN62xF4Ob4htNNUBGgOaM",
+        "summary": []
+      },
+      {
+        "id": "ig_0fcb60c507e0c1fd016adffe51c9b887d281ab89efee61ad2f",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Create exactly one transparent-background PNG creature sheet, 768x512 target format, three equal-width horizontal cells, with exactly the same adult female halfling pawn shown left-to-right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Maintain identical normalized scale, head position, body anchor and alignment across cells. A small rounded adult halfling identity with a broad, large head relative to a short compact body, curly dark brown hair in broad smooth readable masses, earthy warm palette, clean dark contours, crisp smooth hand-rendered lines, modest flat matte cel shading. The creature is a BASE BODY: remove every item of clothing and all armor, robes, collar, cape, belt, jewelry, embroidery, accessories and undergarments. Show only hair and one smooth continuous sexless mannequin body mass, head joined to short compact torso, no waist division, no pelvis separation. No breasts, nipples, genitals, anatomical nudity details, underwear, arms, forearms, hands, legs, feet or paws. No implied limbs. Keep body silhouette simple, rounded, compact, adult rather than childlike. On the front and profile faces, retain simple dark eyes, but NO nose, NO mouth, NO teeth, NO eyebrows and NO ears whatsoever; no markings, scars or tattoos. Back view is genuinely from behind, with curly hair mass visible and no face. East profile faces right. Strong clear outer contour, faint sparse interior lines, flatter cel fills and rich but restrained earthy saturation. Isolated artwork only, centered in each cell with even transparent margins. No scenery, ground, shadows, props, labels, text, borders, guides or background. Exactly three views, one identity; no extra figures or objects.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0fcb60c507e0c1fd016adffe6a0d2087d29fc3aed911721721",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_5qTXQkoH26OMKljASidkch_ZI_T0wunj0V_k40emtKnIiXkMNzTTejkB0tcF4ixOygoowJbvfkHZK4K1MY1g7533gMiRVIkmw1y2tE2ZNCw8g9Cp0L9VCJc168XcDN49z7sOAcLRJPnHt5HYr3HBLDggKxI-bQJDW9ALV8mMhwAY89U_YE15sjOqmBOhdhtUytSW0b8X-h_xotda_VQLbyC2ytMI1O7BDO5D_D3j70GOLaGCIfx0O_RL3qsBl2fKricuc54hXfjS5FzNPT8MR6yX0aiEY5tgcH7HcZ1A3Bj05wGIg-z0z2CqR9JW0es--vq1qnjlbYyZHhCGaMRc74dlYmidPRWaDG3I0LVqp09fk9mTz472BNvlhsrZO_ANYkRh5SkjM7JrKi0c8OdcM25BHAncu8O6PSzxBQZGDc6Gf4J5ApqfnE4gQULrPDxoLym7ceA3FPIML88ld0FGmwVpimT6IvEGPivzeVK1fVjvJgawNWIpAveOMFE8qYTgllvMkNVs8AcbbfAy_WZzXtZoGARUzyu9qfY7WCYYMsqZ_as8Ql2MNeQtKyUPWoD7cBELjx5sNVQVz0B6FV3_yR5gxv83L-ZROlzcx90gI0NBiz_FEGCF02YPidMZVZXHIYuQpOOpTkXktgM5PkeZNkWqvi1cnbdWXutfE9ZWMoZiTqaac8MVFf8Rv17vsh5jMI0dH7QITAAQ7f-NU23S_TNoRpEMNoorCmtAffaeEYRCPhGYQ5_s0IXwWZKmsqvVnjfHJKEhblkalL8TgfU5sxp8TFWgS_UxqARQ7zTfPvudQZxpsv7KIpp9mHArEus6Cw8_bwAI8zPHvbGHCIlPrxCVO4tTOYslRCu31favcA4h6TBsng3AS5aFJLFhzoVY4AnMSDIp1UD44zKsf7tlk7acUY05YRo2ybBHx0dHYty_3nNT8Jm8luEuDNFKvJrszaQ_sdAQcnAAzEiK3N9mhrExsrKQgbTdyXn_FfoS1JyeW4XcQL2wQU3mCR9ktT8WPJDctCNPzJGFxw6TUVT6rHM4C8AAijiIM8-HkjgpSIaqkS8DGH5q4XvX9yg5gUC3BiQrXL-JtdAO9J3KWRtYjoGD5iLSxWll52sC72UWO9iKoAfVDMi1cpQd0MtOn3wgvpDsRjQCWTYGHnFoyU4JjEYGKH8Vb1aUNhg0NFmC4in-NCfQ3NL492P6Jm72QmwNXrMctfHBm5ShbHmKJGsfWpD_hC1YzxI4MNZtG8mXsWGzb4anJ1I3bmw3fD0xvsh41RxiUztlgqZSe2l8iMvj2C8NrdWIBmKHzqPADo-8EjMWSDpyVca4Cr5_aA_eWY99bQEeE9gdwpjWWtkdNTxXe2pWjcJacYFP7E0pBBem0uD0HZw0yf7UTy-4xpX73U6yPXQNFwj-mHL5gqHMJVLwNnPA8DA9ujEYYrRrnMRpv0TuT6u9fvEqLC14x4Vdl0WoQKHnwVBeFfU35mhboeCEAL7CVxJCntjdRwNpHPOwAeiGyD972LSXaKHrAdgCwUCUcQSRWHKU948095WyIdqASYDOkrcVdr7WQLbhkkiZesJ-9o_8pZRIYtiPOUhnr6Qcj5",
+        "summary": []
+      },
+      {
+        "id": "msg_0fcb60c507e0c1fd016adffe6a44e887d29dabb106c7968435",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1985,
+        "input_tokens_details": {
+          "image_tokens": 1600,
+          "text_tokens": 385
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2328
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8149,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 548,
+      "output_tokens_details": {
+        "reasoning_tokens": 166
+      },
+      "total_tokens": 8697
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

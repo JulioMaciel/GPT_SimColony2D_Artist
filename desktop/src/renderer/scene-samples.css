@@ -1,0 +1,27 @@
+.scene-sample-picker { display: grid; gap: 14px; }
+.scene-sample-picker > p { margin: 0; }
+.scene-sample-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.scene-sample-toolbar span { margin-left: auto; }
+.scene-sample-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.scene-sample-card { min-width: 0; border: 1px solid var(--border, #424a46); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.scene-sample-card.selected { border-color: #8caf91; box-shadow: inset 0 0 0 1px #8caf91; }
+.scene-sample-preview { width: 100%; height: 128px; padding: 0; background: #181b19; overflow: hidden; justify-content: center; }
+.scene-sample-preview img { width: 100%; height: 100%; object-fit: contain; }
+.scene-sample-card .scene-sample-choice { display: flex; flex-direction: row; gap: 8px; align-items: center; margin: 0; cursor: pointer; }
+.scene-sample-choice input { width: 18px; height: 18px; flex: 0 0 18px; }
+.scene-sample-card p { margin: 0; font-size: 12px; line-height: 1.4; }
+.scene-sample-suggestion { color: #93c7a5; font-size: 11px; }
+.scene-sample-price { margin-top: auto; font-weight: 600; font-size: 12px; }
+.scene-sample-card small, .scene-sample-footer small { color: var(--muted, #a2aaa5); font-size: 11px; }
+.scene-sample-estimate-details { font-size: 12px; line-height: 1.5; }
+.scene-sample-estimate-details a { color: #96c3db; }
+.scene-sample-footer { position: sticky; bottom: -1px; background: var(--panel, #202522); padding: 14px 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; border-top: 1px solid var(--border, #424a46); }
+.scene-sample-footer small { display: block; margin-top: 5px; }
+.scene-sample-full { display: block; max-width: 100%; max-height: 65vh; margin: auto; object-fit: contain; }
+.scene-sample-summary { color: var(--muted, #a2aaa5); font-size: 12px; margin: 0 0 12px; }
+.sent-drawing-references { margin: 12px 0; }
+.sent-drawing-references .reference-row { align-items: flex-start; }
+.sent-drawing-references .reference-row strong { white-space: normal; overflow-wrap: anywhere; }
+.future-reference-settings { margin: 14px 0; }
+.future-reference-settings > summary { cursor: pointer; margin-bottom: 10px; }
+@media (max-width: 850px) { .scene-sample-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .scene-sample-footer { align-items: flex-start; flex-direction: column; } }

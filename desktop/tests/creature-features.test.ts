@@ -21,8 +21,8 @@ function fixture() {
 const result = (text = "", image?: Buffer) => ({ responseId: "feature-test", text, image, usage: {}, imageUsage: {}, revisedPrompt: "" });
 
 test("feature presence starts at none, rejects negative / invalid values, and stays separate from signed style weights", () => {
-  assert.equal(CREATURE_FEATURES.length, 9);
-  for (const { key } of CREATURE_FEATURES) {
+  assert.equal(CREATURE_FEATURES.length, 10);
+  for (const { key } of CREATURE_FEATURES.filter(({ key }) => key !== "waist_position" && key !== "bottom_roundness")) {
     assert.equal(normalizeCreatureWeights({})[key], 0);
     assert.equal(normalizeCreatureWeights({ [key]: -8 })[key], 0);
     assert.equal(normalizeCreatureWeights({ [key]: Infinity })[key], 0);
@@ -52,7 +52,7 @@ test("per-art features survive versions, drafts, export and restart, and reset t
     const scene = f.store.createCreature({ kind: "pawn", species: "gnome", gender: "female" });
     const guide = f.store.guide("creature")!;
     const studio = new Studio(f.store, provider, () => {}, () => {});
-    const targets = { ...CREATURE_WEIGHTS, nose: 1, hands: 3, waist: 7, tattoo: 2 };
+    const targets = { ...CREATURE_WEIGHTS, nose: 1, hands: 3, waist_position: 70, tattoo: 2 };
     const id = studio.generate({ sceneId: scene.id, parentId: "", targets, note: "", annotationIds: [] });
     await studio.pending;
     const job = f.store.find("jobs", id), revision = f.store.revision(job.result_revision_id);
@@ -60,8 +60,8 @@ test("per-art features survive versions, drafts, export and restart, and reset t
     assert.deepEqual(creatureFeatureValues(revision.targets), creatureFeatureValues(targets));
     assert.match(job.prompt_structure!.developer_policy, /sole exception.*detached hands/);
     assert.match(job.prompt, /Nose = 1: draw.*very subtle/);
-    assert.match(job.prompt, /Waist definition = 7:.*lower abdomen.*pelvis/);
-    assert.match(job.prompt, /still with no legs/);
+    assert.match(job.prompt, /Waist position = 70:.*low-to-high position 70/);
+    assert.match(job.prompt, /do not add a belt, garment, exposed skin, legs, feet or crotch detail/);
     assert.match(job.prompt, /Mouth = 0 \(none\): omit/);
     assert.equal(f.store.guide("creature")!.id, guide.id);
     const same = studio.prepare({ sceneId: scene.id, parentId: revision.id, targets, note: "", annotationIds: [] });
@@ -69,9 +69,9 @@ test("per-art features survive versions, drafts, export and restart, and reset t
     assert.match(same.prompt, /do not accumulate emphasis across refinements/);
     const reset = studio.prepare({ sceneId: scene.id, parentId: revision.id, targets: CREATURE_WEIGHTS, note: "", annotationIds: [] });
     assert.match(reset.prompt, /Hands = 0 \(none\): omit.*including any visible in the Parent/);
-    assert.match(reset.prompt, /upper-body clothing covers the entire compact body/);
+    assert.match(reset.prompt, /Waist position = 0 \(none\): draw no waistline/);
     f.store.saveDraft(scene.id, revision.id, targets, "Local trial", []);
-    const equipment = f.store.deriveCreature(revision.id, "equipment", "torso");
+    const equipment = f.store.deriveCreature(revision.id, "equipment");
     const equipmentJob = studio.prepare({ sceneId: equipment.id, parentId: "", targets, note: "", annotationIds: [] });
     assert.match(equipmentJob.prompt, /equipment only: do not draw any face, skin, scar, tattoo, ears or hands/);
     const file = f.store.exportRevision(revision.id, path.join(f.root, "features.png"));
@@ -80,7 +80,7 @@ test("per-art features survive versions, drafts, export and restart, and reset t
     const reopened = new LibraryStore(f.root, path.resolve("resources"), f.codec);
     try {
       assert.equal(reopened.data.refinement_drafts[0].targets.hands, 3);
-      assert.equal(reopened.revision(revision.id).targets.waist, 7);
+      assert.equal(reopened.revision(revision.id).targets.waist_position, 70);
       assert.equal(reopened.guide("creature")!.id, guide.id);
     } finally { reopened.close(); }
   } finally { f.close(); }
@@ -91,7 +91,7 @@ test("only explicit promotion versions the creature guide; repeated exports repl
   try {
     const scene = f.store.createCreature({ kind: "pawn", species: "human" });
     const original = f.store.guide("creature")!, environment = f.store.guide()!;
-    const targets = { ...CREATURE_WEIGHTS, nose: 1, waist: 6, hands: 2 };
+    const targets = { ...CREATURE_WEIGHTS, nose: 1, waist_position: 60, hands: 2 };
     const promoted = f.store.promoteCreatureFeatures(scene.id, targets);
     assert.equal(promoted.parent_id, original.id);
     assert.equal(promoted.scope, "creature");
@@ -111,7 +111,7 @@ test("only explicit promotion versions the creature guide; repeated exports repl
     const studio = new Studio(f.store, provider, () => {}, () => {});
     const fresh = studio.redrawLatest(scene.id, targets);
     await studio.pending;
-    assert.equal(f.store.find("jobs", fresh).targets.waist, 6);
+    assert.equal(f.store.find("jobs", fresh).targets.waist_position, 60);
   } finally { f.close(); }
 });
 

@@ -1,4 +1,4 @@
-import { RANDOM_SCENE_VARIATIONS, SETTINGS } from "./art";
+import { RANDOM_SCENE_SETTINGS } from "./art";
 import { CREATURE_FORMATS, MONSTERS, PAWN_RACES, PROFESSIONS, WILD_CREATURES, resolveCreature, type CreatureDesign, type CreatureInput, type CreatureKind } from "./creatures";
 import type { Library } from "./types";
 
@@ -21,9 +21,8 @@ const option = (id: string, name: string, description = ""): RandomOption => ({ 
 export function defaultRandomOptions(): RandomOptions {
   return {
     version: 1,
-    scenes: { selection: "balanced", aspect: "1536x1024", notes: "", options: SETTINGS.map((name, index) => {
-      const variation = RANDOM_SCENE_VARIATIONS.find((item) => item.biome === name);
-      return { ...option(`scene-${index}`, name, variation?.brief), ...(variation ? { inspiration: variation.inspiration } : {}) };
+    scenes: { selection: "balanced", aspect: "1536x1024", notes: "", options: RANDOM_SCENE_SETTINGS.map((setting, index) => {
+      return { ...option(`scene-${index}`, setting.biome, setting.brief), ...(setting.inspiration ? { inspiration: setting.inspiration } : {}) };
     }) },
     creatures: {
       aspect: CREATURE_FORMATS[0], notes: "",
@@ -104,7 +103,12 @@ export function pickSceneOption(library: Pick<Library, "scenes" | "revisions">, 
   return pickOption(settings.options, random, (row) => settings.selection === "balanced" ? 1 / (1 + (drawings.get(row.id) || 0)) : 1);
 }
 export function randomSceneBrief(row: RandomOption, notes = "") {
-  return [`A dark medieval fantasy ${row.name.toLowerCase()} environment with distinctive architecture, natural features, connected walking paths and a small group of readable props.`, row.description, "Choose a coherent subject. Keep this scene subject fixed through refinements.", notes.trim()].filter(Boolean).join(" ");
+  return [
+    `A dark medieval fantasy ${row.name.toLowerCase()} environment from a paused colony simulator.`,
+    row.description,
+    "Build one coherent playable location. Use the current global environment art guide for drawing style, materials, lighting, camera and grid placement; any named inspiration informs subject matter only. Choose props for clear gameplay interactions, keep separate objects in distinct snapped footprints and connect their usable sides with clear walking routes. Leave quiet open ground and gaps between compact plant groups, including at the image perimeter. Buildings, when present, are single-level roofless cutaways with visible entrances and plain functional furniture. Keep this scene subject fixed through refinements unless the user changes it; apply requested corrections without preserving the targeted defect.",
+    notes.trim(),
+  ].filter(Boolean).join(" ");
 }
 export function resolveRandomCreature(input: CreatureInput, settings: RandomOptions["creatures"], random = Math.random): CreatureDesign {
   const kind = input.kind || pickOption(settings.families, random).id as CreatureKind;

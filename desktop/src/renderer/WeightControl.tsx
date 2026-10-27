@@ -2,12 +2,13 @@ import { useId } from "react";
 import { Info, Minus, Plus, RotateCcw } from "lucide-react";
 import { adjustWeight, WEIGHT_STEP } from "../shared/art";
 
-export function WeightControl({ label, value, description, valueLabel, minimum, resetLabel, onReset, onChange, onSample }: {
+export function WeightControl({ label, value, description, valueLabel, minimum, maximum, resetLabel, onReset, onChange, onSample }: {
   label: string;
   value: number;
   description?: string;
   valueLabel?: string;
   minimum?: number;
+  maximum?: number;
   resetLabel?: string;
   onReset?: () => void;
   onChange: (value: number) => void;
@@ -15,7 +16,7 @@ export function WeightControl({ label, value, description, valueLabel, minimum, 
 }) {
   const id = useId();
   const change = (direction: -1 | 1, shiftKey: boolean) =>
-    onChange(Math.max(minimum ?? -Infinity, adjustWeight(value, direction, shiftKey ? 5 : WEIGHT_STEP)));
+    onChange(Math.max(minimum ?? -Infinity, Math.min(maximum ?? Infinity, adjustWeight(value, direction, shiftKey ? 5 : WEIGHT_STEP))));
   return <div className="weight-control" role="group" aria-label={`${label} weight`} aria-describedby={description}>
     <button type="button" className="weight-step" aria-label={`Decrease ${label} by ${WEIGHT_STEP} weight unit`}
       title="Decrease by 1 · Shift-click to decrease by 5"
@@ -33,7 +34,7 @@ export function WeightControl({ label, value, description, valueLabel, minimum, 
       </output>
     </div>
     <button type="button" className="weight-step" aria-label={`Increase ${label} by ${WEIGHT_STEP} weight unit`}
-      title="Increase by 1 · Shift-click to increase by 5"
+      title="Increase by 1 · Shift-click to increase by 5" disabled={maximum !== undefined && value >= maximum}
       aria-describedby={description} onClick={(event) => change(1, event.shiftKey)}>
       <Plus size={13} />
     </button>

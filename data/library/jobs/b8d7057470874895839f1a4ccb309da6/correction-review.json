@@ -1,0 +1,577 @@
+{
+  "id": "e650565812ac4bec95e79f03c1009c61",
+  "created_at": "2026-10-25T00:29:30Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "27b156a26fdd4021934ec68b58f5081e",
+      "status": "unmet",
+      "evidence": "overview: The perimeter cliff rocks remain irregularly outlined rather than visibly contained within snapped whole-cell footprints. This is apparent in the upper shoreline formations and the rocky coast along the right and lower edges; connected formations remain natural-looking but their occupied cell boundaries are not evident.\ndetail: The Generated result changes the shape and scale of several cliff formations, but the rocky silhouettes along the upper and coastal edges remain irregular rather than clearly following snapped whole-cell footprints. The formations are still connected and natural-looking, but the requested grid-footprint treatment is not established across the scene.",
+      "visible_change": "changed",
+      "progress": {
+        "version": 1,
+        "outcome": "unchanged",
+        "evidence": "overview: The cliff formations have changed shape, but their visible alignment to whole-cell footprints shows no clear movement toward the requested grid-snapped construction.\ndetail: Cliff shapes change between Parent and Generated, but the visible formations do not show a clear increase in whole-cell footprint alignment."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.38,
+          "y": 0,
+          "width": 0.23,
+          "height": 0.18
+        },
+        {
+          "x": 0.58,
+          "y": 0.18,
+          "width": 0.2,
+          "height": 0.3
+        },
+        {
+          "x": 0.58,
+          "y": 0.55,
+          "width": 0.19,
+          "height": 0.2
+        },
+        {
+          "x": 0,
+          "y": 0.72,
+          "width": 0.25,
+          "height": 0.28
+        },
+        {
+          "x": 0.25,
+          "y": 0.72,
+          "width": 0.33,
+          "height": 0.22
+        },
+        {
+          "x": 0.25,
+          "y": 0,
+          "width": 0.34,
+          "height": 0.2
+        },
+        {
+          "x": 0.5,
+          "y": 0.05,
+          "width": 0.32,
+          "height": 0.43
+        },
+        {
+          "x": 0.57,
+          "y": 0.35,
+          "width": 0.25,
+          "height": 0.33
+        },
+        {
+          "x": 0.35,
+          "y": 0.6,
+          "width": 0.47,
+          "height": 0.38
+        },
+        {
+          "x": 0,
+          "y": 0.61,
+          "width": 0.32,
+          "height": 0.37
+        }
+      ],
+      "repair_instruction": "Rework the matching perimeter cliff formations throughout the image so their footprints align to whole world-grid cells while preserving connected, natural silhouettes and the existing visual style.\nRebuild the matching perimeter cliff formations throughout the image on snapped whole-cell footprints, keeping each connected formation geologically continuous and its natural silhouette within the occupied cells."
+    },
+    {
+      "annotation_id": "5ddfb119b7e94a669f0ed84881912b7a",
+      "status": "unmet",
+      "evidence": "overview: The north–south masonry runs still show block tops and, in places, a single exposed wall face; they do not show two distinct lateral masonry faces flanking a narrow central cap. This remains visible on the enclosure’s left and right vertical walls and on the short vertical run near the lower wall.\ndetail: The north–south masonry runs still read as rows of broad top-facing blocks with, at most, a single dark side surface. No run clearly has two separate masonry lateral faces flanking a narrower central top cap; dark edges and shadows do not supply the missing faces.",
+      "visible_change": "unchanged",
+      "progress": {
+        "version": 1,
+        "outcome": "unchanged",
+        "evidence": "overview: The north–south walls still lack two visible lateral masonry faces flanking a narrow cap, with no relevant change from the Parent.\ndetail: The vertical walls retain broad top-facing block surfaces without a discernible new pair of masonry side faces or narrower cap."
+      },
+      "features": [
+        {
+          "name": "left_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: No distinct left lateral masonry plane with visible surface area and courses is present alongside a separate narrow cap on the north–south runs.\ndetail: The north–south runs, including the house’s west wall and the short central vertical runs, do not show a distinct left masonry side face with visible courses."
+        },
+        {
+          "name": "right_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: No distinct right lateral masonry plane with visible surface area and courses is present alongside a separate narrow cap on the north–south runs.\ndetail: Those runs do not show a distinct right masonry side face with visible courses; dark edges and shadows are not a separate face."
+        },
+        {
+          "name": "narrow_top_cap",
+          "status": "unmet",
+          "evidence": "overview: The wall tops remain broad block-top surfaces rather than a narrow central cap separated from both lateral faces.\ndetail: The wall tops remain broad block surfaces rather than a separate narrow central cap flanked by two side planes."
+        }
+      ],
+      "remaining_regions": [
+        {
+          "x": 0.095,
+          "y": 0.16,
+          "width": 0.04,
+          "height": 0.28
+        },
+        {
+          "x": 0.285,
+          "y": 0.16,
+          "width": 0.035,
+          "height": 0.28
+        },
+        {
+          "x": 0.455,
+          "y": 0.2,
+          "width": 0.03,
+          "height": 0.25
+        },
+        {
+          "x": 0.455,
+          "y": 0.48,
+          "width": 0.03,
+          "height": 0.12
+        },
+        {
+          "x": 0.096,
+          "y": 0.165,
+          "width": 0.031,
+          "height": 0.28
+        },
+        {
+          "x": 0.285,
+          "y": 0.165,
+          "width": 0.03,
+          "height": 0.28
+        },
+        {
+          "x": 0.457,
+          "y": 0.205,
+          "width": 0.027,
+          "height": 0.24
+        },
+        {
+          "x": 0.457,
+          "y": 0.48,
+          "width": 0.027,
+          "height": 0.11
+        }
+      ],
+      "repair_instruction": "Rebuild every north–south masonry run across the image with distinct left and right masonry side faces and a narrower central top cap, preserving the existing grid anchors, orientation, materials, and drawing style.\nRebuild every north–south masonry wall run across the scene as three distinct planes within its footprint: visible left and right masonry side faces with courses, flanking a narrower top cap. Preserve the wall anchors and orientation."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "d1a120281fa64617ae2e88aa95165757",
+      "created_at": "2026-10-25T00:29:32Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently for north-south runs, and NORTH face and SOUTH face independently for east-west runs, across the requested scope. A single visible face cannot satisfy both. Each orientation's narrow top cap must remain its own separate plane. Check height consistency and exposed corner/junction continuity wherever required; use satisfied with an explanation when no relevant junction exists. If any required face or cap is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"27b156a26fdd4021934ec68b58f5081e\",\"required_features\":[]},{\"annotation_id\":\"5ddfb119b7e94a669f0ed84881912b7a\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"27b156a26fdd4021934ec68b58f5081e\",\"source_revision_id\":\"ce1b393ee06e4f08868de30878538e96\",\"locator\":\"Region 01 [27b156a26fdd4021934ec68b58f5081e]\",\"original_user_comment\":\"this should be drawn on the using the world grid tiles rules\",\"user_clarifications\":[],\"reviewed_instruction\":\"Apply the world-grid tile rules to this and matching natural cliff formations throughout the image. Suggested reading of “this”: the highlighted continuous perimeter rock formations. Place each formation on snapped whole-cell footprints and keep its natural silhouette within the occupied cells. Keep connected formations geologically continuous; do not draw grid lines or turn them into rows of separate boulders.\",\"locator_bounds\":{\"x\":0,\"y\":0,\"width\":0.8333333333333334,\"height\":1,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"},\"selected_tiles\":[{\"x\":0.3333333333333333,\"y\":0,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5,\"y\":0,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5,\"y\":0.125,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5833333333333334,\"y\":0.125,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5833333333333334,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.375,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.5,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0,\"y\":0.625,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5833333333333334,\"y\":0.625,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.625,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.75,\"y\":0.625,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.25,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.3333333333333333,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5833333333333334,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.08333333333333333,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.16666666666666666,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.25,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.3333333333333333,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125}],\"selection_coordinates\":\"normalized 0–1; tiles may be disconnected; gaps are not selected\"}\n{\"correction\":2,\"annotation_id\":\"5ddfb119b7e94a669f0ed84881912b7a\",\"source_revision_id\":\"ce1b393ee06e4f08868de30878538e96\",\"locator\":\"Region 02 [5ddfb119b7e94a669f0ed84881912b7a]\",\"original_user_comment\":\"vertical oriented walls should display both side faces\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the full image, make both side faces clearly visible on every vertical-oriented masonry wall. Apply this to the highlighted examples and any other matching vertical wall runs; preserve unrelated scene elements.\",\"locator_bounds\":{\"x\":0.08333333333333333,\"y\":0.25,\"width\":0.4166666666666667,\"height\":0.375,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"},\"selected_tiles\":[{\"x\":0.08333333333333333,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.25,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0.5,\"width\":0.08333333333333333,\"height\":0.125}],\"selection_coordinates\":\"normalized 0–1; tiles may be disconnected; gaps are not selected\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "27b156a26fdd4021934ec68b58f5081e",
+          "status": "unmet",
+          "evidence": "The perimeter cliff rocks remain irregularly outlined rather than visibly contained within snapped whole-cell footprints. This is apparent in the upper shoreline formations and the rocky coast along the right and lower edges; connected formations remain natural-looking but their occupied cell boundaries are not evident.",
+          "repair_instruction": "Rework the matching perimeter cliff formations throughout the image so their footprints align to whole world-grid cells while preserving connected, natural silhouettes and the existing visual style.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The cliff formations have changed shape, but their visible alignment to whole-cell footprints shows no clear movement toward the requested grid-snapped construction."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.38,
+              "y": 0,
+              "width": 0.23,
+              "height": 0.18
+            },
+            {
+              "x": 0.58,
+              "y": 0.18,
+              "width": 0.2,
+              "height": 0.3
+            },
+            {
+              "x": 0.58,
+              "y": 0.55,
+              "width": 0.19,
+              "height": 0.2
+            },
+            {
+              "x": 0,
+              "y": 0.72,
+              "width": 0.25,
+              "height": 0.28
+            },
+            {
+              "x": 0.25,
+              "y": 0.72,
+              "width": 0.33,
+              "height": 0.22
+            }
+          ]
+        },
+        {
+          "annotation_id": "5ddfb119b7e94a669f0ed84881912b7a",
+          "status": "unmet",
+          "evidence": "The north–south masonry runs still show block tops and, in places, a single exposed wall face; they do not show two distinct lateral masonry faces flanking a narrow central cap. This remains visible on the enclosure’s left and right vertical walls and on the short vertical run near the lower wall.",
+          "repair_instruction": "Rebuild every north–south masonry run across the image with distinct left and right masonry side faces and a narrower central top cap, preserving the existing grid anchors, orientation, materials, and drawing style.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The north–south walls still lack two visible lateral masonry faces flanking a narrow cap, with no relevant change from the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.095,
+              "y": 0.16,
+              "width": 0.04,
+              "height": 0.28
+            },
+            {
+              "x": 0.285,
+              "y": 0.16,
+              "width": 0.035,
+              "height": 0.28
+            },
+            {
+              "x": 0.455,
+              "y": 0.2,
+              "width": 0.03,
+              "height": 0.25
+            },
+            {
+              "x": 0.455,
+              "y": 0.48,
+              "width": 0.03,
+              "height": 0.12
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "No distinct left lateral masonry plane with visible surface area and courses is present alongside a separate narrow cap on the north–south runs."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "No distinct right lateral masonry plane with visible surface area and courses is present alongside a separate narrow cap on the north–south runs."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The wall tops remain broad block-top surfaces rather than a narrow central cap separated from both lateral faces."
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_04320b4e4469a8ec016add4dad7d9487d28f7db0c2bcbcbea2",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 7147,
+        "input_tokens_details": {
+          "cache_write_tokens": 4472,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4472
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 2670,
+        "output_tokens_details": {
+          "reasoning_tokens": 1697
+        },
+        "total_tokens": 9817
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\b8d7057470874895839f1a4ccb309da6\\d1a120281fa64617ae2e88aa95165757.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"27b156a26fdd4021934ec68b58f5081e\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The perimeter cliff rocks remain irregularly outlined rather than visibly contained within snapped whole-cell footprints. This is apparent in the upper shoreline formations and the rocky coast along the right and lower edges; connected formations remain natural-looking but their occupied cell boundaries are not evident.\",\n      \"repair_instruction\": \"Rework the matching perimeter cliff formations throughout the image so their footprints align to whole world-grid cells while preserving connected, natural silhouettes and the existing visual style.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The cliff formations have changed shape, but their visible alignment to whole-cell footprints shows no clear movement toward the requested grid-snapped construction.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.38,\n          \"y\": 0.0,\n          \"width\": 0.23,\n          \"height\": 0.18\n        },\n        {\n          \"x\": 0.58,\n          \"y\": 0.18,\n          \"width\": 0.2,\n          \"height\": 0.3\n        },\n        {\n          \"x\": 0.58,\n          \"y\": 0.55,\n          \"width\": 0.19,\n          \"height\": 0.2\n        },\n        {\n          \"x\": 0.0,\n          \"y\": 0.72,\n          \"width\": 0.25,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.25,\n          \"y\": 0.72,\n          \"width\": 0.33,\n          \"height\": 0.22\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"5ddfb119b7e94a669f0ed84881912b7a\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The north–south masonry runs still show block tops and, in places, a single exposed wall face; they do not show two distinct lateral masonry faces flanking a narrow central cap. This remains visible on the enclosure’s left and right vertical walls and on the short vertical run near the lower wall.\",\n      \"repair_instruction\": \"Rebuild every north–south masonry run across the image with distinct left and right masonry side faces and a narrower central top cap, preserving the existing grid anchors, orientation, materials, and drawing style.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The north–south walls still lack two visible lateral masonry faces flanking a narrow cap, with no relevant change from the Parent.\"\n      },\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct left lateral masonry plane with visible surface area and courses is present alongside a separate narrow cap on the north–south runs.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"No distinct right lateral masonry plane with visible surface area and courses is present alongside a separate narrow cap on the north–south runs.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The wall tops remain broad block-top surfaces rather than a narrow central cap separated from both lateral faces.\"\n        }\n      ],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.095,\n          \"y\": 0.16,\n          \"width\": 0.04,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.285,\n          \"y\": 0.16,\n          \"width\": 0.035,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.455,\n          \"y\": 0.2,\n          \"width\": 0.03,\n          \"height\": 0.25\n        },\n        {\n          \"x\": 0.455,\n          \"y\": 0.48,\n          \"width\": 0.03,\n          \"height\": 0.12\n        }\n      ]\n    }\n  ]\n}",
+      "duration_ms": 30535
+    },
+    {
+      "id": "7fdbee073ca347deb4ec05ce17839713",
+      "created_at": "2026-10-25T00:30:03Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently for north-south runs, and NORTH face and SOUTH face independently for east-west runs, across the requested scope. A single visible face cannot satisfy both. Each orientation's narrow top cap must remain its own separate plane. Check height consistency and exposed corner/junction continuity wherever required; use satisfied with an explanation when no relevant junction exists. If any required face or cap is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"27b156a26fdd4021934ec68b58f5081e\",\"required_features\":[]},{\"annotation_id\":\"5ddfb119b7e94a669f0ed84881912b7a\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\"]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"27b156a26fdd4021934ec68b58f5081e\",\"source_revision_id\":\"ce1b393ee06e4f08868de30878538e96\",\"locator\":\"Region 01 [27b156a26fdd4021934ec68b58f5081e]\",\"original_user_comment\":\"this should be drawn on the using the world grid tiles rules\",\"user_clarifications\":[],\"reviewed_instruction\":\"Apply the world-grid tile rules to this and matching natural cliff formations throughout the image. Suggested reading of “this”: the highlighted continuous perimeter rock formations. Place each formation on snapped whole-cell footprints and keep its natural silhouette within the occupied cells. Keep connected formations geologically continuous; do not draw grid lines or turn them into rows of separate boulders.\",\"locator_bounds\":{\"x\":0,\"y\":0,\"width\":0.8333333333333334,\"height\":1,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"},\"selected_tiles\":[{\"x\":0.3333333333333333,\"y\":0,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5,\"y\":0,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5,\"y\":0.125,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5833333333333334,\"y\":0.125,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5833333333333334,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.375,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.5,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0,\"y\":0.625,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5833333333333334,\"y\":0.625,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.625,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.75,\"y\":0.625,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.25,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.3333333333333333,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5833333333333334,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.6666666666666666,\"y\":0.75,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.08333333333333333,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.16666666666666666,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.25,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.3333333333333333,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.5,\"y\":0.875,\"width\":0.08333333333333333,\"height\":0.125}],\"selection_coordinates\":\"normalized 0–1; tiles may be disconnected; gaps are not selected\"}\n{\"correction\":2,\"annotation_id\":\"5ddfb119b7e94a669f0ed84881912b7a\",\"source_revision_id\":\"ce1b393ee06e4f08868de30878538e96\",\"locator\":\"Region 02 [5ddfb119b7e94a669f0ed84881912b7a]\",\"original_user_comment\":\"vertical oriented walls should display both side faces\",\"user_clarifications\":[],\"reviewed_instruction\":\"Across the full image, make both side faces clearly visible on every vertical-oriented masonry wall. Apply this to the highlighted examples and any other matching vertical wall runs; preserve unrelated scene elements.\",\"locator_bounds\":{\"x\":0.08333333333333333,\"y\":0.25,\"width\":0.4166666666666667,\"height\":0.375,\"coordinates\":\"normalized 0–1; inherited positions are approximate\"},\"selected_tiles\":[{\"x\":0.08333333333333333,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.25,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0.25,\"width\":0.08333333333333333,\"height\":0.125},{\"x\":0.4166666666666667,\"y\":0.5,\"width\":0.08333333333333333,\"height\":0.125}],\"selection_coordinates\":\"normalized 0–1; tiles may be disconnected; gaps are not selected\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status available. Canvas 1536×1024, normalized to saved Parent dimensions.\nParent source 1536×1024 (identity; sha256 cfed039e8a9f600cf1eb495de76672249acfd3ee3f48093475388b9e12522021).\nGenerated provider PNG 1536×1024 (sha256 e9d89a318dd4d0114cbe5924bdcb68d333fe89d3ee2a682e20775af8fac8cab6); identity transform to 1536×1024, scale 1×1.\nCrop 27b156a26fdd4021934ec68b58f5081e/sheet: comparison bounds {\"x\":0,\"y\":0,\"width\":1536,\"height\":1024}; This crop follows the current Parent marker across the sheet. Confirm the requested feature in the clean whole images.; parent crop sha256 d4b11b1ff173015fe8acb5c3a85c2d902e5ab362027308a7d63974974ddd992b, result crop sha256 f5c2fe65b5bd4096a6000dcc70e4bacab78ee7e0219dee1930948df955adb5f8.\nCrop 5ddfb119b7e94a669f0ed84881912b7a/sheet: comparison bounds {\"x\":0,\"y\":115,\"width\":909,\"height\":666}; This crop follows the current Parent marker across the sheet. Confirm the requested feature in the clean whole images.; parent crop sha256 82a3b8f951664f2243812102a059786580446e63fb0e349779631f9ec6da7a5a, result crop sha256 1468fae834c95ad95c1f1f499a6d05a3d1754d11dea474befbe3c1d0ee0afdf4.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "27b156a26fdd4021934ec68b58f5081e",
+          "status": "unmet",
+          "evidence": "The Generated result changes the shape and scale of several cliff formations, but the rocky silhouettes along the upper and coastal edges remain irregular rather than clearly following snapped whole-cell footprints. The formations are still connected and natural-looking, but the requested grid-footprint treatment is not established across the scene.",
+          "repair_instruction": "Rebuild the matching perimeter cliff formations throughout the image on snapped whole-cell footprints, keeping each connected formation geologically continuous and its natural silhouette within the occupied cells.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Cliff shapes change between Parent and Generated, but the visible formations do not show a clear increase in whole-cell footprint alignment."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.25,
+              "y": 0,
+              "width": 0.34,
+              "height": 0.2
+            },
+            {
+              "x": 0.5,
+              "y": 0.05,
+              "width": 0.32,
+              "height": 0.43
+            },
+            {
+              "x": 0.57,
+              "y": 0.35,
+              "width": 0.25,
+              "height": 0.33
+            },
+            {
+              "x": 0.35,
+              "y": 0.6,
+              "width": 0.47,
+              "height": 0.38
+            },
+            {
+              "x": 0,
+              "y": 0.61,
+              "width": 0.32,
+              "height": 0.37
+            }
+          ]
+        },
+        {
+          "annotation_id": "5ddfb119b7e94a669f0ed84881912b7a",
+          "status": "unmet",
+          "evidence": "The north–south masonry runs still read as rows of broad top-facing blocks with, at most, a single dark side surface. No run clearly has two separate masonry lateral faces flanking a narrower central top cap; dark edges and shadows do not supply the missing faces.",
+          "repair_instruction": "Rebuild every north–south masonry wall run across the scene as three distinct planes within its footprint: visible left and right masonry side faces with courses, flanking a narrower top cap. Preserve the wall anchors and orientation.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The vertical walls retain broad top-facing block surfaces without a discernible new pair of masonry side faces or narrower cap."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.096,
+              "y": 0.165,
+              "width": 0.031,
+              "height": 0.28
+            },
+            {
+              "x": 0.285,
+              "y": 0.165,
+              "width": 0.03,
+              "height": 0.28
+            },
+            {
+              "x": 0.457,
+              "y": 0.205,
+              "width": 0.027,
+              "height": 0.24
+            },
+            {
+              "x": 0.457,
+              "y": 0.48,
+              "width": 0.027,
+              "height": 0.11
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south runs, including the house’s west wall and the short central vertical runs, do not show a distinct left masonry side face with visible courses."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "Those runs do not show a distinct right masonry side face with visible courses; dark edges and shadows are not a separate face."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The wall tops remain broad block surfaces rather than a separate narrow central cap flanked by two side planes."
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_0ff3fef05dc4db8b016add4dce213087d2a8a04892c6d417ce",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 13273,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 4472
+        },
+        "output_tokens": 3640,
+        "output_tokens_details": {
+          "reasoning_tokens": 2665
+        },
+        "total_tokens": 16913
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\b8d7057470874895839f1a4ccb309da6\\7fdbee073ca347deb4ec05ce17839713.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"27b156a26fdd4021934ec68b58f5081e\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The Generated result changes the shape and scale of several cliff formations, but the rocky silhouettes along the upper and coastal edges remain irregular rather than clearly following snapped whole-cell footprints. The formations are still connected and natural-looking, but the requested grid-footprint treatment is not established across the scene.\",\n      \"repair_instruction\": \"Rebuild the matching perimeter cliff formations throughout the image on snapped whole-cell footprints, keeping each connected formation geologically continuous and its natural silhouette within the occupied cells.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Cliff shapes change between Parent and Generated, but the visible formations do not show a clear increase in whole-cell footprint alignment.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.25,\n          \"y\": 0,\n          \"width\": 0.34,\n          \"height\": 0.2\n        },\n        {\n          \"x\": 0.5,\n          \"y\": 0.05,\n          \"width\": 0.32,\n          \"height\": 0.43\n        },\n        {\n          \"x\": 0.57,\n          \"y\": 0.35,\n          \"width\": 0.25,\n          \"height\": 0.33\n        },\n        {\n          \"x\": 0.35,\n          \"y\": 0.6,\n          \"width\": 0.47,\n          \"height\": 0.38\n        },\n        {\n          \"x\": 0,\n          \"y\": 0.61,\n          \"width\": 0.32,\n          \"height\": 0.37\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"5ddfb119b7e94a669f0ed84881912b7a\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The north–south masonry runs still read as rows of broad top-facing blocks with, at most, a single dark side surface. No run clearly has two separate masonry lateral faces flanking a narrower central top cap; dark edges and shadows do not supply the missing faces.\",\n      \"repair_instruction\": \"Rebuild every north–south masonry wall run across the scene as three distinct planes within its footprint: visible left and right masonry side faces with courses, flanking a narrower top cap. Preserve the wall anchors and orientation.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The vertical walls retain broad top-facing block surfaces without a discernible new pair of masonry side faces or narrower cap.\"\n      },\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The north–south runs, including the house’s west wall and the short central vertical runs, do not show a distinct left masonry side face with visible courses.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"Those runs do not show a distinct right masonry side face with visible courses; dark edges and shadows are not a separate face.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The wall tops remain broad block surfaces rather than a separate narrow central cap flanked by two side planes.\"\n        }\n      ],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.096,\n          \"y\": 0.165,\n          \"width\": 0.031,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.285,\n          \"y\": 0.165,\n          \"width\": 0.03,\n          \"height\": 0.28\n        },\n        {\n          \"x\": 0.457,\n          \"y\": 0.205,\n          \"width\": 0.027,\n          \"height\": 0.24\n        },\n        {\n          \"x\": 0.457,\n          \"y\": 0.48,\n          \"width\": 0.027,\n          \"height\": 0.11\n        }\n      ]\n    }\n  ]\n}",
+      "duration_ms": 42710
+    }
+  ],
+  "crops": [
+    {
+      "annotation_id": "27b156a26fdd4021934ec68b58f5081e",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 1024
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b8d7057470874895839f1a4ccb309da6\\checks\\e650565812ac4bec95e79f03c1009c61\\27b156a26fdd4021934ec68b58f5081e-sheet-comparison-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b8d7057470874895839f1a4ccb309da6\\checks\\e650565812ac4bec95e79f03c1009c61\\27b156a26fdd4021934ec68b58f5081e-sheet-comparison-result.png",
+      "parent_sha256": "d4b11b1ff173015fe8acb5c3a85c2d902e5ab362027308a7d63974974ddd992b",
+      "result_sha256": "f5c2fe65b5bd4096a6000dcc70e4bacab78ee7e0219dee1930948df955adb5f8",
+      "inherited_locator": false,
+      "view": "sheet",
+      "localization": "sheet_locator",
+      "localization_note": "This crop follows the current Parent marker across the sheet. Confirm the requested feature in the clean whole images.",
+      "parent_source_sha256": "cfed039e8a9f600cf1eb495de76672249acfd3ee3f48093475388b9e12522021",
+      "result_source_sha256": "e9d89a318dd4d0114cbe5924bdcb68d333fe89d3ee2a682e20775af8fac8cab6",
+      "parent_comparison_sha256": "cfed039e8a9f600cf1eb495de76672249acfd3ee3f48093475388b9e12522021",
+      "result_comparison_sha256": "e9d89a318dd4d0114cbe5924bdcb68d333fe89d3ee2a682e20775af8fac8cab6",
+      "parent_transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      },
+      "result_transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      },
+      "parent_original_width": 1536,
+      "parent_original_height": 1024,
+      "result_original_width": 1536,
+      "result_original_height": 1024
+    },
+    {
+      "annotation_id": "5ddfb119b7e94a669f0ed84881912b7a",
+      "rect": {
+        "x": 0,
+        "y": 115,
+        "width": 909,
+        "height": 666
+      },
+      "parent_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b8d7057470874895839f1a4ccb309da6\\checks\\e650565812ac4bec95e79f03c1009c61\\5ddfb119b7e94a669f0ed84881912b7a-sheet-comparison-parent.png",
+      "result_path": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\jobs\\b8d7057470874895839f1a4ccb309da6\\checks\\e650565812ac4bec95e79f03c1009c61\\5ddfb119b7e94a669f0ed84881912b7a-sheet-comparison-result.png",
+      "parent_sha256": "82a3b8f951664f2243812102a059786580446e63fb0e349779631f9ec6da7a5a",
+      "result_sha256": "1468fae834c95ad95c1f1f499a6d05a3d1754d11dea474befbe3c1d0ee0afdf4",
+      "inherited_locator": false,
+      "view": "sheet",
+      "localization": "sheet_locator",
+      "localization_note": "This crop follows the current Parent marker across the sheet. Confirm the requested feature in the clean whole images.",
+      "parent_source_sha256": "cfed039e8a9f600cf1eb495de76672249acfd3ee3f48093475388b9e12522021",
+      "result_source_sha256": "e9d89a318dd4d0114cbe5924bdcb68d333fe89d3ee2a682e20775af8fac8cab6",
+      "parent_comparison_sha256": "cfed039e8a9f600cf1eb495de76672249acfd3ee3f48093475388b9e12522021",
+      "result_comparison_sha256": "e9d89a318dd4d0114cbe5924bdcb68d333fe89d3ee2a682e20775af8fac8cab6",
+      "parent_transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      },
+      "result_transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      },
+      "parent_original_width": 1536,
+      "parent_original_height": 1024,
+      "result_original_width": 1536,
+      "result_original_height": 1024
+    }
+  ],
+  "crop_evidence": {
+    "version": 1,
+    "status": "available",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 1536,
+      "height": 1024
+    },
+    "parent": {
+      "sha256": "cfed039e8a9f600cf1eb495de76672249acfd3ee3f48093475388b9e12522021",
+      "width": 1536,
+      "height": 1024,
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "e9d89a318dd4d0114cbe5924bdcb68d333fe89d3ee2a682e20775af8fac8cab6",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "e9d89a318dd4d0114cbe5924bdcb68d333fe89d3ee2a682e20775af8fac8cab6",
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    }
+  },
+  "disagreements": []
+}

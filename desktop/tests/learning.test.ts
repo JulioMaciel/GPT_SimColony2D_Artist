@@ -621,7 +621,7 @@ test("score-inferred additions retain the semantic conflict gate before atomic c
     const studio = new Studio(f.store, { async request(input) {
       if (JSON.stringify(input).includes("REVIEW REUSABLE GUIDE PREFERENCE"))
         return result(preferenceReviewResponse(input, { decision: "conflict", reason: "This contradicts the established drawing language.",
-          citationText: "Draw crisp, deliberately constructed game assets: clear dark brown or near-black outer contours, finer interior seams, broad flat color shapes and selective stepped shading.", citationOrigin: "editable_guide" }));
+          citationText: "Give standalone assets, including trees and rocks, strong dark outer contours with prominence comparable to built props, and finer interior divisions.", citationOrigin: "editable_guide" }));
       return scoreDeltaReply(f.store.data.feedback.at(-1)!, [{ kind: "add", text: "Remove every outline.",
         applies_to: "Outlines", evidence: [{ revision_id: final.id,
           visual_observation: "The final scored image has quiet facets." }] }], "New outline preference");

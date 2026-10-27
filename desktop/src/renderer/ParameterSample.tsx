@@ -23,6 +23,7 @@ const sampleCrops: Partial<Record<DirectionParameterKey, SampleCrop>> = {
   terrain_overlays: { zoom: 1.14, focusY: 0.56 },
   prop_isolation: { zoom: 1.24 },
   tree_crown: { zoom: 1.18, focusY: 0.44 },
+  shape_abstraction: { zoom: 1.12 },
   lighting_directionality: { zoom: 1.12 },
   line_cleanliness: { zoom: 1.16 },
   matte_transitions: { zoom: 1.16 },

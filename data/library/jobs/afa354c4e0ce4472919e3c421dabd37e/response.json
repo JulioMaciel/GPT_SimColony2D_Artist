@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_024278b6c8451633016adfcbf6c08487d2bd1e210d3a3dc268",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 12507,
+    "input_tokens_details": {
+      "cache_write_tokens": 1195,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1195
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1686,
+    "output_tokens_details": {
+      "reasoning_tokens": 658
+    },
+    "total_tokens": 14193
+  },
+  "image_usage": {
+    "input_tokens": 3591,
+    "input_tokens_details": {
+      "image_tokens": 2560,
+      "text_tokens": 1031
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3934
+  },
+  "revised_prompt": "Create exactly one PNG image, 1536 × 1024. A polished paused-scene screenshot from a dark medieval fantasy colony simulator, environment only. Title/subject: “Haunted Moor” — an abandoned moorland waystation with one old supply court. No characters, creatures, UI, text, labels, selection markers, ghosts, floating objects, fog, emitted light, glow, halos or long cast shadows.\n\nCAMERA / GRID: fixed orthographic, mostly top-down gameplay camera; square ground cells, north–south vertical, east–west horizontal. No isometric projection, tilted map, horizon or vanishing point. All built structures and rectangular props face cardinally. One consistent invisible square world grid and origin; all structures, paths, vegetation, trees, rocks and pools have snapped whole-cell footprints and anchors. Do not draw grid lines, footprint boxes, checkerboard ground or terrain seams. Paths are whole-cell widths with right-angle intersections and connected walking space. Keep the composition orderly, with quiet open ground and gaps between compact plant groupings, including at the perimeter.\n\nSCENE COMPOSITION: A single coherent playable location. Place a compact, single-level roofless stone shelter in the upper-left / left-center area, with a clearly visible plain wooden entrance door on its south wall. A worn cardinal path leads from this door into an open supply court near the center. Include one plain functional provision chest, one repairable wooden handcart with simple wheels, and one shallow round stone well as separate distinct props in their own snapped footprints with clear visual padding and usable sides accessible from the connected path. Arrange them neatly around the court, not fused together. The path visibly connects the shelter door, chest, handcart and well. The shelter is a readable open-top cutaway with a simple stone floor and restrained functional interior; no roof and no clutter. Surround the court with continuous quiet peat moor terrain in muted gray-olive and earthy colors. Add a few dark peat pools with restrained organic banks, subtle shallow-to-deep matte color difference, and only a few subtle ripples. Include sparse heather in compact, distinct groupings and a few small compact leafless trees, mostly visible crowns and little trunk, with open ground between their footprints. Avoid crowding the edges. No extra buildings, crops, decorative props or debris.\n\nART TREATMENT: crisp clean controlled SVG-like contours, broad flatter matte color areas, sparse quiet low-contrast marks, no blur, no noise, no elaborate gradients. Dark medieval mood with readable midtones. Use a clear but richer/more saturated earthy palette than a very muted base, while keeping hues grounded: warm brown wood, charcoal/slate stone, gray-olive and forest moor vegetation, dark blue-green peat water. Slightly warmer earthy hues, slightly darker overall material brightness, and softer tonal contrast between adjacent materials. Keep even ambient illumination and matte stepped form shading with a slight increase in shadow depth, a more even ambient face-shading bias, and compact crisp but lighter contact shadows. No directional lighting effect. Outer contours are crisp, material-appropriate, and slightly finer/lighter; preserve distinct natural and built silhouettes. Reduce fine interior seam emphasis slightly but retain necessary construction divisions. Slightly broader use of existing subdued accent hues only, no new ornaments or decorative items. Fewer, larger broad natural-rock facets; fewer small natural-ground marks and more uniform within-material ground tone. Few quieter surface marks overall, while preserving crisp boundaries and meaningful structural information. Terrain cover patches are few and subtle, and never overwrite paths or constructed surfaces. Foliage uses broader simpler leaf masses but a greater mix of suitable existing plant types within the same sparse occupied patches; do not increase vegetation count or density. Forms are slightly bolder and more abstract, while retaining readable identities and construction topology.\n\nIMPORTANT WALL CONSTRUCTION: the stone shelter walls are visibly taller than low-profile masonry, consistently so on every horizontal and vertical run. Rebuild wall geometry to show a narrow continuous capstone top and clearly exposed, genuinely distinct masonry side planes on BOTH opposite sides of every wall run: north and south planes on horizontal runs, east and west planes on vertical runs. Make those side faces substantially wider and taller/readable than restrained low-profile walls, with visible block courses and interlocking corners, yet keep all wall planes inside the assigned footprint and maintain the fixed top-down camera and cardinal grid. The broad cap-to-side balance must visibly favor expanded side-face exposure. Both faces must be actual planes—not just dark outlines, shadows, or cap seams. Keep the doorway open and legible, with the door replacing its wall cell.\n\nAt gameplay scale, prioritize clean silhouettes, coherent proportions, clear path connectivity, readable object separation and functional medieval construction. The composition should look like a crisp illustrated game environment, not a screenshot, not photorealistic, not painterly, and not a tilted/isometric diorama.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\afa354c4e0ce4472919e3c421dabd37e\\fb0af8633bb14d4fb8de6a2543d83111.json",
+  "generated_at": "2026-10-26T21:53:30Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

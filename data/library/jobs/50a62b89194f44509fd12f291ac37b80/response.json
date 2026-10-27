@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0ddfba3f33791318016adfd396c05487d1a54f2c6cfc539ec9",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 17845,
+    "input_tokens_details": {
+      "cache_write_tokens": 1195,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1195
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1092,
+    "output_tokens_details": {
+      "reasoning_tokens": 336
+    },
+    "total_tokens": 18937
+  },
+  "image_usage": {
+    "input_tokens": 8962,
+    "input_tokens_details": {
+      "image_tokens": 8137,
+      "text_tokens": 825
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 9305
+  },
+  "revised_prompt": "Refine the supplied Parent image of Haunted Moor · 36 as the sole starting canvas. Output one PNG at 1536×1024. Preserve the existing scene identity, camera, cardinal axes, square world grid, snapped object anchors and footprints, building position and layout, connected paths, all object counts and gameplay functions. Do not add or remove objects. Environment only: no characters, creatures, UI, text, labels, selection marks, fog, ghosts, floating objects, glow or emitted light.\n\nPRIMARY REQUIRED WALL CORRECTION: visibly rebuild the vertical north–south stone wall runs around the shelter so their top cap is narrower and both distinct lateral masonry faces are clearly exposed: a LEFT face and a RIGHT face, each a real wall-height plane with visible block courses, not stripes, seams, bevels, dark edges or shadows. Give the cap its own narrow, continuous top plane. Apply this consistently to every north–south wall run in the scene. The thinner cap and two clearly visible faces must be an unmistakable geometry change from the Parent. Also make all wall runs consistently show the required three planes within their existing footprints: for east–west runs, a narrow cap and distinct NORTH and SOUTH masonry faces, each with readable courses. Use a consistent apparent combined wall height across orientations; balanced opposite faces. Carry coherent exposed planes through corners, ends and intersections, and stop them cleanly at the doorway so the entrance remains open and unobstructed. Keep all walls cardinal and within their assigned cells; do not change camera, footprints or anchors.\n\nApply refinement controls while preserving the Parent composition: stronger, clearer dark outer contours on built and standalone natural objects, with finer interior divisions and quieter continuous terrain; flatten the matte color transitions into clear stepped broad fills, and simplify contours into crisp controlled SVG-like shapes. Make a clear decrease in surface marks and natural-ground marks: fewer, quieter, low-contrast selective marks only; no blur, smear, grain or noise. Keep structural details, masonry courses, timber joints, hardware, path stones and clear material identity. Make form shading slightly shallower under even ambient light, but retain readable planes and contact shadows. Slightly warmer earthy hues, still muted; clear but not exaggerated separation between adjacent materials. Simplify existing foliage into broader leaf masses while increasing distinction among suitable existing plant types only within already occupied vegetation footprints; no added foliage and preserve gaps. Use fewer, larger broad facets in existing rocks; keep their silhouettes, count and geological continuity. Existing moor pools should be calm and smooth, with only a few subtle ripples and clearer shallow-shore versus deeper-interior matte blue-green tones; preserve banks, boundaries, footprints and water level. Slightly reduce secondary ground-cover patches while retaining original terrain types and keeping paths and constructed areas clear. Slightly bolder shape masses, stronger existing interior seams, modestly broader coverage of existing accent colors, and clearer visual padding around existing props inside their footprints. Keep all these adjustments restrained and coherent at gameplay scale.\n\nMaintain the orthographic mostly top-down colony-simulator view, square cells, vertical north–south and horizontal east–west; no isometric projection or tilted map. Preserve the roofless shelter, visible door, bed, table, barrel, provision chest, cart, well, pools, paths, rocks, leafless trees and moor plants in their current positions. Clean crisp contours, broad flat matte color areas, sparse low-contrast texture, muted charcoal stone, warm weathered wood, gray-olive peatland and restrained heather colors; dark medieval fantasy mood with legible midtones and quiet open ground.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\50a62b89194f44509fd12f291ac37b80\\39cc80fbe52547c194e2e39c18d007a9.json",
+  "generated_at": "2026-10-26T22:25:59Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

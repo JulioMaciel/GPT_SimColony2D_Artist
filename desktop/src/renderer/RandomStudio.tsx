@@ -1,3 +1,4 @@
+import { Help } from "./Help";
 import { useEffect, useRef, useState } from "react";
 import { Check, LockKeyhole, Plus, RotateCcw, Search, Settings2, Shuffle, Sparkles, Trash2, UnlockKeyhole } from "lucide-react";
 import { Modal, useStudio } from "./App";
@@ -122,7 +123,7 @@ export function RandomStudio({ module, preset, onClose, onCreated, edit = false 
   }
   return <Modal title={creatures ? "Random creature" : "Random scene"} wide onClose={close}>
     <div className="random-studio">
-      <p className="muted">Shape the possibilities, then choose what to draw. Previewing and rolling use no API requests.</p>
+      <Help summary="About random previews"><p className="muted">Shape the possibilities, then choose what to draw. Previewing and rolling use no API requests.</p></Help>
       <div className="random-topbar"><div className="tabs" aria-label="Randomizer views">
         <button className={tab === "preview" ? "active" : ""} onClick={() => { setTab("preview"); setError(""); }}><Shuffle size={15} />Preview & draw</button>
         <button className={tab === "options" ? "active" : ""} onClick={() => setTab("options")}><Settings2 size={15} />Edit option lists</button>
@@ -138,12 +139,12 @@ export function RandomStudio({ module, preset, onClose, onCreated, edit = false 
             {choice("profession", "Profession", options.creatures.professions, creature.kind !== "pawn")}
           </> : <div className="random-choice"><label>Setting<select aria-label="Preview setting" value={settingId} onChange={(event) => { setSettingId(event.target.value); setScenePinned(true); }}>{options.scenes.options.filter((row) => row.enabled).map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label><button className={scenePinned ? "active" : ""} aria-label={`${scenePinned ? "Unpin" : "Pin"} setting`} aria-pressed={scenePinned} onClick={() => setScenePinned(!scenePinned)}>{scenePinned ? <LockKeyhole size={15} /> : <UnlockKeyhole size={15} />}</button></div>}
           <button className="full-width" onClick={() => roll()} disabled={saving || (!creatures && scenePinned) || (creatures && pins.kind && pins.species && pins.gender && (creature.kind !== "pawn" || pins.profession)) || false}><Shuffle size={15} />Roll unpinned choices</button>
-          <p className="field-help">Choosing a value pins it. Pinned choices stay fixed while you roll the others.</p>
+          <Help summary="Pinning choices"><p className="field-help">Choosing a value pins it. Pinned choices stay fixed while you roll the others.</p></Help>
         </section><section className="random-output">
           <span className="eyebrow">OUTPUT & DIRECTION</span>
           <label>Default output size<select aria-label="Random output size" value={scope.aspect} onChange={(event) => patchDefaults({ aspect: event.target.value })}>{(creatures ? CREATURE_FORMATS : SCENE_FORMATS).map((format) => <option key={format} value={format}>{format.replace("x", " × ")}{format === "768x512" ? " · compact" : ""}</option>)}</select></label>
           <label>Default design notes<textarea aria-label="Random design notes" rows={4} maxLength={4000} value={scope.notes} onChange={(event) => patchDefaults({ notes: event.target.value })} placeholder="Palette, materials, mood, features to include…" /></label>
-          <p className="field-help">Size and notes are remembered for this module. Creature professions apply to humanoid pawns; other families keep their natural or archetype clothing.</p>
+          <Help summary="Remembered choices"><p className="field-help">Size and notes are remembered for this module. Creature professions apply to humanoid pawns; other families keep their natural or archetype clothing.</p></Help>
         </section></div>
         <details className="random-brief" open><summary>Drawing brief</summary><p>{previewError || (creatures ? design && [creatureBrief(design), scope.notes].filter(Boolean).join("\n") : selected && randomSceneBrief(selected, scope.notes))}</p></details>
       </> : <>
@@ -163,7 +164,7 @@ export function RandomStudio({ module, preset, onClose, onCreated, edit = false 
         <div className="random-pool-actions">{!fixed && <button disabled={rows.length >= 300} onClick={() => { const row = { id: `custom-${crypto.randomUUID()}`, name: `New option ${rows.length + 1}`, description: "", enabled: true, weight: 1 }; changeRows([...rows, row]); setQuery(""); setEditingId(row.id); setFocusId(row.id); }}><Plus size={15} />Add option</button>}<button onClick={() => setResetting(!resetting)}><RotateCcw size={15} />Restore this list</button>
           {removed && (!creatures || removed.group === group) && <button onClick={() => { const next = [...rows]; next.splice(removed.index, 0, removed.row); changeRows(next); setRemoved(null); setQuery(""); }}>Undo remove</button>}</div>
         {resetting && <div className="random-notice"><span>Replace this list with the built-in options? Your other lists and saved artwork stay as they are.</span><button onClick={() => { const defaults = defaultRandomOptions(); changeRows(creatures ? defaults.creatures[group] : defaults.scenes.options); setResetting(false); setQuery(""); setRemoved(null); }}>Restore list</button><button onClick={() => setResetting(false)}>Keep edits</button></div>}
-        <p className="field-help">Custom descriptions become part of the drawing brief. Existing artwork keeps the identity and brief it was created with. Changes apply to future creations on this computer.</p>
+        <Help summary="About custom options"><p className="field-help">Custom descriptions become part of the drawing brief. Existing artwork keeps the identity and brief it was created with. Changes apply to future creations on this computer.</p></Help>
       </>}
       {(error || previewError && tab === "preview") && <p role="alert" className="error-text">{error || previewError}</p>}
       {closing && <div className="random-notice"><span>You have unsaved changes.</span><button disabled={saving} onClick={onClose}>Discard changes</button><button disabled={saving} onClick={async () => { if (await save()) onClose(); }}>Save & close</button><button onClick={() => setClosing(false)}>Keep editing</button></div>}

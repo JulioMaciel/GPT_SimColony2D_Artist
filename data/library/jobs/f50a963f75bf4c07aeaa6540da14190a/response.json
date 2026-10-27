@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0e6a4225b6cf39af016add5b41891087d2a1feae9a0125143e",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7575,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 734,
+    "output_tokens_details": {
+      "reasoning_tokens": 163
+    },
+    "total_tokens": 8309
+  },
+  "image_usage": {
+    "input_tokens": 1452,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 556
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1795
+  },
+  "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background (alpha). A single identical adult male ORC PAWN tailor shown in exactly three equal-width horizontal cells, left to right: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front view facing viewer. Same identity, scale, colors, head position, body anchor, proportions, outfit and alignment in all views. Center each full figure within its cell with even transparent margins. No labels, text, borders, guides, scenery, ground, cast shadow, props, weapons or extra characters.\n\nIdentity: adult male orc, olive skin, broad jaw, sturdy compact body. Exaggeratedly compact pawn-like silhouette with a slightly enlarged head relative to a short body, consistently across the views, but unmistakably adult. Outfit: well-cut cloth tunic, short neat vest, tidy simple belt; all clothing fitted to the compact body, upper body covered continuously to the lower edge. No visible waist division, lower abdomen or separate pelvis. Clothing has no dangling cuffs or limb-shaped sleeves.\n\nANATOMY EXCLUSIONS: absolutely no arms, hands, fingers, legs, feet, paws, or implied hidden limbs in any view; no gloves, boots, dangling cuffs, limbs under clothing, or limb-like protrusions. Hands control is zero. No weapons or accessories beyond the specified simple clothing and belt.\n\nPER-ART FEATURE TARGETS ALL ZERO, OMIT COMPLETELY in every relevant view: no nose or snout detail; no mouth line or opening; no teeth, tusks or fangs; no separate eyebrow marks; no ears; no detached hands; no scars; no tattoos; no waist anatomy/division. Do not show these features even though they are typical of an orc. Preserve the orc identity through olive skin, broad jaw/head shape, sturdy compact build, and species-appropriate overall facial planes. Keep eyes visible and understated. No change to eyes or hair is requested. No facial marks that could read as omitted features.\n\nStyle: high-detail character-sheet illustration in the drawing language of polished fantasy game character art: clean strong dark outer contours, quieter fine interior seams, earthy but richly saturated colors, broad simple readable forms, modest matte cel shading with clear flatter color planes and stepped transitions, smooth uniform contours, sparse quiet surface marks, selectively detailed cloth construction, broad smooth hair masses if present. Adult, restrained expression and gently rounded facial planes. Strong clear outline, flatter shallow form shading, subdued interior lines, understated ornament, broad existing accent-color areas. No gloss, blur, glow, texture noise, or photographic rendering. Transparent background must remain truly transparent.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\f50a963f75bf4c07aeaa6540da14190a\\9e53fced26c240219f6da3e0a4f630ef.json",
+  "generated_at": "2026-10-25T01:27:59Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

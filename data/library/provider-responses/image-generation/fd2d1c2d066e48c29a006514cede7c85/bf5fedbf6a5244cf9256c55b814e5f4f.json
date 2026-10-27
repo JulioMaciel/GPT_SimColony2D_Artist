@@ -1,0 +1,197 @@
+{
+  "responseId": "resp_0b5818016d162a08016add50dfef6487d292d90bb1398aa82e",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 8217,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1180
+    },
+    "output_tokens": 1551,
+    "output_tokens_details": {
+      "reasoning_tokens": 670
+    },
+    "total_tokens": 9768
+  },
+  "imageUsage": {
+    "input_tokens": 1877,
+    "input_tokens_details": {
+      "image_tokens": 1001,
+      "text_tokens": 876
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2220
+  },
+  "revisedPrompt": "Generate exactly one PNG, 1536x1024 landscape. NEW ENVIRONMENT SCENE: “Blighted Farmland · 33,” a paused 2D dark medieval fantasy colony-simulator environment, no characters, creatures, interface, text, labels, grid lines, footprint boxes, selection markers, or borders. Use the supplied character-sheet reference only for its clean shape design, muted earthy palette, contour hierarchy, and modest matte cel shading. Use the tiled-stone-wall reference only as a style anchor for masonry construction, not its composition or surrounding imagery.\n\nFixed camera and construction: fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground tiles remain square; no isometric projection, horizon, vanishing point, or tilted map. Architecture and rectangular props align to cardinal axes. Arrange all assets on one invisible shared square grid with whole-cell footprints and snapped ground anchors, but do not draw the grid. Keep paths cell-width, right-angled and connected, with generous usable walking space. Compact scene, viewed clearly at gameplay scale.\n\nScene composition: a coherent, failing farmstead centered on a single-level, roofless timber granary cutaway with a visible south-facing entrance/door. Show a readable interior with plain functional work space and warm weathered plank construction, dark timber framing, clear joints and restrained hardware. In front of the entrance, create a seed-sorting yard. Cardinal dirt lanes visibly connect the granary door, one plain separate workbench, several separate seed bins, and one repairable handcart; these are individual gameplay objects with distinct snapped footprints, not fused clutter, and their working sides remain accessible. Arrange short orderly crop rows in a few compact plots around the yard, alternating with quiet open bare soil. Every small harvest plant fits entirely inside one cell and never overlaps the crop above it. Blight is suggested by restrained muted yellow-olive foliage, sparse damaged fence sections, and tired soil rather than dramatic effects. Add low cardinal field walls, spaced broken fence segments, and a few sparse separate edge shrubs with gaps and quiet open perimeter space. Keep plant groups distinct and the central work area uncluttered.\n\nMasonry construction: field walls are low profile, follow straight cardinal cell rows, and stay within their footprints. Each vertical wall run has a narrow continuous cap and TWO visibly distinct, short, thin lateral faces on its left and right, with readable block courses; horizontal runs likewise show a narrow cap and two short north/south faces. The faces are real planes, not merely a dark edge, contact shadow, or capstone seam, and must not rise tall enough to overpower the cap or hide the cell beyond. Use interlocking corners, simple consistent blocks, darker faces, angle-aware subtle plane values under even ambient lighting, and selective wear.\n\nDrawing and control treatment: clean crisp SVG-like contours; broad flat matte color shapes; rich, readable construction divisions, plank joints, masonry boundaries, capstones, component separations, and broad rock/leaf forms. Keep surface marks especially sparse, quiet and low contrast; no grain, stippling, noisy weathering, blur, smear, or photographic texture. Use orderly grid-guided placement, but no checkerboard patches or repeated square seams in natural ground. Quiet continuous soil and sparse grasses. Darker midtones and reduced ambient brightness while keeping all gameplay forms legible. Outer contours are clear, crisp and relatively fine/light; natural standalone shrubs remain strongly outlined enough to read distinctly. Slightly deeper, distinct matte stepped form shading with readable top/side planes and overlaps, compact contact shadows with crisp controlled edges. Softer tonal separation between adjacent materials. Use fewer small hinges, bolts and fittings than typical; keep necessary functional details. Palette: charcoal stone, weathered warm wood, subdued olive and forest greens, muted yellow-olive blighted leaves, restrained burgundy/ochre accents, dark but readable. Even ambient illumination with no pronounced shared directional bias, no local light sources, glow, halos, bloom, cast illumination, or long shadows. Keep functional plain furniture and props, no ornamental carvings or decorative metal motifs. Maintain quiet open walking space, strong visual hierarchy, and clean readable silhouettes.",
+  "imageToolCallIds": [
+    "ig_0b5818016d162a08016add50e829ec87d2a6717552d9a6278e"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0b5818016d162a08016add50e829ec87d2a6717552d9a6278e",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG, 1536x1024 landscape. NEW ENVIRONMENT SCENE: “Blighted Farmland · 33,” a paused 2D dark medieval fantasy colony-simulator environment, no characters, creatures, interface, text, labels, grid lines, footprint boxes, selection markers, or borders. Use the supplied character-sheet reference only for its clean shape design, muted earthy palette, contour hierarchy, and modest matte cel shading. Use the tiled-stone-wall reference only as a style anchor for masonry construction, not its composition or surrounding imagery.\n\nFixed camera and construction: fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground tiles remain square; no isometric projection, horizon, vanishing point, or tilted map. Architecture and rectangular props align to cardinal axes. Arrange all assets on one invisible shared square grid with whole-cell footprints and snapped ground anchors, but do not draw the grid. Keep paths cell-width, right-angled and connected, with generous usable walking space. Compact scene, viewed clearly at gameplay scale.\n\nScene composition: a coherent, failing farmstead centered on a single-level, roofless timber granary cutaway with a visible south-facing entrance/door. Show a readable interior with plain functional work space and warm weathered plank construction, dark timber framing, clear joints and restrained hardware. In front of the entrance, create a seed-sorting yard. Cardinal dirt lanes visibly connect the granary door, one plain separate workbench, several separate seed bins, and one repairable handcart; these are individual gameplay objects with distinct snapped footprints, not fused clutter, and their working sides remain accessible. Arrange short orderly crop rows in a few compact plots around the yard, alternating with quiet open bare soil. Every small harvest plant fits entirely inside one cell and never overlaps the crop above it. Blight is suggested by restrained muted yellow-olive foliage, sparse damaged fence sections, and tired soil rather than dramatic effects. Add low cardinal field walls, spaced broken fence segments, and a few sparse separate edge shrubs with gaps and quiet open perimeter space. Keep plant groups distinct and the central work area uncluttered.\n\nMasonry construction: field walls are low profile, follow straight cardinal cell rows, and stay within their footprints. Each vertical wall run has a narrow continuous cap and TWO visibly distinct, short, thin lateral faces on its left and right, with readable block courses; horizontal runs likewise show a narrow cap and two short north/south faces. The faces are real planes, not merely a dark edge, contact shadow, or capstone seam, and must not rise tall enough to overpower the cap or hide the cell beyond. Use interlocking corners, simple consistent blocks, darker faces, angle-aware subtle plane values under even ambient lighting, and selective wear.\n\nDrawing and control treatment: clean crisp SVG-like contours; broad flat matte color shapes; rich, readable construction divisions, plank joints, masonry boundaries, capstones, component separations, and broad rock/leaf forms. Keep surface marks especially sparse, quiet and low contrast; no grain, stippling, noisy weathering, blur, smear, or photographic texture. Use orderly grid-guided placement, but no checkerboard patches or repeated square seams in natural ground. Quiet continuous soil and sparse grasses. Darker midtones and reduced ambient brightness while keeping all gameplay forms legible. Outer contours are clear, crisp and relatively fine/light; natural standalone shrubs remain strongly outlined enough to read distinctly. Slightly deeper, distinct matte stepped form shading with readable top/side planes and overlaps, compact contact shadows with crisp controlled edges. Softer tonal separation between adjacent materials. Use fewer small hinges, bolts and fittings than typical; keep necessary functional details. Palette: charcoal stone, weathered warm wood, subdued olive and forest greens, muted yellow-olive blighted leaves, restrained burgundy/ochre accents, dark but readable. Even ambient illumination with no pronounced shared directional bias, no local light sources, glow, halos, bloom, cast illumination, or long shadows. Keep functional plain furniture and props, no ornamental carvings or decorative metal motifs. Maintain quiet open walking space, strong visual hierarchy, and clean readable silhouettes.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0b5818016d162a08016add50dfef6487d292d90bb1398aa82e",
+    "object": "response",
+    "created_at": 1792889056,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792889092,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0b5818016d162a08016add50e0cb6c87d2adedb32f7ddec0ae",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VEEK47XW3wiLTSKsOgCT5Df40eJyRPDC75EykBTYQdFGBpU_G2SlBh7PuEthW00RlGjxfnbHZCZ-XBZ7fNTr54qkEOqT3cK6zAXPYMayZTLuH1i1TeKecHKMwS9o5Xs6QEPTlN1HlggU0W1DhTBE7zQ2Kh-JAzy_V6-e4L_UnZ8GVjZG3Fp1rfyMCqY5J-m5_tu23BA-0TW3hnrIXDl4rlcThvNXJ6-hFY9lOX-wqCEjU1MMpczV5bDRCVx_aJ9_7Ti4uU6Zhj6ev80O6vt3tZS8qUIFbP3JCsLREigXcwmK537OJ95no_RUXleE0XzmJuZTXDK_Xk7TjwXQ5Q4w0wAptEDG3hQQndG6f5kGJ6I43gtOFhrQsuq58MqSpNxMQV-I6_OqBj1Il4DKMEKpy7Vy10m_cBfvJbZs6G0rx_RFiQ4q4LRW1by-xLYhJHnBqMwIp7SzWmvUl9Lw0DvCuUOlFENV0Ny0tYiuxDVayMVsgQVxWUO-imcXOGE0Ctu1NGyZ5Z8zZj9MhvbIfaSb0v0sbumdVqhEBtd73uSQSCBcULRfXMuu7Xl_kvb7bvAkcUN-Zr_301YrUbyztnL891N0vqV7G-r-J4TTUz69MljiMTVfwfxumcqsm2FfJeFb1AFmez_PGXjl26RO9f2tPPewBsW7EUR9pVpbeRaxapr4V1f6aNT3EIGgeE5z8vvjdwdkwdTDFKH_XFYh0fbxAKa6Tw9d32g2VE8_NYQHC67aC8gIX5Ka9ckfVzq2xf9utsmp8wsAJQ0ambUSYZdw4myUAihqxekE9ejLmVgsShfhNi_9jef1a2Vx6FPHw4LX3eSQ_cK_OcqxjlCoWQZLqeVmo8GXvOtQxK7gCshL4qWByE-NU_lQWOSFe7GBJF0JEFOho69y46kIxjHN8Kbbc4qDBjwh5rDB_MZdzz83iKK-w3rlVR37H_mPPqQWemQx04bKXQKqv7iVAlGTqaWAwzO2iyyZEvk4I5OF7b-foi83XzRcw10Qby69jMgiT-mDcPhNF01twE-R2LcjMjCGYX4ZkMWzXuTPd8jbc4-9Ww785hwzyOn20d-zx0ZQZ8_7u8dBa-66Vrp4BzklxP1-CN6lPgzDjqr2NdROgI9jHh5LFBOQ7S1U3o1fjqMYWXzGrxlLY3h4GhGv_UYzmir9I4paS-1QKrmBOkNRBEct10oA_aLrPungDH4ZTXJ5iEhxIJBlTiRqCxVqFLdlUdGeHjDbcLB5sTWan9eWIAIW9kA3BL1iMqOy_3xh_tmT-z_iZoHlCliuUSEPgcPDEYCS7HUCWxIjmF_PYQ9kJnbXKZ08lBGYj-uUFnfAhPKWnzIZ3d8a7A3nr9eAzMeFEbHE4YPOlzwGOJwAJ-87j3NZluKOgZeh-gZPxyAC_n0QpfKFMVf8hn8c__aYLUM7TAAhDEQBnAW5CSK4lRIWZb6_w9jAFuZnXj6JwqRGjrJgyRM3s8HCuAEbGLdmSoyl3D6LHbShGbquri53NDqY3hvBPBDdQiS9Dg-sDjYXFb2YNZMLs8Z9J_YKH_qScMldmbRK2wE7YCrFMfDis8WBoeogkAHxv032Ixgol2Ubprvm8VMbtmBlilh7eCZucB26Gt6Dn9WHtLtCblM7gv8V8po77Qh5O_DJwHFdmVwMMX7sbgUQb3fQyJOi8dPqWuDlo7R7lbGrWU8YnDLp7OK9VqQXrvnpBvoxURQsO3OoXMaAfqTwaZJy800qlbBEOBf0Wsx0s3nONBP1swYFPaXWioPyj_dNtVihdOsr5nwIeDZjgLupxElXfTP4UHz04Bfx1xms78dtB6DJww_M2Ttx4p5CIKrf_-oU46PgyjuAor6Ek2W38ywu4oTOJ7dPL_LmZ8uK5jpAc-zHn8BEFDqITyTopzAFM6bk8YkU5Cd4YnmbvoCglQ1f4mxKJlhq-n1U--woVBxlhw7FumtlmVxBKuNDXxr9CznLGm28AsTAD3xhM-rtilMTVbEhVKXcKAXECqf1WaAVoTOOvIASjfjO6Mx5A2BMrTX6fKrMBab5PWayoY9SWWild_lay_WlW6Y8fNsdg59cXDtYyaaqaFg0dO2lN6I_HqhuRQELwSsWPsVoUfXwFqgyBeI1B7QQwWJjfkyDD51ppKd8KPj10unTtD-kOX_WEnoorShURVhWIdt0Nt9jvNA9JQqnDBQV7DGCVIszkcF8h2R8sHWSec3VaJQ-mXJQE-M6zOcQ-vTH8MgvmThgLqZOIgi5qVUG1aeRCSaMu92nH7BpJwbF82_ate-kYU1Tf1DQZ05ndKFqVGr8kUO7upRVOsd1m6osB8aS_nXUqj6RY-5h1kL2Sl1b0ZV7fzYCSeIunO8-OqgVDM4XwDEZIub6_3HhtG2ye_8SxSFYWy7RWLLy2EmxMFz6cOCUbxgj4qolKWuDuXppRJ9rHhZFBoTvGiKkzbZ4GhYnR_gKeIvcyojAMLpvaLrOsi_inklZTpt_ApuGBlAlSGVZ4dm-U0WV3_W9JqBd88ZB2jEkH7euZtXlOooOvoZJM-sCtRER_D1c402x8qJyQI8082e_E--nJx7A2XZasgKbh1hb96-s6_g4X6GcxRpOVRN5eoLnn1Y1hCDtPt1ag4_5RpBwncND555t99LtSpPkyBaJY7vYcIgMUVQaS4m1QCVhCTK2VTA868le1Rq4IHJH0G2Y8OV1uWRMPLQqPoxG4cpseiHn_3IlLc9rGUZT1VuQuowGf_v_10WHSFDDKJojw8IZFJJe6-rLnb82BHVlamiCzopGPhO4FnPP6NClQEWffkIPH83Dp1ZJSIpm9klsIWcCfofkZDiiPdNktdMydDwnGsOUZxO63bMhuF8mN71vEERtlKtHW86qQCHnlaJmCDDQ6YVRJzvHZE7ehobDj-fknYsKAyKU9QEz0NJ5OrN7NZFW8mrcwUVrE6fpsr-2dkdtpOWhmq7LMFkVFMEl9vrUBz-s5z1MUkof4XxrDuDwQ4yL-xGkp67Np5_yxPQV_9E3WnKfU79vheMd3rsXJUKgTGJ7WZLfAzOCC7usXZMcQxUcxsCmzdWfPZcFewGDnfgVlAZtCiM-hCsQ6_VLW1NHfJroY4HGP_VctVt84CoceD4JUCmDFZe_qOsGyFDoTi1s1FUMFcswQr_jfS1kY_AYTIsulimXyVXg0FdRJSWEhwK7YIxjbRlMKWVsqLM8d_SVLLxzMjIdGoV6Pm1ZbNqMO6eSOFyUUIQGWR5a36D4e_eDC0fdsbwE64d5OkryuiUw-NfW8eDhoufg-6Mlmf4vQwk-l-d5HRLgppJVLDk-x9-qBEhG_DpMzeGVhYW84EZsbwq6OecLzH3ZmHfqj3n3_rqQrVjFvMgOdmVXz5eFqE-Hrr-4rOOShuWDT7KVLfBaZ-4w9FaTdb6W-y3qDxEFX9C07hAe9aaDbZRaYIw-P3vhlBO70kaSEddX0QoC5gQWbhgP_6mGKnFniKBeGEDd4Fe3saFMVmAS2e1HQHj-GneAaxlZc1UJbM5rjCPvJ84RyB9ECWFU6SsErISSsJp9NGwucIB3OZ-Zjv_j3TmX8u8EjoTyzpy3QZvh6Ywciy0ZnVe-wEDn72-pYpEGnNNE2AtDJIvu0aExN0jId6ZIIgo-9fMJkPgXRlPNXpAPJz8w8dG_ga6rfviOmvJH8FHBNPPLohqDNxt3OBcZgLev7nZS7-_MOQqG18AdTnmSrF3Gt4d3VwQqXh5jzI7LuwBfPwy0BlIQLJrWbCfIAqXGY9IS-Agmbd2rtvJey6Gc5rjv4T-4V4r6zCBYHRqzYzXPldK01Exb0K8oUkxd--7nDNW3VLwphb-gmA_RuQ6pP9-WAWuDeY2YRl0uTQjq04VPtquLkGls41rHmn7PNh3kausGDLcZr8JiwgSbAeAZqbn4eu7fqC6uszafCDu5ZB9WUOxs3XVZBoUAqkL_5ndMu0dW_wXC1n-eWGa6AUXC0hMvvN5Ytd2pnWNeA7WZK_8Y_ohCcokZ4Ig9sBon12B0x3TPjWhjtCH1af1vs5fTSoSieT36_G8IdH6Yt8oFySBMTMauPa2IMfuzsh8XnG5L3HYcC7y9Qp4AC-u_F-LjFhoCTSb1g7VP82NIUnEM8Qr1eFgWGwDjJ4AAtVJDG3cHVOwQiqmqGkuv7atWimoN6VX1Gjn1MU4KhBopFktHPioR3RijUsJ4QpvnG8Aat2VmeETxYDgytFwUkeK-iwW36JC2GAgdaf2khskczMqjrZ4etkQgepYd1-pMyXRjkAIOOF2t9peW8oZ-jaCmlBVkQmO-HlLJLUX0zizzDw6kG97wpYGjMiHo-rDNN0BXR5mOjvzC8jB7R-0mTQvJN6jTPOH9hjugkOodVojhodu3ZSOGWy8LFngyeOw7imHGVfQf2XEtbelNph-LO_3FsTkZclcno0_5o118YO9e1ODJqks5xFrV0eh1_FsnEW1Xmz2jW82SKNmlQ0FS2xsWCn4bhwP-ZyKzLufQwLrg4d9YbGhruZvwWr8ce3R-npFQK9EZ2gqzsm4AZFlEoyTIN3g3cey_K58QD_ZdXkKEC8vXKzee9Dspa7jj9HimLAP8RrZpO5FobLZyhFbKxHUxPvGUycaVU8CTdMfHT5KgjnBgmp8M1cX7i8Qbhc04jeQ4Ufx2dwVqW5kkTD58A8CS_pw2P93e-yfEkAl7V4FdjFcTSkZRooZJu91RQZ_DJHVx6W55JJdlztfpsia9Uajb3Z2cnoJsU3bKIEZD_9z2K2iUWMVSLbqpkJrXt9YHB1KrJA2iNhInCDWuWedxV2nWBg5BmEXajO-shwX7hIhNyK0-nZKikzZeixvl7BgjTAsvStU43ObTa_cgDoiAEtwAQPfcTOWbj8y2DgyfeZRrvi5O6Ih9WcxGKct2XqiPa2lXVXu89CDNCVwnw-ddldJEzRCuR3P2U4oVvmvm9RC66gc-MARhDvZ1jtUvMsigLYCSGPVp0_3glPXAxQLhM-84Iig7D3uhWV5pnRf7APb2uW6j42rJ09hUVLTc4vfzK91Myqt2bo-8_M1-50lYY2rB5sD-UrzjwO7gOWu90nI_Y9gLiej7IB3W7ihkS85zpS8Chp9skt5o-I_o6A1bTeBWvesqsnYcTM9yWM8R9ekpBIlogCq8-2hx8_fVNek-NEXXzZiLBLHlDiO6DmByMggDbuNWZ3o-on_PSmTOp2ouxfLQihvMOgnEACjgMZKf9Pi7G3gPkMFNS4hlcp5Lx-HAbfIwL_SY6dPy1ztzM8xC61ZZPzUY0297LhEjzfaSnyomh4PTT8zIVfzEboRUXFKFVssXxQj4Gz8CLo0iypzrUJWXDHU72fOfjMetGQ7S9eHO1KS92nJMoH28pTqZ1UZXWihsys5CAmf-rZ79DbhZyF8vtsn_TowJLp74B2RAS_1A7akUysukJQfpYJYnsgDcLlyNoUmCTkh2U-5FUyLH-5KIPlKGykuYs0TmclKZID1thzbEb3dKdL4b_aQvS5Efp3jLGjGU8u4huEDz8XD4qH3ze3TFNhPrNvhyW87yZCV0Wh_cg0N0eSFzWgxPZHrCDhj0__sma5dXIZmsoDukwHqPxToY8JMXjV5EIBEaWs8ojHISVRhhhUwMWf1M3iQ8IXWBKtuQHr8DlUXzeUKdjDD0t9cw00PPm66BTlL5zP8Vs2y_WTfpy9enCgodkbWg8P1UOZb5Uuv56ur0OLaAAOVrM6WLbKhugj9HVGzVDomYNRbppBb2P4pdewkOrm3yQ4WNwY6L9C4sZxoeee0iuvh-hT94UooT4FRDpK47F-zee4XRdeshKOtWAHHUD4Wp2EEjB5QHMepnrLKOcO6cUDeRWRAj-GsbrbXwURTTwX81ucIqZhWlpzo28el8KT1D8g4808sG0Tms7kbN0vtC9GQsPlf3WYqYnlIp8hmhq5mSeQeUGKEhrt4lPzX2RBrjXift22MUteTKEc3cjl9S7sOqjRurTcQh5rYhKozRxxxMSuNbIqlBE85PtywqJB4TsHpZP4MErYpDBkAEHpJihHEcVfNvfdkn5I0XDp-X3kH3a605Flr7MLeBHrkd76CJd6VaDG8W7nFAVqt4orIrWZfnqZvJogUoHx4WdUeCRCdGVwPDM7oCNAntrwEDsMW8NE9KoDFVamuTbIlfHec5wLt3xHB9c4aVeaLOsknnL1d9eFceDBMZ9Uq4vvFxjiP2J6GeVuZXKTnQOu75IHeOxv7HWPorQdx4MI-CMowHG9IW92KxGtM4mxg__1woxlC97q4ZTO7KCB-wFJCAv_j6TEVUY1XX9zDU-J54wIWGK9oUUw3OfFyzqHrGs8tn_x6ocLgZKfHOth6Oxrw0iMp5s7GOJ70uOh1zhPuTLxe5Aru3Xaqt6_xFu4NO_FuqRM8lUucX7c7e_6CnnPB3xx-mQeBQmgj2xBMo6UrN-avopheaUdlwHdF8FBISdHfvS80w1ARveKtqoiTtekZLiQvBZ4oVW_AI8pLL42wOtkMr3-o7J_V2EWYUVN9o8DCgIo9PPsUieZVN4Qy1LRk6_fB9cxuwhPBdz7uhLFC8UCwtZCwgiqXQz7EIOl2w5Os4Udfi4JU1Bk6Y9abhWxTrCstxi33gNj_4qzGFVBxnJ9V4OS3qm6_Tl7czaufynnrmSBafQmjtaBNHSxIIhTNlhY-r_SmXuPdyM375jqV2OBlUhJMN-vWbzz0U8YXlXyuDqt02kjElaXSBeEeoJs4QlPLowEDYCxNiE2AHOwsXEcoOuplEw1qkxsWJ-yQaCEAm-TUIEbvLb0CKsADaj2HTjtJbbg1PdHKRP5c5f_deJln9toz1XlMQ3KhYrEIbBx7VWnzVP5T1T8wp_IOLOcXyrH5O0-vHGWUZJ7EuDNpzsltlsHRau04MzrUwckRzSuL5g3crXrV6o4cs1smoDQHeLnHC_qPJ6MocPeAzrfG8IRxfxSpitSAWmokTzCEHkTN8jZ6SGWQoKjql5rIRDaGYbWLr0SNNhw-07HTWtJgnIw302X8cxkimypdCeFjePJj3lsGQwa4QSgdA-rrCweOXKgxGSeyJGEuwnGSxJpDeFM69izV2ae4GwG3UXSE0tD1RjdrlhjtOdaNHEF0ir3VzG4m7pwOPxpoCGLw-LGrfSjn_2Fl8D6z8ROa5pjIREuR5M5uf7qQ6xA4_dUp_urq5hNqsiHOOcVlLul3Rbm5ikiUBSfXyg51ZUmkOT1b3iBFIQkqle-yKecvmd1cEtVi6e66cywkX2cnPCJqpnBxZVeyhdkHS9WnhH14Xg7z61p3iCq0KXFGErfYw_ktSlEi4SM42HVnP2uZvQ1NK6o7c2lHy9-dXRD_N0fdA1GaPYX6NpN7r0qPC473tS2OoxGEMPbQgMvEddC0_Bwq6l93NjlCHnAkVCqdJq9WkTKz99ThrA_AkvHRYdESsULclMOCS-kJBad7pl2AbYJKFXaKQqFfRZ2g9tTY6OxdpFAZvAyYjgeXpUNyVwG4iQNqNU16fbctxI5pbTSVOqfbofH-I22iZiey7vJuYKj80kpkeFqlxpfh8Rx43fxJIn1UCTS_lWfKSgPtbFpi50d8EB8NkkpX8zwCXwIqfkwJUPEA36hNWSGiySjib8hk2sXDmEsqL2N7nMkSbI2v6lQtIUEOglBtSFaP4NF5VKWkgG_ZJOZBaEMuazQjQxAXRrj8pFhIMaZ7DTzvU3bgjtPwdqhJ8twIV3tYe0wgav_eXY6KHTrqZuwYjMygcGLIsAzMMuxLNhFSxXCmAYSwTwj5utV4OFi_IM5N26T5xQdye8VtTyLNQ9GseHJzsD_naYoYgEvCMq0MdQExKWAGmYBWfviQLYLxqbq3vp0Yx-t1oi9biFN2GuZmj1Jzu41dLrlCRZGLPTlI5B5qgFjhHYQUWuUvRaazhFz6k8Lbs9AjvovJQzztpna5xWtH4_oVsp3dhIkhRnM4jOOC-3XzLwuRVkMtNcvp-pg2xxxKvx1q3uoHBrGZm1uvjKB0BZ-yzSJ7ZdZClAYDA35sgcmFx7_2qKwVNtumxgw-Frx8_EG4sRn2gWcozsxpTlEidhHmlh4ZEkdkeYB04r8gy6wunjvbAoAAPpDZ8l-NV2CyEGcd-U_eGsgyZmArWg30zXqAa6ylqBLzax_5I3Nmc8Xa2plVj5HTjSt5TEJ-opW8ltYTwuVpR5YZY_H9_MgZcCgK_jKiQBXSLh4A0wHyI-5nLhLah7ECu7g3hzSt3vKSNTk5EoCSbvUFkppFdqc8_dAh5e8oBF-wnz7EPdSI9iIvmzBG4E_GwPDsovdv998SuTm715XoJ6QR_97yzey-m4geAPXO7-sKPUHSs7nqLuMVHuUselnEhcgZDyPqFEJ6r6Puc5ARbisLsLM-qVuyoUgv-kvlZ0-2PQKnYjeW-6mlx44moz2JwRZkCKWNANUVUAgYHXS2GiLZq5XHLwDA2EUTmn5U9OvExL8gWmyGhdVLVvQdpaBW4VsDhBBcfwHeF4Jl7nCaG8PIWivfwUTEFMcrxzyl6EGsu9jGP56HEsNZoUBdSe8n1HpVB-46oC3j3-2DF4Q=",
+        "summary": []
+      },
+      {
+        "id": "rs_0b5818016d162a08016add50e6dc8487d2be956f8f7ccbb13b",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VEE-BOsb2FILqXJPGrdx9N4wd7NZ65gSgyykymSycHQUMbSzw097he8yip6sZ0egDL1hnFnaRedyDwkrpH4akenR5BbHWJveLv9f7HY_qSyAjRFvVV6vRG9GHvqTMiCtlzelfQZ9hSuO_MY64_eCg_uQxJoZzorPrBFAyq4EfOzsLZBY1y0KFuOKwdWzJzfreSYv98YzTYRTvmrkXJg9v2DHlJO3X-Tl54DFbIEVtaywMBWuf1NHjxzopBLDPkbUq-wFCdfpaFJXQ6GCglhPHwd9QfPukOXs79X88Q9NbUOfTw0dyk1y6wqMQYjwHzT7z4WjvRyDuymCgZDMyQ8lygWJXrTIjXJ7Miq3hJbIwvqkl-L32H-6L89hmMbTMR2qoaQGvwSAt0Jka68BrtVROQ3Kru3UwFMFmTrBBrZBkDEeZ7uLQMLlMK75iG4M3DTMO9TD78Kk8uUm3MebB8p3gdiqOi-L6iXfSi5FJh60wnCVwbxwDejQHKU_jKJRHYzCBBBLK3Fx9xwzdANLuAlx2PwcovianvRnTukVuSMUIBkvblZLkVteKjEdldVUIDFQ1DBeq0CIrU8T1ypnmB65Vy4BG9OfJJ6PVK6tdR6-va_Qv4emKbda_Z7uvbgwcj6n1G8U0NHR--Q3a6PVvtP8zPXccuqcBQOE4a2cdedp1GglTZawU4xCStRH8eDJLYvwN_INp1YPmAOzl0hhoj14ltSReWBShj1zm_8-pNrHkYxbzwca8IsWVcBcv9iI5jIvXNo22yIUXYWcCOdqcBQhViic0ad9f_7gcDEO5BqEEuAyuwZh9EGlf66Y5P_mtunubmRZtw9zA992Ivdmc8xVy_QVv-F5FW0qmSqjpq5L-EEJ16W5JYEPQgx_F6csU9ScNIrYhhCRw4KkLdTUc2uV6S4LSINGSCrvCtfpBT4uq4HHjX1FDLSzfQ28rha9nX-AWchtyTpWsfy43zgV1EjUxv3C1sy4_BtJbmO_AudpOeUMTzwYhkiQJWz73c6w4jjfDqLSZYGjHo6HZfbkhkw3cdNPM0jzXBJUJ_sBrD19OSoHlhs2YgqWzHMmge1vNBr-I6tEED5HIr3Z2K1cAGwhr47zaBx_XvdKarg8JHaSvVUii84lmXkalA0dp43p0gZz9RE6ddWdc4u-2y7RQ1stjNf7mhD_vOGAsjYe51EGeGlkyP1z83tm8ObUN50vgFQXenz77LpFi4JcjUsVdZGvaVD5bWTic5KVljRakK9TQok3CZjfw3kUQuxlV1Ip3NH2B6NQDPhU68CEslHPcFNWxXkg3JiXouRe7_A-8VvUdf5lwAk8HgU0pMqKqJd5INMe_bUrF3kFsAcb_vcOFDRBTsxmDQ47bnFRATIjtNZmyVmnfK2NqT5fJtlVhZQeb36GvjLjXpneBlCdB94qoTI0gl_wof__TjQs-KU05tBAiaGisd1XKzTPTrjVZ0vhK20AYLVellX8QXXzanWciCR7t1MGnZrahB6psRpUAM4hxpu9Ie9hQa_9JDfgw4ufmeE9nqc8ekIsK37HlQCnxtRtfG_8oGEKlt7YTrs2iYGLOrxKMIMnWtOH9NwUQ84u1O9Rv3wsrx_b2DGtUS90V9_m11STu0uscaPyMoODE4UHG0WOnpR_Qhj1xNpPtIhgv-wimF7f3zSb4voZvykC5pZWxUNE_REafs5ysbWlSbHCkg-XkoLzyNzRxLX8uWHRm0KAVQd1cp8n3iYxNYh03Oe4TmgLwim12jyJfXvRw6rVK-hGAcYVpR4QKwsoPilhuLRVU9eM4SVPstAh4MK6h9U-hv6tnvEqkZAqxmyg16EI-bhwyc39M0gR_T6LSFt0Z-7HMGa5Hy24FkT_6oyUQn57rMbVgTG5w6n0ZxERrobBQHiePQsgv3Lk9Zm6oH8fKVKx-MFc8IPs93FOGIlb6O2JGBuJkvJwhP2lWiIeM93dhKd0MmUs42Vye_WqmKfxt6IrMix_Az5jb-EQezoGccaV_oVXODM7ofjnZe4RyWu5fa5xEkSr61ECYdEuanzLfme_54m5-dIoUohVesMUx5JN40GRazgvrlJIavbmskSTYHkEQxq3DSce0BQFGe0oxBfqv1COHJNWGNs8gx6OtkyIZ4gkiKjb_lpahoJHjdLnjIgFwGZmYkbGhXBMlozHuuClHRPOKOQFTgVYHkTlXX0N4mOlnjfgRmbW0bIAtGnMmvjOmAVOSF_8E6ptOk4LJGTRKAqOHelGQqadV7IpyO1-sQ21S8gYfmNlhMwNKEjv-f48lvjcBBmFuHanPxhGrJnvwXwxyC0HP6BZv9Od8Z_NgfTYY-qvA30AmWLfwvCqwNCESlxGTzyYT0B8Dzp01rAVhyx_C4Q_2cMWX1Bm5q8FI1y284mEkb6b48gnF14RNxrhPJ6jZWYZTA6AJHrIKnyTxwoe4lVb-EnJby5NgYhelMv3Uo-gi4vvPYpvAtk4LKwq0-4CbNHmjfiue-sxNdbwW4GkneyjiYisoQcBAc3UlbSkFBwxEcT77JLoellwBQCWIW4R73btyB0MkDj4zx2qvBM1Z9YmxMnlxVnOZqc_J_LcW2pSU_CqVJrPSt9Q3H69y-EkFKp_IPR0S8bJT7PG2JCDuuVn-O1bF4nsbcUxctmPab-XnC7uzHSsz__1HvBVlmppT-6O3dAKS7HqkfVbbYYfzAl8URe4t3-_X9N-OCCAoS-3JSvmDws42ScOTTZun2lMt67lqCRVxbD00uFujMwPTb51BiZxz0IgCLRHjdbhGEYUK5rbhUFNTcPY_uQrwNveRk3kZJS47CZna04AX3RBE4QWwC5kr7vKgaOh3J_hdlPyXCikrcw4K5TUlRT4WC6KP2fGRnm97WMbnAcbFIhUj1RAD3xHgcIxrQ1-gyP6Ilt5YJtfDZ-_tToL2KfAGZlzcfYq3KdR_ByHQOFWg5s5Vku9MSER7w9ZgpKc2U7SRKy9yuQnBgxVqjFEZVsBqowWpD6c7ILf1Pf2T9JOIoq9pmkyADEJskmlwJfxhrFRx9a8dmlfMepuaitQrjGPDE=",
+        "summary": []
+      },
+      {
+        "id": "ig_0b5818016d162a08016add50e829ec87d2a6717552d9a6278e",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG, 1536x1024 landscape. NEW ENVIRONMENT SCENE: “Blighted Farmland · 33,” a paused 2D dark medieval fantasy colony-simulator environment, no characters, creatures, interface, text, labels, grid lines, footprint boxes, selection markers, or borders. Use the supplied character-sheet reference only for its clean shape design, muted earthy palette, contour hierarchy, and modest matte cel shading. Use the tiled-stone-wall reference only as a style anchor for masonry construction, not its composition or surrounding imagery.\n\nFixed camera and construction: fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground tiles remain square; no isometric projection, horizon, vanishing point, or tilted map. Architecture and rectangular props align to cardinal axes. Arrange all assets on one invisible shared square grid with whole-cell footprints and snapped ground anchors, but do not draw the grid. Keep paths cell-width, right-angled and connected, with generous usable walking space. Compact scene, viewed clearly at gameplay scale.\n\nScene composition: a coherent, failing farmstead centered on a single-level, roofless timber granary cutaway with a visible south-facing entrance/door. Show a readable interior with plain functional work space and warm weathered plank construction, dark timber framing, clear joints and restrained hardware. In front of the entrance, create a seed-sorting yard. Cardinal dirt lanes visibly connect the granary door, one plain separate workbench, several separate seed bins, and one repairable handcart; these are individual gameplay objects with distinct snapped footprints, not fused clutter, and their working sides remain accessible. Arrange short orderly crop rows in a few compact plots around the yard, alternating with quiet open bare soil. Every small harvest plant fits entirely inside one cell and never overlaps the crop above it. Blight is suggested by restrained muted yellow-olive foliage, sparse damaged fence sections, and tired soil rather than dramatic effects. Add low cardinal field walls, spaced broken fence segments, and a few sparse separate edge shrubs with gaps and quiet open perimeter space. Keep plant groups distinct and the central work area uncluttered.\n\nMasonry construction: field walls are low profile, follow straight cardinal cell rows, and stay within their footprints. Each vertical wall run has a narrow continuous cap and TWO visibly distinct, short, thin lateral faces on its left and right, with readable block courses; horizontal runs likewise show a narrow cap and two short north/south faces. The faces are real planes, not merely a dark edge, contact shadow, or capstone seam, and must not rise tall enough to overpower the cap or hide the cell beyond. Use interlocking corners, simple consistent blocks, darker faces, angle-aware subtle plane values under even ambient lighting, and selective wear.\n\nDrawing and control treatment: clean crisp SVG-like contours; broad flat matte color shapes; rich, readable construction divisions, plank joints, masonry boundaries, capstones, component separations, and broad rock/leaf forms. Keep surface marks especially sparse, quiet and low contrast; no grain, stippling, noisy weathering, blur, smear, or photographic texture. Use orderly grid-guided placement, but no checkerboard patches or repeated square seams in natural ground. Quiet continuous soil and sparse grasses. Darker midtones and reduced ambient brightness while keeping all gameplay forms legible. Outer contours are clear, crisp and relatively fine/light; natural standalone shrubs remain strongly outlined enough to read distinctly. Slightly deeper, distinct matte stepped form shading with readable top/side planes and overlaps, compact contact shadows with crisp controlled edges. Softer tonal separation between adjacent materials. Use fewer small hinges, bolts and fittings than typical; keep necessary functional details. Palette: charcoal stone, weathered warm wood, subdued olive and forest greens, muted yellow-olive blighted leaves, restrained burgundy/ochre accents, dark but readable. Even ambient illumination with no pronounced shared directional bias, no local light sources, glow, halos, bloom, cast illumination, or long shadows. Keep functional plain furniture and props, no ornamental carvings or decorative metal motifs. Maintain quiet open walking space, strong visual hierarchy, and clean readable silhouettes.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0b5818016d162a08016add5104500087d29873e20bc5c1afa7",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VEEai9Xd1rFBViCtuSadWIsMQdyB2J2zNoUIhu41bzQem0URIwx6HVeMIBmiT5X5GHXdc_EEVj9QWmFoAHbyd9VBEV6nvFkcPI4GDh72Ir6R1rTe0N1X1WZOT4K4zVgdFiXOzk37wDrjn3PovPNj1_vQ-r9wMHt3nvph97B0Hcp2LxVJ0fOYHNG_-SBczVnXwS1HY6igCJBfsgW2fXKcHHhc4Zn74scKTJXbmpQtrt3k5Ls9bb1Vgp2imDF6_GXhlTbOv6KEGfJ6GwT4J7KlJdW9615cRw0GQYY521ZtrYBL3J41eD5tcU8kJgzpHK2rO8YA8hbm_MaQcwfdqDRBgaKsdZfbq0v2y7dYD9078KZACOjJ63AjSfc1QxN57A9nGeYx4Uya09komUGkIewOKNvck8nP5lLMYns6R0tOikSgwY2pAWkLefkv-TnuQtKgzQD96gO83QHuMYs890ctvGZ7cHUdI8CKqI-S26a2camkTZmfOuALgDlmWO8E9JzPGdmoVKYxYjIKtDhyjF0PTOzV-NtWYTME_sqk9PtV3vyzrmVWpIOB-v4Dv1JllVjHpGec94tvnRSJ5uIYZVpuC8y_p32TyNGSjF3cOxth28_UBF3BbbHXPGYGcg5SP8yoNDW8R0Yx7uZYqfdLi5wUrTI-CjtDjd-jIaqVxJFB9oRfTaVOHbB1M3t4PV4XfCjJs91lFrRIXLaTi614Ja0F6GCwL4YsBYBD_uMOOzabxmG3AIMUfeW7hT2Qbp0MwfwBdXLBbKH1jWn0ZhCjoNih_Kw8ZwW2Kuzw8HC0AW_n4XoSlL0P35eyDtIXmK-FFRSeTCdvL7Ady9g3xixog6zGrLn49CXjVmXy_7DgkiiqSjbiDUXF2TSlEaxiS-pTfnbz3Yubzp75D0mQYApM1jp2BwwLoxDoKfo8Uj2Mt184K95ESaVTY4_X8dAnmoHqZUxNNpaCH9dIMmVZhDYEClg38PKA2F5NrX6xfIoQWTEc46tBFw3rhUyN8a3guQCztzWigle1PgdmwEPdsCq8StqLRkXbe_3EDkcOTCYrmaI0y69ApMpoTiY5qPwNaOlcjISgrkrYjh7IcA0cpDiBvfVNn9D4S08gs5AEjUHHV1tTVKU4Fsp7F50lWt3biebxH0mJYbDugXF-EndFtwDL2mq0xdB_euDB3gj1Z5266Q1aVLbWeWWLto45QwMVdRWhnQ8RC-5h1aGn1DzS0gmKniw7qzza8J6z-FlhBgA-4Fv3IGoz0-qsBNk9zTCUPwl9KTMKN_WtHf7B8yHX19ZvxE4ipqVhwOlsCVoacR_cSfmkH-86AXtbC0sdLknn0Ypouh3pWSk3AcMzHTyuOoZ1UvZ85_kx_Wr62dGdPXzXbjLXvEKzY388LfeWMQ327VYnJAMs72l6HGK_X2WW5N1hxr4Cq_MZVXVe5qucfWa7sXiAQtwpnftlSWznaJJeMsE8IedVVaw6tn4T0QpaeiwwDlxsz8CMr8eXpEcR1qmTlJcARNUWFEgaX2Nikbg7KOG7VxkzH2ODylcSNKMghv0-HAastlCO62u-Jift4byGQPxxP0jzly6g3dG8gBLOh3VMipM3Kj_g1PZmuq_lg3gkElaJ6CHLnZZ6Ey9iu7LqU_1QpnYGjm5iYQ-9sdKPZuyF_7_vlXNLbiNkk9DXiDpi2vrpRrESy9vAiUsqgX5ChedbW2ZL8yetaC0UZvM4PuBN3vy_Emn29d3gfNUs-TRXt-XpZimvpE3qocy4wM7yXbV3OU-023DLkUC6dkBGqMtHp0MpT_2pVuFkmxsn4kRhXxh8nnEQErV_QSbglZLtdbRAb7Pmp0ALymjJ9bo3UNOPf3ms6e3FZkcoMNmq4DKNIpZUMkooTrHXZV-KOy-_IohxwU4XFpEVjrFa5tXG1iptkLyaBFL",
+        "summary": []
+      },
+      {
+        "id": "msg_0b5818016d162a08016add5104c52487d298aece452e1dc878",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1877,
+        "input_tokens_details": {
+          "image_tokens": 1001,
+          "text_tokens": 876
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2220
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8217,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1180
+      },
+      "output_tokens": 1551,
+      "output_tokens_details": {
+        "reasoning_tokens": 670
+      },
+      "total_tokens": 9768
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

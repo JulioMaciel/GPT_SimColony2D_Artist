@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_027cf962a7c67fb4016ae00517ec7487d29eb31e115390a46a",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 16024,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1195
+    },
+    "output_tokens": 809,
+    "output_tokens_details": {
+      "reasoning_tokens": 269
+    },
+    "total_tokens": 16833
+  },
+  "imageUsage": {
+    "input_tokens": 7642,
+    "input_tokens_details": {
+      "image_tokens": 7065,
+      "text_tokens": 577
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 7985
+  },
+  "revisedPrompt": "Refine the supplied Parent image as the sole starting canvas and return exactly one 1536x1024 PNG. Keep this exact paused-game scene: the centered roofless timber resin-workroom, visible south entrance, interior furnishings and work equipment, separate preparation bench outside, resin casks, woodcutting block and stacked logs, connected cardinal paths, same trees, thorn shrubs, dead trees, quiet open ground, and overall placement/scale. Preserve the fixed orthographic mostly top-down camera, square world grid alignment, cardinal axes, object footprints, silhouettes, construction details, and all unrelated features. No characters, UI, text, labels, selection markers, supernatural effects, glow, or new props.\n\nPrimary requested edit is the drawing treatment: make a pronounced improvement from the Parent toward cleaner controlled crisp SVG-like contours, quieter fine surface marks, and broader flatter matte color areas, coordinated across wood, stone, natural ground, and foliage. Preserve strong readable object outlines, plank divisions, timber joints, hardware, masonry boundaries, broad leaf groups and rock/wood material identity. Do not blur, smear, soften, or add photographic noise.\n\nApply the submitted fine controls precisely: (1) Surface texture: selectively increase only crisp, material-specific marks relative to the Parent where useful, but keep the final finish below the documented base-style level: sparse, low-contrast, fewer and quieter marks overall. No grainy or uniform weathering. Keep edges and structural detail crisp. (2) Gradient colors: clearly reduce gradients relative to the Parent; use flatter, more clearly stepped matte fills and broad simple color areas. Change transitions only; no blur, gloss, glow, or new lighting. (3) Ground tonal variation: increase broad, muted tonal patches over the existing continuous dark soil/grass, on the more-emphasized side of Current/inherit. Vary broad tones within existing ground materials independently of fine texture and material boundaries. Do not create tiled patches, checkerboards, grid seams, new moss, puddles, or surface objects; keep the established path and ground continuity intact.\n\nMaintain muted charcoal, weathered warm wood, olive/forest greens and restrained burgundy; even ambient illumination, legible midtones, subtle matte stepped form shading, and gameplay readability. Preserve the existing accessible, connected walking routes and the scene's identity. Keep the soil quiet despite its broadened muted tonal variation, keep foliage compact and separated, roots within tree footprints, and avoid crowded perimeter growth. No layout change is requested. Output PNG, not SVG.",
+  "imageToolCallIds": [
+    "ig_027cf962a7c67fb4016ae0051e0d0087d2bc75d3ad2ad38087"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_027cf962a7c67fb4016ae0051e0d0087d2bc75d3ad2ad38087",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Refine the supplied Parent image as the sole starting canvas and return exactly one 1536x1024 PNG. Keep this exact paused-game scene: the centered roofless timber resin-workroom, visible south entrance, interior furnishings and work equipment, separate preparation bench outside, resin casks, woodcutting block and stacked logs, connected cardinal paths, same trees, thorn shrubs, dead trees, quiet open ground, and overall placement/scale. Preserve the fixed orthographic mostly top-down camera, square world grid alignment, cardinal axes, object footprints, silhouettes, construction details, and all unrelated features. No characters, UI, text, labels, selection markers, supernatural effects, glow, or new props.\n\nPrimary requested edit is the drawing treatment: make a pronounced improvement from the Parent toward cleaner controlled crisp SVG-like contours, quieter fine surface marks, and broader flatter matte color areas, coordinated across wood, stone, natural ground, and foliage. Preserve strong readable object outlines, plank divisions, timber joints, hardware, masonry boundaries, broad leaf groups and rock/wood material identity. Do not blur, smear, soften, or add photographic noise.\n\nApply the submitted fine controls precisely: (1) Surface texture: selectively increase only crisp, material-specific marks relative to the Parent where useful, but keep the final finish below the documented base-style level: sparse, low-contrast, fewer and quieter marks overall. No grainy or uniform weathering. Keep edges and structural detail crisp. (2) Gradient colors: clearly reduce gradients relative to the Parent; use flatter, more clearly stepped matte fills and broad simple color areas. Change transitions only; no blur, gloss, glow, or new lighting. (3) Ground tonal variation: increase broad, muted tonal patches over the existing continuous dark soil/grass, on the more-emphasized side of Current/inherit. Vary broad tones within existing ground materials independently of fine texture and material boundaries. Do not create tiled patches, checkerboards, grid seams, new moss, puddles, or surface objects; keep the established path and ground continuity intact.\n\nMaintain muted charcoal, weathered warm wood, olive/forest greens and restrained burgundy; even ambient illumination, legible midtones, subtle matte stepped form shading, and gameplay readability. Preserve the existing accessible, connected walking routes and the scene's identity. Keep the soil quiet despite its broadened muted tonal variation, keep foliage compact and separated, roots within tree footprints, and avoid crowded perimeter growth. No layout change is requested. Output PNG, not SVG.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_027cf962a7c67fb4016ae00517ec7487d29eb31e115390a46a",
+    "object": "response",
+    "created_at": 1793066264,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793066299,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_027cf962a7c67fb4016ae0051b56d887d2b66bc4e4942c3c03",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4AU7AzwPRLZqPZIcq3bTwjY18ifEzpK0Znb4Crn76utKeC6Jej4cz--QNzAKdeUzP5twGMJKgudiYs8a-pIDxwMHQcilNxheyebuk8pzy7KTZt7g_YH3KIjWhZFqAFI_G4H_DCjtxA3OFG_8DiSB38zmXANQPgM-WbtWsr3Y7JpzxSl0PrywqUK1kz3P6lHC8mMYMXRe0ZO0uxC3lnwCgN8rDgCYNxVuR5T_eRISBRH04xYKHnOjv7mfWyVTKbNUkz55AIKc3tvx7nW-JWL_j4MhAx01UCwtURos_tC4YpUpBE8RTsTYFNx5tAAnO2uaNFgo-cmbOmsDKhNY8uVRqIwGh4NPH6o2lSWwf-pwDXyozPHApDyJqndCyjyIhppRCOM5dSVeK7qP339d_iJIA-I3OOmFMZORJvgbmZizbLVOiv0CtTIiON3Cp6deaL4j43W4rkXhrv-e_38GL9MXhmZc0_EW_q7eMMT22dc8MVOpPlE3pPBnHgeawRz-_8x6tGKdRw4Tlu_SZN835jGN_nVuyxjfejY7WRtCiu_j1YzJKdImBfu9yIhD4ymP5GPXPoA6wQDiu1qPrk__EM0C3X2eXaOtWK2-jnTnKX4fIxHyJTI9rqB_di9fB0qSvoNrYBJN2TEf4bmj1o2k9LsoUGdYnlOFdQZzyAmgrt38lYHcO7t21F_dXKKbbFllw1EFTfo7e4TLjpZ9NbB5Plbd1F0CpiuoIWKIhYDLIohzmT0EWYHrR7oe7YSA9Tc-euJITX3_i8d9XpOlxPFNVKXecHQkLe0pNOzA-fmdAVwwQNeytKyCrpihXaYmmaQOsoy8GkVHaD3LBdQmjlgpQMvtXeleJ9fgW-9X3n63y8Zm4BdREyrhXmLaykgsGQsKWjejmM-ZMHRxTloF5M4cV3xX5oNcsHUWBFaCgqxLpFwrzyOqYPWgk8Q8UQ_C9R8KXanuU39zUwXEBVGPeEf0hn-4_nLsTg-bFXJ6tp51Q6K4hcmbatOfsF-MUihFnCoyqmo2S9pI-071JBB7rcMgCDqSpSFYBEB0LesrdCGPtqrLmck7SRhkwWwbIcqFFAVllWXkoZ3seb0pKjtTu4kAm8dP3lW3g4eANzZZNPzpnCcbp5cu577761uwQvv0lHcaZDzHldWx9v1cUvITRdlkwwbKtAUaSst6s8s4v-C5WkA9Dk9saXKhiueo5l8UdN2d6GeaybtNde_04jNbXx7JnXhsHzz5OCAcO9jBlQnjnY_srrTDbELzcool24eI8bgSFuww85xOE8Tso2YY5Ng7gJvFg5JPdsbkXIeg-shh0pG5CtY8NYVuKAgYh_w7JhrT2fgf2jmj77ocENkN26Oa9IFTtUkmfYxlDiMrmlhDvfmqKdqjyeqaE5Rj51GmlXSKQ-j6pQ6u1-CJoxdQvaT4lytqhJrqNx9aJ0t4T2uCneACswoSOTGJR32YdyRnnNZMbOnkdqFE5G_qcpkH_fy-XvdT4nDQYQmA6XmVwjODWMA6cxbC8lhj8wpFRUqmZIABi_XnxUy1ZnQ_mnm-pk31w5KzKI_KDmCh908jdNrGdBVV9aRC3c-so_ejPg9P90s4k13d1tYdf_QZnpFizqorvF6INChZZ8tV9MKpWm5gHAGPZRur4ls0YVzIzAdKuEOcwP_tIaOcqwv-H2XwZFUp4xNV0XNhVFW-JL3bqG9lzvpiGupJ1jXJeAohN1VbcXvbZe8eHf-7EgoKMsFGd67_fINWo8szM5_Nqj3heTNJG9vSQ3hidXG7IbmZeZxzwFUOwlIy8NRlk6zvaotEz5NODCRyeUsqL0lL6H8pNcisOK1-sjpkwXwnoRHfxHpL0ec-xQ__owX-So7S7fzAvPiARNNofKzKkTm7fmf4Bi1AYb1Wid5FsCXv4B0VTKkF5cZ4yaOFdeNpdmJ44wo4FLZi6_4O42zBtDbahF8JF0MpSCsS-aBlyjyy1C8Oo7Z4YxTPF6-WHuQMqcC1J5oZVd_fBfd0LCILvJ8CQELC6vE-mUD_ti56dMavdtQ21o9XVCvrcaQCki8pCUfTwBAXngsFfFB-2B6kyeD3CgX-F_iYctIx4mEfHi8l6il7bA-CFSFJTLQJF0ptKuYxyigHPu-auVlvqXL4Y9ZSJlN3fWxt5x_Tydmopojcd2fDSlFAcDWoyh3Tqg9c3BC11AFSOxcFpBrlAqOcjENnZj62WN3qyfQKhnaeKq7hOAYa8BflEnA2uhaQcNszYwmPdJXrSlBckysyxYaYcCiGxMcZPc1C7TdSDvyb6PnrybTrNXYKRur7LfFTSVSdXpRSR40KG0XDRK1DIfpGALQfTch9MEUrdb_KKPINrp1r5-T29-04M0zgO-VcqvU3p3hdNM1SrWIXuUuFFuBDKoqPFmZRKNiXlyjMmvXUUjYmOpZQKbslsCMdPLNe42ObOqG63GBksnn_zO5NUzx4ovZcjhQ-l-UbRDtZLiKRQLx97aXjpaWn07PFq6zWHBTpsYUQLeCCRMooRM43vVzIamapMXEPYhp0KKX__D80JOlr1p6hqhjQnEi9_RMDXVFr1gSKHxYr_VEoCLsUsb2wWKO9cI7qEFxV0tadD3XASgqPRHnt944pZM_L2488psfzSsUUmdceI6UttwZrvmNVt1AUPeKQyCI7ZZFOwZorERoSZsy6_YfnOIY2BWMyhCQ-fqrZt6HpjlJ8tVwgYsNATtlVo1mZjikGkCIbRyMvVMl_8bAESgwSNW5Z_Ehj4E4qK4xnqVRqOQzxZWs7sSJuGk8Yq-aPeInLBVU67A9gKQRH78fdYQq9z4Ws7FYYpC2lg1v9LBOZfi5Ca0pqwgW0Xq0YT7NzpNp0DIxR-k_nn-cXJP9do0PLnPSP0KgTbmLcFsnAfwprFDUCNVSbt9sQ03cjA07F7DtgkevD9k4x_xJJCCva5Q_MTUoKf5nwwnASqpIepKgJeIrL-SZ6_57UOw0S82WGEhC4BWKr0xNA8n9zcP1YbvPHJ2fc5gzMt5RcL3ErdVO7kdLPkFAKJosXeCTFzbl2aIC05iUTq8HELGXhq43g2XokTLrB562Xd8SjTAQ6Gbx48YUMwgcOqKPqi2kvQ9Fa2uwPd7Kws6iHK-39AVPiKZ5LjbHQpB03fmPOAXkBIMtGz4JR5vkdFivVvvhrs9fQJxocqJe8j6DJKigdMR-pFjP66eQTsmi-WcHF0wTOqxvxzfDm5n74re9qiXlTtaExQDsioFY-vob8KUzWo77CjTWWQXfhrmX8shoJKf_1yl9gKLfsfEZsYtT85mQkIoFvo5t11ZOczSxAezhxR_GiCUBnOIQb01cbuns2NraN0822La5CgzbdWXsNfaQZ4fi0m0SgTExGIz9C3EVB1ZnYOHybDbp92ojPMJoKJ_aRbj13d34zy2KotoptU1sZOTlypFP3vvWFJd1xyLqSbdbR3lr79zwEi4rGUZWvGfBUuhJguKndEtOuWqr59XIXwyxiIBKrcSa7TeK6hudlnVAMfnAoJ4mziK2l4tiLCzlvHMSKvDw_SS8EI0srEJEq8qMXnu6_4LaG5wVGwtnP6tuqknAkftZXNg7Ai7shEPp29_JQkWwoo-iT4a4WFWdFzQQhK7V6BYwF3SupeXoiIEYrQHBJHqFecmQXhpsDWlGcTOqqSWUxmnfAI-3sRvARRNO9hTuIqdCpW2xUiB2D5HxPkVXy7OuXC3Wcl45uafKkcVJqYBZpgj_qvxrvqHEtxD2CZWYEv794GU4N94pHQn2lk5VJ20oC542EEizifPqXlEhqCrxp1oAavhNPV_tg2LGhaDGtnoJsRyX5S04Qny7iIui1JoTjR8_Awz7N-ib6K_jQjCz1bYuTcGOcR6RlzU1ohm7424OFsDGmkKYhcQmgmfq0luwP0yUhQTSTKwx9tWq_kAFHMMZgawt16lbRBPSNKMRSeDkYCligVbJlVORG1YKqMt4nUnVrED-a4QeCNes-Yjn-MWhYYtTwTFLoH1ehac_sQi3zhGYGc5FKxmwzaT3aTYWomI0B267RGCVeTnwdBt51ezCdT9wFm2oSq_cj9b6H5gits6C3ETmYBPVddaT1hRaS3bFokBNfeCfN1BKKAUtsWEkyywAdc0gGAc-_0vGR368zyKXpv9ZOosUkU1GgWfBfQKm9UGvvXEV2_pbkZwr5nCNdyRloUNF6MAgEcN8jrD292C21pFlcWJkKxvHV08Qg2zQIVqkd_3HHXPZY5so0LhMn8_ux8ToHol6lJZfnr_I2qHrtoLswcznjx-4k2ZyBevXy9PyQzaCkKjswp7Dxz5pU0jJ7u_piDOjaojUsFlO_mp9UXFY0eJZ1umfS4M-EZy1mn6foOA2A-u51JfbBgC_4KPt1EbctWGwx20jHlmbk4pzw1fSaUJ77F9z14I6WdXeuInrxlZeTMh0E1FEAOUaHgxY3OMAZYnXz64JKlbfoja6lpyZ3j5jnHO1p3F4EVNfVTuFZzJJfsJwODW3Ztzo7pS-pr-5rvM6w0zr0jgsk6Tc3kLLp2pvyLKP6V_RE_Pzy6JGcqsNAsI4oGBGOSu1rlyZbxQ1MEZCooacreKsP6r6KnJWCKyw5lyxYa8ZmH78NUHrm2ZLJRHdRrRkG7C8ikaJ6rC7t0BkOmsj3SpUA7PvMGD11OjMfrWeijma7WffDWXtju1zYwm90IyrJAiAYvaq6d-OOioxY4gr36T2U9D9UsPoRQKKLbSwt_5RwfIybg65o5bTwwN17_ofCWLGuCKBjWX_RuoVbEstMicH-bVqik-VDq5CbsA0WRm6T0BaFcuxJCCNokUpHJigdAEixGe5keSxZT9DlWh8u3Y3fcbFuXmN1_CQk9AaUyNOvIZ4g3KVbkk9C3jylROZ8cBQG_7eWSexp65TKHwaVXQ-V1b4fGxyU-zxYUtVN5YZb2WynbqKfGzWPM8XexxyRb4eJZ_0bhSIvJHMFXnx3ukBoGF4pQ1pDvO6I3vh4x4kUlkFljsz6Baw7S0n2Sr4omPwHriSP1TYLpH25EiL68UlYMaq6hn6t4IdVWFeUj7I1TrTdz2PatgFtfIxMlwTFacVDdW337o6XS1V0ZA3SeQUG9fMDdfrduDWpA-JTvTORQTMfAGAUfJHUvdqr3RcVCY6KfYwSpJufniFINF065uaOiq0haXJ0DFSFBWvX9bMIwrCtgMf7VnMJl2I1aDZdAnocMBY94bbDoeBH3jsMtWLXyBnnfFM=",
+        "summary": []
+      },
+      {
+        "id": "ig_027cf962a7c67fb4016ae0051e0d0087d2bc75d3ad2ad38087",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Refine the supplied Parent image as the sole starting canvas and return exactly one 1536x1024 PNG. Keep this exact paused-game scene: the centered roofless timber resin-workroom, visible south entrance, interior furnishings and work equipment, separate preparation bench outside, resin casks, woodcutting block and stacked logs, connected cardinal paths, same trees, thorn shrubs, dead trees, quiet open ground, and overall placement/scale. Preserve the fixed orthographic mostly top-down camera, square world grid alignment, cardinal axes, object footprints, silhouettes, construction details, and all unrelated features. No characters, UI, text, labels, selection markers, supernatural effects, glow, or new props.\n\nPrimary requested edit is the drawing treatment: make a pronounced improvement from the Parent toward cleaner controlled crisp SVG-like contours, quieter fine surface marks, and broader flatter matte color areas, coordinated across wood, stone, natural ground, and foliage. Preserve strong readable object outlines, plank divisions, timber joints, hardware, masonry boundaries, broad leaf groups and rock/wood material identity. Do not blur, smear, soften, or add photographic noise.\n\nApply the submitted fine controls precisely: (1) Surface texture: selectively increase only crisp, material-specific marks relative to the Parent where useful, but keep the final finish below the documented base-style level: sparse, low-contrast, fewer and quieter marks overall. No grainy or uniform weathering. Keep edges and structural detail crisp. (2) Gradient colors: clearly reduce gradients relative to the Parent; use flatter, more clearly stepped matte fills and broad simple color areas. Change transitions only; no blur, gloss, glow, or new lighting. (3) Ground tonal variation: increase broad, muted tonal patches over the existing continuous dark soil/grass, on the more-emphasized side of Current/inherit. Vary broad tones within existing ground materials independently of fine texture and material boundaries. Do not create tiled patches, checkerboards, grid seams, new moss, puddles, or surface objects; keep the established path and ground continuity intact.\n\nMaintain muted charcoal, weathered warm wood, olive/forest greens and restrained burgundy; even ambient illumination, legible midtones, subtle matte stepped form shading, and gameplay readability. Preserve the existing accessible, connected walking routes and the scene's identity. Keep the soil quiet despite its broadened muted tonal variation, keep foliage compact and separated, roots within tree footprints, and avoid crowded perimeter growth. No layout change is requested. Output PNG, not SVG.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_027cf962a7c67fb4016ae0053ae9f887d28976f4285bd98aa2",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4AU7fu3dooeV1C-ogTtstO5GWpqj0fdF-wysi6DExrcw6XyfpCc8DU8iNKv6Fqx7rFsjZ7gv3i_zm0n266gVBKGQR2B7YLvErQ_m-OC5b4TuRfpZg8GaSN-tY5NWQ-3ZBA7doof8xsd_W67caUs9hXCZXAl4neKhaFAlVW25LbQMhZ7J8HmOvwhl8BipgoQebT2NWfg_MClkKuVRPNZg7KIOl-LBQrF2szNHRQraJKBVXso1tEQybb5yU2nGkhBh-fXO4UaRj4wlNkMjHruHI45nt2ApyrZi6WpZhXgkc-sdFJD4mPIM8rQrrk_7dYdcAia9t9LOi8qEa9fYQpE7tTJ0MPVPVTvyS_UB8GnksRs6uY9d2agFx2mc4yRBUO8mCsI8u6p4KKPovMqhGJZ692D1XVe3TT0ffwlIjrPxXRZdO_oU2VWv18MizdYhJWK2cII7CilnjNp-3gjfS1MVHzdyuP5cU6GGUUESBKlfu_6TR27H0LFk-Cqh1Llu36QOnUBJ7SRsahVMxKpiIAdFFJb_yXPViVCk3AyrO0cr4SqPaL2PvrYy8phV1yUHKSrBNmj1Y_JPEVF4anViCsM79b0rxFGLLWacfHIzDsJOkC8ASt6x6tpoUdRD6yqC--9nX-6kMRnpBOB2TuwklIsz5KNGs946uN5qKJu6yk7FqZX1rDE6E5A13lxGQInSJwhUmVyEtVKc8Tnga7uaVFeNvnSJIFCH67idd9gAECfqL8cIPh69rVEb-pb6-csIKJM6k0-FBUR0Op9gNlHclJHnuRAr0elUXSRZwlCCDn2VcuUzJwY7aW8E3V-77RSnRo2xRKBdODwGGUO518k7A8o-8OO5lpT85aG4q02iWj3buo0-SbWTmti9e2jQfivmi6eFEn65JsVJwbHR8GA1bb9Sq6UNErc1C6PqGDIeh36qvysDp34z5jcntP1hGT1jAgKdhjlCPOaHEhyxsuPlWrwjdMNHC7Q0XKc5CV_cbKg-3183E556GP0VyM5UxJUW26DmFgWqbxvzvBU2WLZj8pTHXPBltcSf2oAlG45-vkfEf1_wVSUiuGHEmyRgXcj_iIgk-FJhnmHKytIC4wLzx2VbB_S6rQcTB7ez5amJ4HRIWxOHDNHWWTf4SOOZm27apYb18uIUNuFaovNWZHYL9VAWjm3RGOLbO8P39aZgBZNgdVIIaBRt7-ruCqbF2ZBOA42guNmwnqaE5jQ6TSPHXpuepO1mjEQJJj5upp9eqdO4JGwavsuAFrASx5NDDYcRAkU3AlfTs8Vx086arWPtZANAYtBDfmART0omANEWF8oMcjkh3Pyfu9QqZfXyv7fC0Dh01seYZzsCsGE67PXH3noVfw4yAKeaXCJErcRuSMV-1I_rQqu03RBwTi99xttfAfQWUs7eEmW0xzYSpYevq7uV6V2ipXd9HHNajH_bXSV5xK_xbI1W-LtdtGeAsdF44iUReIL6yRRmXUVAHhJexeoQd1vgTC_7HTZ60SGYOsGWmVf6ZLTs93mQWM0whGi3hB-Lvy2YDJy4zFAdCD4o0foLyYKQASNGxb75B-S_Vo4Q83C1m_Q=",
+        "summary": []
+      },
+      {
+        "id": "msg_027cf962a7c67fb4016ae0053b19d087d292f68d11148ca4df",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 7642,
+        "input_tokens_details": {
+          "image_tokens": 7065,
+          "text_tokens": 577
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 7985
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 16024,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1195
+      },
+      "output_tokens": 809,
+      "output_tokens_details": {
+        "reasoning_tokens": 269
+      },
+      "total_tokens": 16833
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

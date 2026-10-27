@@ -94,10 +94,10 @@ test("compatible scoped style rules can be added without treating drawing langua
   assert.equal(replace.decision, "replace");
 });
 
-test("frozen rule citations resolve by module and snapshot, retaining lineage and replacement eligibility", () => {
+test("frozen historical rule citations resolve by module and snapshot, retaining lineage and replacement eligibility", () => {
   const poolSentence = "Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells.";
-  const guideText = fs.readFileSync(path.resolve("resources", "ART_DIRECTION.md"), "utf8");
-  assert.ok(guideText.includes(poolSentence), "the historically misattributed sentence must remain in the editable art direction");
+  // A frozen historical guide keeps its editable origin after the current default changes.
+  const guideText = `# Historical art direction\n\n## Camera and construction grid\n\n${poolSentence}`;
   const rules = catalogRules(guideText);
   const protectedRules = protectedRuleContext("global");
   const catalog = freezeRuleCatalog({ module: "scenes", guide: { id: "guide-scene-1", text: guideText, rules }, protected_rules: protectedRules });
@@ -149,7 +149,7 @@ test("frozen rule citations resolve by module and snapshot, retaining lineage an
 
 test("versioned preference review resolves the saved pool/grid citation to its editable origin", () => {
   const poolSentence = "Rivers, shorelines and pools occupy grid cells, with orthogonal runs, stepped banks and restrained irregularity within those cells.";
-  const guideText = fs.readFileSync(path.resolve("resources", "ART_DIRECTION.md"), "utf8");
+  const guideText = `# Historical art direction\n\n## Camera and construction grid\n\n${poolSentence}`;
   const rules = catalogRules(guideText);
   const catalog = freezeRuleCatalog({ module: "scenes", guide: { id: "saved-guide", text: guideText, rules },
     protected_rules: protectedRuleContext("global") });

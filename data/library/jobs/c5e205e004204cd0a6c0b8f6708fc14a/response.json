@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_061ca837a671f87c016ae0c9e6691087d28e3f8d189544b1b7",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7649,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 924,
+    "output_tokens_details": {
+      "reasoning_tokens": 400
+    },
+    "total_tokens": 8573
+  },
+  "image_usage": {
+    "input_tokens": 2121,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 521
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2464
+  },
+  "revised_prompt": "Generate exactly ONE transparent-background PNG character sheet, 768x512, with exactly three equal-width horizontal cells in one row, no visible dividers: NORTH back view in left cell, EAST true right-facing profile in middle cell, SOUTH front view in right cell. Refine the provided parent image as the exact identity reference: one adult female orc scout, olive green skin, broad jaw, sturdy compact adult torso, dark brown hair in the same tied-back braided bun with long loose locks, same scale, head placement, proportions, outfit, alignment, and earthy palette across all three views. Keep the matching light brown leather vest, short muted earth-toned green-brown cloak/mantle, and practical brown belt with simple buckle. Cloak and clothing stay compact and fitted to the body; show the full head and torso with even transparent margins. The north view must be a real back view, east a strict right-facing profile, south front-facing.\n\nApply a pronounced clean SVG-like drawing treatment: crisp controlled dark contours, stronger and clearer outer contour lines, much quieter fine surface marks, broad flat matte color areas, only a few shallow stepped shading planes. Reduce fine grain, mottling, scratchy wear, and painterly variation; retain clear garment seams, cloak edges and structural divisions. Maintain warm earthy material colors and recognizable cloth/leather shapes. Clean readable graphic character art, compact and restrained.\n\nStrict feature removals in every applicable view: no nose or snout detail whatsoever; no mouth line or mouth opening; no teeth, fangs, tusks; no separate eyebrow marks; no ears; no detached hands. Retain the eyes. Preserve head identity and hair while omitting these features. No scars, tattoos. Waist definition target zero: no visible lower abdomen, pelvis, separate pelvis, or waist division; make a continuous compact clothed torso, with the clothing covering the body. A practical belt may remain as an outfit accessory but must not create a body segmentation or exposed waist. Do not add breasts or sexualized anatomy.\n\nAbsolutely no arms, forearms, legs, feet, paws, gloves, dangling cuffs, weapons, shields, quivers, ammunition, props, extra characters, scenery, ground, shadows, labels, text, UI, or cell borders. The creature has only the compact head-and-torso body silhouette; garments must not imply hidden limbs. Transparent alpha background. Preserve one single identity and consistent alignment in all three directions.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\c5e205e004204cd0a6c0b8f6708fc14a\\8cffd5604cb24c419abab3c5f487c91f.json",
+  "generated_at": "2026-10-27T15:56:44Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

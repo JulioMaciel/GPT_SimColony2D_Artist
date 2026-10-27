@@ -1,0 +1,183 @@
+{
+  "responseId": "resp_020f65c7d4fbf7be016ae0017c3bf487d2b268e36b4ec4e182",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 9522,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 530,
+    "output_tokens_details": {
+      "reasoning_tokens": 32
+    },
+    "total_tokens": 10052
+  },
+  "imageUsage": {
+    "input_tokens": 3461,
+    "input_tokens_details": {
+      "image_tokens": 2950,
+      "text_tokens": 511
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3804
+  },
+  "revisedPrompt": "Generate exactly ONE PNG transparent-background equipment-only clothing sheet, 960x1440 portrait, precisely 3 equal columns by 5 equal rows (15 equal cells, no borders, no labels). Adult female death-knight outfit, matching the provided source identity and equipment: plain closed-back iron crown-helmet, broad dark iron torso armor with a few bronze rings/straps, short torn dark-red mantle, and belt with pouches; retain source shapes, colors and relative proportions. Use the parent sheet for item-specific form/alignment and use the style reference only for its clean dark contours, earthy palette, selective interior marks, modest matte cel shading. Explicitly reduce surface texture below base style: sparse, quiet low-contrast marks, no dense mottling, crisp edges.\n\nExact grid directions in every row: columns left to right NORTH back, EAST true right-facing profile, SOUTH front. Exact category rows top to bottom: 1 headwear only; 2 torso armor only; 3 cloak/mantle only; 4 apron/outer vest (source has none, leave the entire row transparent); 5 belt/pouches only. Preserve empty transparent space in empty cells. Isolate each category in its own row, never stack outfit categories. Show only the clothing item in its original relative location and scale as worn on the same compact source body template, with consistent scale, center and baseline across all cells; body/template itself is entirely invisible. No creature, mannequin, head, hair, face, skin, natural body features, hands, limbs, props or weapons. Headwear row: plain closed-back crown helmet, not an open face-mask; back view shows closed rear plate; side view true right-facing profile; front view crown front. Torso row: dark angular compact breastplate, front/back/profile variants aligned, retain modest bronze fittings. Cloak row: short ragged dark-red mantle with dark shoulder pieces, correctly oriented back/profile/front, garment only. Belt row: dark brown belt and attached pouches, directionally consistent; pendant/ring only if part of source belt. Do not invent any item for absent apron row. Fully transparent background, clean separated clothing shapes, ample transparent margins, no scenery, shadows, UI, text, grid lines or visible guides. Exactly one coherent sheet in prescribed row-major category and column-major direction arrangement.",
+  "imageToolCallIds": [
+    "ig_020f65c7d4fbf7be016ae0017d422487d29b0bdce92468da9c"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_020f65c7d4fbf7be016ae0017d422487d29b0bdce92468da9c",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly ONE PNG transparent-background equipment-only clothing sheet, 960x1440 portrait, precisely 3 equal columns by 5 equal rows (15 equal cells, no borders, no labels). Adult female death-knight outfit, matching the provided source identity and equipment: plain closed-back iron crown-helmet, broad dark iron torso armor with a few bronze rings/straps, short torn dark-red mantle, and belt with pouches; retain source shapes, colors and relative proportions. Use the parent sheet for item-specific form/alignment and use the style reference only for its clean dark contours, earthy palette, selective interior marks, modest matte cel shading. Explicitly reduce surface texture below base style: sparse, quiet low-contrast marks, no dense mottling, crisp edges.\n\nExact grid directions in every row: columns left to right NORTH back, EAST true right-facing profile, SOUTH front. Exact category rows top to bottom: 1 headwear only; 2 torso armor only; 3 cloak/mantle only; 4 apron/outer vest (source has none, leave the entire row transparent); 5 belt/pouches only. Preserve empty transparent space in empty cells. Isolate each category in its own row, never stack outfit categories. Show only the clothing item in its original relative location and scale as worn on the same compact source body template, with consistent scale, center and baseline across all cells; body/template itself is entirely invisible. No creature, mannequin, head, hair, face, skin, natural body features, hands, limbs, props or weapons. Headwear row: plain closed-back crown helmet, not an open face-mask; back view shows closed rear plate; side view true right-facing profile; front view crown front. Torso row: dark angular compact breastplate, front/back/profile variants aligned, retain modest bronze fittings. Cloak row: short ragged dark-red mantle with dark shoulder pieces, correctly oriented back/profile/front, garment only. Belt row: dark brown belt and attached pouches, directionally consistent; pendant/ring only if part of source belt. Do not invent any item for absent apron row. Fully transparent background, clean separated clothing shapes, ample transparent margins, no scenery, shadows, UI, text, grid lines or visible guides. Exactly one coherent sheet in prescribed row-major category and column-major direction arrangement.",
+      "size": "1024x1536"
+    }
+  ],
+  "envelope": {
+    "id": "resp_020f65c7d4fbf7be016ae0017c3bf487d2b268e36b4ec4e182",
+    "object": "response",
+    "created_at": 1793065340,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793065367,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "ig_020f65c7d4fbf7be016ae0017d422487d29b0bdce92468da9c",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly ONE PNG transparent-background equipment-only clothing sheet, 960x1440 portrait, precisely 3 equal columns by 5 equal rows (15 equal cells, no borders, no labels). Adult female death-knight outfit, matching the provided source identity and equipment: plain closed-back iron crown-helmet, broad dark iron torso armor with a few bronze rings/straps, short torn dark-red mantle, and belt with pouches; retain source shapes, colors and relative proportions. Use the parent sheet for item-specific form/alignment and use the style reference only for its clean dark contours, earthy palette, selective interior marks, modest matte cel shading. Explicitly reduce surface texture below base style: sparse, quiet low-contrast marks, no dense mottling, crisp edges.\n\nExact grid directions in every row: columns left to right NORTH back, EAST true right-facing profile, SOUTH front. Exact category rows top to bottom: 1 headwear only; 2 torso armor only; 3 cloak/mantle only; 4 apron/outer vest (source has none, leave the entire row transparent); 5 belt/pouches only. Preserve empty transparent space in empty cells. Isolate each category in its own row, never stack outfit categories. Show only the clothing item in its original relative location and scale as worn on the same compact source body template, with consistent scale, center and baseline across all cells; body/template itself is entirely invisible. No creature, mannequin, head, hair, face, skin, natural body features, hands, limbs, props or weapons. Headwear row: plain closed-back crown helmet, not an open face-mask; back view shows closed rear plate; side view true right-facing profile; front view crown front. Torso row: dark angular compact breastplate, front/back/profile variants aligned, retain modest bronze fittings. Cloak row: short ragged dark-red mantle with dark shoulder pieces, correctly oriented back/profile/front, garment only. Belt row: dark brown belt and attached pouches, directionally consistent; pendant/ring only if part of source belt. Do not invent any item for absent apron row. Fully transparent background, clean separated clothing shapes, ample transparent margins, no scenery, shadows, UI, text, grid lines or visible guides. Exactly one coherent sheet in prescribed row-major category and column-major direction arrangement.",
+        "size": "1024x1536"
+      },
+      {
+        "id": "rs_020f65c7d4fbf7be016ae00197488087d2965145683fd33b13",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4AGXK-Ti9jTg8ojNvoF50Mkm3kbq8zIW9yi4xRXntuIRDxpkNDyTaxGidgr9tGOMTMs5C0zwuoLK-py5hurNcgm-R65LxnTPfZCKbj4iY_FSg6Y_7BVAONt-BYPOfFlSRGrpXrPLYz7qrQ4nA9z3CaIXHZljrunnaWXqwNFvKLVp0ax-XLHa3iC8vltnM_SikycIr4o3odehNlyTmemIBpyL08N90Px3KajyZCLCdQ2nLHsBP0VSSO9_ASgsCyQMYou_FYotkVS9vVPX_9eIkgLswN_nIjVrSpUn2J-yeCUvNh9xcX0wIO7Hq8JdSbd9OGFd10DU0QfgCX0eBuKP3goMDAWYTih17HGDfoUPwjNoJwwv8nRT29_ISHPa-LQlStHWakN6Dnr8UOsrEdGDKzieZdVkMltHlrBSK0MrrTit7Kw7nGfagRir7PxpAonhW2NOfivvkMBhp7Esghbl_B_T6ZBrOBrNpXyTpDI6L3SGcIHJVexcJdqlTpVW4kpd0cL9FfqXmKP0sqvyZZMgWwuuASQN6pktaiGG49IMBWnx8cwYA_uqg_qFfVfjY3JY2rJ3xCqIqW-_6R4PJaIkMT2DRILVYj4dnoRHqLi_vWphK79BDM158Id-JFWmlnEaAsyVghx97XUk3_LTVJpEG_DaFsp8ViAr34hwvog8hmLHaZYecP7ifWWKtltr1ellqYJI0nej-yKN3LGhgN0o6KepwOePr7I6WV0y6plXAF6OIMeLtKs5iO8dYd1OsF7ZDaCmqs4s0vY-QQ3Z0FCFjii6hDTCBVqBxqDuwLss7paQQnSRaNqbeIIaIgS12mZ7OzAvEE1iN1Bqu_8gsy-y9B2BwMvJ15wnD6NLyiUwesBw7rrk-LOizMf0SU-pQ0NmUCkmF9Vp5lLGP1zXKxaY7cpSXMO0KrvwjiQK_wPfm0UkdCgEA0gZNYPsRpzd52dw2BMifgaOaOxv7oPax08tobldkJ5bgbHjiKERGZbtu13K0mpbpZKx7xW0NR41K3pS22CSzAbEwT2P-PJBlAg0eLzFMyjhEDWnYTRZuT_ZLRKKwTtK9cNvNGurIB5liw8bQt2YoViRuxTXfzv0rOMOabnaiG4YNwXeaZP4GtmfsHs6FSF_N3BJMVQkI51EQ_FNbwABZXkKV4lFp2LfsmUvgLDG2dAjLHD0IEXD_AR9An3j2d_f7MYeBXMKO4s02s00FpWqRRFXndAojDkK6UmKAgZ0XaX8YB5sb5WkS8tRJ8vcOoRoH15a29PCygd4oqq2FgcL0AzlVuOuGl87CVbSum3ES__vIhMjsrKafXAlQOeT9ZFWbkTWY-D0aWSyYCwfOLcaIei_KLLOgdyw4wthQiKQmFIzEqiBNPlHNEN251cxnaaytDAEECn7UlVDewzjPcVD5yRxOA19Mlnpzrvuh3nVgNOS9i5NEnZW8MFU3F5Gv5tsVlPqN9xQGJVTgA8W-i-EPkn9YWgza3QUZvB4tZCwfoRh3r3mMlt_QNo3iH_B4GZMMA1CMLhTJ4e5vx5n5Fpwan9h_sAUgukHmvlEC864cUtTpk3mH8m_LvMLldHazAlgjT0orxAxKLNntoxOLPdiE_AbChRgIg5ki8fjJQ5YsOs8cxxg0gTxeTy3RIB8htAwfRn4SENn3JfyypVtFVmffPG3xiwmS4I0A1uwTLjB3l_1N6XaslEPyXf6nIMkc9Qa31Z4-czCl9oIe78AgKuuspg2JRbnE2qotAdULqbzcBBJQ8RnA6J0kUKiSYV6rVPRa3T-J8EES2kSVgysm_8GGr2ej4UyjfSOtf1cmd_BWg==",
+        "summary": []
+      },
+      {
+        "id": "msg_020f65c7d4fbf7be016ae00197e3c487d2adfc6c7300e818c3",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 3461,
+        "input_tokens_details": {
+          "image_tokens": 2950,
+          "text_tokens": 511
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 3804
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1024x1536"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 9522,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 530,
+      "output_tokens_details": {
+        "reasoning_tokens": 32
+      },
+      "total_tokens": 10052
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

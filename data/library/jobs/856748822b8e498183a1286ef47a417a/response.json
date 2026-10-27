@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_086df7e707222244016add5ae97f6487d2b1c82468dd926eab",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7633,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 830,
+    "output_tokens_details": {
+      "reasoning_tokens": 235
+    },
+    "total_tokens": 8463
+  },
+  "image_usage": {
+    "input_tokens": 1478,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 582
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1821
+  },
+  "revised_prompt": "Generate exactly one polished PNG creature sheet, canvas 768x512, transparent background (true alpha). Three equal horizontal cells in one row, exact order left to right: NORTH = real back view facing away; EAST = strict right-facing profile; SOUTH = front view facing viewer. One and the same adult male dwarf pawn merchant, identical scale, anchor, head position, outfit, colors and proportions across views. Full figures centered in each cell with even transparent margins, no cell borders. Do not copy subjects, order, weapons, or outfits from the provided style collage; use it only as drawing-language reference.\n\nIdentity/design: adult male dwarf with a broad softly rounded face, compact barrel-shaped body and optional substantial tidy beard. Slightly enlarged head relative to a short compact adult body, consistent in all views. Merchant outfit: layered wool tunic covering the entire compact body, simple soft cap, one small tidy belt pouch. No legs or feet, no arms or forearms, no sleeves implying limbs, no hands, no cuffs, no weapons or other props. Garment is a continuous compact limbless pawn silhouette; no visible waist division, lower abdomen, or separate pelvis. Keep adult proportions, not childlike. Back view is genuinely from behind, showing back of cap, beard absent from rear-facing face, tunic back and pouch placement consistent. East is true right-facing profile. South front view.\n\nSTRICT feature presence targets applied in every view: Nose 0: absolutely no nose or snout, including profile. Mouth 0: no mouth line/opening. Teeth/fangs 0: none. Eyebrows 0: no separate brow marks; eyes remain visible. Ears 0: no ears in any view. Hands 0: none. Scars 0: none. Tattoos 0: none. Waist definition 0: no waist division. Preserve dwarf identity through broad head, compact barrel torso, cap, hair/beard, and clothing, without restoring omitted features. Beard may frame lower face but must not create a mouth. Keep facial marks simple and restrained; soft expression, rounded facial planes.\n\nStyle: clean dark, strong clear smooth outer contours, finer and faint interior seams; earthy but richer saturated colors, matte cel shading with flat fills and clear stepped transitions, shallow form shadows, crisp hand-rendered illustration. Compact readable broad masses; broad smooth groupings for existing hair/beard and wool fabric; quiet sparse surface marks; plain cloth with minimal restrained decoration. Broader areas of existing accent colors only, e.g. muted warm trim and cloth panels, without adding ornaments. Even ambient light. No gloss, gradients, blur, glow, cast shadows, scenery, ground, props, UI, labels, text, or visible guides. Transparent margins around all three complete figures.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\856748822b8e498183a1286ef47a417a\\d3cd2d6fa877489a922522b03006c4f9.json",
+  "generated_at": "2026-10-25T01:26:31Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

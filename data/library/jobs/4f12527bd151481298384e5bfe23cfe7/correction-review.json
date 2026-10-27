@@ -1,0 +1,291 @@
+{
+  "id": "67f73417024d473ba8859bb6194edf97",
+  "created_at": "2026-10-27T15:14:04Z",
+  "status": "uncertain",
+  "corrections": [
+    {
+      "annotation_id": "control-svg_style",
+      "status": "uncertain",
+      "evidence": "overview: The correction check omitted the preservation checklist.\ndetail: Across all three views, the result has prominent mottled surface marks and painterly color variation rather than quieter fine marks and broader, flatter matte areas; contours also appear thick and less controlled. No paired comparison crops were supplied, so this judgment uses the whole images.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: No progress evidence.\ndetail: Compared with the Parent, the result has louder mottled surface marks and less-flat color areas, moving away from the requested quieter texture and matte simplification."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.005,
+          "y": 0.284,
+          "width": 0.295,
+          "height": 0.459
+        },
+        {
+          "x": 0.3,
+          "y": 0.366,
+          "width": 0.41,
+          "height": 0.374
+        },
+        {
+          "x": 0.69,
+          "y": 0.337,
+          "width": 0.308,
+          "height": 0.406
+        }
+      ],
+      "repair_instruction": "Across the north, east, and south views, refine contours to be cleaner and more controlled, reduce fine surface texture, and simplify material color into broader, flatter matte areas. Preserve outline strength, features, structure, identity, proportions, lighting, alignment, and transparency."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "2afaa030695d4c4fafb30560898397f0",
+      "created_at": "2026-10-27T15:14:07Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Outfitted creatures and base bodies use one horizontal row with equal cells. COMPLETE CLOTHING SHEET EXCEPTION: equipment=\"all\" uses exactly one PNG with three direction columns and five equal category rows, top to bottom: headwear, torso clothing/armor, cloak/mantle, apron/outer vest, belt/pouches. Isolate each category in its own row with no body; absent categories stay transparent. This asset layout overrides single-row instructions in source briefs or guides. Never copy the multiple subjects or the front-first order from the reference collage. All views must use the SAME source identity, gender, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins, except equipment assets show garments only with no creature, body, head, hair, face, skin or mannequin. No scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across direction cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}, and features ([]). Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion, generic visible change, and progress are separate: an already satisfied outcome can be unchanged, and a changed result can regress. Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"control-svg_style\",\"original_user_comment\":\"- SVG drawing style: make a pronounced increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas on creature materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, fine surface marks and matte color-area simplification on existing skin, natural coverings, clothing and equipment. Explicitly submitted Surface texture, Line cleanliness and Matte color transitions refine only their own properties; unchanged historical values do not cancel the coordinated treatment. Preserve outline strength, facial features, covering and garment structure, species, identity, proportions, lighting, three-view alignment and transparency. This is a drawing treatment; output remains PNG.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- SVG drawing style: make a pronounced increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas on creature materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, fine surface marks and matte color-area simplification on existing skin, natural coverings, clothing and equipment. Explicitly submitted Surface texture, Line cleanliness and Matte color transitions refine only their own properties; unchanged historical values do not cancel the coordinated treatment. Preserve outline strength, facial features, covering and garment structure, species, identity, proportions, lighting, three-view alignment and transparency. This is a drawing treatment; output remains PNG.\"}CREATURE VISUAL REVIEW CONTRACT — VERSION 1\n\nReturn one top-level creature_visual_checks object: {version:1,views:[...]}. Return exactly one entry for each applicable view, in NORTH/EAST/SOUTH order: north, east, south. This checklist covers only the submitted boundary correction, preserved features named in its contract, and actively submitted slider targets. Do not grade deferred controls, infer success from slider values, or declare the whole creature compliant.\n\nFor each view include boundary only when that view is listed in the repair contract. Its boundary object must include status (satisfied, unmet, uncertain), progress ({version:1,outcome:improved|unchanged|regressed|uncertain,evidence}), evidence (specific parent/result observations), and evidence_basis. The completion status and direction of progress are separate. In overview use evidence_basis whole_sheet. In detail use paired_closeup only when that view has paired clean Parent/result close-ups attached; otherwise use whole_sheet_only or insufficient and mark boundary uncertain. A close-up is detail evidence, not native provider pixels.\n\nFor each repair-contract view include preservation as exactly one item per listed preserved feature, with feature, status (preserved, preexisting_noncompliance, regressed, uncertain), and evidence. Compare the clean Parent and result: preexisting_noncompliance means the same defect was already present and was not materially worsened; regressed means the feature became newly defective or materially worse; preserved means no material loss. Do not propose repairing inherited defects as part of this correction. Leave preservation empty outside the requested repair views.\n\nFor every applicable view include active_targets as exactly one item per submitted control with control_key, target, status (satisfied, unmet, uncertain), and evidence. Check each target in the actual result across that view; sliders are requests, not evidence. Use [] where there are no submitted controls.\n\nFROZEN REVIEW SCOPE\n\n{\"repair_contract\":null,\"submitted_controls\":[{\"annotation_id\":\"control-svg_style\",\"control_key\":\"svg_style\",\"label\":\"SVG drawing style\",\"target\":75,\"instruction\":\"- SVG drawing style: make a pronounced increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas on creature materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, fine surface marks and matte color-area simplification on existing skin, natural coverings, clothing and equipment. Explicitly submitted Surface texture, Line cleanliness and Matte color transitions refine only their own properties; unchanged historical values do not cancel the coordinated treatment. Preserve outline strength, facial features, covering and garment structure, species, identity, proportions, lighting, three-view alignment and transparency. This is a drawing treatment; output remains PNG.\"}]}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "failed",
+      "corrections": [],
+      "response_id": "resp_055ece78439a69e0016ae0c00ac1cc87d29ccd9c311be4eacf",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 4713,
+        "input_tokens_details": {
+          "cache_write_tokens": 2491,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2491
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1127,
+        "output_tokens_details": {
+          "reasoning_tokens": 505
+        },
+        "total_tokens": 5840
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\4f12527bd151481298384e5bfe23cfe7\\2afaa030695d4c4fafb30560898397f0.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-svg_style\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The shell and skin retain conspicuous mottled, fine surface marks and uneven painterly color variation rather than the requested quieter marks and broader, flatter matte areas. Contours are dark but not consistently cleaner or more controlled. The result also has a brown vignette background rather than the Parent's black background.\",\n      \"repair_instruction\": \"Across all three views, reduce fine mottling, simplify the color variation into broader matte areas, and make contours cleaner and more controlled while preserving their strength and the creature's features and structure. Restore the requested transparent background.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Surface marks and color variation became more prominent and painterly than in the Parent, moving away from the requested quieter marks and flatter matte areas.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.0,\n          \"y\": 0.28,\n          \"width\": 0.3,\n          \"height\": 0.48\n        },\n        {\n          \"x\": 0.3,\n          \"y\": 0.36,\n          \"width\": 0.41,\n          \"height\": 0.4\n        },\n        {\n          \"x\": 0.69,\n          \"y\": 0.33,\n          \"width\": 0.31,\n          \"height\": 0.42\n        }\n      ]\n    }\n  ],\n  \"creature_visual_checks\": {\n    \"version\": 1,\n    \"views\": [\n      {\n        \"view\": \"north\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and neck have prominent mottled marks and varied painterly color; the contours remain dark but do not appear consistently cleaner or more controlled.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"east\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and skin show conspicuous fine mottling and uneven color variation instead of quieter marks and broader, flatter matte areas.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"south\",\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and face retain prominent mottled texture and painterly color variation rather than the requested quiet surface marks and broad, flat matte areas.\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+      "review_rules_version": 2,
+      "error": "The correction check omitted the preservation checklist.",
+      "duration_ms": 17501
+    },
+    {
+      "id": "4c161af01b0c4d85b4e1ec503eda0703",
+      "created_at": "2026-10-27T15:14:25Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Outfitted creatures and base bodies use one horizontal row with equal cells. COMPLETE CLOTHING SHEET EXCEPTION: equipment=\"all\" uses exactly one PNG with three direction columns and five equal category rows, top to bottom: headwear, torso clothing/armor, cloak/mantle, apron/outer vest, belt/pouches. Isolate each category in its own row with no body; absent categories stay transparent. This asset layout overrides single-row instructions in source briefs or guides. Never copy the multiple subjects or the front-first order from the reference collage. All views must use the SAME source identity, gender, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins, except equipment assets show garments only with no creature, body, head, hair, face, skin or mannequin. No scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across direction cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}, and features ([]). Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion, generic visible change, and progress are separate: an already satisfied outcome can be unchanged, and a changed result can regress. Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"control-svg_style\",\"original_user_comment\":\"- SVG drawing style: make a pronounced increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas on creature materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, fine surface marks and matte color-area simplification on existing skin, natural coverings, clothing and equipment. Explicitly submitted Surface texture, Line cleanliness and Matte color transitions refine only their own properties; unchanged historical values do not cancel the coordinated treatment. Preserve outline strength, facial features, covering and garment structure, species, identity, proportions, lighting, three-view alignment and transparency. This is a drawing treatment; output remains PNG.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- SVG drawing style: make a pronounced increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas on creature materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, fine surface marks and matte color-area simplification on existing skin, natural coverings, clothing and equipment. Explicitly submitted Surface texture, Line cleanliness and Matte color transitions refine only their own properties; unchanged historical values do not cancel the coordinated treatment. Preserve outline strength, facial features, covering and garment structure, species, identity, proportions, lighting, three-view alignment and transparency. This is a drawing treatment; output remains PNG.\"}CREATURE VISUAL REVIEW CONTRACT — VERSION 1\n\nReturn one top-level creature_visual_checks object: {version:1,views:[...]}. Return exactly one entry for each applicable view, in NORTH/EAST/SOUTH order: north, east, south. This checklist covers only the submitted boundary correction, preserved features named in its contract, and actively submitted slider targets. Do not grade deferred controls, infer success from slider values, or declare the whole creature compliant.\n\nFor each view include boundary only when that view is listed in the repair contract. Its boundary object must include status (satisfied, unmet, uncertain), progress ({version:1,outcome:improved|unchanged|regressed|uncertain,evidence}), evidence (specific parent/result observations), and evidence_basis. The completion status and direction of progress are separate. In overview use evidence_basis whole_sheet. In detail use paired_closeup only when that view has paired clean Parent/result close-ups attached; otherwise use whole_sheet_only or insufficient and mark boundary uncertain. A close-up is detail evidence, not native provider pixels.\n\nFor each repair-contract view include preservation as exactly one item per listed preserved feature, with feature, status (preserved, preexisting_noncompliance, regressed, uncertain), and evidence. Compare the clean Parent and result: preexisting_noncompliance means the same defect was already present and was not materially worsened; regressed means the feature became newly defective or materially worse; preserved means no material loss. Do not propose repairing inherited defects as part of this correction. Leave preservation empty outside the requested repair views.\n\nFor every applicable view include active_targets as exactly one item per submitted control with control_key, target, status (satisfied, unmet, uncertain), and evidence. Check each target in the actual result across that view; sliders are requests, not evidence. Use [] where there are no submitted controls.\n\nFROZEN REVIEW SCOPE\n\n{\"repair_contract\":null,\"submitted_controls\":[{\"annotation_id\":\"control-svg_style\",\"control_key\":\"svg_style\",\"label\":\"SVG drawing style\",\"target\":75,\"instruction\":\"- SVG drawing style: make a pronounced increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas on creature materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, fine surface marks and matte color-area simplification on existing skin, natural coverings, clothing and equipment. Explicitly submitted Surface texture, Line cleanliness and Matte color transitions refine only their own properties; unchanged historical values do not cancel the coordinated treatment. Preserve outline strength, facial features, covering and garment structure, species, identity, proportions, lighting, three-view alignment and transparency. This is a drawing treatment; output remains PNG.\"}]}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status unavailable. Canvas 768×512, normalized to saved Parent dimensions.\nParent source 768×512 (identity; sha256 2971bfee30107e1cd44daadc25800a8576c8fa73ad71a673ba86f9dceb8979af).\nGenerated provider PNG 1536×1024 (sha256 ea6a0d91f56daa9f8d35b08e6e6602a828dc3b89db7ab2d39797cc0d1a2fcf9c); resize transform to 768×512, scale 0.5×0.5.\nUnavailable or skipped evidence: control-svg_style: no valid localized bounds.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.\nNo additional crop evidence is supplied for this detail pass; say so explicitly.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-svg_style",
+          "status": "unmet",
+          "evidence": "Across all three views, the result has prominent mottled surface marks and painterly color variation rather than quieter fine marks and broader, flatter matte areas; contours also appear thick and less controlled. No paired comparison crops were supplied, so this judgment uses the whole images.",
+          "repair_instruction": "Across the north, east, and south views, refine contours to be cleaner and more controlled, reduce fine surface texture, and simplify material color into broader, flatter matte areas. Preserve outline strength, features, structure, identity, proportions, lighting, alignment, and transparency.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "regressed",
+            "evidence": "Compared with the Parent, the result has louder mottled surface marks and less-flat color areas, moving away from the requested quieter texture and matte simplification."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.005,
+              "y": 0.284,
+              "width": 0.295,
+              "height": 0.459
+            },
+            {
+              "x": 0.3,
+              "y": 0.366,
+              "width": 0.41,
+              "height": 0.374
+            },
+            {
+              "x": 0.69,
+              "y": 0.337,
+              "width": 0.308,
+              "height": 0.406
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_01c2a561672c1e24016ae0c01c927487d2a1818f0e48795a16",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 5083,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2491
+        },
+        "output_tokens": 1486,
+        "output_tokens_details": {
+          "reasoning_tokens": 831
+        },
+        "total_tokens": 6569
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\4f12527bd151481298384e5bfe23cfe7\\4c161af01b0c4d85b4e1ec503eda0703.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-svg_style\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across all three views, the result has prominent mottled surface marks and painterly color variation rather than quieter fine marks and broader, flatter matte areas; contours also appear thick and less controlled. No paired comparison crops were supplied, so this judgment uses the whole images.\",\n      \"repair_instruction\": \"Across the north, east, and south views, refine contours to be cleaner and more controlled, reduce fine surface texture, and simplify material color into broader, flatter matte areas. Preserve outline strength, features, structure, identity, proportions, lighting, alignment, and transparency.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Compared with the Parent, the result has louder mottled surface marks and less-flat color areas, moving away from the requested quieter texture and matte simplification.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.005,\n          \"y\": 0.284,\n          \"width\": 0.295,\n          \"height\": 0.459\n        },\n        {\n          \"x\": 0.3,\n          \"y\": 0.366,\n          \"width\": 0.41,\n          \"height\": 0.374\n        },\n        {\n          \"x\": 0.69,\n          \"y\": 0.337,\n          \"width\": 0.308,\n          \"height\": 0.406\n        }\n      ]\n    }\n  ],\n  \"creature_visual_checks\": {\n    \"version\": 1,\n    \"views\": [\n      {\n        \"view\": \"north\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and body retain prominent patchy surface marks and varied color rather than quieter marks and broader flat matte areas; no paired close-up was supplied.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"east\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and skin show conspicuous mottling and painterly color variation, not the requested quieter texture and flatter matte areas; no paired close-up was supplied.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"south\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"svg_style\",\n            \"target\": 75,\n            \"status\": \"unmet\",\n            \"evidence\": \"The shell and skin have pronounced mottled marks and varied color rather than quieter surface marks and broader flat matte areas; no paired close-up was supplied.\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+      "review_rules_version": 2,
+      "creature_visual_checks": {
+        "version": 1,
+        "views": [
+          {
+            "view": "north",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "svg_style",
+                "target": 75,
+                "status": "unmet",
+                "evidence": "The shell and body retain prominent patchy surface marks and varied color rather than quieter marks and broader flat matte areas; no paired close-up was supplied."
+              }
+            ]
+          },
+          {
+            "view": "east",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "svg_style",
+                "target": 75,
+                "status": "unmet",
+                "evidence": "The shell and skin show conspicuous mottling and painterly color variation, not the requested quieter texture and flatter matte areas; no paired close-up was supplied."
+              }
+            ]
+          },
+          {
+            "view": "south",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "svg_style",
+                "target": 75,
+                "status": "unmet",
+                "evidence": "The shell and skin have pronounced mottled marks and varied color rather than quieter surface marks and broader flat matte areas; no paired close-up was supplied."
+              }
+            ]
+          }
+        ]
+      },
+      "duration_ms": 21412
+    }
+  ],
+  "crops": [],
+  "crop_evidence": {
+    "version": 1,
+    "status": "unavailable",
+    "reason": "control-svg_style: no valid localized bounds",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 768,
+      "height": 512
+    },
+    "parent": {
+      "sha256": "2971bfee30107e1cd44daadc25800a8576c8fa73ad71a673ba86f9dceb8979af",
+      "width": 768,
+      "height": 512,
+      "transform": {
+        "method": "identity",
+        "source_width": 768,
+        "source_height": 512,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "ea6a0d91f56daa9f8d35b08e6e6602a828dc3b89db7ab2d39797cc0d1a2fcf9c",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "cad70c7b5beeae04e312345ccc0e835da8895de6f0886331eea8cbcfe57f7db4",
+      "transform": {
+        "method": "resize",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 0.5,
+        "scale_y": 0.5
+      }
+    }
+  },
+  "disagreements": [
+    "control-svg_style"
+  ],
+  "error": "The correction check omitted the preservation checklist.",
+  "creature_visual_checks": {
+    "version": 1,
+    "views": [
+      {
+        "view": "north",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "svg_style",
+            "target": 75,
+            "status": "uncertain",
+            "evidence": "detail: The shell and body retain prominent patchy surface marks and varied color rather than quieter marks and broader flat matte areas; no paired close-up was supplied."
+          }
+        ]
+      },
+      {
+        "view": "east",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "svg_style",
+            "target": 75,
+            "status": "uncertain",
+            "evidence": "detail: The shell and skin show conspicuous mottling and painterly color variation, not the requested quieter texture and flatter matte areas; no paired close-up was supplied."
+          }
+        ]
+      },
+      {
+        "view": "south",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "svg_style",
+            "target": 75,
+            "status": "uncertain",
+            "evidence": "detail: The shell and skin have pronounced mottled marks and varied color rather than quieter surface marks and broader flat matte areas; no paired close-up was supplied."
+          }
+        ]
+      }
+    ]
+  }
+}

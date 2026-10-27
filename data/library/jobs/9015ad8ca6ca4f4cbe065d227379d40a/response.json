@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_020f65c7d4fbf7be016ae0017c3bf487d2b268e36b4ec4e182",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 9522,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 530,
+    "output_tokens_details": {
+      "reasoning_tokens": 32
+    },
+    "total_tokens": 10052
+  },
+  "image_usage": {
+    "input_tokens": 3461,
+    "input_tokens_details": {
+      "image_tokens": 2950,
+      "text_tokens": 511
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3804
+  },
+  "revised_prompt": "Generate exactly ONE PNG transparent-background equipment-only clothing sheet, 960x1440 portrait, precisely 3 equal columns by 5 equal rows (15 equal cells, no borders, no labels). Adult female death-knight outfit, matching the provided source identity and equipment: plain closed-back iron crown-helmet, broad dark iron torso armor with a few bronze rings/straps, short torn dark-red mantle, and belt with pouches; retain source shapes, colors and relative proportions. Use the parent sheet for item-specific form/alignment and use the style reference only for its clean dark contours, earthy palette, selective interior marks, modest matte cel shading. Explicitly reduce surface texture below base style: sparse, quiet low-contrast marks, no dense mottling, crisp edges.\n\nExact grid directions in every row: columns left to right NORTH back, EAST true right-facing profile, SOUTH front. Exact category rows top to bottom: 1 headwear only; 2 torso armor only; 3 cloak/mantle only; 4 apron/outer vest (source has none, leave the entire row transparent); 5 belt/pouches only. Preserve empty transparent space in empty cells. Isolate each category in its own row, never stack outfit categories. Show only the clothing item in its original relative location and scale as worn on the same compact source body template, with consistent scale, center and baseline across all cells; body/template itself is entirely invisible. No creature, mannequin, head, hair, face, skin, natural body features, hands, limbs, props or weapons. Headwear row: plain closed-back crown helmet, not an open face-mask; back view shows closed rear plate; side view true right-facing profile; front view crown front. Torso row: dark angular compact breastplate, front/back/profile variants aligned, retain modest bronze fittings. Cloak row: short ragged dark-red mantle with dark shoulder pieces, correctly oriented back/profile/front, garment only. Belt row: dark brown belt and attached pouches, directionally consistent; pendant/ring only if part of source belt. Do not invent any item for absent apron row. Fully transparent background, clean separated clothing shapes, ample transparent margins, no scenery, shadows, UI, text, grid lines or visible guides. Exactly one coherent sheet in prescribed row-major category and column-major direction arrangement.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\9015ad8ca6ca4f4cbe065d227379d40a\\5137c38f2c324388982c31e43b4b77ee.json",
+  "generated_at": "2026-10-27T01:41:36Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

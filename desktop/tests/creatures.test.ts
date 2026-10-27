@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { CREATURE_CONTROLS, CREATURE_WEIGHTS, EQUIPMENT_SLOTS, MONSTERS, MONSTER_CONCEPT_SAMPLES, PAWN_RACES, WILD_CREATURES, creatureBrief, resolveCreature } from "../src/shared/creatures";
+import { CREATURE_CONTROLS, CREATURE_WEIGHTS, EQUIPMENT_SHEET_FORMAT, EQUIPMENT_SLOTS, MONSTERS, MONSTER_CONCEPT_SAMPLES, PAWN_RACES, WILD_CREATURES, creatureBrief, creatureSheetLayout, resolveCreature } from "../src/shared/creatures";
 import { LibraryStore, pngHeader, hash, migrate } from "../src/main/library";
 import { Studio } from "../src/main/studio";
 import { OpenAIProvider, type Provider, type ProviderResult } from "../src/main/provider";
@@ -81,7 +81,7 @@ test("monsters share creature guides and controls, freeze concept samples and re
     const refinement = studio.prepare({ sceneId: monster.id, parentId: original.id, targets: CREATURE_WEIGHTS, note: "Plainer collar", annotationIds: [] });
     assert.ok(refinement.references.some((r) => r.role === "Parent image"));
     assert.ok(!refinement.references.some((r) => r.role.startsWith("Monster concept sample")));
-    const variants = [f.store.deriveCreature(original.id, "body"), f.store.deriveCreature(original.id, "equipment", "cloak"), f.store.deriveCreature(original.id, "opposite")];
+    const variants = [f.store.deriveCreature(original.id, "body"), f.store.deriveCreature(original.id, "equipment"), f.store.deriveCreature(original.id, "opposite")];
     for (const variant of variants) {
       const request = studio.prepare({ sceneId: variant.id, parentId: "", targets: CREATURE_WEIGHTS, note: "", annotationIds: [] });
       assert.equal(variant.creature?.kind, "monster");
@@ -92,7 +92,7 @@ test("monsters share creature guides and controls, freeze concept samples and re
       assert.match(request.prompt, /structured asset request overrides the archetype's original clothing/);
     }
     assert.equal(variants[0].creature?.asset, "body");
-    assert.equal(variants[1].creature?.equipment, "cloak");
+    assert.equal(variants[1].creature?.equipment, "all");
     assert.equal(variants[2].creature?.gender, "male");
     assert.equal(monster.creature?.gender, "female"); assert.equal(monster.accepted_revision_id, original.id);
     const file = f.store.exportRevision(original.id, path.join(f.root, "lich.png"));
@@ -154,7 +154,7 @@ test("creature requests freeze their own rules and weights without environment g
   } finally { f.close(); }
 });
 
-test("body, individual clothing and gender variants preserve their source version and independent histories", async () => {
+test("body, complete clothing sheet and gender variants preserve their source version and independent histories", async () => {
   const f = setup();
   const provider: Provider = { async request() { return response("", png); } };
   try {
@@ -165,11 +165,13 @@ test("body, individual clothing and gender variants preserve their source versio
     f.store.decide(original.id, "accepted");
     const body = f.store.deriveCreature(original.id, "body");
     const female = f.store.deriveCreature(original.id, "opposite");
-    const clothing = EQUIPMENT_SLOTS.map(([slot]) => f.store.deriveCreature(original.id, "equipment", slot));
+    const clothing = f.store.deriveCreature(original.id, "equipment");
     assert.equal(body.creature?.asset, "body"); assert.equal(female.creature?.gender, "female");
     assert.equal(source.creature?.gender, "male"); assert.equal(source.accepted_revision_id, original.id);
-    assert.equal(new Set(clothing.map((s) => s.id)).size, EQUIPMENT_SLOTS.length);
-    for (const variant of [body, female, ...clothing]) {
+    assert.equal(clothing.creature?.equipment, "all");
+    assert.equal(clothing.aspect, EQUIPMENT_SHEET_FORMAT);
+    assert.match(clothing.title, /All clothing/);
+    for (const variant of [body, female, clothing]) {
       const job = studio.prepare({ sceneId: variant.id, parentId: "", targets: CREATURE_WEIGHTS, note: "", annotationIds: [] });
       assert.equal(variant.creature?.source_revision_id, original.id);
       assert.equal(job.parent_id, ""); assert.notEqual(variant.id, source.id);
@@ -178,9 +180,16 @@ test("body, individual clothing and gender variants preserve their source versio
       assert.match(job.prompt, /SOURCE EDIT STARTING CANVAS/);
       assert.equal(hash(f.store.image(ref.image_path)), original.sha256);
       if (variant === body) assert.match(job.prompt, /smooth sexless mannequin/);
-      if (variant.creature?.asset === "equipment") assert.match(job.prompt, /Never center or enlarge the isolated item/);
+      if (variant === clothing) {
+        assert.match(job.prompt, /exactly ONE PNG containing ALL five clothing categories/);
+        assert.match(job.prompt, /three columns and five rows \(15 equal cells\) in one image/);
+        assert.match(job.prompt, /do not invent garments or collapse empty rows/);
+        assert.match(job.prompt_structure!.developer_policy, /COMPLETE CLOTHING SHEET EXCEPTION/);
+        for (const [, name] of EQUIPMENT_SLOTS) assert.ok(job.prompt.includes(name));
+        assert.doesNotMatch(job.prompt, /Each item is its own sheet|only this single existing garment/);
+      }
     }
-    const equipmentJob = f.store.data.jobs.find((j) => j.scene_id === clothing[0].id)!;
+    const equipmentJob = f.store.data.jobs.find((j) => j.scene_id === clothing.id)!;
     const item = f.store.importResult(equipmentJob.id, png);
     assert.throws(() => f.store.deriveCreature(item.id, "body"));
     const wild = f.store.createCreature({ kind: "wild", species: "wolf" });
@@ -189,9 +198,22 @@ test("body, individual clothing and gender variants preserve their source versio
     const exported = f.store.exportRevision(item.id, path.join(f.root, "clothing.png"));
     const metadata = JSON.parse(fs.readFileSync(exported + ".json", "utf8"));
     assert.equal(metadata.creature.asset, "equipment");
+    assert.equal(metadata.creature.equipment, "all");
     assert.deepEqual(metadata.sheet_layout.directions, ["north", "east", "south"]);
+    assert.equal(metadata.sheet_layout.cells.length, 15);
+    assert.deepEqual(metadata.sheet_layout.equipment_rows, EQUIPMENT_SLOTS.map(([key]) => key));
     const reopenedData = migrate(f.store.data);
     assert.equal(reopenedData.scenes.find((s) => s.id === body.id)?.creature?.source_revision_id, original.id);
+    assert.equal(reopenedData.scenes.find((s) => s.id === clothing.id)?.creature?.equipment, "all");
+    // Existing individual clothing assets keep their original layout and identity.
+    const legacyData = structuredClone(f.store.data);
+    legacyData.scenes.find((s) => s.id === clothing.id)!.creature!.equipment = "cloak";
+    const legacy = migrate(legacyData).scenes.find((s) => s.id === clothing.id)!;
+    assert.equal(legacy.creature!.equipment, "cloak");
+    assert.equal(creatureSheetLayout(legacy.creature!, 768, 512).cells.length, 3);
+    assert.deepEqual(creatureSheetLayout(clothing.creature!, 960, 1440).cells.at(-1), {
+      direction: "south", equipment: "belt", x: 640, y: 1152, width: 320, height: 288,
+    });
   } finally { f.close(); }
 });
 

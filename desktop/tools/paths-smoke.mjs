@@ -89,9 +89,9 @@ try {
   const originalBytes = fs.readFileSync(original.image_path);
   await page.getByRole("button", { name: "Highlight region", exact: true }).click();
   const box = await page.locator("canvas").boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
-  await page.mouse.move(cx - 45, cy - 35); await page.mouse.down();
-  await page.mouse.move(cx + 45, cy - 35, { steps: 8 }); await page.mouse.move(cx + 45, cy + 35, { steps: 8 });
-  await page.mouse.move(cx - 45, cy + 35, { steps: 8 }); await page.mouse.up();
+  await page.mouse.click(cx - 45, cy - 35);
+  await page.mouse.click(cx + 45, cy + 35);
+  await page.getByRole("button", { name: "Use selected tiles", exact: true }).click();
   await page.getByRole("button", { name: `Draw tiled ${kind}`, exact: true }).click();
   assert.equal(await page.getByRole("button", { name: `Generate 64 × 64 ${singular} tiles`, exact: true }).isEnabled(), true);
   await page.getByLabel(`${walls ? "Wall" : "Path"} description (optional)`).fill(description);
@@ -129,6 +129,7 @@ try {
   await capture(page, `test-results/${kind}-connections.png`);
   const first = await snapshot(page), asset = first.library.scenes.find((s) => s[kind]), tilemap = first.library.revisions.find((r) => r.scene_id === asset.id);
   assert.equal(first.library.annotations.length, 0); assert.equal(asset[kind].source_revision_id, original.id);
+  assert.equal(asset[kind].regions.length, 2);
   const layout = first.library.references.find((r) => r.scene_id === asset.id && r.role.startsWith(walls ? "Wall connection layout" : "Path connection layout"));
   await assert.rejects(page.evaluate((id) => window.studio.invoke("removeReference", id), layout.id), /preserve/);
   assert.equal(first.library.revisions.filter((r) => r.scene_id === source.id).length, 1);

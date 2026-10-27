@@ -12,6 +12,8 @@
     "start": "node tools/launch.mjs",
     "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
     "test:ui": "node tools/smoke.mjs",
+    "test:ai-review": "npm run build && node tools/ai-review-smoke.mjs",
+    "test:workflow": "npm run build && node tools/workflow-smoke.mjs",
     "test:generation": "node tools/generation-smoke.mjs",
     "test:reviews": "npm run build && tsx --test tests/art-reviews.test.ts && node tools/review-smoke.mjs",
     "test:creatures": "node tools/creature-smoke.mjs",

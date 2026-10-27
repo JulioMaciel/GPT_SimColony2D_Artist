@@ -1,6 +1,7 @@
+import { Help } from "./Help";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { GripVertical, RotateCcw } from "lucide-react";
+import { GripVertical } from "lucide-react";
 import { CONTROLS } from "../shared/art";
 import type { Weights } from "../shared/types";
 import { WeightControl } from "./WeightControl";
@@ -8,6 +9,7 @@ import { controlDescription } from "../shared/control-semantics";
 import { inheritedValueLabel, isDirectionParameter, isInheritedControl, LIGHTING_DIRECTIONS } from "../shared/direction-parameters";
 import { ParameterSample } from "./ParameterSample";
 import { fitSamplePair } from "./sample-layout";
+import { sampleCropStyle, type SampleCrop } from "./sample-crops";
 
 const ORDER_KEY = "stronghold.direction-control-order";
 const controlKeys = CONTROLS.map(([key]) => key);
@@ -19,6 +21,19 @@ const sampleUrls = import.meta.glob<string>(
 );
 const sampleUrl = (name: string) =>
   sampleUrls[`../../resources/references/property_samples/${name}.png`];
+const drawingSampleCrops: Partial<Record<ControlKey, SampleCrop>> = {
+  foliage: { zoom: 1.16, focusY: 0.4 },
+  hardware: { zoom: 1.2, focusX: 0.52, focusY: 0.46 },
+  material_contrast: { zoom: 1.08, focusY: 0.48 },
+  ornament: { zoom: 1.14, focusY: 0.56 },
+  outline_hierarchy: { zoom: 1.08 },
+  prop_variation: { zoom: 1.12 },
+  shadow_softness: { zoom: 1.12, focusY: 0.57 },
+  svg_style: { zoom: 1.06 },
+  tile_pattern: { zoom: 1.12, focusY: 0.54 },
+  wear: { zoom: 1.1, focusY: 0.55 },
+  gradient_colors: { zoom: 1.05 },
+};
 
 function savedOrder(): ControlKey[] {
   try {
@@ -31,48 +46,17 @@ function savedOrder(): ControlKey[] {
   return [...controlKeys];
 }
 
-// These two schematic samples demonstrate drawing treatments without a paid request.
-function DrawingSample({ property, more }: { property: ControlKey; more: boolean }) {
-  const id = useId().replaceAll(":", "");
-  const vector = property === "svg_style" && more;
-  const gradient = property === "gradient_colors" && more;
-  return <svg viewBox="0 0 200 200" role="img" aria-label={`${more ? "More" : "Less"} ${property === "svg_style" ? "SVG drawing style" : "gradient colors"} sample`}>
-    <defs>
-      <linearGradient id={`${id}-stone`} x2=".9" y2="1">
-        <stop stopColor="#b1ac8b" /><stop offset="1" stopColor="#656b55" />
-      </linearGradient>
-      <linearGradient id={`${id}-leaf`} x2=".7" y2="1">
-        <stop stopColor="#939a58" /><stop offset="1" stopColor="#45583c" />
-      </linearGradient>
-    </defs>
-    <rect width="200" height="200" fill="#363e2c" />
-    <path d="M0 151L200 135V200H0Z" fill="#53503b" />
-    <ellipse cx="99" cy="162" rx="66" ry="13" fill="#252d23" opacity=".65" />
-    <g stroke="#292e24" strokeWidth={vector ? 2 : 2.6} strokeLinejoin="round">
-      <path d={vector ? "M38 112H162V158H38Z" : "M38 113L79 111L120 114L162 112L160 157L118 159L78 157L39 159Z"}
-        fill={gradient ? `url(#${id}-stone)` : "#8e9174"} />
-      <path d="M39 143H160V158H39Z" fill="#5d6852" opacity={gradient ? .2 : 1} stroke="none" />
-      <path d="M36 110H165V123H36Z" fill="#a4a58a" />
-      <path d="M40 132H159M67 124V132M117 124V132M92 132V146M48 146H154M68 146V157M128 146V157" fill="none" strokeWidth="1.5" />
-      <path d="M91 111L94 74L107 73L112 111Z" fill="#74664b" />
-      <path d={vector ? "M51 69Q47 44 75 42Q79 22 100 33Q122 19 135 44Q159 48 151 71Q164 95 139 102Q121 118 101 102Q72 118 61 98Q39 94 51 69Z" : "M51 70L47 60L54 50L53 44L72 43L77 30L91 32L100 28L112 31L121 27L132 35L135 45L148 45L156 57L150 71L158 85L151 97L139 101L130 111L114 108L101 102L89 109L73 109L61 98L47 95L43 83Z"}
-        fill={gradient ? `url(#${id}-leaf)` : "#78844e"} />
-      {!gradient && <path d="M50 81Q76 99 96 87Q127 104 154 80L150 97L137 101L129 109L114 107L101 101L87 108L73 108L61 97L48 94Z" fill="#4e6241" stroke="none" />}
-      <path d="M66 64Q78 51 89 57M110 53Q128 47 135 65M84 77Q95 69 104 78" fill="none" stroke="#a0a76b" strokeWidth={vector ? 2 : 2.6} />
-      {!vector && <path d="M46 116L57 114M139 115L151 117M53 151L60 150M144 136L150 138M59 69L65 65M117 91L122 94" fill="none" strokeWidth="1" />}
-    </g>
-    <path d="M19 160L24 146L27 161M174 165L178 151L181 164" stroke="#88935c" strokeWidth="2" fill="none" />
-  </svg>;
-}
-
 function Sample({ property, more }: { property: ControlKey; more: boolean }) {
   if (isDirectionParameter(property)) return <ParameterSample property={property} more={more} />;
-  if (property === "svg_style" || property === "gradient_colors") {
-    return <DrawingSample property={property} more={more} />;
-  }
   const separate = sampleUrl(`${property}_${more ? "with" : "without"}`);
+  const illustratedPair = property === "svg_style" || property === "gradient_colors"
+    ? sampleUrl(`${property}_art_comparison`)
+    : undefined;
+  const comparison = separate ? undefined : illustratedPair || sampleUrl(`${property}_comparison`);
+  const crop = drawingSampleCrops[property];
   return <div className={`property-sample-image${separate ? "" : " comparison"}${more ? " more" : ""}`}>
-    <img src={separate || sampleUrl(`${property}_comparison`)}
+    <img src={separate || comparison}
+      style={sampleCropStyle(crop, { columns: separate ? 1 : 2, column: !separate && more ? 1 : 0 })}
       alt={`${more ? "More" : "Less"} ${CONTROLS.find(([key]) => key === property)![1]}`} draggable={false} />
   </div>;
 }
@@ -231,11 +215,8 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, wal
   return <aside className="sliders-panel" aria-label="Drawing and scene controls" ref={panel}>
     <div className="sliders-panel-heading">
       <div><span className="eyebrow">{allowedKeys ? surfaceLabel : "DRAWING & SCENE"}</span><small>{changed ? `${changed} adjusted` : `${visibleOrder.length} controls`}</small></div>
-      <button className="quiet" aria-label="Reset weights to their starting values" title="Reset weights to their starting values" onClick={() => onChange({ ...baseline })}>
-        <RotateCcw size={12} /> Reset
-      </button>
     </div>
-    <p className="sliders-hint">±1 per click · Shift-click: ±5 · {allowedKeys ? "Optional controls at 0 inherit" : "Outline hierarchy 0 inherits"} · Reorder controls · Hover for samples</p>
+    <Help summary="Control shortcuts"><p className="sliders-hint">±1 per click · Shift-click: ±5 · {allowedKeys ? "Optional controls at 0 inherit" : "Outline hierarchy 0 inherits"} · Reorder controls · Hover for samples</p></Help>
     {renderControls(drawingOrder)}
     {wallOrder.length > 0 && <section className="wall-controls-section" aria-labelledby={wallsHeadingId}>
       <h3 id={wallsHeadingId}>Walls</h3>
@@ -248,11 +229,12 @@ export function DirectionSliders({ baseline, targets, onChange, allowedKeys, wal
       style={{ left: preview.left, top: preview.top }}>
       <span className="eyebrow">VISUAL SAMPLE</span>
       <h3>{control[1]}</h3><p>{controlDescription(preview.key, control[3])}</p>
+      {preview.key === "ornament" && <p>Plain functional construction is the default for doors, chests and furniture. More trim is a deliberate adjustment; working fittings remain.</p>}
       <div className={`property-sample-pair${preview.key === "wall_faces" ? " wall-face-sample-pair" : ""}`}>
         <figure><figcaption>LESS</figcaption><Sample property={preview.key} more={false} /></figure>
         <figure><figcaption>MORE</figcaption><Sample property={preview.key} more /></figure>
       </div>
-      <small>{preview.key === "wall_faces" ? "Your supplied wall comparison" : ["svg_style", "gradient_colors"].includes(preview.key) ? "Schematic example" : isInheritedControl(preview.key) ? "Illustrative art sample" : "Example from the original studio"} · Your scene stays intact</small>
+      <small>{preview.key === "wall_faces" ? "Your supplied wall comparison" : isInheritedControl(preview.key) ? "Painted visual sample" : "Painted studio sample"} · Your scene stays intact</small>
     </div>, document.body)}
   </aside>;
 }

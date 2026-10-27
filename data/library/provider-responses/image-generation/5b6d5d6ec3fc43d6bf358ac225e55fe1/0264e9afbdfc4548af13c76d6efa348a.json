@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_01d6f8f6f5956b7c016adff8968d4c87d292c1192d9d907260",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7700,
+    "input_tokens_details": {
+      "cache_write_tokens": 1300,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1300
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 813,
+    "output_tokens_details": {
+      "reasoning_tokens": 249
+    },
+    "total_tokens": 8513
+  },
+  "imageUsage": {
+    "input_tokens": 1447,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 551
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1790
+  },
+  "revisedPrompt": "Generate exactly ONE transparent PNG creature sheet, 768×512, crisp high-detail hand-rendered fantasy game pawn art. A single adult female high-elf farmer identity shown in exactly three equal-width horizontal cells, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Keep all three depictions identically scaled and aligned, same compact body anchor, head position, clothing, colors and proportions. One character only, repeated in three directions. Transparent background with generous even margins inside each cell, no scenery, ground, cast shadow, props, UI, labels, text, borders or visible guides.\n\nDesign: adult female high elf with narrow gently rounded face, swept-back pale blond hair gathered simply, elegant but restrained. Farmer outfit: plain homespun earthy tunic covering the entire compact torso/body, a simple straw farmer's hat, and a plain practical work belt. Keep clothing construction simple and readable. Full upper-body garment silhouette only; compact pawn-like body, slightly enlarged head and short compact torso (adult, not childlike). No separate pelvis or visible waist division; belt sits unobtrusively over the tunic without defining a lower body. No legs, feet, arms, forearms, sleeves implying limbs, hands, fingers, paws, boots, gloves, dangling cuffs, weapons, shields or accessories beyond the stated hat, tunic and belt.\n\nApply per-art feature targets consistently in all views: nose absent; mouth absent; teeth/fangs absent; separate eyebrows absent; ears absent entirely (no pointed ears in any direction); hands absent; scars absent; tattoos absent; no waist definition. Preserve eyes and hair; the elf identity should read through the refined narrow facial structure, swept hair, mature elegant presence and outfit, without restoring any omitted feature. Front and profile faces have eyes only as facial features, with no nose, mouth, brows, ears or teeth. Back view is a genuine rear view, showing hair gathered at back, hat from behind and back of tunic, no face.\n\nStyle: use only the visual drawing language of the supplied master-style collage, not its characters, costumes, weapons or layout. Clean strong dark outer contours, finer subdued interior seams, earthy muted-but-rich colors, compact readable shapes, broad smooth hair masses, sparse quiet surface marks, restrained matte cel shading with flatter fills and clear cel steps. Slightly simplified bold silhouette, pronounced clear outer contour, fainter interior lines, smooth uniform contours, modest stepped shadows, plain surfaces with rare restrained trim. Keep artwork crisp, polished hand-drawn fantasy pawn-sheet illustration. No extra characters or objects.",
+  "imageToolCallIds": [
+    "ig_01d6f8f6f5956b7c016adff89aa61487d2aa9e54bb32ed6a36"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_01d6f8f6f5956b7c016adff89aa61487d2aa9e54bb32ed6a36",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly ONE transparent PNG creature sheet, 768×512, crisp high-detail hand-rendered fantasy game pawn art. A single adult female high-elf farmer identity shown in exactly three equal-width horizontal cells, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Keep all three depictions identically scaled and aligned, same compact body anchor, head position, clothing, colors and proportions. One character only, repeated in three directions. Transparent background with generous even margins inside each cell, no scenery, ground, cast shadow, props, UI, labels, text, borders or visible guides.\n\nDesign: adult female high elf with narrow gently rounded face, swept-back pale blond hair gathered simply, elegant but restrained. Farmer outfit: plain homespun earthy tunic covering the entire compact torso/body, a simple straw farmer's hat, and a plain practical work belt. Keep clothing construction simple and readable. Full upper-body garment silhouette only; compact pawn-like body, slightly enlarged head and short compact torso (adult, not childlike). No separate pelvis or visible waist division; belt sits unobtrusively over the tunic without defining a lower body. No legs, feet, arms, forearms, sleeves implying limbs, hands, fingers, paws, boots, gloves, dangling cuffs, weapons, shields or accessories beyond the stated hat, tunic and belt.\n\nApply per-art feature targets consistently in all views: nose absent; mouth absent; teeth/fangs absent; separate eyebrows absent; ears absent entirely (no pointed ears in any direction); hands absent; scars absent; tattoos absent; no waist definition. Preserve eyes and hair; the elf identity should read through the refined narrow facial structure, swept hair, mature elegant presence and outfit, without restoring any omitted feature. Front and profile faces have eyes only as facial features, with no nose, mouth, brows, ears or teeth. Back view is a genuine rear view, showing hair gathered at back, hat from behind and back of tunic, no face.\n\nStyle: use only the visual drawing language of the supplied master-style collage, not its characters, costumes, weapons or layout. Clean strong dark outer contours, finer subdued interior seams, earthy muted-but-rich colors, compact readable shapes, broad smooth hair masses, sparse quiet surface marks, restrained matte cel shading with flatter fills and clear cel steps. Slightly simplified bold silhouette, pronounced clear outer contour, fainter interior lines, smooth uniform contours, modest stepped shadows, plain surfaces with rare restrained trim. Keep artwork crisp, polished hand-drawn fantasy pawn-sheet illustration. No extra characters or objects.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_01d6f8f6f5956b7c016adff8968d4c87d292c1192d9d907260",
+    "object": "response",
+    "created_at": 1793063062,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793063095,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_01d6f8f6f5956b7c016adff897a47087d29a178bf7dc714c03",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_i3FFoBarz0EjYULeWpkhGKewxX1tN8sQFNhnplxWlH8vgYITNwyAbSemheskkxZ3utZdenT00o8ikceBIC-yJtG_RBm7VrYOWlSdJmbVR3cayTAeXJWtzfnr1WA3nqBWGjnA2ssv9r9K8I_Su9RPpUmPMR43blWhtZX7DInCF74_5KvAgfJZJ2tJzy06endLYt-vPBxyOR8KKtuJHo6W2rtzPzEPCxxs6LTwtXW0fndcjwb9eUZ3iR3msa94UAh9DKzV1hxyCep4QQZg1h3rw68uqK6uxZSB2Cw6vyLaDSLHHmNOPiVA6D0VltgVZxE8uAPVDsc_fnsRSZdRWtt4aghrUP27oIypuFy0fbEiBYoWgQ9Ql_vfbzDf6y6ZfpDiMLA5sec-P4JMXNcY9NVfJGW1hjkX0JbhdQhzrqTqpFyuJIP9nbKUhYBKjXO1sxK8zSfniXdOBrNthzhbc6xAr0SYGgUUwBLxIoYRIma8mYlckxiqtDX8l1UZTXEyRaWM7mdDluFSkmd2QpGWi01ch8wQmfnOT6Ic0p4tbNJGws8iIehPCxjNby-_HUIdC2M-LlJIbdQAsw531ft97UP2T_x-TaM6vD3hLsbWbbUpNSbQg5F6iC7tuLdmEIgOARBIWP_LE2g8Dy_sVlMQTKBI0xePbZ1TyaowixpFNYsDrPzbeuN8Cjb-B8WedkIQS2MNzhZnlZ0uSCCKN5sgZ16c1DBMG1ZtlDdcAeiG9ahT73Y9fuxL0qh4rUHKMQub7gGNiNGaWXmWPStpnsTr7knDMUJkkEWxwzq1VXJl9_DqSk3Lp8KNp0f7q8NYBl3I5i_tlXnBPAfJXoPwuLQgGyWTz21sHMh76p3yYZ1-DnLImvupiI4S_aa4wK-8TYwkTxl--jyP314SlWhfH1mwOmLMF9s9recyIz9rT-DEtj_XoET6y355ML2ruYGSdjL2LuXxaSftY5tI29T4JtZjlcsHtVZUjS8TE2ItXg_HJMtBMl62m_HIISomESCOhHD0nrIVSw8eKue1c8olGAtR7LaK16OSreL8Hn4LDpaafLpJhu2NX9wQPZtSkJLTIpDrVkkEyOqwVJdr88hrkPjEE9BsKV6-B0TRIoDAXvzKc0dcdN2Tkbw9biXhECu5x6PAeKc7y2Ug5ezrh2xCpC_FpZ5By9yUoC4xiBPY-LlDmx5KDEBndjjOG3kYa28HPngUFoOjTG_zecoJMY6tWb3IbrKGrdz16LGEITJiut6MxJEN6o75BJ0uWWaUBv8y8t0TlMKQfc2dZn_nNVdQM_GCCgqxNONw4ujEEVezlYsjxqxoiCOEDmuYQK4i9T-q5Cdj98_Pn4Ihl5R5zjVQnIaeVvp3Amc-L6VYoUSx10L1q9TFm35iFuYF30d1lkrgRgmOAQHy6Dzqu8_uS49mTCL7X93qONRYwFw33BnSWC_UqGT4IxI89DCO1w2klGODf81n2hoWeLH2Pe-Lyz5XXib2u_JBtesvpG88OLuFdI640VorPj9IFuAK7XTSwkUcVcSQ_K1wLo3kXwNVjnTX-kEYatvDvA8ut2cGH0z20St-Ne4T5lzJJOfdicHdqyhN8YP-Qh38sswmA-xYH0BcKWdsRLfKvNPFI12z7X5-vZg1RQExGqyfj0vWWKBKPrXlCUE9oMut2C5PHsFXU_V_ctRcfuE8y69xZrcUmLI_d-tXUgDFmP1Fh11cTsOWyh3j6b2ROPTtxpPkLriVii13GOXHyYqWjwG7yCF4nDL4GhBZ_En8Bv9N2ygdTljxIneqPhqQfRBbjxt_dn5mxXt9y3tE2FrDTWTMEihMqDrckMh93L1okOaWtqQAxVbpkLpdmet5w3gCrp0T3qxFXqEoWLoRY6MXP-IBkPmwidie588zJwhfdVtP_aQ6Z4Mr_dh7p6muHK9LAq1tB0TyAJAf5RiKB76lceYHL87QVetZ0pkC_3sFekBZ6Z08WWa1PzmT8wPSOcK8aMFfqbrDrtkU5L1sBC6LXjuQnN29fXN-H92gplz7t-x4Ge5Ef3lOQy624N3B8K33Ws8u8sKuzNB9_v7DYWFXUFlVdiR4WOZbNC0AhRIMIWaDRU9673PFK4MsC4cgtM0IHmPGSHMGDOzi-axGw6kUm6-Bl3-eiL8ywV-VnQmU4tpuX-c7JkZYV01d6lEiWjWYK4CrRQiPsebZyjK68hqxhspgP9KowM_e4MVAfwHlMfPwrHdn1ZiA337jlJl3Q-ywZLCQw8OeMJfenrX-pVaBSRGnTNDWOguvp6_EKufshCxUksHKzrPBYTcryga9bTuvdMWt_zmSmEJMuUWN6Ws_3-TtAYNMa13y_JFUZDXJRGjjw6PvIcrQd_D8QD3492974yUva0VwhUdvsmx-hxLDJHjisH8-OcE_J7KMQUg7Ad9P-S22OZLi7hgZlRXqOOdepubPMqI-4-BABon_JXcR5NvZNvGe2SnValXB05BlkQ1D9i_FqnPkbgqvPbFcjno8hX9LRGGOsUUIDeobxLF-zstXJNnqHAqGo65NmRG_nWVcrunXj35yDMrhxg9W60D66068fn1QZtOwPHZep08vqZlIUfEF6CcXiidR3iQaq3_km6sl7xhH6yMrUbi5r6TKQXmkkWFJ-c9QAgsU0wQOdbvRUVd72A8VEkfF9NJJHoGs_AMh9-s1Y4OwOeQ8eWfVZqvORjbk6z7mFbLXs9b3JVMeEGmo6Ur-SW8f7iuZvFTdHe-bZ-J9tiEh3Y9Ugl4eWzVNP4wQHG2BJxScAEg3dYNVOaIBkd2M2K1JaI5IaCNDqMHWQ19wk0Yl3lDRFUH4u7mqtlwiV3ONmEbvDWTYPMU7viS0vzOIXljWv_Vpy6Ol-gmPfrEnnTP5xpc_k3-BwQJ4H1EcSkHHAeF3nYfEmdqrwLF4sNBMkjM0ajDLADO7R3B0qp_7r8cFSW0DVQzXCorwJezv1CoyIUVf89POw4y9wneNMvIpxijCx3OGYvz3hL7077WuC166HnJH_KTNBJ2U4BND6iQprlwO8c7qERBBfvBI1m3awtDifMbBT5q7PKz7tcdRgUbnbM9ldan7eE836I4ht3pAYhhbnqPq0BSAZTYqAA7J9dDnRkZMCMNVhvhWCF2W9oIJyrwK5vAYKIwR4i3ju-XNoMV7rbs9UgcQ_C3-Kf-cX4nIZNDS-iZUDQtuwwj0EPahyhu9yUCkrfxWj6MlUcqSL8bdIqbkxEYhRINeQrX4EV0otz0w-I3A6nhKqOgVAFPp_TZvqzvVPeAE3zW5fB2ctgmSbALm1LdNzsNY1X1_YVGbgZD__KBgjG5OIsfE9gJKPaNko9vmK8eN4dV0jWEs2lKYyt6xUOa0ecY3caihvR3oJVdI3fxNsBz6E0SsrEa2__hWR75mFsC0rykszKGPbkwePjbU6_Y-eHTS1O0rlszt7KAasXg6T_OZtZB59TOjzXYEp4PSBLoCFfGg4pNC88fTB6YbMrdPnTM-MCiUQKfPDrnZ5eTWZ_0jj0Bdn3mhNEKI3YygLw5sOkctQgiK6tPC2qt84LHW7WOkjZ08Fb9SQAW3WtP_M2vzTc48WrNnECm2G4iGsTsZZ0sWOx94LkJXlLbuK4IqwDEPxXha3FBv2NyP6VuyxM66KnwAMGtgBM1txtWc61",
+        "summary": []
+      },
+      {
+        "id": "ig_01d6f8f6f5956b7c016adff89aa61487d2aa9e54bb32ed6a36",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly ONE transparent PNG creature sheet, 768×512, crisp high-detail hand-rendered fantasy game pawn art. A single adult female high-elf farmer identity shown in exactly three equal-width horizontal cells, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Keep all three depictions identically scaled and aligned, same compact body anchor, head position, clothing, colors and proportions. One character only, repeated in three directions. Transparent background with generous even margins inside each cell, no scenery, ground, cast shadow, props, UI, labels, text, borders or visible guides.\n\nDesign: adult female high elf with narrow gently rounded face, swept-back pale blond hair gathered simply, elegant but restrained. Farmer outfit: plain homespun earthy tunic covering the entire compact torso/body, a simple straw farmer's hat, and a plain practical work belt. Keep clothing construction simple and readable. Full upper-body garment silhouette only; compact pawn-like body, slightly enlarged head and short compact torso (adult, not childlike). No separate pelvis or visible waist division; belt sits unobtrusively over the tunic without defining a lower body. No legs, feet, arms, forearms, sleeves implying limbs, hands, fingers, paws, boots, gloves, dangling cuffs, weapons, shields or accessories beyond the stated hat, tunic and belt.\n\nApply per-art feature targets consistently in all views: nose absent; mouth absent; teeth/fangs absent; separate eyebrows absent; ears absent entirely (no pointed ears in any direction); hands absent; scars absent; tattoos absent; no waist definition. Preserve eyes and hair; the elf identity should read through the refined narrow facial structure, swept hair, mature elegant presence and outfit, without restoring any omitted feature. Front and profile faces have eyes only as facial features, with no nose, mouth, brows, ears or teeth. Back view is a genuine rear view, showing hair gathered at back, hat from behind and back of tunic, no face.\n\nStyle: use only the visual drawing language of the supplied master-style collage, not its characters, costumes, weapons or layout. Clean strong dark outer contours, finer subdued interior seams, earthy muted-but-rich colors, compact readable shapes, broad smooth hair masses, sparse quiet surface marks, restrained matte cel shading with flatter fills and clear cel steps. Slightly simplified bold silhouette, pronounced clear outer contour, fainter interior lines, smooth uniform contours, modest stepped shadows, plain surfaces with rare restrained trim. Keep artwork crisp, polished hand-drawn fantasy pawn-sheet illustration. No extra characters or objects.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_01d6f8f6f5956b7c016adff8b66e2087d2a8596ff91197d1d4",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_i3jFabAY3xjRZ7FBdSqj7qasUH2yRWNtsMZAfX5uOGPTHhLK35NoQAQZ9n3PO_wzQRatr2b45KXXvDn7HhHjXNdknz4zrRUEsvZoRtuG2scYMHdXBCMWvUZthGoccvibV-6qYXdluZ0D56RPViPjIUM3XzfsATkDsMISB95xih9Nm9E9wlHss2E5I3nbGZWpOP8N32_VA2cgPyUkxDEimaEWq7UMg566fvXWcQGBrHvc9e12Ekq52F3V5Q06L5IUYpmH3oQf4wys7fqAKq5c3n589oJGCC8EZbV1xrRXh24JhW_TEdT1vHy9EBTHR-qwHMUc3KVerYHQftN3yLRpJ10hB0Y1Z05kcTkIgtf9jM8Z8TMpHlcmfFqK2h16tS42M-walHm_cMxGy0V2shcZiFLPxP8KHOFRob2GxO1iJ4Z8CYJNnYhD9V5aOJKf82shQp80kEC1kQatqAVdRRYQFy8N4PJwhKtTNiJL4bvZknuARgDlbe--fLkZldynMkjpqo6La7cqr_avnoIPm39ceFrncY05PBB2rdeRShvsbfGRKgTFF_PrwExR4OrMZDJsIOhMo8Kg2iRejrdGk9tIFNiE4G6AGMdN6YGMAP4_aCcPF1CTolTkII2_zCiYIkSTZvuLNUcICsekt8a_8E7AuV5_saPugcRIOiu9XVzjQ9yNjHlnsqTk80I0lkeWhWDEvj43y2SjQgq0PznlA5C1BsYMpxZ27I6d43s8UeP1TSiO-aMtdWFjVIPfv-4X__kXzRH61nQ0G06LgtPFBAxz2ZS8-TSkWJOLzC2wtl3c-lotcMZ3T0XJZIcqOSD55pDPNRgyJOZ0ZNqYF0-pc3bmNlBpjxVNIPU58dOa2ic9NI8sK_qpEHpOVU6dDI41Lb4sau2x2oNldaemf-qWFZoqjdkWR5xWkdGwE6TcyyWBAvmAKRWW2Xpy0eGVNzYZEwDLdXxX0nv824BOw3wpRlWCUHDd0Sw2Zr_WmhCrX6qXyyzr_ERWkhf4puC6AljxMcqACPkdAFLRiHyaUGSk44DlE9VlHndAVfCTx7D4p3TCh2zjQEy5scZk2GYsoz-jGlGIbQZjf2xg7IdPAvjTsW_sWPV4TIN2ii5MX8pmE_XKv6Ys9p0BzU1KmjlkEkRimA6ICOZI3J0_QfkCOvAyJdck7RduSmZIb6S23UpHTFjfgAKAL4As1r7g7-2qbCJ7evGp6dYE2fDFRUfWBgl0mvwBqx5AfMgbEVVk316aX0SLI263v14vsy-fB4rEouvHH2nFbDZ3s4CQvVFtOp-8fHiKFhckLCcciq9nXZrEhE-SEG_xNBmT04C2LENzFQfm4sEMoqgD5gBU_-Ro249p9eNz4nvSHcQtf-EGva-EcmwpdbRWL_dl7KYmI3J28iuwF6JXUgT-kefYzC1JPNrxzOKhtlH2yBumrINvGAzyOy-V7FfaHUhIYD5KHynbwYgcdcicvEQAx3gdFKHY9g9dWmGsM2i599i8eXXa3VqkUOkt86pPovVcSzvhZ5DiIxQ0K98tHkUgokvP8zRzXe1WrSnOnlT3eQ2j7m2WP3qX1Okya_ll-5zaL5nPleRrks_FQVxPXTXUtID6vNRNzlc266kkbCNa4Zs7MFMMPC45SwCab3MNMG2R8ILVSc0pcV4j-slxDBadwMFes6_gV28NiA9yfw-ucRSwIbuVyQlVMJ57UdH9teahuyQAoBJhAmHHugdkUw2XfvAumlg-ckV5O4YZyDInT-jRMEt9tAOYJUNcdaWXNgsctjWxBytAuNK7iFcjG8edp-CJ9bXhBcZIqgDn68NPgjlKUQZOCHgEmbwh4Z5grv2HIHhQmVnzE61blDbVtmAoP78KR0uyy_pe4wYZMGZy-aoAdex7R0004LyA9OfZZtCm0y_G9loUnx5hXMRzkHg3CybnJGJ4VYwKOrOz3cYkV5K2LLs1QfwvSHq-GPSc5dmNftc6hXpFdha76ZbD-CpcxcNIkjBdN-dy6zsspPRexSOkP420Gi02ta09fJDH9btyLFlyum3x2V722dpYYVsJnHLF9d1jr0GkW9WgusJRb1jQJxS8JyveJMnrN_NR_QTZqTTIyRgPygGzUX6Z5CgLDjnEPG06xnzHRDIzX6rYMk8fPzwul8PEplL5Ykp1qFXNuIJDzLYWvoanOl6ttN5-3ZhZvf4lMGcmFjSuCfwk8WgCWPypfs0QRDa3xLiA0aLURosAKK0YfvjtAj563Fs2bjxGsQ5yyWKbN0oEhc7ZPZGEXYey2b-3qjZo6ePqbGsDATUkIRLHVCOaYHNvKiIhw6y6m8azaEeUymo9ig-dyLJC5QR3sXnyrBp_sb-1otLZY6DxdCl6JKvkRPxsaGeYeYk1MWv1_nIToaiv1tUKaYTRIvAVwbrsAmx8VNEApZsWY2z793oD_o3UIA9PhUZzzvulGMhJgu6NAFyX2SZQ==",
+        "summary": []
+      },
+      {
+        "id": "msg_01d6f8f6f5956b7c016adff8b783f487d2ad60388302f43fed",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1447,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 551
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1790
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7700,
+      "input_tokens_details": {
+        "cache_write_tokens": 1300,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1300
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 813,
+      "output_tokens_details": {
+        "reasoning_tokens": 249
+      },
+      "total_tokens": 8513
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

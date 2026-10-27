@@ -1,0 +1,343 @@
+{
+  "id": "db795ea7b720405a9c2f50469acf032f",
+  "created_at": "2026-10-25T01:10:41Z",
+  "status": "uncertain",
+  "corrections": [
+    {
+      "annotation_id": "control-outlines",
+      "status": "uncertain",
+      "evidence": "overview: The result has stronger, clearer outer contours than the Parent across the three views, while the silhouettes remain crisp.\ndetail: The outer contours are darker and substantially thicker than in the Parent, but interior hair, cloak, and garment lines are also heavier rather than remaining finer and separately emphasized. No detail crops were supplied; this assessment uses the whole images.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "improved",
+        "evidence": "overview: Outer-contour strength increased from the Parent to the result.\ndetail: Outer-contour strength increased from the Parent toward the requested stronger, clearer outlines."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.08,
+          "y": 0.24,
+          "width": 0.25,
+          "height": 0.48
+        },
+        {
+          "x": 0.4,
+          "y": 0.27,
+          "width": 0.18,
+          "height": 0.48
+        },
+        {
+          "x": 0.68,
+          "y": 0.26,
+          "width": 0.25,
+          "height": 0.48
+        }
+      ],
+      "repair_instruction": "Keep the stronger outer contours, but reduce interior-line weight so interior seams remain finer and distinct from the outer contours."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "b02ad1ef8dea42ae9529ed0ad56ec28e",
+      "created_at": "2026-10-25T01:10:42Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views, one horizontal row with equal cells: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Never copy the multiple subjects or the front-first order from the reference collage. All three views must show the SAME creature, gender, outfit, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across all three cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}, and features ([]). Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion, generic visible change, and progress are separate: an already satisfied outcome can be unchanged, and a changed result can regress. Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"control-outlines\",\"original_user_comment\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"}CREATURE VISUAL REVIEW CONTRACT — VERSION 1\n\nReturn one top-level creature_visual_checks object: {version:1,views:[...]}. Return exactly one entry for each applicable view, in NORTH/EAST/SOUTH order: north, east, south. This checklist covers only the submitted boundary correction, preserved features named in its contract, and actively submitted slider targets. Do not grade deferred controls, infer success from slider values, or declare the whole creature compliant.\n\nFor each view include boundary only when that view is listed in the repair contract. Its boundary object must include status (satisfied, unmet, uncertain), progress ({version:1,outcome:improved|unchanged|regressed|uncertain,evidence}), evidence (specific parent/result observations), and evidence_basis. The completion status and direction of progress are separate. In overview use evidence_basis whole_sheet. In detail use paired_closeup only when that view has paired clean Parent/result close-ups attached; otherwise use whole_sheet_only or insufficient and mark boundary uncertain. A close-up is detail evidence, not native provider pixels.\n\nFor each repair-contract view include preservation as exactly one item per listed preserved feature, with feature, status (preserved, preexisting_noncompliance, regressed, uncertain), and evidence. Compare the clean Parent and result: preexisting_noncompliance means the same defect was already present and was not materially worsened; regressed means the feature became newly defective or materially worse; preserved means no material loss. Do not propose repairing inherited defects as part of this correction. Leave preservation empty outside the requested repair views.\n\nFor every applicable view include active_targets as exactly one item per submitted control with control_key, target, status (satisfied, unmet, uncertain), and evidence. Check each target in the actual result across that view; sliders are requests, not evidence. Use [] where there are no submitted controls.\n\nFROZEN REVIEW SCOPE\n\n{\"repair_contract\":null,\"submitted_controls\":[{\"annotation_id\":\"control-outlines\",\"control_key\":\"outlines\",\"label\":\"Outline emphasis\",\"target\":80,\"instruction\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"}]}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "passed",
+      "corrections": [
+        {
+          "annotation_id": "control-outlines",
+          "status": "satisfied",
+          "evidence": "The result has stronger, clearer outer contours than the Parent across the three views, while the silhouettes remain crisp.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Outer-contour strength increased from the Parent to the result."
+          },
+          "remaining_regions": []
+        }
+      ],
+      "response_id": "resp_0a5562a32e60d922016add57522a2487d28b89d2dbc09d1baf",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 4283,
+        "input_tokens_details": {
+          "cache_write_tokens": 2490,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2490
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1096,
+        "output_tokens_details": {
+          "reasoning_tokens": 726
+        },
+        "total_tokens": 5379
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\f47e2c5301b34d689fb046b486e855c2\\b02ad1ef8dea42ae9529ed0ad56ec28e.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The result has stronger, clearer outer contours than the Parent across the three views, while the silhouettes remain crisp.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Outer-contour strength increased from the Parent to the result.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": []\n    }\n  ],\n  \"creature_visual_checks\": {\n    \"version\": 1,\n    \"views\": [\n      {\n        \"view\": \"north\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 80,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The North view has clearly defined, stronger outer contours.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"east\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 80,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The East view has clearly defined, stronger outer contours.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"south\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 80,\n            \"status\": \"satisfied\",\n            \"evidence\": \"The South view has clearly defined, stronger outer contours.\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+      "creature_visual_checks": {
+        "version": 1,
+        "views": [
+          {
+            "view": "north",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 80,
+                "status": "satisfied",
+                "evidence": "The North view has clearly defined, stronger outer contours."
+              }
+            ]
+          },
+          {
+            "view": "east",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 80,
+                "status": "satisfied",
+                "evidence": "The East view has clearly defined, stronger outer contours."
+              }
+            ]
+          },
+          {
+            "view": "south",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 80,
+                "status": "satisfied",
+                "evidence": "The South view has clearly defined, stronger outer contours."
+              }
+            ]
+          }
+        ]
+      },
+      "duration_ms": 13592
+    },
+    {
+      "id": "64e2b73bda594ecb913f81aac0e1cf33",
+      "created_at": "2026-10-25T01:10:56Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS — CREATURE SHEET. Compare clean parent and result, using locators only to find issues. Judge each complete request across every relevant view; preserve explicit local scope. Do not infer execution from a prompt. Unchanged defects are unmet; use uncertain when the result cannot establish the request. Later user corrections override earlier conflicting ones. CREATURE DRAWING RULES — LOCKED\nDraw exactly ONE adult creature identity in THREE views, one horizontal row with equal cells: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Never copy the multiple subjects or the front-first order from the reference collage. All three views must show the SAME creature, gender, outfit, colors, proportions and scale.\nUse the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.\nShow the full creature with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across all three cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.\nKeep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.\nCreature feature controls (nose, mouth, teeth and fangs, eyebrows, ears, hands, scars, tattoos and waist) are per-art presence targets: 0 means omit completely; 1 means visible but very subtle; larger positive integers mean greater prominence and definition. They override conflicting guide text, species briefs and broader Face detail / Silhouette controls only for that feature. Teeth require Mouth above 0. Reapply the exact target on every view, even when unchanged from the Parent; do not accumulate emphasis across refinements. No arms, legs, feet or paws are permitted. The Hands control is the sole exception to the default no-hands silhouette and permits compact detached hands only on humanoid pawns or humanoid monsters when positive. Equipment-only sheets never acquire a body, face or hands; waist affects garment fit only. These trials must never become learned global rules automatically; only the user's explicit Export features to global Art Direction command or manual guide editing establishes global feature rules.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: exactly one entry for every supplied annotation_id, with annotation_id, status (satisfied, unmet, uncertain, superseded), evidence, repair_instruction (empty if satisfied), visible_change (changed, unchanged, uncertain), progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}, and features ([]). Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion, generic visible change, and progress are separate: an already satisfied outcome can be unchanged, and a changed result can regress. Distinguish visible progress from completion. USER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"annotation_id\":\"control-outlines\",\"original_user_comment\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"}CREATURE VISUAL REVIEW CONTRACT — VERSION 1\n\nReturn one top-level creature_visual_checks object: {version:1,views:[...]}. Return exactly one entry for each applicable view, in NORTH/EAST/SOUTH order: north, east, south. This checklist covers only the submitted boundary correction, preserved features named in its contract, and actively submitted slider targets. Do not grade deferred controls, infer success from slider values, or declare the whole creature compliant.\n\nFor each view include boundary only when that view is listed in the repair contract. Its boundary object must include status (satisfied, unmet, uncertain), progress ({version:1,outcome:improved|unchanged|regressed|uncertain,evidence}), evidence (specific parent/result observations), and evidence_basis. The completion status and direction of progress are separate. In overview use evidence_basis whole_sheet. In detail use paired_closeup only when that view has paired clean Parent/result close-ups attached; otherwise use whole_sheet_only or insufficient and mark boundary uncertain. A close-up is detail evidence, not native provider pixels.\n\nFor each repair-contract view include preservation as exactly one item per listed preserved feature, with feature, status (preserved, preexisting_noncompliance, regressed, uncertain), and evidence. Compare the clean Parent and result: preexisting_noncompliance means the same defect was already present and was not materially worsened; regressed means the feature became newly defective or materially worse; preserved means no material loss. Do not propose repairing inherited defects as part of this correction. Leave preservation empty outside the requested repair views.\n\nFor every applicable view include active_targets as exactly one item per submitted control with control_key, target, status (satisfied, unmet, uncertain), and evidence. Check each target in the actual result across that view; sliders are requests, not evidence. Use [] where there are no submitted controls.\n\nFROZEN REVIEW SCOPE\n\n{\"repair_contract\":null,\"submitted_controls\":[{\"annotation_id\":\"control-outlines\",\"control_key\":\"outlines\",\"label\":\"Outline emphasis\",\"target\":80,\"instruction\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish above the documented base-style level (clear dark outer contours with finer interior seams) with stronger, clearer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\"}]}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status unavailable. Canvas 768×512, normalized to saved Parent dimensions.\nParent source 768×512 (identity; sha256 9f19f19d5e1297ea3d176026d79f6260574e61fa5a74ec4ce53fbd3a21d2fbcb).\nGenerated provider PNG 1536×1024 (sha256 8c31b6eeb5c37c2e49db50296ee71631a6f00f1aacd3d70e753841f2a21700a1); resize transform to 768×512, scale 0.5×0.5.\nUnavailable or skipped evidence: control-outlines: no valid localized bounds.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.\nNo additional crop evidence is supplied for this detail pass; say so explicitly.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-outlines",
+          "status": "unmet",
+          "evidence": "The outer contours are darker and substantially thicker than in the Parent, but interior hair, cloak, and garment lines are also heavier rather than remaining finer and separately emphasized. No detail crops were supplied; this assessment uses the whole images.",
+          "repair_instruction": "Keep the stronger outer contours, but reduce interior-line weight so interior seams remain finer and distinct from the outer contours.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Outer-contour strength increased from the Parent toward the requested stronger, clearer outlines."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.08,
+              "y": 0.24,
+              "width": 0.25,
+              "height": 0.48
+            },
+            {
+              "x": 0.4,
+              "y": 0.27,
+              "width": 0.18,
+              "height": 0.48
+            },
+            {
+              "x": 0.68,
+              "y": 0.26,
+              "width": 0.25,
+              "height": 0.48
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_0ab435a45663573d016add575fdd7c87d28527eef170719167",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 4657,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 2490
+        },
+        "output_tokens": 1535,
+        "output_tokens_details": {
+          "reasoning_tokens": 956
+        },
+        "total_tokens": 6192
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\f47e2c5301b34d689fb046b486e855c2\\64e2b73bda594ecb913f81aac0e1cf33.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The outer contours are darker and substantially thicker than in the Parent, but interior hair, cloak, and garment lines are also heavier rather than remaining finer and separately emphasized. No detail crops were supplied; this assessment uses the whole images.\",\n      \"repair_instruction\": \"Keep the stronger outer contours, but reduce interior-line weight so interior seams remain finer and distinct from the outer contours.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Outer-contour strength increased from the Parent toward the requested stronger, clearer outlines.\"\n      },\n      \"features\": [],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.08,\n          \"y\": 0.24,\n          \"width\": 0.25,\n          \"height\": 0.48\n        },\n        {\n          \"x\": 0.4,\n          \"y\": 0.27,\n          \"width\": 0.18,\n          \"height\": 0.48\n        },\n        {\n          \"x\": 0.68,\n          \"y\": 0.26,\n          \"width\": 0.25,\n          \"height\": 0.48\n        }\n      ]\n    }\n  ],\n  \"creature_visual_checks\": {\n    \"version\": 1,\n    \"views\": [\n      {\n        \"view\": \"north\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 80,\n            \"status\": \"unmet\",\n            \"evidence\": \"The outer silhouette is strongly outlined, but interior hair and cloak lines are also notably heavy rather than finer.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"east\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 80,\n            \"status\": \"unmet\",\n            \"evidence\": \"Outer contours are dark and bold, but interior hair, clothing, and belt lines are also thickened rather than remaining finer.\"\n          }\n        ]\n      },\n      {\n        \"view\": \"south\",\n        \"preservation\": [],\n        \"active_targets\": [\n          {\n            \"control_key\": \"outlines\",\n            \"target\": 80,\n            \"status\": \"unmet\",\n            \"evidence\": \"The outer silhouette is strongly outlined, but interior garment, belt, and facial lines are also heavy rather than finer.\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+      "creature_visual_checks": {
+        "version": 1,
+        "views": [
+          {
+            "view": "north",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 80,
+                "status": "unmet",
+                "evidence": "The outer silhouette is strongly outlined, but interior hair and cloak lines are also notably heavy rather than finer."
+              }
+            ]
+          },
+          {
+            "view": "east",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 80,
+                "status": "unmet",
+                "evidence": "Outer contours are dark and bold, but interior hair, clothing, and belt lines are also thickened rather than remaining finer."
+              }
+            ]
+          },
+          {
+            "view": "south",
+            "preservation": [],
+            "active_targets": [
+              {
+                "control_key": "outlines",
+                "target": 80,
+                "status": "unmet",
+                "evidence": "The outer silhouette is strongly outlined, but interior garment, belt, and facial lines are also heavy rather than finer."
+              }
+            ]
+          }
+        ]
+      },
+      "duration_ms": 16955
+    }
+  ],
+  "crops": [],
+  "crop_evidence": {
+    "version": 1,
+    "status": "unavailable",
+    "reason": "control-outlines: no valid localized bounds",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 768,
+      "height": 512
+    },
+    "parent": {
+      "sha256": "9f19f19d5e1297ea3d176026d79f6260574e61fa5a74ec4ce53fbd3a21d2fbcb",
+      "width": 768,
+      "height": 512,
+      "transform": {
+        "method": "identity",
+        "source_width": 768,
+        "source_height": 512,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "8c31b6eeb5c37c2e49db50296ee71631a6f00f1aacd3d70e753841f2a21700a1",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "9b2ca5a2e5bac5d08f42a294dbbe4229329d4a09011995d1ec870989b02f9037",
+      "transform": {
+        "method": "resize",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 768,
+        "comparison_height": 512,
+        "scale_x": 0.5,
+        "scale_y": 0.5
+      }
+    }
+  },
+  "disagreements": [
+    "control-outlines",
+    "control-outlines"
+  ],
+  "creature_visual_checks": {
+    "version": 1,
+    "views": [
+      {
+        "view": "north",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "outlines",
+            "target": 80,
+            "status": "uncertain",
+            "evidence": "overview: The North view has clearly defined, stronger outer contours.\ndetail: The outer silhouette is strongly outlined, but interior hair and cloak lines are also notably heavy rather than finer."
+          }
+        ]
+      },
+      {
+        "view": "east",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "outlines",
+            "target": 80,
+            "status": "uncertain",
+            "evidence": "overview: The East view has clearly defined, stronger outer contours.\ndetail: Outer contours are dark and bold, but interior hair, clothing, and belt lines are also thickened rather than remaining finer."
+          }
+        ]
+      },
+      {
+        "view": "south",
+        "preservation": [],
+        "active_targets": [
+          {
+            "control_key": "outlines",
+            "target": 80,
+            "status": "uncertain",
+            "evidence": "overview: The South view has clearly defined, stronger outer contours.\ndetail: The outer silhouette is strongly outlined, but interior garment, belt, and facial lines are also heavy rather than finer."
+          }
+        ]
+      }
+    ]
+  }
+}

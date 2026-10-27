@@ -540,7 +540,7 @@ test("latest-rule redraw uses the brief and base controls, preserving version ed
     assert.deepEqual(job.annotation_snapshots, []);
     assert.equal(job.automatic_correction, undefined);
     assert.ok(job.guide_ids.includes(guide.id));
-    assert.ok(job.references.some((ref) => ref.role === "Master style"));
+    assert.equal(job.references.some((ref) => ref.role === "Master style"), false);
     assert.ok(job.references.some((ref) => ref.role === "Layout"));
     assert.equal(job.references.some((ref) => /Parent|correction|Target region/.test(ref.role)), false);
     assert.equal(revision.parent_id, "");
@@ -675,7 +675,7 @@ test("version 3 prompts freeze authority, keep dynamic evidence once, and invali
     order.push(structure.developer_policy.lastIndexOf("baseline style"));
     assert.ok(order.every((index) => index >= 0));
     assert.ok(order.every((index, position) => position === 0 || order[position - 1] < index));
-    assert.match(structure.user_content, /SVG drawing style: make a slight decrease relative to the Parent, toward more hand-inked, irregular drawing paths/);
+    assert.match(structure.user_content, /SVG drawing style: make a slight decrease relative to the Parent, toward more organic controlled contours/);
     assert.match(structure.user_content, /drawing treatment, not a file-format control/);
     assert.match(structure.user_content, /Shading depth: make a pronounced decrease relative to the Parent.*finish below the documented base-style level/);
     assert.match(structure.user_content, /Never override camera/);
@@ -699,7 +699,7 @@ test("version 3 prompts freeze authority, keep dynamic evidence once, and invali
   } finally { f.close(); }
 });
 
-test("stable-prefix/v1 is opt-in, freezes guide and master references before dynamic context, and records cache identity", async () => {
+test("stable-prefix/v1 freezes scene guides without the creature master and records cache identity", async () => {
   const f = setup();
   try {
     const s = scene(f.store), parent = imported(f.store, s.id);
@@ -721,12 +721,12 @@ test("stable-prefix/v1 is opt-in, freezes guide and master references before dyn
     const stableText = stableMessage.content.filter((part: any) => part.type === "input_text").map((part: any) => part.text).join("\n");
     const dynamicText = dynamicMessage.content.filter((part: any) => part.type === "input_text").map((part: any) => part.text).join("\n");
     assert.match(stableText, /Stable guide preference: keep stone marks quiet and crisp/);
-    assert.match(stableText, /Master style/);
+    assert.doesNotMatch(stableText, /Master style|MASTER STYLE REFERENCES/);
     assert.doesNotMatch(stableText, /Vary this edit note|SCENE BRIEF|PARENT IMAGE/);
     assert.match(dynamicText, /Vary this edit note/);
     assert.match(dynamicText, /SCENE BRIEF/);
     assert.match(dynamicText, /PARENT IMAGE/);
-    assert.ok(stableMessage.content.some((part: any) => part.type === "input_image"));
+    assert.equal(stableMessage.content.some((part: any) => part.type === "input_image"), false);
     assert.ok(dynamicMessage.content.some((part: any) => part.type === "input_image"));
     const breakpoints = sent.flatMap((message) => message.content)
       .map((part: any, index: number) => part.prompt_cache_breakpoint?.mode === "explicit" ? index : -1)
@@ -744,10 +744,10 @@ test("stable-prefix/v1 is opt-in, freezes guide and master references before dyn
     if (!structure || structure.version !== 4) throw Error("Expected a frozen v4 stable-prefix payload.");
     assert.equal(validateStablePrefixPromptStructure(structure), true);
     assert.deepEqual(structure.payload_identity.ordered_message_roles, ["developer", "user", "user"]);
-    assert.ok(structure.payload_identity.ordered_reference_roles[0].includes("Master"));
+    assert.equal(structure.payload_identity.ordered_reference_roles.some((role) => /master/i.test(role)), false);
     assert.equal(structure.payload_identity.cache.mode, "explicit");
     assert.equal(structure.payload_identity.cache.ttl, "30m");
-    assert.equal(structure.payload_identity.stable.references[0].image_detail, "high");
+    assert.deepEqual(structure.payload_identity.stable.references, []);
     assert.match(structure.dynamic_user_content, /SVG drawing style/);
     assert.match(structure.dynamic_user_content, /Remove the duplicate western stair/);
     assert.match(structure.dynamic_user_content, /SCENE BRIEF/);
@@ -766,15 +766,14 @@ test("stable-prefix/v1 is opt-in, freezes guide and master references before dyn
     const changedDetail = studio.prepare(input);
     assert.ok(changedDetail.prompt_structure?.version === 4);
     if (changedDetail.prompt_structure?.version !== 4) throw Error("Expected the opt-in payload to remain version 4.");
-    assert.notEqual(changedDetail.prompt_structure.stable_input_hash, structure.stable_input_hash);
-    assert.equal(changedDetail.prompt_structure.payload_identity.stable.references[0].image_detail, "low");
+    assert.equal(changedDetail.prompt_structure.stable_input_hash, structure.stable_input_hash);
+    assert.deepEqual(changedDetail.prompt_structure.payload_identity.stable.references, []);
     f.store.commit(() => { master.image_path = parent.image_path; });
     const changedReference = studio.prepare(input);
     assert.ok(changedReference.prompt_structure?.version === 4);
     if (changedReference.prompt_structure?.version !== 4) throw Error("Expected the opt-in payload to remain version 4.");
-    assert.notEqual(changedReference.prompt_structure.stable_input_hash, changedDetail.prompt_structure.stable_input_hash);
-    assert.notEqual(changedReference.prompt_structure.payload_identity.stable.references[0].sha256,
-      changedDetail.prompt_structure.payload_identity.stable.references[0].sha256);
+    assert.equal(changedReference.prompt_structure.stable_input_hash, changedDetail.prompt_structure.stable_input_hash);
+    assert.deepEqual(changedReference.prompt_structure.payload_identity.stable.references, []);
     f.store.saveGuide("Stable guide preference: use crisp but broader stone joints.", "global");
     const changedGuide = studio.prepare(input);
     assert.ok(changedGuide.prompt_structure?.version === 4);
@@ -1319,14 +1318,15 @@ for (const promptExperiment of [undefined, "stable-prefix/v1"] as const) {
       if (treatment.experiment !== "clean-crop-bounds/v2") throw Error("Missing v2 treatment");
       assert.equal(treatment.payload_version, 2);
       assert.equal(treatment.corrections.filter((item) => item.mode === "clean_crop_bounds").length, 3);
-      assert.equal(job.references.length, 9);
-      assert.equal(job.references.filter((ref) => ref.generation_use !== false).length, 6);
+      assert.equal(job.references.length, 8);
+      assert.equal(job.references.some((ref) => /master/i.test(ref.role)), false);
+      assert.equal(job.references.filter((ref) => ref.generation_use !== false).length, 5);
       for (const ref of job.references.filter((ref) => ref.role === "Target region guide")) {
         assert.equal(ref.generation_use, false); assert.ok(fs.existsSync(ref.image_path));
       }
       assert.deepEqual(JSON.parse(fs.readFileSync(path.join(f.root, "jobs", job.id, "request.json"), "utf8")).image_treatment_experiment, treatment);
       studio.runJob(job.id); await studio.pending;
-      assert.equal(imageItems(bodies[0]).length, 6);
+      assert.equal(imageItems(bodies[0]).length, 5);
       const user = (bodies[0] as any[]).filter((message) => message.role === "user").at(-1).content;
       assert.equal(user.find((item: any) => item.type === "input_image").image_url, `data:image/png;base64,${full.toString("base64")}`);
       assert.doesNotMatch(JSON.stringify(bodies[0]), /Target region guide —/);
@@ -1356,7 +1356,7 @@ test("v2 keeps only the inherited note's locator and records its approximate loc
     assert.equal(job.references.filter((ref) => ref.role === "Target region guide" && ref.generation_use !== false).length, 1);
     assert.match(job.references.find((ref) => ref.role === "Clean correction close-up" && ref.annotation_id === notes[0].id)!.title, /approximate location inherited/);
     studio.runJob(job.id); await studio.pending;
-    assert.equal(imageItems(bodies[0]).length, 7);
+    assert.equal(imageItems(bodies[0]).length, 6);
   } finally { f.close(); }
 });
 
@@ -1873,7 +1873,7 @@ test("explicit outline hierarchy survives drafts and frozen requests without cha
     const studio = new Studio(f.store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
     const job = studio.prepare({ sceneId: s.id, parentId: parent.id, targets, note: "", annotationIds: [] });
     assert.match(job.prompt, /Outline hierarchy: make a clear increase relative to the Parent/);
-    assert.match(job.prompt, /clearer gameplay-object contours against quieter background foliage and terrain/);
+    assert.match(job.prompt, /clearer standalone-object contours against quieter continuous ground cover and background masses/);
     assert.doesNotMatch(job.prompt, /Signed hierarchy offset: 6\.125|Parent offset: 0/);
     assert.match(job.prompt, /no isometric view/i);
     const frozen = JSON.parse(fs.readFileSync(path.join(f.root, "jobs", job.id, "request.json"), "utf8"));

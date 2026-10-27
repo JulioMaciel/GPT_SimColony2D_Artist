@@ -1,6 +1,7 @@
 import { CONTROLS, normalizeWeights } from "../shared/art";
 import { CREATURE_CONTROLS, normalizeCreatureWeights, type StudioModule } from "../shared/creatures";
-import type { ControlRequest, DeferredControl, Job, Revision, Weights } from "../shared/types";
+import type { ControlRequest, DeferredControl, Job, Reference, Revision, Weights } from "../shared/types";
+import { carriedControlGroups } from "../shared/refinement";
 import { controlInstructions } from "./direction-parameters";
 
 /** Saved targets describe intent, not proof that the image implemented it. */
@@ -33,7 +34,8 @@ export function pendingControlRequests(module: StudioModule, targets: Weights, p
       }
     }
     if (!baseline) continue;
-    const instruction = controlInstructions(module, selected, baseline, { keys: [key] }).split("\n")
+    // Cross-control precedence is compiled once, after submit/defer choices are known.
+    const instruction = controlInstructions(module, selected, baseline, { keys: [key], submittedKeys: [] }).split("\n")
       .filter((line) => line.startsWith("- ")).join("\n");
     if (!instruction) continue;
     requests.push({ id: `control-${key}`, control_key: key, label, revision_id: sourceRevision,
@@ -41,6 +43,35 @@ export function pendingControlRequests(module: StudioModule, targets: Weights, p
       turns: [], status: "ready" });
   }
   return requests;
+}
+
+export const CONTROL_BASELINE_ROLE = "Original control baseline";
+export const CONTROL_BASELINE_CONTRACT = "CONTROL BASELINE COMPARISON — VERSION 1";
+
+/** Only ancestors in this scene can provide the original comparison baseline. */
+export function controlBaselineReferences(controls: ControlRequest[], parent: Revision, revisions: Revision[]): Reference[] {
+  const ancestors = new Map<string, Revision>();
+  let revision: Revision | undefined = parent;
+  while (revision && revision.scene_id === parent.scene_id && !ancestors.has(revision.id)) {
+    ancestors.set(revision.id, revision);
+    const parentId: string = revision.parent_id;
+    revision = revisions.find((candidate) => candidate.id === parentId);
+  }
+  return carriedControlGroups(controls, parent.id).flatMap(({ revisionId, requests }) => {
+    const source = ancestors.get(revisionId);
+    return source ? [{ ...source, id: `control-baseline-${revisionId}`, source_revision_id: revisionId,
+      role: CONTROL_BASELINE_ROLE, title: `${revisionId}: comparison only for ${requests.map((request) => request.label || request.control_key).join(", ")}; the current Parent remains the starting canvas`,
+      target_annotation_ids: requests.map((request) => request.id) }] : [];
+  });
+}
+
+export function controlBaselinePrompt(controls: ControlRequest[], parentId: string, references: Reference[]) {
+  const groups = carriedControlGroups(controls, parentId);
+  if (!groups.length) return "";
+  return `${CONTROL_BASELINE_CONTRACT}\nCarried control requests keep their ORIGINAL visual baseline. Judge completion by comparing the Generated result with the named original baseline, not by demanding another increase or decrease from the current Parent. A target already achieved in Parent is satisfied when preserved. Compare Parent with Generated only for this attempt's progress. Baselines are comparison evidence, never the starting canvas or a layout target. If a baseline is unavailable, mark that control uncertain rather than inventing relative success or failure.\n${groups.map(({ revisionId, requests }) => JSON.stringify({
+    source_revision_id: revisionId, control_ids: requests.map((request) => request.id),
+    baseline_available: references.some((reference) => reference.role === CONTROL_BASELINE_ROLE && reference.source_revision_id === revisionId),
+  })).join("\n")}`;
 }
 
 function matchingDeferredControl(key: string, selectedValue: number, parentValue: number,

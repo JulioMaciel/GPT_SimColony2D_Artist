@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0a4ba44ec3e1c9d4016ae00263ef0487d2a4654d79e9482d50",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7336,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 463,
+    "output_tokens_details": {
+      "reasoning_tokens": 71
+    },
+    "total_tokens": 7799
+  },
+  "image_usage": {
+    "input_tokens": 1283,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 387
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1626
+  },
+  "revised_prompt": "Generate exactly one transparent PNG creature sprite sheet, 768x512, three equal vertical cells across one horizontal row, no visible borders. Exactly one adult male Great owl identity shown in left-to-right order: NORTH (true back view facing away), EAST (right-facing profile), SOUTH (front facing viewer). Same owl, scale, proportions, colors and vertical alignment in each cell; evenly centered with generous transparent margins. Unclothed wild owl, no garments or accessories. Compact pawn-like broad body composed of a rounded feathered torso and folded wings integrated within body outline; absolutely no arms, legs, feet, paws, hands, or implied limbs. Owl recognizable with large rounded facial disc, small hooked beak, layered broad brown feather masses, and subtle ear tufts. Per-art feature controls: Nose=0, so omit any nose/snount detail; Mouth=0, omit mouth opening or mouth line; Teeth=0, no teeth; Eyebrows=0, no separate brows; Ears=0, no ears (omit the owl's ear tufts too, since ears control is zero); Hands=0; Scars=0; Tattoos=0; Waist=0, continuous rounded torso with no waist division. Keep the required owl identity readable through rounded facial disc, eyes, hooked beak as an inherent beak feature rather than a nose, feathered body mass, and folded wings. Earthy rich brown feather palette, clean dark smooth outer contours, broad smooth layered feather groups with sparse low-contrast markings, modest matte cel shading with flatter stepped fills, simple restrained face, round gentle facial planes, clear crisp hand-rendered illustration. Outer contours bold and clear, interior lines faint, no clutter. No scene, ground, shadows, props, text, labels, UI, weapons, or background; transparent background.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\7c4c8bc01c17431aaaa2f10226b94c3f\\2da919e6d3334f8bac6dfbd0aaddf1a0.json",
+  "generated_at": "2026-10-27T01:45:26Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

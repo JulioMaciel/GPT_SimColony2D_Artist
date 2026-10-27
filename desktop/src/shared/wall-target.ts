@@ -29,7 +29,7 @@ export const WALL_TARGET_ID = "north-south-wall-faces-v1";
 export const WALL_FEATURES = ["left_lateral_face", "right_lateral_face", "narrow_top_cap"] as const;
 export type WallAxis = "ns" | "ew";
 export interface WallTargetSpec { annotation_id: string; axes: WallAxis[]; required_features: string[] }
-type WallTargetAnnotation = Pick<AnnotationSnapshot, "id" | "comment" | "turns"> & Partial<Pick<AnnotationSnapshot, "instruction">>;
+type WallTargetAnnotation = Pick<AnnotationSnapshot, "id" | "comment" | "turns"> & Partial<Pick<AnnotationSnapshot, "instruction">> & { control_key?: string };
 export function hasOpposingWallControlChanges(controls: { control_key: string; from_value: number; to_value: number }[]) {
   const height = controls.find((control) => control.control_key === "wall_height"),
     faces = controls.find((control) => control.control_key === "wall_faces");
@@ -40,6 +40,10 @@ export const CARDINAL_WALL_INSTRUCTION = "Use the cardinal construction referenc
 export const WALL_TARGET_INSTRUCTION = "Draw BOTH left and right masonry side faces flanking a narrower central top cap on every affected north–south wall. These are three distinct structural planes inside the wall footprint. Each side face has visible surface area and masonry courses; an outline, bevel or ground shadow does not count. Keep the grid anchors and cardinal orientation. Rebuild the plane division instead of preserving the current full-width block tops. Match the diagram's geometry, using the scene's existing materials and drawing style; do not copy diagram text, arrows or background.";
 
 export function wallTargetSpec(annotation: WallTargetAnnotation, note = ""): WallTargetSpec | undefined {
+  // Control prose includes preservation constraints (for example, rock facets
+  // preserve wall faces). Those mentions never turn a material control into a wall edit.
+  const controlKey = annotation.control_key || (annotation.id.startsWith("control-") ? annotation.id.slice(8) : "");
+  if (controlKey && !["wall_height", "wall_faces"].includes(controlKey)) return undefined;
   const statements = [annotation.comment, ...(annotation.turns || []).filter((t) => t.role === "user").map((t) => t.text), note];
   const userText = statements.slice(0, -1).join("\n");
   // Original human requests define scope; reviewer interpretations cannot opt in.

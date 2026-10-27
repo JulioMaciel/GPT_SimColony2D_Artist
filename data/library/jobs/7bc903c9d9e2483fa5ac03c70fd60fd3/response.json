@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_02f53e5b591fd603016adffd76ee3487d2ad88ec55ca1e365c",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8768,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 1106,
+    "output_tokens_details": {
+      "reasoning_tokens": 484
+    },
+    "total_tokens": 9874
+  },
+  "image_usage": {
+    "input_tokens": 3453,
+    "input_tokens_details": {
+      "image_tokens": 2816,
+      "text_tokens": 637
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3796
+  },
+  "revised_prompt": "Generate exactly ONE transparent-background PNG creature sheet, 768x512 composition, exactly three equal-width horizontal cells in one row, with one same adult female high elf farmer identity shown left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Match identity, scale, head position, body anchor, colors, outfit and alignment across all views. Full figures, compact torso-only pawn silhouettes, evenly margined inside each cell. Clean dark contours, earthy palette, selective interior lines, modest matte cel shading, refined readable anime-inspired fantasy illustration, restrained adult expression and elegant, readable facial planes. Use the supplied parent as exact identity/composition evidence and master collage only as style evidence; do not copy any other characters or anything else from the collage.\n\nIdentity: adult female high elf, narrow face, pale warm skin, swept/softly tied-back ivory-blonde hair with broad readable locks, straw farmer hat with dark olive band, homespun dark olive-brown tunic with restrained elegant trim and a plain brown work belt with simple buckle. Preserve her existing cheek scar in the same location on the matching visible face views. Outfit colors and identity should match in all three views.\n\nPRIMARY CORRECTION: remove all fabric that covers or suggests arms, including sleeve-like shapes or cloak-like shoulder extensions; remove all garment fabric below the belt. Clothing is strictly confined to the compact torso and ends exactly at the belt/waist. No cape, cloak, skirt, lower tunic flap or dangling fabric. The belt remains. Do not imply hidden limbs through sleeves, cuffs, gloves, boots or garment silhouettes. No arms, forearms, hands, legs, feet, or paws. No weapons.\n\nApply exact feature targets consistently: nose prominent and clearly defined (5); mouth line clearly defined and prominent (5), calm neutral expression, no teeth; separate clearly defined prominent eyebrows (5); NO ears visible at all (0), even though elf; NO hands (0); scar clearly readable and prominent, same placement on visible face views (5); NO tattoos (0); no waist division, lower abdomen, pelvis, or anatomy (waist definition 0). Teeth/fangs entirely absent. Preserve the eyes and hair. Keep species identity through face, hair, and elegant design despite absent ears. Adult, nonsexualized.\n\nNorth is genuinely the back of the same figure, showing the back of the straw hat, tied ivory-blonde hair, and torso-only tunic ending at belt; do not mirror the front. East is strict right-facing profile with the same hat, nose and mouth profile, visible scar if naturally visible, and torso-only outfit ending at belt. South is frontal with prominent nose, mouth, eyebrows and the same cheek scar. Use no scenery, ground, cast shadow, props, text, labels, borders, UI, or visible guides. Background must be transparent.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\7bc903c9d9e2483fa5ac03c70fd60fd3\\9ff2b6c9dd984ad69433bd752be808f0.json",
+  "generated_at": "2026-10-27T01:24:37Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

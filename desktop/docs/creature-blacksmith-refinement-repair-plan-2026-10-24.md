@@ -4,13 +4,13 @@ Created: 2026-10-24. Last progress update: 2026-10-24.
 
 Artwork: **Human blacksmith · female**, Creature Workspace · N / E / S.
 
-**Overall status: IN PROGRESS. Evaluation complete; implementation 5 of 8 steps complete.**
+**Overall status: IN PROGRESS. Evaluation complete; implementation 6 of 8 steps complete.**
 
 ## Goal and scope
 
 Make a requested creature correction produce visible improvement without repeating ineffective generations, suppressing relevant selected controls, or paying for detail checks that lack detail evidence. Preserve the creature's identity, three-view alignment, unrelated artwork, and immutable version history.
 
-This document is the requested planning deliverable and implementation checkpoint. It is a standalone plan, not an addition to or claim against the existing work-order queue. Existing uncommitted application changes were inspected and preserved when implementation began; no live provider calls were made.
+This document is the requested planning deliverable and implementation checkpoint. It is a standalone plan, not an addition to or claim against the existing work-order queue. Existing uncommitted application changes were inspected and preserved when implementation began. On 2026-10-24, one budget-limited CRE-08 live run was completed against an isolated temporary copy; the original artwork library and profile remain untouched. The model checks found the requested boundary unmet, and the separate human A/B judgment is pending in the isolated Reviews workspace.
 
 ## Progress dashboard
 
@@ -23,9 +23,9 @@ Progress counts completed checklist items, not estimated effort. A checked item 
 | CRE-03 | Restore meaningful comparison close-ups | P0 | DONE | 5/5 | CRE-01 | CRE-04 is the next repair step. |
 | CRE-04 | Preserve and expose selected control intent | P0 | DONE | 5/5 | CRE-01 | CRE-05 is the next repair step. |
 | CRE-05 | Add a targeted creature repair strategy | P1 | DONE | 5/5 | CRE-02, CRE-03, CRE-04 | CRE-06 is the next repair step. |
-| CRE-06 | Verify the correction and preservation efficiently | P1 | NOT STARTED | 0/5 | CRE-02, CRE-03, CRE-04, CRE-05 | Align the submitted request with the review checklist. |
-| CRE-07 | Show actionable progress and actual effort | P1 | NOT STARTED | 0/4 | CRE-02 through CRE-06 | Surface outcomes, deferred controls, and stop reasons. |
-| CRE-08 | Validate, package, and record rollout evidence | P1 | NOT STARTED | 0/5 | CRE-01 through CRE-07 | Complete offline integration checks before live visual proof. |
+| CRE-06 | Verify the correction and preservation efficiently | P1 | DONE | 5/5 | CRE-02, CRE-03, CRE-04, CRE-05 | CRE-07 is the next repair step. |
+| CRE-07 | Show actionable progress and actual effort | P1 | DONE | 4/4 | CRE-02 through CRE-06 | Implement a per-version correction and effort summary; verify historical and restart-safe display. |
+| CRE-08 | Validate, package, and record rollout evidence | P1 | READY FOR VALIDATION | 5/6 | CRE-01 through CRE-07 | Record the user's A/B verdict in the isolated Reviews case; decide whether any further live run is authorized. |
 
 Status vocabulary:
 
@@ -226,54 +226,148 @@ Package command, completion time, exit result, and external receipt path: npm.cm
 
 ## CRE-06 — Verify the correction and preservation efficiently
 
-**Status: NOT STARTED · Progress: 0/5 · Owner: Unassigned**
+**Status: DONE · Progress: 5/5 · Owner: Codex chat owner token b2391b29-13a8-4b7a-91c8-6632df0f8d06 · Date: 2026-10-24**
 
 Dependencies: CRE-02 through CRE-05. Priority: P1.
 
-- [ ] Build the review checklist from the submitted correction contract and applied controls. Check all relevant views; omit deferred controls from the claimed result.
-- [ ] Assess progress toward reduced boundary prominence separately from completion. Preserve already-correct regions and distinguish targeted improvement from unrelated texture or hair changes. Pixel-difference magnitude alone is not success.
-- [ ] Add concise preservation and active feature-target checks to the existing review flow. Record pre-existing noncompliance separately from new regressions; do not turn this repair into an automatic loop for every inherited defect. Never declare the whole creature compliant from a passed boundary correction alone.
-- [ ] Keep overview/detail evidence complementary and their judgments independent. Reuse existing execution policies; measure any proposed conditional or parallel policy before changing defaults. Successful saved assessments survive cancellation or import failure without duplicate calls.
-- [ ] Test complete checklist parsing, per-view failure, disagreements, absent detail evidence, inherited defects, new regressions, and recovery. Record latency and usage by phase without inventing missing prices.
+- [x] Build the review checklist from the submitted correction contract and applied controls. Check all relevant views; omit deferred controls from the claimed result.
+- [x] Assess progress toward reduced boundary prominence separately from completion. Preserve already-correct regions and distinguish targeted improvement from unrelated texture or hair changes. Pixel-difference magnitude alone is not success.
+- [x] Add concise preservation and active feature-target checks to the existing review flow. Record pre-existing noncompliance separately from new regressions; do not turn this repair into an automatic loop for every inherited defect. Never declare the whole creature compliant from a passed boundary correction alone.
+- [x] Keep overview/detail evidence complementary and their judgments independent. Reuse existing execution policies; measure any proposed conditional or parallel policy before changing defaults. Successful saved assessments survive cancellation or import failure without duplicate calls.
+- [x] Test complete checklist parsing, per-view failure, disagreements, absent detail evidence, inherited defects, new regressions, and recovery. Record latency and usage by phase without inventing missing prices.
 
 Acceptance: the final verdict identifies exactly what improved, what remains unmet, and whether unrelated features regressed. Review work supplies useful evidence without adding a third routine checking call or grading unsubmitted style trials.
 
 Likely files: `desktop/src/main/creature-prompts.ts`, `desktop/src/main/corrections.ts`, `desktop/src/main/studio.ts`, shared review types, and evaluation/integration tests.
 
-Evidence: none yet. Next action: define the minimum per-view outcome and preservation checklist.
+Evidence: the frozen creature review contract now requires a complete per-view boundary result with completion separate from progress, exact preserved-feature checks against Parent, and exact active-target checks for submitted controls only. The parser enforces every requested view, rejects omitted/duplicate controls and unsupported close-up claims, and downgrades detail judgments without a paired crop to uncertain. Independent assessment results reconcile per view; preserved, inherited, regressed, and uncertain outcomes remain separate. Preservation issues stop automatic follow-ups for human review without generating repairs for inherited defects. The UI shows the scoped evidence and per-pass elapsed time and token usage, and states that this does not certify the whole creature. Existing dual/conditional/parallel call policies remain unchanged; no third check was added. The blacksmith recovery test simulated a provider retry followed by an import failure and restart: both assessments, usage, latency, and view evidence survived, with no repeated image or review calls.
+
+Files changed: desktop/src/shared/types.ts, desktop/src/shared/corrections.ts, desktop/src/main/corrections.ts, desktop/src/main/creature-prompts.ts, desktop/src/main/studio.ts, desktop/src/renderer/App.tsx, desktop/tests/creature-review.test.ts, desktop/tests/creature-repair.test.ts, and this plan.
+
+Checks: npm.cmd exec -- tsc --noEmit · PASS; npm.cmd exec -- tsx --test tests/creature-review.test.ts tests/creature-repair.test.ts tests/corrections.test.ts tests/blacksmith-repair-baseline.test.ts tests/studio.test.ts from desktop/ · PASS, 107/107; git diff --check · PASS. The unpacked Windows package succeeded with exit code 0 at 2026-10-24 13:03:08 -03:00 and produced build/win-unpacked; receipt: C:\Users\User\AppData\Local\Temp\codex-cre06-package-pre-final-20261024.log. Tests used temporary libraries and mocked providers; no live provider calls or persistent artwork/profile edits were made. No remaining CRE-06 implementation work. Exact next action: begin CRE-07.
+
+Checkpoint record:
+
+~~~text
+Date and owner: 2026-10-24 · Codex chat owner token b2391b29-13a8-4b7a-91c8-6632df0f8d06
+Step ID: CRE-06
+Status and completed checklist count: DONE · 5/5
+Completed work and evidence: Versioned per-view boundary/progress, preservation, and submitted-control checklist; independent overview/detail reconciliation; absent-detail uncertainty; human-review stop for inherited defects and regressions; per-pass latency and usage; recovery after an import failure without duplicate calls.
+Files changed: desktop/src/shared/types.ts, desktop/src/shared/corrections.ts, desktop/src/main/corrections.ts, desktop/src/main/creature-prompts.ts, desktop/src/main/studio.ts, desktop/src/renderer/App.tsx, desktop/tests/creature-review.test.ts, desktop/tests/creature-repair.test.ts, and this plan.
+Checks run and actual results: tsc --noEmit · PASS; focused CRE-06/correction/studio test command · PASS, 107/107; git diff --check · PASS.
+Provider calls and usage, if any: none; all test providers were mocked.
+Remaining issue or concrete blocker: none for CRE-06.
+Exact next action: begin CRE-07.
+Package command, completion time, exit result, and external receipt path: npm.cmd run package from desktop/ completed 2026-10-24 13:03:08 -03:00, exit 0; receipt C:\Users\User\AppData\Local\Temp\codex-cre06-package-pre-final-20261024.log. A final package run follows this checkpoint edit.
+~~~
 
 ## CRE-07 — Show actionable progress and actual effort
 
-**Status: NOT STARTED · Progress: 0/4 · Owner: Unassigned**
+**Status: DONE · Progress: 4/4 · Owner: Codex chat owner token `7b85eab7-781f-4e2d-8b3c-af4a9988afba` · Date: 2026-10-24**
 
 Dependencies: CRE-02 through CRE-06. Priority: P1.
 
-- [ ] Show each version's requested change, submitted controls, observed progress, completion verdict, and manual/automatic origin together. Keep selected draft values visibly distinct from the effective values used for that image.
-- [ ] Explain why the chain stopped: no improvement, regression, uncertainty, failure, cancellation, or limit. Offer a relevant next action such as editing the correction, reviewing locations, or applying a pending control; do not suggest an unchanged retry as the default repair.
-- [ ] Show image-request count, review-call count, generation/review/total durations, and available usage. Label missing cost data as unavailable and avoid combining incompatible model-token categories into a price estimate.
-- [ ] Verify version switching, restart, pending controls, and old job displays. Use actual historical records and synthetic new-policy results without altering the original artwork's status.
+- [x] Show each version's requested change, submitted controls, observed progress, completion verdict, and manual/automatic origin together. Keep selected draft values visibly distinct from the effective values used for that image.
+- [x] Explain why the chain stopped: no improvement, regression, uncertainty, failure, cancellation, or limit. Offer a relevant next action such as editing the correction, reviewing locations, or applying a pending control; do not suggest an unchanged retry as the default repair.
+- [x] Show image-request count, review-call count, generation/review/total durations, and available usage. Label missing cost data as unavailable and avoid combining incompatible model-token categories into a price estimate.
+- [x] Verify version switching, restart, pending controls, and old job displays. Use actual historical records and synthetic new-policy results without altering the original artwork's status.
 
 Acceptance: a user can tell which settings actually ran, whether the requested correction improved, and why another image will or will not be generated. No progress indicator equates a new version number with a successful repair.
 
 Likely files: `desktop/src/renderer/App.tsx`, `desktop/src/renderer/CreatureStudio.tsx`, review/usage presentation helpers, and focused UI checks.
 
-Evidence: none yet. Next action: implement the compact request/result summary using the new saved fields.
+Evidence: the selected version now shows its saved request and interpreted instruction, manual or automatic origin, review verdict, recorded progress, and the controls selected versus the values actually used. Deferred choices remain labeled and link back to the refinement controls. Stop reasons include no improvement, regression, uncertainty or review, check and generation failures, cancellation, and the image cap; the summary gives a relevant follow-up and avoids recommending an unchanged retry after confirmed no progress. The effort summary counts image attempts and distinct review calls, adds measured call durations, separates generation response, image-tool, and review-response token usage, and displays unavailable cost or timing as unavailable. It does not infer progress from the version number. The frozen blacksmith V2 fixture reports its saved one image request, two review calls, token scopes, no recorded progress or durations, and unavailable cost without modifying the library. The UI smoke case covers selected/effective deferred controls, switching versions, old jobs, and restart; reopened V3 summary made zero provider requests. All UI providers were mocked and data was isolated; no live calls, artwork changes, or profile edits were made. Next action: begin CRE-08; live visual judgment remains there.
+
+Checkpoint record:
+
+```text
+Date and owner: 2026-10-24 · Codex chat owner token 7b85eab7-781f-4e2d-8b3c-af4a9988afba
+Step ID: CRE-07
+Status and completed checklist count: DONE · 4/4
+Completed work and evidence: Selected-version correction summary reports request, origin, progress, verdict, selected versus effective controls, stop reason, next action, call timings, and scoped usage. Deferred controls link to the refinement panel. Frozen blacksmith V2 evidence reports 1 image request, 2 review calls, 7,673 generation-response tokens, 3,105 image-tool tokens, 10,189 review-response tokens, no saved progress or durations, and unavailable cost. UI smoke verifies new mocked progress, deferrals, version switching, legacy display, restart persistence, and no request on reopening.
+Files changed: desktop/src/renderer/CorrectionProgressSummary.tsx, desktop/src/shared/correction-effort.ts, desktop/src/renderer/App.tsx, desktop/src/renderer/style.css, desktop/tests/correction-effort.test.ts, desktop/tools/smoke.mjs, and this plan.
+Checks run and actual results: npm.cmd exec -- tsc --noEmit · PASS; npm.cmd exec -- tsx --test tests/correction-effort.test.ts · PASS, 4/4; npm.cmd run test:ui · PASS; git diff --check · PASS.
+Provider calls and usage, if any: none.
+Remaining issue or concrete blocker: none for CRE-07. Live visual validation and human assessment remain in CRE-08.
+Exact next action: begin CRE-08 offline integration and rollout-evidence preparation.
+Package command, completion time, exit result, and external receipt path: final post-checkpoint `npm.cmd run package` from desktop/ will be recorded externally at `C:\Users\User\AppData\Local\Temp\codex-cre07-package-final-7b85eab7-781f-4e2d-8b3c-af4a9988afba.log`.
+```
 
 ## CRE-08 — Validate, package, and record rollout evidence
 
-**Status: NOT STARTED · Progress: 0/5 · Owner: Unassigned**
+**Status: READY FOR VALIDATION · Progress: 5/6 · Owner: Codex chat owner token `35f74331-3e00-4248-9ff6-21ac83146d6e` · Date: 2026-10-24**
 
 Dependencies: CRE-01 through CRE-07. Priority: P1.
 
-- [ ] Pass focused offline tests and relevant integration/UI checks using isolated data and simulated providers. Cover the blacksmith case, another localized creature correction, a deliberate sheet-wide style change, and existing wall behavior affected by shared code.
-- [ ] Prepare a reproducible live comparison specification using a fixed copied parent, one correction, declared control values, and explicit image/text-call caps. Change one strategy variable at a time where feasible. Record the authorized budget before any future paid run; this documentation task makes no such calls.
-- [ ] When live validation is authorized, record actual calls, timings, outcomes in N/E/S, and unrelated drift. Present the evidence for human judgment in the existing in-app Reviews workflow. A single successful image is preliminary evidence, not a general success-rate claim.
-- [ ] Run `npm.cmd run package` from `desktop/` after the final workspace edit for every implementation slice, including documentation updates. Wait for successful output in `build/win-unpacked/`; verify `Start Studio.cmd` still launches without building. Preserve `data/library/` and `data/profile/` throughout.
-- [ ] Record the final delivered scope, test outputs, package result, visual-validation result, remaining limitations, and rollback method. Roll back code/policy defaults without deleting artwork, rewriting frozen requests, or removing historical versions.
+- [x] Pass focused offline tests and relevant integration/UI checks using isolated data and simulated providers. Cover the blacksmith case, another localized creature correction, a deliberate sheet-wide style change, and existing wall behavior affected by shared code.
+- [x] Prepare a reproducible live comparison specification using a fixed copied parent, one correction, declared control values, and explicit image/text-call caps. Change one strategy variable at a time where feasible. Record the authorized budget before any future paid run; this documentation task makes no such calls.
+- [x] Execute the authorized frozen live run, record actual calls, timings, N/E/S outcomes, and unrelated drift, then present the Parent/result comparison in the in-app Reviews workflow. One candidate is preliminary evidence, not a general success-rate claim.
+- [ ] Record the separate human A/B verdict in Reviews, including seam improvement, identity, alignment, garment construction, and unrelated drift. Keep the candidate unaccepted until the user decides whether to keep it.
+- [x] Run `npm.cmd run package` from `desktop/` after the final workspace edit for every implementation slice, including documentation updates. Wait for successful output in `build/win-unpacked/`; verify `Start Studio.cmd` still launches without building. Preserve `data/library/` and `data/profile/` throughout.
+- [x] Record the final delivered scope, test outputs, package result, visual-validation result, remaining limitations, and rollback method. Roll back code/policy defaults without deleting artwork, rewriting frozen requests, or removing historical versions.
 
-Acceptance: offline behavior and packaging pass; live visual claims are supported by recorded evidence and separate human judgment. If live proof is outstanding, retain READY FOR VALIDATION rather than declaring the entire repair DONE. Normal launch remains unpacked-only and does not compile.
+Acceptance: offline behavior and packaging pass; live visual claims are supported by recorded evidence and separate human judgment. The live model checks currently report the correction unmet and uncertain, with measurable exterior drift. The separate human verdict remains outstanding, so retain READY FOR VALIDATION. Normal launch remains unpacked-only and does not compile.
 
-Evidence: none yet. Next action: begin after the prerequisite steps have passed their acceptance checks.
+### Prepared and executed live comparison specification
+
+- **Frozen Parent:** copy revision V5 `a8eea6e76e504ed38ca80de651e4fae6` from `data/library/scenes/8cae4532754c489a891b51dda9e87f4c/versions/a8eea6e76e504ed38ca80de651e4fae6/image.png`; 768×512, SHA-256 `5079c8181c859b8c1060f1b0e5cd0e362a37870d5ed3ae7d972a50bf6fb473b6`. Run against a temporary library copy and leave `data/library/` and `data/profile/` untouched.
+- **Single request:** use annotation `9ecf191a089848dfa751ea8acb360ea0`; retain the original comment “make it less evident the separation between the torso and arm region” and the frozen interpreted instruction recorded above. Evaluate north/back, east/profile, and south/front.
+- **Controls:** begin from V5 effective values `texture 15`, `ornament 25`, `interior_lines -5`, and `accent_colors 5`. Keep the historically selected changes (`texture 5`, `ornament 20`, `interior_lines -10`, `accent_colors 10`) deferred and submit no style-wide control in this run. A later control trial must use a separate Parent copy and vary only that control.
+- **Strategy and caps:** enable the targeted masked creature repair; allow at most 1 localization text request, 1 image request, and 2 independent review text requests (overview and detail), for a maximum of 3 text calls and 1 image call. Automatic image follow-ups and generation retries are capped at 0. Uncertain localization stops before an image request; a failed image stops for review.
+- **Evidence:** save call counts, phase timings, available usage, localization regions, mask/crop hashes and bounds, N/E/S progress, preservation checks, and outside-mask/edge-band measurements. The detail check must receive the paired Parent/result crops at the declared 768×512 comparison scale. Route the candidate to Reviews for a separate human seam, identity, alignment, garment, and unrelated-drift judgment. One candidate is preliminary evidence only.
+- **Budget authorization:** on 2026-10-24, the user authorized up to 150,000 reported usage tokens or US$1.00, whichever limit is reached first. The run used no retries or follow-up generations and stayed within the prepared call caps.
+
+**Live call and usage record (2026-10-24, America/Sao_Paulo):**
+
+- Isolated run root: `C:\Users\User\AppData\Local\Temp\codex-cre08-live-20261024-fe3b9c6b`. The temporary profile used a copy of the encrypted key and its local encryption context. No live call or generated file was written to the repository's `data/` folders.
+- Frozen source: V5 `a8eea6e76e504ed38ca80de651e4fae6`; copied Parent SHA-256 remained `5079c8181c859b8c1060f1b0e5cd0e362a37870d5ed3ae7d972a50bf6fb473b6`, 768×512. The copied annotation preserved the original comment and interpreted instruction. Its temporary IDs are recorded in `seed-receipt.json` in the isolated run root.
+- Run job: `f0dda03ec5dd4ef79e85921fc82815b3`; localization plan: `13d92a4dfa2f4b37877623bd4f8596e1`; result revision V2: `061b7240df0440878b8100b5c4c0a656`; result SHA-256 at saved 768×512 size: `390b06d1376faca1729a2e285cd68573d9f2ae89706f6426e08087b290c08965`.
+- Calls: 1 localization request, 1 generation request with one image-generation tool call, and 2 sequential review requests. No retries. The four provider response IDs are localization `resp_0bc21f8699056286016adceda0dc9087d2ab8ed814b295c873`, generation `resp_0e7eebce3828e10d016adcedb6a46487d2867dbc94c71d1322`, overview `resp_0c4361791e744d13016adcedd7a4d887d297ed54da9d243887`, and detail `resp_00055704afa34129016adcee012d0487d294a905d20d1689fa`.
+- Usage: localization 1,898 input / 1,794 output (3,692 total); generation response 8,171 input / 931 output (9,102 total) plus image-tool usage 2,228 input / 343 output (2,571 total); overview 4,461 input / 3,514 output (7,975 total); detail 5,944 input / 3,431 output (9,375 total). Combined: 30,144 text tokens plus 2,571 image-tool tokens, 32,715 reported usage tokens. The app had no provider-reported dollar estimate. A usage-based estimate is about **US$0.0332**, using standard GPT-6 Luna input/output and cache rates and GPT Image 2.5 text/image token rates; actual billing may vary slightly. See [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) and the [image-generation cost guidance](https://developers.openai.com/api/docs/guides/image-generation).
+- Timing from the app: 54 seconds for generation, 1 minute 18 seconds for both review calls, 2 minutes 12 seconds total call time. The locator response was saved at 14:39:27, image at 14:40:00, overview at 14:40:42, and detail at 14:41:19 (-03:00). The candidate imported at 14:41:20 (-03:00).
+- Effective values stayed at V5: `texture 15`, `ornament 25`, `interior_lines -5`, `accent_colors 5`; the selected moves to `5`, `20`, `-10`, and `10` stayed deferred. No style-wide slider was submitted.
+- Localization returned five narrow regions: NORTH `(82,289,12×40)` and `(193,289,12×40)`; EAST `(390,290,11×41)`; SOUTH `(696,270,12×60)` and `(559,287,12×43)`. The mask SHA-256 is `78cfb23210fb8bc8c3a43f98fd2e24dbd216aa5b4ca016ee12d9d40a8515bb34`; canvas SHA-256 is `6ce79e988f7a0237691b51a5d43ef88e7ad55c0d72920c13374a8a54877d2172`.
+- Paired Parent/result detail crops were available for all three views at the specified 768×512 comparison scale. The result was resized from 1536×1024 by 0.5 on each axis. The measured preservation comparison reports 2,647 target pixels, 21,077 changed exterior pixels of 390,569 (5.40%), and 156 changed boundary-band pixels of 1,112 (14.03%).
+- Per-view review outcome: NORTH, EAST, and SOUTH all remain **unmet**. In each view the overview check called progress **regressed** (darker/thicker seam emphasis) while the detail check called it **unchanged**; the reconciled outcome is **uncertain**, so the app stopped for human review. Both checks said outer silhouette and garment construction remained materially consistent. Both also reported broad rendering/background changes outside the requested regions, including a black-to-brown vignette. The pixel measurement above independently records the exterior drift.
+- Human review is prepared in the isolated app's Reviews workspace: set `f08104f62aef432fbebd0a3490c516da`, case `a8a1e03a60394cd78cb4e89f303fdfbc-061b7240df0440878b8100b5c4c0a656`, V1 Parent against V2 result. It is **not answered**. The app is left open on that comparison in the isolated profile; recording the user's answer makes no API request.
+
+**Offline evidence (2026-10-24):** focused unit/integration run from `desktop/` passed 135/135 tests across `blacksmith-repair-baseline`, `control-intent`, `correction-effort`, `corrections`, `creature-repair`, `creature-review`, `creatures`, `repaint`, `studio`, and `walls`. This includes the frozen blacksmith V1–V5 regression, a simulated lich south/front localized repair, a control-only sheet-wide texture request, and wall prompt/retry behavior. `npm.cmd run test:ui` passed with mocked providers, including correction progress, stop/review flows, and wall UI scenarios. `npm.cmd run test:walls` passed selection, generation/refinement, transparency, connection, export, and persistence checks with no live API calls. `git diff --check` passed. An additional `npm.cmd run test:creatures` attempt stops in its unchanged smoke script at line 81: it expects a coarse-strength shortcut for Silhouette simplicity, while the current creature UI has no `.weight-strength-shortcuts`; it stops before any repair validation. No provider calls or edits to persistent artwork/profile data were made.
+
+**Rollout evidence:** the earlier `npm.cmd run package` from `desktop/` passed at 2026-10-24 14:19:17 -03:00, exit 0; receipt `C:\Users\User\AppData\Local\Temp\codex-cre08-package-post-launch-restore-20261024.log`. `Start Studio.cmd` launched the unpacked executable without running a build. The launcher check's one-byte newline change to tracked `data/profile/settings.json` was restored, and the original library, profile settings, and V5 image matched their baselines. The required post-documentation `npm.cmd run package` is recorded outside the repository at `C:\Users\User\AppData\Local\Temp\codex-cre08-package-final-20261024.log`; that receipt records its exact completion time and exit result.
+
+**Visual result and limitation:** the one live candidate did not satisfy the correction in either review pass; overview and detail disagreed on progress, and the measurement found 5.40% exterior change. Keep V2 as an unaccepted candidate in the isolated library. Human seam, identity, alignment, garment, and drift judgment is pending in its unanswered Reviews comparison. The dedicated `npm.cmd run test:creatures` smoke still stops before repair flows because its unchanged shortcut assertion expects a `.weight-strength-shortcuts` element for Silhouette simplicity, which the current UI does not render.
+
+**Rollback:** the targeted repair remains opt-in and no artwork or policy default was changed in CRE-08. If later visual evidence rejects the implementation, preserve a worktree patch/snapshot, restore the application source to the prior release baseline (current repository base `0c230f342fdf271548ab2e7554d1331723cfce43`), and rebuild the unpacked app. Leave `data/library/` and `data/profile/` intact; do not rewrite frozen requests or remove historical versions.
+
+Checkpoint record:
+
+```text
+Date and owner: 2026-10-24 · Codex chat owner token 35f74331-3e00-4248-9ff6-21ac83146d6e
+Step ID: CRE-08
+Status and completed checklist count: READY FOR VALIDATION · 5/6
+Completed work and evidence: Focused offline suite passed 135/135; UI and wall smoke checks passed; a simulated lich south/front repair covers a second localized creature; control-only style and wall behaviors passed. The capped live check completed on an exact V5 image copy. It used one localization request, one image request, and two independent checks, and recorded the per-view outcomes, paired crops, mask, and measured exterior drift. An unanswered Parent/result comparison is open in the isolated Reviews workspace.
+Files changed in this slice: `desktop/docs/creature-blacksmith-refinement-repair-plan-2026-10-24.md`. The earlier CRE-08 test changes and CRE-01 through CRE-07 work were preserved.
+Checks run and actual results: focused `tsx --test` suite · PASS, 135/135; `npm.cmd run test:ui` · PASS; `npm.cmd run test:walls` · PASS; `git diff --check` · PASS. `npm.cmd run test:creatures` · stopped at the stale shortcut assertion described above. Live overview/detail checks · unmet, with regressed/unchanged disagreement in N/E/S; see the measurements above.
+Provider calls and usage, if any: 1 localization, 1 generation request with image tool, and 2 review calls; 32,715 reported text/image usage tokens; estimated US$0.0332; no retries. Full usage and response IDs are recorded above.
+Remaining issue or concrete blocker: the separate human A/B judgment has not been entered. The temporary Reviews case remains unanswered; the V2 candidate is unaccepted. No additional provider request is included in the current authorization.
+Exact next action: enter the human verdict in the open isolated Reviews case, then update this plan and rebuild. Seek a new budget/call authorization before any additional paid request.
+Package command, completion time, exit result, and external receipt path: the required post-documentation `npm.cmd run package` from `desktop/` is recorded in `C:\Users\User\AppData\Local\Temp\codex-cre08-package-final-20261024.log`; the receipt records the exact completion time and exit result.
+```
+
+Checkpoint record:
+
+```text
+Date and owner: 2026-10-24 · Codex chat owner token 35f74331-3e00-4248-9ff6-21ac83146d6e
+Step ID: CRE-08
+Status and completed checklist count: IN PROGRESS · 2/5
+Completed work and evidence: Offline validation passed 135/135 focused tests; UI smoke and wall smoke passed. A separate lich south/front localized-repair integration test covers a second creature. The control-only studio test covers a sheet-wide style request. Reproducible live specification is recorded above; no live calls were made.
+Files changed in this slice: desktop/tests/creature-repair.test.ts, desktop/tests/walls.test.ts, desktop/tools/smoke.mjs, and this plan. Existing CRE-01 through CRE-07 edits were preserved.
+Checks run and actual results: focused `tsx --test` command · PASS, 135/135; `npm.cmd run test:ui` · PASS; `npm.cmd run test:walls` · PASS; `git diff --check` · PASS. `npm.cmd run test:creatures` · stopped at the pre-existing stale shortcut assertion described above.
+Provider calls and usage, if any: none.
+Remaining issue or concrete blocker: package and Start Studio launch check remain; live calls require an approved budget and later human visual review.
+Exact next action: run `npm.cmd run package` from `desktop/`, confirm `build/win-unpacked/`, then verify `Start Studio.cmd` launches the unpacked executable without starting a build.
+Package command, completion time, exit result, and external receipt path: pending; save the final receipt outside the workspace.
+```
 
 ## Evidence locations
 

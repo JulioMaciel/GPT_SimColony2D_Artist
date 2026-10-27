@@ -1,0 +1,716 @@
+{
+  "id": "41e4a10b3d084527ae425110b720afb3",
+  "created_at": "2026-10-25T00:48:17Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "control-wall_height",
+      "status": "unmet",
+      "evidence": "overview: The Generated wall bands appear slightly taller than in the Parent, including along the top and bottom runs. However, the walls still do not show the requested construction of a separate continuous cap and two opposite masonry faces; the small apparent height increase does not complete the requested combined cap-and-faces treatment.\ndetail: The Generated result shows a slight increase in the apparent thickness of some horizontal wall bands, but the wall runs still lack the requested cap-and-two-face construction. For example, the vertical boundary walls remain essentially single masonry faces, and the upper and lower horizontal runs do not show two distinct opposite faces with a separate continuous cap. No additional crop evidence was supplied; this assessment uses the clean whole images.",
+      "visible_change": "changed",
+      "progress": {
+        "version": 1,
+        "outcome": "improved",
+        "evidence": "overview: The Generated wall bands look slightly taller than the Parent’s, moving toward the requested increase in combined apparent wall height.\ndetail: The apparent thickness of some horizontal wall bands increases slightly from Parent to Generated, moving toward greater combined wall height, but the required cap-and-two-face structure remains absent."
+      },
+      "features": [
+        {
+          "name": "left_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: North–south runs, including the left perimeter, do not show a distinct left masonry face with readable courses; the visible block edges do not establish that face.\ndetail: The north–south boundary runs show a single visible masonry plane, not a distinct LEFT lateral face."
+        },
+        {
+          "name": "right_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: North–south runs do not show a distinct opposite right masonry face with readable courses.\ndetail: The north–south boundary runs show no separate opposite RIGHT lateral masonry face."
+        },
+        {
+          "name": "narrow_top_cap",
+          "status": "unmet",
+          "evidence": "overview: The north–south runs lack a separate continuous cap plane at the requested proportions; visible block tops or edges do not form that cap.\ndetail: The north–south runs do not show a separate continuous cap plane alongside both lateral faces."
+        },
+        {
+          "name": "north_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: East–west runs show no distinct north-facing masonry plane with readable courses.\ndetail: The east–west horizontal runs show no distinct NORTH lateral face separate from the visible masonry plane."
+        },
+        {
+          "name": "south_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: East–west runs show no distinct opposite south-facing masonry plane with readable courses.\ndetail: The east–west horizontal runs lack a distinct opposite SOUTH lateral face."
+        },
+        {
+          "name": "horizontal_narrow_top_cap",
+          "status": "unmet",
+          "evidence": "overview: East–west runs lack a separate continuous cap plane at the requested proportions.\ndetail: The east–west runs do not show a separate continuous cap plane alongside both faces."
+        },
+        {
+          "name": "orientation_height_consistency",
+          "status": "unmet",
+          "evidence": "overview: Although the existing wall bands look slightly taller overall, there is no complete cap-and-two-faces construction whose combined height can be checked consistently across both orientations.\ndetail: Without the required cap and paired faces, a consistent combined projected height across the horizontal and vertical orientations is not established."
+        },
+        {
+          "name": "corner_junction_continuity",
+          "status": "unmet",
+          "evidence": "overview: The enclosure corners and wall junctions do not carry the requested coherent cap and exposed opposite-face planes.\ndetail: The visible corner blocks do not connect continuous cap and paired face planes through the junctions."
+        }
+      ],
+      "remaining_regions": [
+        {
+          "x": 0.04,
+          "y": 0.02,
+          "width": 0.61,
+          "height": 0.11
+        },
+        {
+          "x": 0.73,
+          "y": 0.02,
+          "width": 0.23,
+          "height": 0.11
+        },
+        {
+          "x": 0.04,
+          "y": 0.36,
+          "width": 0.03,
+          "height": 0.21
+        },
+        {
+          "x": 0.93,
+          "y": 0.36,
+          "width": 0.03,
+          "height": 0.21
+        },
+        {
+          "x": 0.04,
+          "y": 0.68,
+          "width": 0.27,
+          "height": 0.22
+        },
+        {
+          "x": 0.66,
+          "y": 0.68,
+          "width": 0.3,
+          "height": 0.22
+        },
+        {
+          "x": 0.04,
+          "y": 0.38,
+          "width": 0.03,
+          "height": 0.22
+        },
+        {
+          "x": 0.93,
+          "y": 0.38,
+          "width": 0.03,
+          "height": 0.46
+        },
+        {
+          "x": 0.26,
+          "y": 0.03,
+          "width": 0.1,
+          "height": 0.08
+        },
+        {
+          "x": 0.08,
+          "y": 0.8,
+          "width": 0.22,
+          "height": 0.1
+        }
+      ],
+      "repair_instruction": "Across the requested wall runs, make the combined cap-and-two-face height slightly greater than in the Parent and consistent across orientations. Add a distinct continuous cap and both opposite masonry faces, with readable courses and the requested balanced proportions.\nAcross the requested wall runs, build a separate continuous cap and both opposite masonry faces, with the requested equal-plane proportions. Apply a consistent combined cap-and-faces height across orientations and carry the planes coherently through corners, ends, and junctions."
+    },
+    {
+      "annotation_id": "control-wall_faces",
+      "status": "unmet",
+      "evidence": "overview: The Generated result still shows conventional single-plane masonry wall runs rather than clearly exposed, balanced opposite faces. The slight apparent wall-height change does not reveal both sides; outlines, block edges, and shadows do not count as faces.\ndetail: The Generated result still shows mostly single masonry planes: the vertical perimeter runs do not expose both LEFT and RIGHT faces, and the horizontal runs do not expose both NORTH and SOUTH faces. A separate continuous cap is also not visible; stronger block edges or bevels do not provide the missing opposite faces. No additional crop evidence was supplied; this assessment uses the clean whole images.",
+      "visible_change": "unchanged",
+      "progress": {
+        "version": 1,
+        "outcome": "unchanged",
+        "evidence": "overview: The Generated walls still lack clearly exposed opposite masonry faces, with no visible movement toward greater two-face exposure compared with the Parent.\ndetail: The paired opposite wall faces remain unexposed from Parent to Generated: vertical runs still show a single plane and horizontal runs still lack both opposite faces."
+      },
+      "features": [
+        {
+          "name": "left_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: North–south runs, including the left perimeter, do not show a distinct left masonry face with readable courses; the visible block edges do not establish that face.\ndetail: The north–south boundary runs show one visible masonry plane, not a distinct LEFT face."
+        },
+        {
+          "name": "right_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: North–south runs do not show a distinct opposite right masonry face with readable courses.\ndetail: The north–south boundary runs lack a separate RIGHT face opposite the visible plane."
+        },
+        {
+          "name": "narrow_top_cap",
+          "status": "unmet",
+          "evidence": "overview: The north–south runs lack a separate continuous cap plane at the requested proportions; visible block tops or edges do not form that cap.\ndetail: No separate continuous north–south cap is visible with both lateral faces."
+        },
+        {
+          "name": "north_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: East–west runs show no distinct north-facing masonry plane with readable courses.\ndetail: The east–west runs lack a distinct NORTH lateral masonry face."
+        },
+        {
+          "name": "south_lateral_face",
+          "status": "unmet",
+          "evidence": "overview: East–west runs show no distinct opposite south-facing masonry plane with readable courses.\ndetail: The east–west runs lack the opposite SOUTH lateral masonry face."
+        },
+        {
+          "name": "horizontal_narrow_top_cap",
+          "status": "unmet",
+          "evidence": "overview: East–west runs lack a separate continuous cap plane at the requested proportions.\ndetail: No separate continuous east–west cap is visible with both lateral faces."
+        },
+        {
+          "name": "orientation_height_consistency",
+          "status": "unmet",
+          "evidence": "overview: The requested two-face construction is absent, so a consistent combined height of cap and exposed faces across orientations is not present.\ndetail: The requested paired-face construction is absent, so consistent combined cap-and-faces proportions across orientations are not established."
+        },
+        {
+          "name": "corner_junction_continuity",
+          "status": "unmet",
+          "evidence": "overview: The enclosure corners and wall junctions do not carry the requested coherent cap and exposed opposite-face planes.\ndetail: Corners and junctions do not show continuous paired faces and cap planes."
+        }
+      ],
+      "remaining_regions": [
+        {
+          "x": 0.04,
+          "y": 0.02,
+          "width": 0.61,
+          "height": 0.11
+        },
+        {
+          "x": 0.73,
+          "y": 0.02,
+          "width": 0.23,
+          "height": 0.11
+        },
+        {
+          "x": 0.04,
+          "y": 0.36,
+          "width": 0.03,
+          "height": 0.21
+        },
+        {
+          "x": 0.93,
+          "y": 0.36,
+          "width": 0.03,
+          "height": 0.21
+        },
+        {
+          "x": 0.04,
+          "y": 0.68,
+          "width": 0.27,
+          "height": 0.22
+        },
+        {
+          "x": 0.66,
+          "y": 0.68,
+          "width": 0.3,
+          "height": 0.22
+        },
+        {
+          "x": 0.04,
+          "y": 0.38,
+          "width": 0.03,
+          "height": 0.22
+        },
+        {
+          "x": 0.93,
+          "y": 0.38,
+          "width": 0.03,
+          "height": 0.46
+        },
+        {
+          "x": 0.26,
+          "y": 0.03,
+          "width": 0.1,
+          "height": 0.08
+        },
+        {
+          "x": 0.08,
+          "y": 0.8,
+          "width": 0.22,
+          "height": 0.1
+        }
+      ],
+      "repair_instruction": "Across all requested matching wall runs, expose both opposite masonry faces as distinct planes with readable courses, balanced against each other and a separate continuous cap. Maintain coherent planes through corners and junctions.\nExpose both opposite masonry faces clearly and symmetrically on every requested wall run, with readable courses and a separate continuous cap at the selected proportions. Maintain coherent planes at corners, ends, and junctions."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "caba759afc944fc2a52221ec7fc6cd7f",
+      "created_at": "2026-10-25T00:48:18Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. two-face-wall/v1 — Equal planes: cap and each face about equal. Every affected wall run has a separate continuous cap and BOTH opposite masonry faces with readable courses: LEFT and RIGHT for north–south runs, NORTH and SOUTH for east–west runs. Apply only to the orientations and matching-instance scope explicitly requested; this convention does not expand the correction. Keep the faces symmetric in projected width, one shared combined cap-and-faces height relative to cells, and coherent exposed planes through corners, ends and junctions. Outlines, bevels and shadows do not count as faces. Preserve doors, cardinal axes, anchors and footprints. The selected mode governs cap-to-face proportions over the schematic reference and qualitative guide wording; keep its ratio approximate and visually judgeable rather than certifying pixel measurements.\nWall construction uses the two-face convention shown in the Wall construction target and overrides \"one consistent sprite perspective\" for walls only; ground, props, roofs and paths stay orthographic top-down.\nThe legacy checklist names narrow_top_cap and horizontal_narrow_top_cap mean a distinct continuous cap at the selected mode's proportion; they do not require the cap to be narrower than a face.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently for north-south runs, and NORTH face and SOUTH face independently for east-west runs, across the requested scope. A single visible face cannot satisfy both. Each orientation's continuous cap must remain its own separate plane. Check height consistency and exposed corner/junction continuity wherever required; use satisfied with an explanation when no relevant junction exists. If any required face or cap is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"control-wall_height\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]},{\"annotation_id\":\"control-wall_faces\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-wall_height\",\"source_revision_id\":\"b96ff5135d114b6fa991f54d61349216\",\"locator\":\"Wall apparent height [control-wall_height]\",\"original_user_comment\":\"- Wall apparent height: make a slight increase relative to the Parent, toward a higher combined cap-and-faces height in cell units; the selected treatment remains on the more-emphasized side of Current / inherit. Set the combined projected height of the cap and both faces in cell units, consistently on every wall orientation.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":2,\"annotation_id\":\"control-wall_faces\",\"source_revision_id\":\"b96ff5135d114b6fa991f54d61349216\",\"locator\":\"Wall side-face exposure [control-wall_faces]\",\"original_user_comment\":\"- Wall side-face exposure: make a clear increase relative to the Parent, toward more clearly exposed opposite side faces within that combined height; the selected treatment remains on the more-emphasized side of Current / inherit. Within that combined height, control how clearly both symmetric side faces are exposed while keeping their proportions balanced.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-wall_height",
+          "status": "unmet",
+          "evidence": "The Generated wall bands appear slightly taller than in the Parent, including along the top and bottom runs. However, the walls still do not show the requested construction of a separate continuous cap and two opposite masonry faces; the small apparent height increase does not complete the requested combined cap-and-faces treatment.",
+          "repair_instruction": "Across the requested wall runs, make the combined cap-and-two-face height slightly greater than in the Parent and consistent across orientations. Add a distinct continuous cap and both opposite masonry faces, with readable courses and the requested balanced proportions.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "The Generated wall bands look slightly taller than the Parent’s, moving toward the requested increase in combined apparent wall height."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.04,
+              "y": 0.02,
+              "width": 0.61,
+              "height": 0.11
+            },
+            {
+              "x": 0.73,
+              "y": 0.02,
+              "width": 0.23,
+              "height": 0.11
+            },
+            {
+              "x": 0.04,
+              "y": 0.36,
+              "width": 0.03,
+              "height": 0.21
+            },
+            {
+              "x": 0.93,
+              "y": 0.36,
+              "width": 0.03,
+              "height": 0.21
+            },
+            {
+              "x": 0.04,
+              "y": 0.68,
+              "width": 0.27,
+              "height": 0.22
+            },
+            {
+              "x": 0.66,
+              "y": 0.68,
+              "width": 0.3,
+              "height": 0.22
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "North–south runs, including the left perimeter, do not show a distinct left masonry face with readable courses; the visible block edges do not establish that face."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "North–south runs do not show a distinct opposite right masonry face with readable courses."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The north–south runs lack a separate continuous cap plane at the requested proportions; visible block tops or edges do not form that cap."
+            },
+            {
+              "name": "north_lateral_face",
+              "status": "unmet",
+              "evidence": "East–west runs show no distinct north-facing masonry plane with readable courses."
+            },
+            {
+              "name": "south_lateral_face",
+              "status": "unmet",
+              "evidence": "East–west runs show no distinct opposite south-facing masonry plane with readable courses."
+            },
+            {
+              "name": "horizontal_narrow_top_cap",
+              "status": "unmet",
+              "evidence": "East–west runs lack a separate continuous cap plane at the requested proportions."
+            },
+            {
+              "name": "orientation_height_consistency",
+              "status": "unmet",
+              "evidence": "Although the existing wall bands look slightly taller overall, there is no complete cap-and-two-faces construction whose combined height can be checked consistently across both orientations."
+            },
+            {
+              "name": "corner_junction_continuity",
+              "status": "unmet",
+              "evidence": "The enclosure corners and wall junctions do not carry the requested coherent cap and exposed opposite-face planes."
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-wall_faces",
+          "status": "unmet",
+          "evidence": "The Generated result still shows conventional single-plane masonry wall runs rather than clearly exposed, balanced opposite faces. The slight apparent wall-height change does not reveal both sides; outlines, block edges, and shadows do not count as faces.",
+          "repair_instruction": "Across all requested matching wall runs, expose both opposite masonry faces as distinct planes with readable courses, balanced against each other and a separate continuous cap. Maintain coherent planes through corners and junctions.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The Generated walls still lack clearly exposed opposite masonry faces, with no visible movement toward greater two-face exposure compared with the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.04,
+              "y": 0.02,
+              "width": 0.61,
+              "height": 0.11
+            },
+            {
+              "x": 0.73,
+              "y": 0.02,
+              "width": 0.23,
+              "height": 0.11
+            },
+            {
+              "x": 0.04,
+              "y": 0.36,
+              "width": 0.03,
+              "height": 0.21
+            },
+            {
+              "x": 0.93,
+              "y": 0.36,
+              "width": 0.03,
+              "height": 0.21
+            },
+            {
+              "x": 0.04,
+              "y": 0.68,
+              "width": 0.27,
+              "height": 0.22
+            },
+            {
+              "x": 0.66,
+              "y": 0.68,
+              "width": 0.3,
+              "height": 0.22
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "North–south runs, including the left perimeter, do not show a distinct left masonry face with readable courses; the visible block edges do not establish that face."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "North–south runs do not show a distinct opposite right masonry face with readable courses."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The north–south runs lack a separate continuous cap plane at the requested proportions; visible block tops or edges do not form that cap."
+            },
+            {
+              "name": "north_lateral_face",
+              "status": "unmet",
+              "evidence": "East–west runs show no distinct north-facing masonry plane with readable courses."
+            },
+            {
+              "name": "south_lateral_face",
+              "status": "unmet",
+              "evidence": "East–west runs show no distinct opposite south-facing masonry plane with readable courses."
+            },
+            {
+              "name": "horizontal_narrow_top_cap",
+              "status": "unmet",
+              "evidence": "East–west runs lack a separate continuous cap plane at the requested proportions."
+            },
+            {
+              "name": "orientation_height_consistency",
+              "status": "unmet",
+              "evidence": "The requested two-face construction is absent, so a consistent combined height of cap and exposed faces across orientations is not present."
+            },
+            {
+              "name": "corner_junction_continuity",
+              "status": "unmet",
+              "evidence": "The enclosure corners and wall junctions do not carry the requested coherent cap and exposed opposite-face planes."
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_00b45087ca04db1f016add5213043c87d2a68eba1e153ad8c3",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 6356,
+        "input_tokens_details": {
+          "cache_write_tokens": 4698,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4698
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 4134,
+        "output_tokens_details": {
+          "reasoning_tokens": 2433
+        },
+        "total_tokens": 10490
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\8ee051c7016b4f239d726cb927d10ffb\\caba759afc944fc2a52221ec7fc6cd7f.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-wall_height\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The Generated wall bands appear slightly taller than in the Parent, including along the top and bottom runs. However, the walls still do not show the requested construction of a separate continuous cap and two opposite masonry faces; the small apparent height increase does not complete the requested combined cap-and-faces treatment.\",\n      \"repair_instruction\": \"Across the requested wall runs, make the combined cap-and-two-face height slightly greater than in the Parent and consistent across orientations. Add a distinct continuous cap and both opposite masonry faces, with readable courses and the requested balanced proportions.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"The Generated wall bands look slightly taller than the Parent’s, moving toward the requested increase in combined apparent wall height.\"\n      },\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"North–south runs, including the left perimeter, do not show a distinct left masonry face with readable courses; the visible block edges do not establish that face.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"North–south runs do not show a distinct opposite right masonry face with readable courses.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The north–south runs lack a separate continuous cap plane at the requested proportions; visible block tops or edges do not form that cap.\"\n        },\n        {\n          \"name\": \"north_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"East–west runs show no distinct north-facing masonry plane with readable courses.\"\n        },\n        {\n          \"name\": \"south_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"East–west runs show no distinct opposite south-facing masonry plane with readable courses.\"\n        },\n        {\n          \"name\": \"horizontal_narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"East–west runs lack a separate continuous cap plane at the requested proportions.\"\n        },\n        {\n          \"name\": \"orientation_height_consistency\",\n          \"status\": \"unmet\",\n          \"evidence\": \"Although the existing wall bands look slightly taller overall, there is no complete cap-and-two-faces construction whose combined height can be checked consistently across both orientations.\"\n        },\n        {\n          \"name\": \"corner_junction_continuity\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The enclosure corners and wall junctions do not carry the requested coherent cap and exposed opposite-face planes.\"\n        }\n      ],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.04,\n          \"y\": 0.02,\n          \"width\": 0.61,\n          \"height\": 0.11\n        },\n        {\n          \"x\": 0.73,\n          \"y\": 0.02,\n          \"width\": 0.23,\n          \"height\": 0.11\n        },\n        {\n          \"x\": 0.04,\n          \"y\": 0.36,\n          \"width\": 0.03,\n          \"height\": 0.21\n        },\n        {\n          \"x\": 0.93,\n          \"y\": 0.36,\n          \"width\": 0.03,\n          \"height\": 0.21\n        },\n        {\n          \"x\": 0.04,\n          \"y\": 0.68,\n          \"width\": 0.27,\n          \"height\": 0.22\n        },\n        {\n          \"x\": 0.66,\n          \"y\": 0.68,\n          \"width\": 0.30,\n          \"height\": 0.22\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-wall_faces\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The Generated result still shows conventional single-plane masonry wall runs rather than clearly exposed, balanced opposite faces. The slight apparent wall-height change does not reveal both sides; outlines, block edges, and shadows do not count as faces.\",\n      \"repair_instruction\": \"Across all requested matching wall runs, expose both opposite masonry faces as distinct planes with readable courses, balanced against each other and a separate continuous cap. Maintain coherent planes through corners and junctions.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The Generated walls still lack clearly exposed opposite masonry faces, with no visible movement toward greater two-face exposure compared with the Parent.\"\n      },\n      \"features\": [\n        {\n          \"name\": \"left_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"North–south runs, including the left perimeter, do not show a distinct left masonry face with readable courses; the visible block edges do not establish that face.\"\n        },\n        {\n          \"name\": \"right_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"North–south runs do not show a distinct opposite right masonry face with readable courses.\"\n        },\n        {\n          \"name\": \"narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The north–south runs lack a separate continuous cap plane at the requested proportions; visible block tops or edges do not form that cap.\"\n        },\n        {\n          \"name\": \"north_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"East–west runs show no distinct north-facing masonry plane with readable courses.\"\n        },\n        {\n          \"name\": \"south_lateral_face\",\n          \"status\": \"unmet\",\n          \"evidence\": \"East–west runs show no distinct opposite south-facing masonry plane with readable courses.\"\n        },\n        {\n          \"name\": \"horizontal_narrow_top_cap\",\n          \"status\": \"unmet\",\n          \"evidence\": \"East–west runs lack a separate continuous cap plane at the requested proportions.\"\n        },\n        {\n          \"name\": \"orientation_height_consistency\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The requested two-face construction is absent, so a consistent combined height of cap and exposed faces across orientations is not present.\"\n        },\n        {\n          \"name\": \"corner_junction_continuity\",\n          \"status\": \"unmet\",\n          \"evidence\": \"The enclosure corners and wall junctions do not carry the requested coherent cap and exposed opposite-face planes.\"\n        }\n      ],\n      \"remaining_regions\": [\n        {\n          \"x\": 0.04,\n          \"y\": 0.02,\n          \"width\": 0.61,\n          \"height\": 0.11\n        },\n        {\n          \"x\": 0.73,\n          \"y\": 0.02,\n          \"width\": 0.23,\n          \"height\": 0.11\n        },\n        {\n          \"x\": 0.04,\n          \"y\": 0.36,\n          \"width\": 0.03,\n          \"height\": 0.21\n        },\n        {\n          \"x\": 0.93,\n          \"y\": 0.36,\n          \"width\": 0.03,\n          \"height\": 0.21\n        },\n        {\n          \"x\": 0.04,\n          \"y\": 0.68,\n          \"width\": 0.27,\n          \"height\": 0.22\n        },\n        {\n          \"x\": 0.66,\n          \"y\": 0.68,\n          \"width\": 0.30,\n          \"height\": 0.22\n        }\n      ]\n    }\n  ]\n}",
+      "duration_ms": 44899
+    },
+    {
+      "id": "c86695ad3fe64936b8dafcc48296eade",
+      "created_at": "2026-10-25T00:49:03Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nVISUAL TARGET CHECKLIST\nReturn a correction entry for EVERY ID in the complete checklist below, including corrections with no geometry features (for example, doors). Empty required_features means assess the original request normally; never omit that correction. The wall construction target is a POSITIVE geometry example, not a result. Judge the actual Generated result, never the diagram, against these required features. two-face-wall/v1 — Equal planes: cap and each face about equal. Every affected wall run has a separate continuous cap and BOTH opposite masonry faces with readable courses: LEFT and RIGHT for north–south runs, NORTH and SOUTH for east–west runs. Apply only to the orientations and matching-instance scope explicitly requested; this convention does not expand the correction. Keep the faces symmetric in projected width, one shared combined cap-and-faces height relative to cells, and coherent exposed planes through corners, ends and junctions. Outlines, bevels and shadows do not count as faces. Preserve doors, cardinal axes, anchors and footprints. The selected mode governs cap-to-face proportions over the schematic reference and qualitative guide wording; keep its ratio approximate and visually judgeable rather than certifying pixel measurements.\nWall construction uses the two-face convention shown in the Wall construction target and overrides \"one consistent sprite perspective\" for walls only; ground, props, roofs and paths stay orthographic top-down.\nThe legacy checklist names narrow_top_cap and horizontal_narrow_top_cap mean a distinct continuous cap at the selected mode's proportion; they do not require the cap to be narrower than a face.\nFor each correction listed below, also return features: an array with exactly one entry per required feature, containing name, status (satisfied, unmet or uncertain), and evidence describing the actual result. Use [] when required_features is empty. Check the LEFT face and RIGHT face independently for north-south runs, and NORTH face and SOUTH face independently for east-west runs, across the requested scope. A single visible face cannot satisfy both. Each orientation's continuous cap must remain its own separate plane. Check height consistency and exposed corner/junction continuity wherever required; use satisfied with an explanation when no relevant junction exists. If any required face or cap is absent, mark that feature and the correction unmet. Do not treat a shadow, outline or bevel as a masonry face.\nREQUIRED VISUAL FEATURES\n[{\"annotation_id\":\"control-wall_height\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]},{\"annotation_id\":\"control-wall_faces\",\"required_features\":[\"left_lateral_face\",\"right_lateral_face\",\"narrow_top_cap\",\"north_lateral_face\",\"south_lateral_face\",\"horizontal_narrow_top_cap\",\"orientation_height_consistency\",\"corner_junction_continuity\"]}]\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-wall_height\",\"source_revision_id\":\"b96ff5135d114b6fa991f54d61349216\",\"locator\":\"Wall apparent height [control-wall_height]\",\"original_user_comment\":\"- Wall apparent height: make a slight increase relative to the Parent, toward a higher combined cap-and-faces height in cell units; the selected treatment remains on the more-emphasized side of Current / inherit. Set the combined projected height of the cap and both faces in cell units, consistently on every wall orientation.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":2,\"annotation_id\":\"control-wall_faces\",\"source_revision_id\":\"b96ff5135d114b6fa991f54d61349216\",\"locator\":\"Wall side-face exposure [control-wall_faces]\",\"original_user_comment\":\"- Wall side-face exposure: make a clear increase relative to the Parent, toward more clearly exposed opposite side faces within that combined height; the selected treatment remains on the more-emphasized side of Current / inherit. Within that combined height, control how clearly both symmetric side faces are exposed while keeping their proportions balanced.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status unavailable. Canvas 1536×1024, normalized to saved Parent dimensions.\nParent source 1536×1024 (identity; sha256 3ac9c966a396863cbc076a19d808c291f796c37f9ca73a4d090225338a0d4f9e).\nGenerated provider PNG 1536×1024 (sha256 f3bdc222a62cc342ac10d0143b2b9e88dcf5ee182c78fb557e38b08116fb53e3); identity transform to 1536×1024, scale 1×1.\nUnavailable or skipped evidence: control-wall_height: no valid localized bounds; control-wall_faces: no valid localized bounds.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.\nNo additional crop evidence is supplied for this detail pass; say so explicitly.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-wall_height",
+          "status": "unmet",
+          "evidence": "The Generated result shows a slight increase in the apparent thickness of some horizontal wall bands, but the wall runs still lack the requested cap-and-two-face construction. For example, the vertical boundary walls remain essentially single masonry faces, and the upper and lower horizontal runs do not show two distinct opposite faces with a separate continuous cap. No additional crop evidence was supplied; this assessment uses the clean whole images.",
+          "repair_instruction": "Across the requested wall runs, build a separate continuous cap and both opposite masonry faces, with the requested equal-plane proportions. Apply a consistent combined cap-and-faces height across orientations and carry the planes coherently through corners, ends, and junctions.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "The apparent thickness of some horizontal wall bands increases slightly from Parent to Generated, moving toward greater combined wall height, but the required cap-and-two-face structure remains absent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.04,
+              "y": 0.38,
+              "width": 0.03,
+              "height": 0.22
+            },
+            {
+              "x": 0.93,
+              "y": 0.38,
+              "width": 0.03,
+              "height": 0.46
+            },
+            {
+              "x": 0.26,
+              "y": 0.03,
+              "width": 0.1,
+              "height": 0.08
+            },
+            {
+              "x": 0.08,
+              "y": 0.8,
+              "width": 0.22,
+              "height": 0.1
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south boundary runs show a single visible masonry plane, not a distinct LEFT lateral face."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south boundary runs show no separate opposite RIGHT lateral masonry face."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The north–south runs do not show a separate continuous cap plane alongside both lateral faces."
+            },
+            {
+              "name": "north_lateral_face",
+              "status": "unmet",
+              "evidence": "The east–west horizontal runs show no distinct NORTH lateral face separate from the visible masonry plane."
+            },
+            {
+              "name": "south_lateral_face",
+              "status": "unmet",
+              "evidence": "The east–west horizontal runs lack a distinct opposite SOUTH lateral face."
+            },
+            {
+              "name": "horizontal_narrow_top_cap",
+              "status": "unmet",
+              "evidence": "The east–west runs do not show a separate continuous cap plane alongside both faces."
+            },
+            {
+              "name": "orientation_height_consistency",
+              "status": "unmet",
+              "evidence": "Without the required cap and paired faces, a consistent combined projected height across the horizontal and vertical orientations is not established."
+            },
+            {
+              "name": "corner_junction_continuity",
+              "status": "unmet",
+              "evidence": "The visible corner blocks do not connect continuous cap and paired face planes through the junctions."
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-wall_faces",
+          "status": "unmet",
+          "evidence": "The Generated result still shows mostly single masonry planes: the vertical perimeter runs do not expose both LEFT and RIGHT faces, and the horizontal runs do not expose both NORTH and SOUTH faces. A separate continuous cap is also not visible; stronger block edges or bevels do not provide the missing opposite faces. No additional crop evidence was supplied; this assessment uses the clean whole images.",
+          "repair_instruction": "Expose both opposite masonry faces clearly and symmetrically on every requested wall run, with readable courses and a separate continuous cap at the selected proportions. Maintain coherent planes at corners, ends, and junctions.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The paired opposite wall faces remain unexposed from Parent to Generated: vertical runs still show a single plane and horizontal runs still lack both opposite faces."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.04,
+              "y": 0.38,
+              "width": 0.03,
+              "height": 0.22
+            },
+            {
+              "x": 0.93,
+              "y": 0.38,
+              "width": 0.03,
+              "height": 0.46
+            },
+            {
+              "x": 0.26,
+              "y": 0.03,
+              "width": 0.1,
+              "height": 0.08
+            },
+            {
+              "x": 0.08,
+              "y": 0.8,
+              "width": 0.22,
+              "height": 0.1
+            }
+          ],
+          "features": [
+            {
+              "name": "left_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south boundary runs show one visible masonry plane, not a distinct LEFT face."
+            },
+            {
+              "name": "right_lateral_face",
+              "status": "unmet",
+              "evidence": "The north–south boundary runs lack a separate RIGHT face opposite the visible plane."
+            },
+            {
+              "name": "narrow_top_cap",
+              "status": "unmet",
+              "evidence": "No separate continuous north–south cap is visible with both lateral faces."
+            },
+            {
+              "name": "north_lateral_face",
+              "status": "unmet",
+              "evidence": "The east–west runs lack a distinct NORTH lateral masonry face."
+            },
+            {
+              "name": "south_lateral_face",
+              "status": "unmet",
+              "evidence": "The east–west runs lack the opposite SOUTH lateral masonry face."
+            },
+            {
+              "name": "horizontal_narrow_top_cap",
+              "status": "unmet",
+              "evidence": "No separate continuous east–west cap is visible with both lateral faces."
+            },
+            {
+              "name": "orientation_height_consistency",
+              "status": "unmet",
+              "evidence": "The requested paired-face construction is absent, so consistent combined cap-and-faces proportions across orientations are not established."
+            },
+            {
+              "name": "corner_junction_continuity",
+              "status": "unmet",
+              "evidence": "Corners and junctions do not show continuous paired faces and cap planes."
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_0534adeb9d6c3c02016add52404eec87d2bcf657674c32650a",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 6734,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 4698
+        },
+        "output_tokens": 3069,
+        "output_tokens_details": {
+          "reasoning_tokens": 1927
+        },
+        "total_tokens": 9803
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\8ee051c7016b4f239d726cb927d10ffb\\c86695ad3fe64936b8dafcc48296eade.json",
+      "response_text": "{\"corrections\":[{\"annotation_id\":\"control-wall_height\",\"status\":\"unmet\",\"evidence\":\"The Generated result shows a slight increase in the apparent thickness of some horizontal wall bands, but the wall runs still lack the requested cap-and-two-face construction. For example, the vertical boundary walls remain essentially single masonry faces, and the upper and lower horizontal runs do not show two distinct opposite faces with a separate continuous cap. No additional crop evidence was supplied; this assessment uses the clean whole images.\",\"repair_instruction\":\"Across the requested wall runs, build a separate continuous cap and both opposite masonry faces, with the requested equal-plane proportions. Apply a consistent combined cap-and-faces height across orientations and carry the planes coherently through corners, ends, and junctions.\",\"visible_change\":\"changed\",\"progress\":{\"version\":1,\"outcome\":\"improved\",\"evidence\":\"The apparent thickness of some horizontal wall bands increases slightly from Parent to Generated, moving toward greater combined wall height, but the required cap-and-two-face structure remains absent.\"},\"remaining_regions\":[{\"x\":0.04,\"y\":0.38,\"width\":0.03,\"height\":0.22},{\"x\":0.93,\"y\":0.38,\"width\":0.03,\"height\":0.46},{\"x\":0.26,\"y\":0.03,\"width\":0.1,\"height\":0.08},{\"x\":0.08,\"y\":0.8,\"width\":0.22,\"height\":0.1}],\"features\":[{\"name\":\"left_lateral_face\",\"status\":\"unmet\",\"evidence\":\"The north–south boundary runs show a single visible masonry plane, not a distinct LEFT lateral face.\"},{\"name\":\"right_lateral_face\",\"status\":\"unmet\",\"evidence\":\"The north–south boundary runs show no separate opposite RIGHT lateral masonry face.\"},{\"name\":\"narrow_top_cap\",\"status\":\"unmet\",\"evidence\":\"The north–south runs do not show a separate continuous cap plane alongside both lateral faces.\"},{\"name\":\"north_lateral_face\",\"status\":\"unmet\",\"evidence\":\"The east–west horizontal runs show no distinct NORTH lateral face separate from the visible masonry plane.\"},{\"name\":\"south_lateral_face\",\"status\":\"unmet\",\"evidence\":\"The east–west horizontal runs lack a distinct opposite SOUTH lateral face.\"},{\"name\":\"horizontal_narrow_top_cap\",\"status\":\"unmet\",\"evidence\":\"The east–west runs do not show a separate continuous cap plane alongside both faces.\"},{\"name\":\"orientation_height_consistency\",\"status\":\"unmet\",\"evidence\":\"Without the required cap and paired faces, a consistent combined projected height across the horizontal and vertical orientations is not established.\"},{\"name\":\"corner_junction_continuity\",\"status\":\"unmet\",\"evidence\":\"The visible corner blocks do not connect continuous cap and paired face planes through the junctions.\"}]},{\"annotation_id\":\"control-wall_faces\",\"status\":\"unmet\",\"evidence\":\"The Generated result still shows mostly single masonry planes: the vertical perimeter runs do not expose both LEFT and RIGHT faces, and the horizontal runs do not expose both NORTH and SOUTH faces. A separate continuous cap is also not visible; stronger block edges or bevels do not provide the missing opposite faces. No additional crop evidence was supplied; this assessment uses the clean whole images.\",\"repair_instruction\":\"Expose both opposite masonry faces clearly and symmetrically on every requested wall run, with readable courses and a separate continuous cap at the selected proportions. Maintain coherent planes at corners, ends, and junctions.\",\"visible_change\":\"unchanged\",\"progress\":{\"version\":1,\"outcome\":\"unchanged\",\"evidence\":\"The paired opposite wall faces remain unexposed from Parent to Generated: vertical runs still show a single plane and horizontal runs still lack both opposite faces.\"},\"remaining_regions\":[{\"x\":0.04,\"y\":0.38,\"width\":0.03,\"height\":0.22},{\"x\":0.93,\"y\":0.38,\"width\":0.03,\"height\":0.46},{\"x\":0.26,\"y\":0.03,\"width\":0.1,\"height\":0.08},{\"x\":0.08,\"y\":0.8,\"width\":0.22,\"height\":0.1}],\"features\":[{\"name\":\"left_lateral_face\",\"status\":\"unmet\",\"evidence\":\"The north–south boundary runs show one visible masonry plane, not a distinct LEFT face.\"},{\"name\":\"right_lateral_face\",\"status\":\"unmet\",\"evidence\":\"The north–south boundary runs lack a separate RIGHT face opposite the visible plane.\"},{\"name\":\"narrow_top_cap\",\"status\":\"unmet\",\"evidence\":\"No separate continuous north–south cap is visible with both lateral faces.\"},{\"name\":\"north_lateral_face\",\"status\":\"unmet\",\"evidence\":\"The east–west runs lack a distinct NORTH lateral masonry face.\"},{\"name\":\"south_lateral_face\",\"status\":\"unmet\",\"evidence\":\"The east–west runs lack the opposite SOUTH lateral masonry face.\"},{\"name\":\"horizontal_narrow_top_cap\",\"status\":\"unmet\",\"evidence\":\"No separate continuous east–west cap is visible with both lateral faces.\"},{\"name\":\"orientation_height_consistency\",\"status\":\"unmet\",\"evidence\":\"The requested paired-face construction is absent, so consistent combined cap-and-faces proportions across orientations are not established.\"},{\"name\":\"corner_junction_continuity\",\"status\":\"unmet\",\"evidence\":\"Corners and junctions do not show continuous paired faces and cap planes.\"}]}]}",
+      "duration_ms": 37130
+    }
+  ],
+  "crops": [],
+  "crop_evidence": {
+    "version": 1,
+    "status": "unavailable",
+    "reason": "control-wall_height: no valid localized bounds; control-wall_faces: no valid localized bounds",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 1536,
+      "height": 1024
+    },
+    "parent": {
+      "sha256": "3ac9c966a396863cbc076a19d808c291f796c37f9ca73a4d090225338a0d4f9e",
+      "width": 1536,
+      "height": 1024,
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "f3bdc222a62cc342ac10d0143b2b9e88dcf5ee182c78fb557e38b08116fb53e3",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "f3bdc222a62cc342ac10d0143b2b9e88dcf5ee182c78fb557e38b08116fb53e3",
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    }
+  },
+  "disagreements": []
+}

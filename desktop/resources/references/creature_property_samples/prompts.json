@@ -1,5 +1,6 @@
 {
   "generator": "Built-in image_gen",
+  "updated": "2026-10-27",
   "layout": "Two equal square panels; left minimum / less, right maximum / more",
   "purpose": "Illustrative front-view hover samples; creature output sheets remain north/east/south",
   "canonical_reference": "outlines_comparison.png",
@@ -43,6 +44,38 @@
       "key": "ornament",
       "file": "ornament_comparison.png",
       "prompt": "Create a dedicated two-panel MIN/MAX style comparison by editing the supplied canonical creature preview. Preserve this exact adult maroon-hooded female pawn's identity and LIMBLESS game-pawn anatomy: head on a single continuous rounded pedestal body; no arms, shoulders, sleeves, cuffs, hands, legs or feet; no anatomical human bust or separate side lobes. The cloak is a body-covering shape, never an arm. Keep her brown hair and same calm adult face, same maroon and dark-brown outfit, and same round-bottom full-body proportions. Two equal SQUARE panels side by side, 2:1 whole landscape image; one pawn centered in each half at identical positions and scale, clear margins. No text, letters, labels, divider, ground, cast shadows, scenery, props, weapons or UI. Dark charcoal background. The supplied image has an outline comparison: normalize BOTH panels to the SAME medium dark ink weight before applying the single property change below. The goal is a clearly readable LOW-versus-HIGH comparison at 190 px per panel. Minimize all differences besides the named property.\n\nORNAMENT. LEFT minimum: remove every decorative embroidered border, leaf motif, brooch and decorative fastening; plain maroon hood/cloak with simple dark tunic and functional plain belt. RIGHT maximum: same exact outfit pieces and silhouettes with clear gold-toned leaf embroidery and geometric trim, a small unlettered collar brooch, restrained decorative clasps and an embossed belt buckle. No additional clothing layers or body appendages, no crowns, weapons or props. Keep exact identity, expression, scale, palette, medium outline weight, texture and shading fixed."
+    },
+    {
+      "key": "svg_style",
+      "file": "svg_style_art_comparison.png",
+      "style_reference": "face_comparison.png",
+      "prompt": "Same adult front-facing pawn in two finished painted panels. LEFT uses gently organic ink contours, selective marks and smaller color areas. RIGHT uses cleaner controlled contours, quieter marks and broader flat matte areas. Preserve face, identity, proportions and clothing."
+    },
+    {
+      "key": "head_size",
+      "file": "head_size_art_comparison.png",
+      "style_reference": "face_comparison.png",
+      "prompt": "Same adult pawn in matched panels. LEFT head is clearly smaller; RIGHT head is clearly larger. Preserve torso height and width, rounded base, clothing, alignment, identity and palette."
+    },
+    {
+      "key": "body_height",
+      "file": "body_height_art_comparison.png",
+      "style_reference": "face_comparison.png",
+      "prompt": "Same adult pawn in matched panels. LEFT torso is clearly shorter; RIGHT torso extends upward while its lower-body anchor stays fixed. Preserve head size, face, body width, clothing, identity and palette."
+    },
+    {
+      "key": "waist_position",
+      "files": ["waist_position_art_none.png", "waist_position_art_low.png", "waist_position_art_high.png"],
+      "style_reference": "face_comparison.png",
+      "display_crop": "Head through belt, so the waist location reads clearly at sample size.",
+      "prompt": "One adult pawn repeated with the same body and tunic. Show no waist or belt, a low belt, and the same belt moved high. Change only the belt/waist position."
+    },
+    {
+      "key": "bottom_roundness",
+      "files": ["bottom_roundness_sample_low.png", "bottom_roundness_sample_mid.png", "bottom_roundness_sample_high.png"],
+      "style_reference": "svg_style_art_comparison.png",
+      "display_crop": "Enlarged lower-body crops; only the base contour is compared.",
+      "prompt": "One adult pawn and close-fitting tunic repeated with the same head, torso height, width and bottom anchor. Show a shallow arc, a rounded bowl and a deeper U-shaped base from low to high roundness. Change only the lower outer contour and matching tunic edge."
     }
   ]
 }

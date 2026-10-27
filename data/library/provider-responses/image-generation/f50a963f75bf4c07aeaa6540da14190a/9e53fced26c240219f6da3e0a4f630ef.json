@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0e6a4225b6cf39af016add5b41891087d2a1feae9a0125143e",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7575,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 734,
+    "output_tokens_details": {
+      "reasoning_tokens": 163
+    },
+    "total_tokens": 8309
+  },
+  "imageUsage": {
+    "input_tokens": 1452,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 556
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1795
+  },
+  "revisedPrompt": "Generate exactly one PNG creature sheet, 768x512, transparent background (alpha). A single identical adult male ORC PAWN tailor shown in exactly three equal-width horizontal cells, left to right: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front view facing viewer. Same identity, scale, colors, head position, body anchor, proportions, outfit and alignment in all views. Center each full figure within its cell with even transparent margins. No labels, text, borders, guides, scenery, ground, cast shadow, props, weapons or extra characters.\n\nIdentity: adult male orc, olive skin, broad jaw, sturdy compact body. Exaggeratedly compact pawn-like silhouette with a slightly enlarged head relative to a short body, consistently across the views, but unmistakably adult. Outfit: well-cut cloth tunic, short neat vest, tidy simple belt; all clothing fitted to the compact body, upper body covered continuously to the lower edge. No visible waist division, lower abdomen or separate pelvis. Clothing has no dangling cuffs or limb-shaped sleeves.\n\nANATOMY EXCLUSIONS: absolutely no arms, hands, fingers, legs, feet, paws, or implied hidden limbs in any view; no gloves, boots, dangling cuffs, limbs under clothing, or limb-like protrusions. Hands control is zero. No weapons or accessories beyond the specified simple clothing and belt.\n\nPER-ART FEATURE TARGETS ALL ZERO, OMIT COMPLETELY in every relevant view: no nose or snout detail; no mouth line or opening; no teeth, tusks or fangs; no separate eyebrow marks; no ears; no detached hands; no scars; no tattoos; no waist anatomy/division. Do not show these features even though they are typical of an orc. Preserve the orc identity through olive skin, broad jaw/head shape, sturdy compact build, and species-appropriate overall facial planes. Keep eyes visible and understated. No change to eyes or hair is requested. No facial marks that could read as omitted features.\n\nStyle: high-detail character-sheet illustration in the drawing language of polished fantasy game character art: clean strong dark outer contours, quieter fine interior seams, earthy but richly saturated colors, broad simple readable forms, modest matte cel shading with clear flatter color planes and stepped transitions, smooth uniform contours, sparse quiet surface marks, selectively detailed cloth construction, broad smooth hair masses if present. Adult, restrained expression and gently rounded facial planes. Strong clear outline, flatter shallow form shading, subdued interior lines, understated ornament, broad existing accent-color areas. No gloss, blur, glow, texture noise, or photographic rendering. Transparent background must remain truly transparent.",
+  "imageToolCallIds": [
+    "ig_0e6a4225b6cf39af016add5b43be5c87d296bf24a10dcc3bee"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0e6a4225b6cf39af016add5b43be5c87d296bf24a10dcc3bee",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background (alpha). A single identical adult male ORC PAWN tailor shown in exactly three equal-width horizontal cells, left to right: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front view facing viewer. Same identity, scale, colors, head position, body anchor, proportions, outfit and alignment in all views. Center each full figure within its cell with even transparent margins. No labels, text, borders, guides, scenery, ground, cast shadow, props, weapons or extra characters.\n\nIdentity: adult male orc, olive skin, broad jaw, sturdy compact body. Exaggeratedly compact pawn-like silhouette with a slightly enlarged head relative to a short body, consistently across the views, but unmistakably adult. Outfit: well-cut cloth tunic, short neat vest, tidy simple belt; all clothing fitted to the compact body, upper body covered continuously to the lower edge. No visible waist division, lower abdomen or separate pelvis. Clothing has no dangling cuffs or limb-shaped sleeves.\n\nANATOMY EXCLUSIONS: absolutely no arms, hands, fingers, legs, feet, paws, or implied hidden limbs in any view; no gloves, boots, dangling cuffs, limbs under clothing, or limb-like protrusions. Hands control is zero. No weapons or accessories beyond the specified simple clothing and belt.\n\nPER-ART FEATURE TARGETS ALL ZERO, OMIT COMPLETELY in every relevant view: no nose or snout detail; no mouth line or opening; no teeth, tusks or fangs; no separate eyebrow marks; no ears; no detached hands; no scars; no tattoos; no waist anatomy/division. Do not show these features even though they are typical of an orc. Preserve the orc identity through olive skin, broad jaw/head shape, sturdy compact build, and species-appropriate overall facial planes. Keep eyes visible and understated. No change to eyes or hair is requested. No facial marks that could read as omitted features.\n\nStyle: high-detail character-sheet illustration in the drawing language of polished fantasy game character art: clean strong dark outer contours, quieter fine interior seams, earthy but richly saturated colors, broad simple readable forms, modest matte cel shading with clear flatter color planes and stepped transitions, smooth uniform contours, sparse quiet surface marks, selectively detailed cloth construction, broad smooth hair masses if present. Adult, restrained expression and gently rounded facial planes. Strong clear outline, flatter shallow form shading, subdued interior lines, understated ornament, broad existing accent-color areas. No gloss, blur, glow, texture noise, or photographic rendering. Transparent background must remain truly transparent.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0e6a4225b6cf39af016add5b41891087d2a1feae9a0125143e",
+    "object": "response",
+    "created_at": 1792891713,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792891741,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0e6a4225b6cf39af016add5b424ac087d28f44ce3e7d2cde74",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VtdT08Ifhr6qP-ZVgZDlm8J817XotqJr6i3n6dHT5XA3QBr54OpRQS94N4EDRIa2ieslI8eaDJq731vO-LuPLVuTsLel_nGacmPVqvHQHN8svB4l7nrtLPzouIa9R8ir34zPM_Ncirj0HT-03ohWtC4kRFCR2abpeBo2obtgun-SAWqQ2ui5_sbRSWutni1FwPWel_G9smlcs4X2FzBMXdvwbp0So3kWOAnLzZBHSgSm43FS2J1-6sNfYFQ9EFsAeP63IzQ9jiwSiri3mhPIJctA6DEhunWBxm3AcM6k5B8ocN6ltGsrOZVtnNIcsg_eeG9HENRI1Qv1KEgOqjKgY_MucI_kNdgIyiAYeJkZGMAymolaEu26xVCB_w5L_HPYYAKzrcaFgT3M7fALk_cF3DXtpIHqVsddblGvnHezMr1MDCrAWv4z-im0V9BA7gjOlbhPUzgFGIV5fR393vcprNiEhHILyWu_RasEZ9Ku4oKb4JdyWzWk7j1-QNC8QJBTuhrVVs-a8jKiljsYXJp1qsasfqBpqxAVh2nSKMJh7HhRIR7F7a-x-QC6DNs-PiTOWKxX0e44i1yz_a8WRhKoDb_9_lcrmdneZ5xsSWcJ9wGCDdk3xtPWPgDfYKrwsXmTzwjBKQIdmpTlKdpQND-0NfuD8EMMYnLC6Knx9Dcdgqx9jQ6yVV3DEJhm82z0xmPXoScFjB1d_Ay1tPeD9CJDw7lo31m3s2qc00MB1BEWrIyM7Vrir2H-4gJTzZPRxNv21vw6yi0nWZVweR2Mh2qCc7E-mC2GgzlZL9nb7ALkEl8hmtShj9mA2z4h6qpfGf3YXKYhGgqZXdnOCapGutGLtGyy-Fbtu2XT0PgL6w9mgYlWdMhRHxDd_dg3R4CyS36r9NyVK6wuwsrbrEfUWoqlSz72tP49JX2Qc5Ae8n2UNl1x6qbqaayPNjccO4u4d4-V0S8k3D223YkMNt3j6JE6vp8iAoe96XiYGOqEdW_kG4jg2FGuCxpZOZwZL64n8Eb9HB1aq9qR7m1J7GnO40WKftjvt08NbFX9ceQWEPPEppDf9R4aQ6dSJqoHcbBD04_Qzbv4CR1ixrv1n9R3nqsC8dnxBVq6AHw-WP0BrQCijyRQVC3GiZ4vhfxV8pmmA6e2Hu0o0Id-6WV6p54lFOFTxQOmjaRk76fjMRRni4hGuTv-ftXMLoBqhW2EUUi7Y7enKHAUgThv6YWq0bvGhyRnSRsIvXg3wofWbV4AzWg-foDp0eyKqSTmNsmGH4RzU-d6gNykZWP5PU-yBtKZwpQbphERyK1fJMUmbhHMVtP_bOOzW80-_OTwMafNpnn_pS_2MFn0-LnO-vXkpIaH_izWgkhQITlkrVBtn0d1oVddJme7nPwb1-N8fSHg9_z1dNoHIcykZ1crqbxOKcwnS2tC8HHHdR9dRXgEbgghGYNgxflIIG1t8Exv0XQ2AkZk7tsCpegd4LNr73EaTi7hA8g2p4Rh3zglK_MaKnJITQil_JnZA9JddeEWCDFTlfPabgea9nXHAYb-yxxE2xp-wCZbYF4ywzETORu4weFeer66_VT_QBlnHkjl7lIB1zoArR92nzSC3FY42IJJI-hHysUMPAfoDQjGANTM7lGvFdxTdOB_n6HgphszVmJS1Lqz3gncPQK2Eu8d4f1EFZ1Rqzj78HE3zgvNq3zmqs_ThW19MtCHjqB4aYKBeE-C6sim1T_Efb4GZ2UXZgUAN9DTOnYB6oo9hJyRSGMue_dYHrBybZ69IJik0OAxrUdgINBBRhIJYNTC3PfGa-VXmizdkfN6GgU2LO-kMbvChXWabrmnTFDK55Hpocnp2dcoNa6bu3v2-1EvivY7prylMuLZts2JrqcmsdYlDDHi6Q_ggMZKO7ZupLUy8usEuyIpgwGJR44GNzTIQRuF5cVOJUEyf2K_lSidMREk_h-m1KP2F2NFFBpratshnE_4WQmotjMQKJdiDSWG1UigarX2H06RIwUGYvDUh3iec4EnPHBcKQkoPaiFquOfgUmV3OnCMgrpUoHFUY9Ngyf5CoUFnP-t50LJs1JeO7CbmFQuDEX1iOcUaWIopTg8lqelblG2w7cpsNey_CElY_6Cq5Vk6mv_ZC9NOy2NwF8XnOjG_qKbeUzLJhsW6M1pKWq6S9ZRIrv2dFMlK9ehr5OVXRInCeuEOTL3I4xYraDcNPf6nis9hck5fU7odLsbFprysD--MHgNDejtWdkKl8bs8KsE0rVKsTG7scni-k_QwfePwAJCo3Cb9lUU2i_YsqJap0KflQ_CPpBmO2aQev8xANNvRpXiTx0AigS6IYFonczBDo9Vk-B7Oaqml0rO78Zdr2RkjJipJ6o_EhJZtIG6sNq8t7xq60wYnG7UiHS1AZSbgEA8141GqbaN02O-wj0ARlX502AVopLVyEOK-Uok3xpGUfoUrciniXGysyoMpVBzznf6_5yYuDL99tkJ-R7M9jfQtbHp11QZ_d9x8rPyRX72hprZ2oGq-oVGDCJqg2oHyyrcXTQSRZDY4bgCVoXiya4ZDyFXy0RiMPHERyE9LVuEzngvn06t10AK_AppX9EslAenvLcGgEVt8mHfrKoygJgpIDS3h_A0pe3srj8piE33VxVxx8wwFQh0vYl_uQkavS4SxaQryc9hPb4vOUHd9seryQF_t-AfHa6csGJSeLHcCW2Qsj6Q6lIWQS67FZ_O3mB-PTfU-I3lOTueki5rq30_t6JutX7ctBlghnUKfVs1U1TYasigpstto5C8vlYM7_xITx-wBy8PU5ZI5LQvBXHi78BxI6-eHUMXqL9ya5Zz6we2jC4-9AKKGlA7LLLNtb7_k3upedipYSmn8FCROEGzZhQIjCec2LNE5h2cRFgeKv-jenhWcbXA4eSqa59M9trBwSX0w1egQsMuilSvOS2Xt6qLQaAjpb880sle5KRo6Iv98f0kAZ5zeitXSPOKn1bskYf5Shth6ZQGWxMDOjLJA6D7JZf9nrNsM7AFAX0tN_Wt0FwwzCoVwsOflSv3yoZ9ZE7f9yAHV-XVZIOWjlfHa_oVzyt_9SgvFVaSEc8yNvCefrysaXXv9qvoaQXZpDx03R9vLPrEgAjhLBBxYtbrSoQvHjme-Yfk_TpQjX_Jura4No1BlwRdDXRDwcvFPTtaHc_e_d6z4wyBnoATat9wR-OLLn0XDOUPW92Q4wCwrcLErFOpVbFdMd7bnptPtpC8WCU8QpAgXN3NcLmLGP2Qk-UAt2QYsgiHHyQ6FW404QRq10Sd8EUYcel5e1X83njQsucRtLwU7iD6hQ87r2Rfoooc4Z6_hVT5dw1kfA2OQaEi46ai4nQAg==",
+        "summary": []
+      },
+      {
+        "id": "ig_0e6a4225b6cf39af016add5b43be5c87d296bf24a10dcc3bee",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG creature sheet, 768x512, transparent background (alpha). A single identical adult male ORC PAWN tailor shown in exactly three equal-width horizontal cells, left to right: NORTH = true back view facing away; EAST = true right-facing profile; SOUTH = front view facing viewer. Same identity, scale, colors, head position, body anchor, proportions, outfit and alignment in all views. Center each full figure within its cell with even transparent margins. No labels, text, borders, guides, scenery, ground, cast shadow, props, weapons or extra characters.\n\nIdentity: adult male orc, olive skin, broad jaw, sturdy compact body. Exaggeratedly compact pawn-like silhouette with a slightly enlarged head relative to a short body, consistently across the views, but unmistakably adult. Outfit: well-cut cloth tunic, short neat vest, tidy simple belt; all clothing fitted to the compact body, upper body covered continuously to the lower edge. No visible waist division, lower abdomen or separate pelvis. Clothing has no dangling cuffs or limb-shaped sleeves.\n\nANATOMY EXCLUSIONS: absolutely no arms, hands, fingers, legs, feet, paws, or implied hidden limbs in any view; no gloves, boots, dangling cuffs, limbs under clothing, or limb-like protrusions. Hands control is zero. No weapons or accessories beyond the specified simple clothing and belt.\n\nPER-ART FEATURE TARGETS ALL ZERO, OMIT COMPLETELY in every relevant view: no nose or snout detail; no mouth line or opening; no teeth, tusks or fangs; no separate eyebrow marks; no ears; no detached hands; no scars; no tattoos; no waist anatomy/division. Do not show these features even though they are typical of an orc. Preserve the orc identity through olive skin, broad jaw/head shape, sturdy compact build, and species-appropriate overall facial planes. Keep eyes visible and understated. No change to eyes or hair is requested. No facial marks that could read as omitted features.\n\nStyle: high-detail character-sheet illustration in the drawing language of polished fantasy game character art: clean strong dark outer contours, quieter fine interior seams, earthy but richly saturated colors, broad simple readable forms, modest matte cel shading with clear flatter color planes and stepped transitions, smooth uniform contours, sparse quiet surface marks, selectively detailed cloth construction, broad smooth hair masses if present. Adult, restrained expression and gently rounded facial planes. Strong clear outline, flatter shallow form shading, subdued interior lines, understated ornament, broad existing accent-color areas. No gloss, blur, glow, texture noise, or photographic rendering. Transparent background must remain truly transparent.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0e6a4225b6cf39af016add5b5ce49087d29fa8525b5e8e003f",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VtdrWzKnDbcLefiZfi4J15zIh0Len8aQww_RgSCZflZ94Dz-3_eC4-D2XAWmnCjuHyv185v0SlnlRy0Do6vnxQgFpU35LdsHSt9AY2Izb3RGkKCATgaLmGWA39TMnUKWU6EwmShQudfeJYg8vV1J9MrvALwxBNWY6UyvtC8tjDGLWtgsKAac9DH6Ibg7poIzV1-AIuApakc-1hEq7xNR17cv1_cfPIH3zEdTt4BkbUDBEgD62MAbnnbjB80LmMrSAL_U1zZDxWhWBy1FT4ZxVrXAE1vM6m61aKWQplSNm4_ELppvq69LATStkk96uY-BVF_yqYIEGngB9q4wEMghhAXNYRwW5DC-b0b9k6yTgz1RtemGBhcGj3hqhXFpWAHgBKGaJqp4DvZhk9xhxzuIFqGZJIlmR3etYMfUwL7t41oIPNg_N_OjfFzYtU99QGksCE3hCbRYZKyaUYJ4BthRuI8gC3gW-KUvv-ETLJQsFnR5lm-5go89qJU-LeqvLeHu1Kz8b0wUiW0EZBcicomf2pGjzx7whsbsweK26WdIODY9awIOqXLP2Mii11RjS3cbGjrIg2kx8H1FWlG0AQ1jnNB51h0_wPffXGuOegLs11xA1QVmXacJLMxmRZxuHDBPNuYjVBocFUbzIeWV1EzZ4IvBfnlXn31GX9bSxNkOgggUc0Hc_LdkAVV8ckRlU2pD1djZSv3n6qSqBHYlaCr89PrZA_ymRxFweMaHJkvSOMoAKHth8mV-Ie8rExLxnoyljKam2TLQTTM8qfG7q2DUirP0KPfewRiiajhz-zx23fZ5T5BlmTftLEFVAh1MTbGE5clSpJM0SQRQy2jUn7LKARifUZjvZHQ_m6K-EVCLkPBsvrL3TWkbRvqO5pKMD2G5c0ImIuaFnEJPj_0H94BsYRxEvCDKHfgo2CziW0lBKpDq7jyl56yJjN1xM1mAt5cV1PrzjPYVNTS2NUoLO4tz14vMZkAUwE5nwbXncoDEq7IQ7QGi1dAKolNke69HWmUQOqi6Lx78ptGxIvcW2JM86LS8208dnfvW-kMNA8FISXN_JzqrZbUe4hSWd0bI-8YdamQot3h3nN1mmVg2T3Av7w36ctFyKgxyiwH91CaY6Ag1_gPTh6VUVA7rDDXpRRFJ2jQZBkhlb5mz7pgmiGhfrwkO4FWM0OxtCjz8QCwHK8CJasvfb6lDzzyWrsY7h42KbHDJuWFRjVG1rb1thQoSv1HDKxUsPZ9MLBm3seqyAGKtxeWXZ8iXrOOTjZle8fNehSKC48KkQiKCtM7XQmV9rHIUfzVGicribMeD4bpUk1ms9iRXbBLjCJRDP_VpzLubNs4BSCbxlO0EciRMO_8y_TdtwEWyUSqft9M7JFgwNCSoOqe8-NkXC2q-6IeUJ0lJTIhfAkZWrNgMxGPrXenfVCk2l7faDykcDiSNjb5ZiillHRUAakx7dt4kpBoc3Q4hUy9BYlW5vNJTvlVaunBt3NR2pZEP8_oVMBOcyQ5CBAHEE-8LC3SDBHvA3VOe9VsRyZYQSXqQtVinsKqodV47ita92Diy_nUamP2URgXYMqgdQ8paHhvXb55X5GDD51q-YjpUagI3V1jr1VK2ee2MoX9Mw==",
+        "summary": []
+      },
+      {
+        "id": "msg_0e6a4225b6cf39af016add5b5d0ac487d291816c1b5fdd7769",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1452,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 556
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1795
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7575,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1191
+      },
+      "output_tokens": 734,
+      "output_tokens_details": {
+        "reasoning_tokens": 163
+      },
+      "total_tokens": 8309
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

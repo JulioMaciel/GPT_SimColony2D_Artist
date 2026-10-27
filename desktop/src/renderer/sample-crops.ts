@@ -24,7 +24,9 @@ type CreatureSampleKey = (typeof CREATURE_CONTROLS)[number][0];
 const creatureCrops: Partial<Record<CreatureSampleKey, SampleCrop>> = {
   // Proportions, silhouette and palette need the complete creature as context.
   silhouette: { zoom: 1.05 },
-  head_body_ratio: { zoom: 1.03 },
+  svg_style: { zoom: 1.08, focusY: 0.5 },
+  head_size: { zoom: 1.1, focusY: 0.36 },
+  body_height: { zoom: 1.1, focusY: 0.56 },
   saturation: { zoom: 1.05 },
   outlines: { zoom: 1.08 },
   line_cleanliness: { zoom: 1.08 },
@@ -50,7 +52,7 @@ const creatureCrops: Partial<Record<CreatureSampleKey, SampleCrop>> = {
   scar: { zoom: 2, focusY: 0.35 },
   tattoo: { zoom: 2, focusY: 0.36 },
   hands: { zoom: 1.65, focusY: 0.7 },
-  waist: { zoom: 1.5, focusY: 0.7 },
+  waist_position: { zoom: 1.5, focusY: 0.7 },
 };
 
 export function creatureSampleCropStyle(property: string, more: boolean) {

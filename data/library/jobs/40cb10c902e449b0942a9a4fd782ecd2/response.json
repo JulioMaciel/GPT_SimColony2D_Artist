@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0f6d159f818ac8a4016add5172112487d291e5f7d9bc73b850",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 10698,
+    "input_tokens_details": {
+      "cache_write_tokens": 1377,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1377
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 953,
+    "output_tokens_details": {
+      "reasoning_tokens": 487
+    },
+    "total_tokens": 11651
+  },
+  "image_usage": {
+    "input_tokens": 3790,
+    "input_tokens_details": {
+      "image_tokens": 3305,
+      "text_tokens": 485
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 4133
+  },
+  "revised_prompt": "Edit the supplied Parent image, Blighted Farmland · 33, as the sole starting canvas. Return exactly one PNG at 1536×1024. This is a targeted refinement of the existing scene, not a new layout.\n\nPRIMARY REQUIRED EDIT — rebuild every existing masonry perimeter/field wall run in the Parent (all horizontal east–west and vertical north–south runs, including corners and ends). Change wall geometry visibly: make the combined projected height of cap plus both faces slightly greater than in the Parent, and clearly expose BOTH opposite masonry faces within that combined height. Use the two-face-wall/v1 equal-planes construction: a distinct continuous cap plane and two distinct, symmetric, readable masonry face planes, with cap and each face about equal in projected width/height. For north–south runs show clearly readable LEFT and RIGHT block-course faces; for east–west runs show clearly readable NORTH and SOUTH block-course faces. Each face must be a real broad masonry plane with visible courses, not a dark edge, outline, bevel, seam, or shadow. Keep one consistent combined height relative to cells across both orientations. Continue the planes coherently through corners, wall ends, junctions, and interrupted/gate sections; preserve the existing gate openings and fence interruptions. The requested face increase must be plainly visible, not achieved by shading the same thin single-face walls. Wall planes may be redrawn and reoriented as needed to achieve this, within their existing snapped footprints.\n\nKeep the existing orthographic mostly top-down square-grid camera, cardinal axes, footprint and ground anchors, wall layout and overall composition fixed. Preserve the granary, visible entrance, furnishings, seed bins, workbench, cart, crops, lanes, soil, fences, rocks, shrubs, and all other unrelated content and their identities/placements. Do not add or remove scene objects. Keep the dark medieval farmland palette and Parent's detailed matte game-illustration appearance. Do not copy any reference labels or diagrams. Environment only: no characters, creatures, UI, text, labels, markers, grid lines, or boxes. Keep all non-wall content unchanged in appearance; only the specified masonry wall geometry is the edit.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\40cb10c902e449b0942a9a4fd782ecd2\\99a3beef6d064ae380103ee262604c14.json",
+  "generated_at": "2026-10-25T00:46:12Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

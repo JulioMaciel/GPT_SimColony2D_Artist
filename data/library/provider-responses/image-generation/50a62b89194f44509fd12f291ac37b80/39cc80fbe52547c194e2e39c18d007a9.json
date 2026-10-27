@@ -1,0 +1,183 @@
+{
+  "responseId": "resp_0ddfba3f33791318016adfd396c05487d1a54f2c6cfc539ec9",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 17845,
+    "input_tokens_details": {
+      "cache_write_tokens": 1195,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1195
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1092,
+    "output_tokens_details": {
+      "reasoning_tokens": 336
+    },
+    "total_tokens": 18937
+  },
+  "imageUsage": {
+    "input_tokens": 8962,
+    "input_tokens_details": {
+      "image_tokens": 8137,
+      "text_tokens": 825
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 9305
+  },
+  "revisedPrompt": "Refine the supplied Parent image of Haunted Moor · 36 as the sole starting canvas. Output one PNG at 1536×1024. Preserve the existing scene identity, camera, cardinal axes, square world grid, snapped object anchors and footprints, building position and layout, connected paths, all object counts and gameplay functions. Do not add or remove objects. Environment only: no characters, creatures, UI, text, labels, selection marks, fog, ghosts, floating objects, glow or emitted light.\n\nPRIMARY REQUIRED WALL CORRECTION: visibly rebuild the vertical north–south stone wall runs around the shelter so their top cap is narrower and both distinct lateral masonry faces are clearly exposed: a LEFT face and a RIGHT face, each a real wall-height plane with visible block courses, not stripes, seams, bevels, dark edges or shadows. Give the cap its own narrow, continuous top plane. Apply this consistently to every north–south wall run in the scene. The thinner cap and two clearly visible faces must be an unmistakable geometry change from the Parent. Also make all wall runs consistently show the required three planes within their existing footprints: for east–west runs, a narrow cap and distinct NORTH and SOUTH masonry faces, each with readable courses. Use a consistent apparent combined wall height across orientations; balanced opposite faces. Carry coherent exposed planes through corners, ends and intersections, and stop them cleanly at the doorway so the entrance remains open and unobstructed. Keep all walls cardinal and within their assigned cells; do not change camera, footprints or anchors.\n\nApply refinement controls while preserving the Parent composition: stronger, clearer dark outer contours on built and standalone natural objects, with finer interior divisions and quieter continuous terrain; flatten the matte color transitions into clear stepped broad fills, and simplify contours into crisp controlled SVG-like shapes. Make a clear decrease in surface marks and natural-ground marks: fewer, quieter, low-contrast selective marks only; no blur, smear, grain or noise. Keep structural details, masonry courses, timber joints, hardware, path stones and clear material identity. Make form shading slightly shallower under even ambient light, but retain readable planes and contact shadows. Slightly warmer earthy hues, still muted; clear but not exaggerated separation between adjacent materials. Simplify existing foliage into broader leaf masses while increasing distinction among suitable existing plant types only within already occupied vegetation footprints; no added foliage and preserve gaps. Use fewer, larger broad facets in existing rocks; keep their silhouettes, count and geological continuity. Existing moor pools should be calm and smooth, with only a few subtle ripples and clearer shallow-shore versus deeper-interior matte blue-green tones; preserve banks, boundaries, footprints and water level. Slightly reduce secondary ground-cover patches while retaining original terrain types and keeping paths and constructed areas clear. Slightly bolder shape masses, stronger existing interior seams, modestly broader coverage of existing accent colors, and clearer visual padding around existing props inside their footprints. Keep all these adjustments restrained and coherent at gameplay scale.\n\nMaintain the orthographic mostly top-down colony-simulator view, square cells, vertical north–south and horizontal east–west; no isometric projection or tilted map. Preserve the roofless shelter, visible door, bed, table, barrel, provision chest, cart, well, pools, paths, rocks, leafless trees and moor plants in their current positions. Clean crisp contours, broad flat matte color areas, sparse low-contrast texture, muted charcoal stone, warm weathered wood, gray-olive peatland and restrained heather colors; dark medieval fantasy mood with legible midtones and quiet open ground.",
+  "imageToolCallIds": [
+    "ig_0ddfba3f33791318016adfd39e1a9c87d1a5629aa3063e81fd"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0ddfba3f33791318016adfd39e1a9c87d1a5629aa3063e81fd",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Refine the supplied Parent image of Haunted Moor · 36 as the sole starting canvas. Output one PNG at 1536×1024. Preserve the existing scene identity, camera, cardinal axes, square world grid, snapped object anchors and footprints, building position and layout, connected paths, all object counts and gameplay functions. Do not add or remove objects. Environment only: no characters, creatures, UI, text, labels, selection marks, fog, ghosts, floating objects, glow or emitted light.\n\nPRIMARY REQUIRED WALL CORRECTION: visibly rebuild the vertical north–south stone wall runs around the shelter so their top cap is narrower and both distinct lateral masonry faces are clearly exposed: a LEFT face and a RIGHT face, each a real wall-height plane with visible block courses, not stripes, seams, bevels, dark edges or shadows. Give the cap its own narrow, continuous top plane. Apply this consistently to every north–south wall run in the scene. The thinner cap and two clearly visible faces must be an unmistakable geometry change from the Parent. Also make all wall runs consistently show the required three planes within their existing footprints: for east–west runs, a narrow cap and distinct NORTH and SOUTH masonry faces, each with readable courses. Use a consistent apparent combined wall height across orientations; balanced opposite faces. Carry coherent exposed planes through corners, ends and intersections, and stop them cleanly at the doorway so the entrance remains open and unobstructed. Keep all walls cardinal and within their assigned cells; do not change camera, footprints or anchors.\n\nApply refinement controls while preserving the Parent composition: stronger, clearer dark outer contours on built and standalone natural objects, with finer interior divisions and quieter continuous terrain; flatten the matte color transitions into clear stepped broad fills, and simplify contours into crisp controlled SVG-like shapes. Make a clear decrease in surface marks and natural-ground marks: fewer, quieter, low-contrast selective marks only; no blur, smear, grain or noise. Keep structural details, masonry courses, timber joints, hardware, path stones and clear material identity. Make form shading slightly shallower under even ambient light, but retain readable planes and contact shadows. Slightly warmer earthy hues, still muted; clear but not exaggerated separation between adjacent materials. Simplify existing foliage into broader leaf masses while increasing distinction among suitable existing plant types only within already occupied vegetation footprints; no added foliage and preserve gaps. Use fewer, larger broad facets in existing rocks; keep their silhouettes, count and geological continuity. Existing moor pools should be calm and smooth, with only a few subtle ripples and clearer shallow-shore versus deeper-interior matte blue-green tones; preserve banks, boundaries, footprints and water level. Slightly reduce secondary ground-cover patches while retaining original terrain types and keeping paths and constructed areas clear. Slightly bolder shape masses, stronger existing interior seams, modestly broader coverage of existing accent colors, and clearer visual padding around existing props inside their footprints. Keep all these adjustments restrained and coherent at gameplay scale.\n\nMaintain the orthographic mostly top-down colony-simulator view, square cells, vertical north–south and horizontal east–west; no isometric projection or tilted map. Preserve the roofless shelter, visible door, bed, table, barrel, provision chest, cart, well, pools, paths, rocks, leafless trees and moor plants in their current positions. Clean crisp contours, broad flat matte color areas, sparse low-contrast texture, muted charcoal stone, warm weathered wood, gray-olive peatland and restrained heather colors; dark medieval fantasy mood with legible midtones and quiet open ground.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0ddfba3f33791318016adfd396c05487d1a54f2c6cfc539ec9",
+    "object": "response",
+    "created_at": 1793053590,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793053628,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0ddfba3f33791318016adfd39a7f0887d180732d6ffc603ecb",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq39O8TP1zIdvAU8it5h6_xIma13OR8f8R6p2IkFMLhbSuN4uETNN3qFIcZ1Mw83nU6CHE02W444-B_PtZjf8tHvhD2B7-db4-o37OPWkgNF-gzo-ya4EY44VnhtZOzbwNJN5IcSAYrQDgexpWTn9koNsfl52bNdcQhq2EdUAJIyvDeoxzzeN6lAGjlEtiYIz2nYKFPKhnJ8UgtXCUepTsIoskeoFl1W1gXE0IQ5DLJ_d2hIZTeBWCnn5ZpZ1guwudf46RRVlNauh9pKXS8eUWabZoqZL3BH_xGy18TR53fDT7kZB_l1lFtwNZ1ivEQCG22ytBju0ZF4UC5PL304pkxOGsQVpRRXpsfB7hs_9OIhRk2lmFTlxXsWdUNp-q7K0PYjgGUAicPzhBsK70fF29krDXP1voqHB_eszp9J56wfKcYzx1fAr3SAQw7xnVe2rWLZSnMk-6VHvgJCyZ9onBmfGGGvhbj7YkB0soEvudvjHXLINbfprdR2T1sxsaaAz0ukC3nxiW3jycoKVVe_XDNda3G9ingNaBa4TD8ldpUoDRi8kLMZ2WH8oJJ1BJw9qO4r4ePW4-KxjGP-TyRfIOQcvDm5wN3RN5focuUysy8kifW8pfo3k77qYENOYiEOA4esgkUb4EJp5Sk6gLKHX4yls2m2OcbMbV_z2-iCG-7nH3QFydVWBvkieANBjkz6DwmUk_QWu8WONA-qsVaespCyqts7NLiPHKeRf3onO5_X1a3tuM3dMzIDnzhK7sAP_6yN7oEmdxrsn-yPYQ-xBYmOKt5XK9SVyikw-NETeJ6YaImGnDx56YjKd_DUIOIwQx9LwZF0tWeXQbziamUeDDlf2gxqz6YGWWP3M8OZVoms34KjBpzpGtt1sNrTcNqzOCza7I0UYHXE5RdHtmyODcw2hXVtKiSQPsQGJ6_TM9zTbHCQgjdOS-lCyGEjW0gJtiKbn9JQiMAD15bq_I4mhtuS3CQM4Fnnt7HlKKmuu4u0H7xAkpWAzdsIJ__ViH2_xHyPAOUvumYMrVkDa7wQY8x4HJcS1WCiPofXIf-nb0oGrftHxm24-ANtYr75ikwaDNU93T472Pm0haGIK5Z9pCYC4h39m9zLsWtCS6iFKFpp1p_RyU2W22fAV0MuK8OJMuT-Yi7txiMx8A3bMPI-7q4CM9iBKjiLd9XNVNPoPPdU_tjnci1UdeF1m2mwR1SnuSjwrdlKNGvdcnrX8FbT7RIcpS9SMxinwt8imHYzOSo_QnbJVtVemlTuoWuYdLDM06PKjznrmhdSOuBn9skHb1z11Xlq-9866nEVyhkUGSUuGsXm_j-nHRUIYpUJoI4Opg_cJlzFmpWSTYXvBeOP-XE3Q6t5gzsx9dlFIL8z9WjD8wU1YJsHZMTh8R1ORkWRpq3acDrUhfXPX9ldz4Si4o3SZ6mIj8K_D3UU24Qd1mucbuc1f1sx2c6kKhXtgEL8R5klU4F1V43KBC9OH_vHKidkVDjAoFt64sgMqIseFDgTfTfb-dH6druP2EwqkD3i3X6QhbbrUA6iRASCqesvJ3oou__jxTI5MDecC-QDeuUzLOI-in6sLiX5KwCnChX_wOfdN3ZO7EWQgxUd-yklziEFw7mER8_ltoAjAFxMPhjCPxAL356tDHI8kkU7o2jGcUDXaR-uN1VMaig1bsoiBXHuGoOvh_NLvbqQPdJhLAYeWxuFbsrO9ObiYj_ZU4DSYerLoRoUYU6X2cg6dep-_hABLsJ5ZbnG8xJHKFJ5TJSWhlUpOq8fr09JZz_gKOx-YeLnWFa0rXodpW9RtL9AudPenRObJTCW-C-RQXAp3c2QUoFCkKJ9RtN4Kh8QUnrG5Sm-ljVGIKwuOy_lvxRnnzjsXMKvUQQjoWj4k3FV38pBoiydbTzjAH7ZxTnMDyDZ6lGbn8ArV_ujgKNWDqAPEDTTUWgtfShecN8mAkOINlDkLqCddfRUQcVUgepOPz8mOljBntZ89DU2QAUxUQ5FwNIgiSNeQ_J0ZRlu8m_qFKbfDFfrznLGW_9QQN8INJMNlu9Z7CMEWjc6U8YKFjtcLa9mzUd-2thvdCse2ltT-jAZvKoPUlIe4OA2OeJOupzqGN_CQ_cU94TqHm4FZEPyGu0veJnGLZo14a0WCMowzPXUFgWPEn_OYu5hNnQ-NI033AwixPzmlJj3FUziga_6DFDkVAJNEu9Tb7Amv39THVvvhbcwOIepVYTM89wIjqzlOaTgL35u5N-2bK2-4ker4QeitgGPhKMS4KnAqO77bsqdbTl-tD0kCpD-y9gFHEKdmc12nGqWOrksuZcqdEqthuKDvnp3XxzhZd7n60lc-QbIZP5PYGdmy9PFKf5xm1F_axODkA1Px3ExFrU3EJpNzAJzLwNn7RIOC-acpVayrhdl92C0fR92Jncr4Yra0z1ddFwty_RiHDnmT0pli1c90tXbduoerHO4MViIBrQnkaB18fijEii3V99Zt2dXANsyqR_sg3X3whnmG6y2Xx_fVvuOuoMmXvW77Y_NBR9_PAmO2N1zPJBowjZF4HWzxWmWFcf4fuW0c7XUy-tkrzrzIQdlfCyXkEmMSDOfKkMYqVf7zdHlPvQry6mwmFfAC2SvXzCQMSIGSuBe2cSSUr_I90PVxQwiDLO6MtIqeJMvSjGvoRK14MA6RRTQ3blgYchu1Td6Z8NDzZen9NMX3arpftSE0Drd9Sp2nyn65xngjZzT2H60svodSBO4qI4IC_xWTcEFQPB3b7MXTa3vSLXhtkmP3sZDRH2uKq9aaYZ5-SJgR4cLov8oXykJbT0Z3lDJMlOkwwrbX_5w0AuDsAYOzxK2RmJobrGx1nosSo-jP-99v0JJs5KqjoGGQrVbEubo31DfPa3GKpu1k1lR7DgT1UK2nULd-lZglOD5U37Eiqv7a45-9sYvnWEXFXUjIJaKiW29UYXRZd60NZOhsAzVRICvy4TNaEY7PCNVI6X-HKqOyj2gwxmTroTJUbKdn6fT_xPiWxQctCXiiCldXdtlZiKbZEHpD0pfsD_ur8ymEkHjyiWmfeNToKjmkS-II5IzYea98StdzNB3r5FNKwkLme43iFt2QPNOlFQ_M57u2eAYvFlIoYOLHgG88iEK9ntTnzQOGLqcFv6rPiG71qlqlt5BkLR6gpFp93PruxD7W7fW-W0fzixohQLUs7jy_-OrWU4yiL_Z3BJCLCdcnmB2ur5vwjXIhuckD6vzrihyqA-aKKwMBq_eyDXxzWfLaSPPCuMIBhdaE5ulyhjtPAbJOFN94TErrnn4zhdq21Pcf-8NTbYPC6SxOwydxnsdafYuY0Azx7iJniZejN0J4fZf078M9n4e6bnymzGv8-gW5IO9PyJtL0k9T8XfpWxh4fGqC0prG85YT_cXGlmzr9NbRZxdcnAC6767mVRzbrfnAs4DArTG-XN8_bKNKO5GNG1jogSTJBAGBVfyTN-tQ9Ju1EOO7b41I0BFlyng81xAGyREKSyKp-fSBKgPuNlIfz91_xn9h4MXzo4VGOgxZGbSZzQmLmbv89ELvFypBDLNnXMADpj4nvaqHmMlE2JmnVktbUOYaTSpmKyInS9fvT8G6ChZX90PLQt67iCyvt1nzcnJpJUXY7kZGn5iLP39GFXzCyjPMGZ4qNIciLl7sxik-lJNJ6g2rhSzTKKGu8RoAJvv9MpFLDF-a-ygyeJgP_N9PdWpjSa1AqZLKyeCItuwNeKWiKBUr06EcroNN9apLPSSBPKKBUVzlH1hwPpkEF-9ZzAAwpvhJ_7XDYR84j7o8sThHnjl_hwjMCz2Q0TC1ocL9Uc1OIQ4gGa9SODx8kUQfkqR6jBRWmIlPhJMg4ZW35RCZ5Gj7AqKYnzLq69cB6kQSDZti1tyhwoTENBg8Xx5W2rmZbfAM8ldzhJOPMg7855i6ArqnJjxsm25qhksx8hoBmws7t6WLHYE3RBVbjuOVvjynKET9Tj4eau0ppIMPryVOMxnJzZDJhEjQ3j9o1LEScp9d150IlJDUx4X1EA8ulPv5_5d3FicBRcqk9VuCGc9nsU_ugfskhNBUm923Zp-uGBEh1JGmqbSnHf6QohZaLhaRMF9a-OkLX_taj8OTirVhILO-wvZZQ8SatWeFFXve65NFrjUPBB9rSQC5DzUscQKBJPL850rz_ninCn8Z5qbITINR5rBFSDxFDzpS2lVvAmC0VRyN42S3m9DkmLFgkn4YEvOk7ml2lU-PukR_PsbXr7f4ZSMgMQJZeZfDsG9PxbbAXfukDnPCwujAXv2AlVbdPedcLORIIRbm-ogbChYPqH58xJw1SdXwqxa0lIKHvAxQL_gAca10Y5WBA-_HYmKQfn-Q9_QMPW2H2tMko-0-iw2JH3HNSHviZOUpLe-Xznwws__d1EohaElA21mUZuanaB4fFx-GagPhg0I7a35D5H1Wvz7l-yeTtHv4YrBSyiLmHxHhWVCc39Gt1JNhaQ52s6137XyPwFrBnKfUEUd9kIVmbytUMfJlNmkPle0lR5_aFLdCa5QkQG00J3CnDN-Je_qNwRJq2q-WzzWJJZy_dDKmx18-EgZ6dG_X28cShS7BwdlasHOFPgbIuvvb49e0AYL9TQkyVNQt0Ki6rBXqIej93KaneVKdBLyBBx2O5Rv9Gv-QG66YTZzeohAmBQj61DPFfDg1rIsRPPikiIKVj950R8cII2uQr0ZWVD3VooPPqMGEe8aMWqp_LL_Otidmhr4DCIO6VsQSOauErkcMCAhMh2aQpO15XOAZ3k4VbzNCM-iOayBeeTsFYToEPXVJOAooNaxTdDiUSFwMEfTGuZRi1JwJCrUCG9oTL8gKMFWpZUPmY5sh7Gk5FRznlQVuOdBAH2vL9J_y03U6TnedRRkCyxIB8szgIVfXdnFxT97mFhQwKh-PsQx3me8L1_yq7Q0r5_9_L1oJU8f6-WffsqPS3sI-nwHfaN7pHbbPAfeyBv7ZEzjRbWaEYiMW2Avx7oGSBQWyg_3OlvqLlArchVreAci0UdCXJcQZS-n9OgFGkQ6dhZV_HM_8flmPOMbcIpYBA0RpW3YihQun1DSk1UfqQNtozlcI1WUqwEf6t9bxONfY2Xukvcr_ky8O97gXUQBfWaTgxhdFLLl-hvlI0JxrnhqEB0zoIjKF0iJuG5Z_Miuz8z2Y3DgZSeAxaI53PGSqyTKGN5WIC795AiLCoUkY6WKV1lTFx6l4i8sjPFwUwpKb4cmaSdFTKft7VYtcNj-z_B9ktb9Ou4jcU8AhBfSIEWBahgJejVSdmKd5VdV9gtKLKGpxJLEyg_8bXHFIS2nGsAXYoz6h1TnJ8Cx45n2tMZX_VhFvnOa-XzpjThl6gUvP6kZhUnvnExol-Abj0caTMNSpjylGhXBNbRgdGCRTVLrSFOHhAE7XyWnokiCLx83Fh5N3UAZa_R6wIs1ff5CDtM4E-vcb5lTRwuzNMXiikCiWqi0pM9w8wPKmRMXIkBxfMU8m2VatSQQx7pFBQG7dWvyT-mon_xmdTT1XdrlFSkd26LsH5KmFuQcAD4VyFIPWdyMtqMNOW044VTlTQgdmxtm3i7fi1iOnE20pFZQxotOzXxfUAiQtuHslyFHHvmGwY9TmdWSpyVSgxB0vKr-KyViocOcfl0xVQrP8oz6ENZba0MM8pStq0_br4VR8qxtRh3pGThwuYBmdQWqDOzEjCVVla3Qeo3elrG3lbqSuC7DQao3k09KLqmJdirY3Y_BamUrW0dGpsuToUsHx1a-mzAuuL2DCXkc35uSkVzBvbY2RQ75E0LgTdBhWg1xkvxlE8TfNp46IpikfLK-CZhFbXlv2y5uDWmTrwYnl6pynJhAf1HtSiYFp5UAN6s7SGH66ZPjlTTcKkH-sFTtLwSkmpr494xKka9uMy8Gwrv_xCwQ-idUrY1zLH9bJUN-sEYU_pKT-WWfNLCGgos8uxGGmvY-L-Atudh-_0fcR6p7BjS60jEaSopsx-hAvGTAPNhhA84hP-fuRo9E8IDE3BmJDqCurzc9ROUGFWhfqq6_WaO3HINZS0GTmVUVM8teBtOebS0iBIDFYvIki0-PlILsknkzlvCqSoc7j_x1aroSSSgl-3mRvcu5OKaWbt3Re-sKirLmQTYttGeGTmVe2u2CB_9KsLCNJpbWalrcVQwEO-lqRbGuBAJsQMcgIl08LvNSC9KQ_KVOFQodV6U0CGJeEWZHZ42YsVc5MhTOmGjV2wO60LhzGcIptmgcUnLl2Cx_4zshhVf_RiK2I4ytYEb-QY_XItU2g8ouh-Fgdk4phaFrRL5GLNwtz7vMnxa41wynJdDuDHlt3mAIBg_IAUyYSb_bhIjtmJzplTa3jU0w==",
+        "summary": []
+      },
+      {
+        "id": "ig_0ddfba3f33791318016adfd39e1a9c87d1a5629aa3063e81fd",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Refine the supplied Parent image of Haunted Moor · 36 as the sole starting canvas. Output one PNG at 1536×1024. Preserve the existing scene identity, camera, cardinal axes, square world grid, snapped object anchors and footprints, building position and layout, connected paths, all object counts and gameplay functions. Do not add or remove objects. Environment only: no characters, creatures, UI, text, labels, selection marks, fog, ghosts, floating objects, glow or emitted light.\n\nPRIMARY REQUIRED WALL CORRECTION: visibly rebuild the vertical north–south stone wall runs around the shelter so their top cap is narrower and both distinct lateral masonry faces are clearly exposed: a LEFT face and a RIGHT face, each a real wall-height plane with visible block courses, not stripes, seams, bevels, dark edges or shadows. Give the cap its own narrow, continuous top plane. Apply this consistently to every north–south wall run in the scene. The thinner cap and two clearly visible faces must be an unmistakable geometry change from the Parent. Also make all wall runs consistently show the required three planes within their existing footprints: for east–west runs, a narrow cap and distinct NORTH and SOUTH masonry faces, each with readable courses. Use a consistent apparent combined wall height across orientations; balanced opposite faces. Carry coherent exposed planes through corners, ends and intersections, and stop them cleanly at the doorway so the entrance remains open and unobstructed. Keep all walls cardinal and within their assigned cells; do not change camera, footprints or anchors.\n\nApply refinement controls while preserving the Parent composition: stronger, clearer dark outer contours on built and standalone natural objects, with finer interior divisions and quieter continuous terrain; flatten the matte color transitions into clear stepped broad fills, and simplify contours into crisp controlled SVG-like shapes. Make a clear decrease in surface marks and natural-ground marks: fewer, quieter, low-contrast selective marks only; no blur, smear, grain or noise. Keep structural details, masonry courses, timber joints, hardware, path stones and clear material identity. Make form shading slightly shallower under even ambient light, but retain readable planes and contact shadows. Slightly warmer earthy hues, still muted; clear but not exaggerated separation between adjacent materials. Simplify existing foliage into broader leaf masses while increasing distinction among suitable existing plant types only within already occupied vegetation footprints; no added foliage and preserve gaps. Use fewer, larger broad facets in existing rocks; keep their silhouettes, count and geological continuity. Existing moor pools should be calm and smooth, with only a few subtle ripples and clearer shallow-shore versus deeper-interior matte blue-green tones; preserve banks, boundaries, footprints and water level. Slightly reduce secondary ground-cover patches while retaining original terrain types and keeping paths and constructed areas clear. Slightly bolder shape masses, stronger existing interior seams, modestly broader coverage of existing accent colors, and clearer visual padding around existing props inside their footprints. Keep all these adjustments restrained and coherent at gameplay scale.\n\nMaintain the orthographic mostly top-down colony-simulator view, square cells, vertical north–south and horizontal east–west; no isometric projection or tilted map. Preserve the roofless shelter, visible door, bed, table, barrel, provision chest, cart, well, pools, paths, rocks, leafless trees and moor plants in their current positions. Clean crisp contours, broad flat matte color areas, sparse low-contrast texture, muted charcoal stone, warm weathered wood, gray-olive peatland and restrained heather colors; dark medieval fantasy mood with legible midtones and quiet open ground.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "msg_0ddfba3f33791318016adfd3bc4e8887d198362e32e1e43d6e",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 8962,
+        "input_tokens_details": {
+          "image_tokens": 8137,
+          "text_tokens": 825
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 9305
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 17845,
+      "input_tokens_details": {
+        "cache_write_tokens": 1195,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1195
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1092,
+      "output_tokens_details": {
+        "reasoning_tokens": 336
+      },
+      "total_tokens": 18937
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

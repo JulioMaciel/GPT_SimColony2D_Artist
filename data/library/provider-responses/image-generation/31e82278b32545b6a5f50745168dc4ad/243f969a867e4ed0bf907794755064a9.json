@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_071eaca1cee25ccd016ade2905305c87d298e9cc99576d564b",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 8603,
+    "input_tokens_details": {
+      "cache_write_tokens": 1191,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1191
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1035,
+    "output_tokens_details": {
+      "reasoning_tokens": 543
+    },
+    "total_tokens": 9638
+  },
+  "imageUsage": {
+    "input_tokens": 2091,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 491
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2434
+  },
+  "revisedPrompt": "Generate exactly one transparent PNG sheet, 768x512, using the supplied source creature image only as the source for garment identity, pixel placement, scale, alignment, and visible construction. The requested asset is EQUIPMENT ONLY: isolate only the existing torso tunic / leather vest / torso armor from that source. Exclude the green cloak completely, exclude the belt and pouches, and show no creature, head, hair, face, skin, mannequin, body, limbs, hands, weapons, or props. No other items.\n\nLayout: three equal 256x512 horizontal cells, NORTH back view in left cell, EAST right-facing profile in middle cell, SOUTH front view in right cell. Preserve the source's original body anchor, garment scale, and normalized placement: garments sit low in their cells in the same torso position as in the source, not centered or enlarged. The east garment is a narrow right-facing side-profile view; the south garment is the front view. The source north/back view is fully occluded by the excluded cloak, with no torso garment visible; therefore leave the entire north cell empty and transparent rather than inventing a back garment. Keep empty transparent space around and inside the isolated garment wherever the body would be.\n\nIn the east and south cells, reproduce only the source's visible existing dark brown leather torso garment: high dark brown collar/neck opening, fitted chest panels with the existing subtle crossing leather seams/panel divisions, understated warm brown leather shading and restrained edge seams. Preserve the garment’s visible cut-off/occlusion at the waist where the belt covered it in the source; do not add a belt or extend the garment into unseen regions. The front garment should occupy approximately the source front torso location and width (within the rightmost cell, around x=570–684 and y=210–444 in the original 768x512 sheet); the profile garment similarly matches the source middle-cell location and silhouette (around x=392–472 and y=215–444). Strong clean dark contours, earthy palette, modest matte stepped shading, crisp hand-rendered fantasy game asset style. Transparent background with genuine alpha, no black backdrop, no shadows, no scenery, no text, no labels, no borders, no cell guides. All three views in strict NORTH | EAST | SOUTH order.",
+  "imageToolCallIds": [
+    "ig_071eaca1cee25ccd016ade290d993087d2b0ba6b3ba529e5c4"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_071eaca1cee25ccd016ade290d993087d2b0ba6b3ba529e5c4",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one transparent PNG sheet, 768x512, using the supplied source creature image only as the source for garment identity, pixel placement, scale, alignment, and visible construction. The requested asset is EQUIPMENT ONLY: isolate only the existing torso tunic / leather vest / torso armor from that source. Exclude the green cloak completely, exclude the belt and pouches, and show no creature, head, hair, face, skin, mannequin, body, limbs, hands, weapons, or props. No other items.\n\nLayout: three equal 256x512 horizontal cells, NORTH back view in left cell, EAST right-facing profile in middle cell, SOUTH front view in right cell. Preserve the source's original body anchor, garment scale, and normalized placement: garments sit low in their cells in the same torso position as in the source, not centered or enlarged. The east garment is a narrow right-facing side-profile view; the south garment is the front view. The source north/back view is fully occluded by the excluded cloak, with no torso garment visible; therefore leave the entire north cell empty and transparent rather than inventing a back garment. Keep empty transparent space around and inside the isolated garment wherever the body would be.\n\nIn the east and south cells, reproduce only the source's visible existing dark brown leather torso garment: high dark brown collar/neck opening, fitted chest panels with the existing subtle crossing leather seams/panel divisions, understated warm brown leather shading and restrained edge seams. Preserve the garment’s visible cut-off/occlusion at the waist where the belt covered it in the source; do not add a belt or extend the garment into unseen regions. The front garment should occupy approximately the source front torso location and width (within the rightmost cell, around x=570–684 and y=210–444 in the original 768x512 sheet); the profile garment similarly matches the source middle-cell location and silhouette (around x=392–472 and y=215–444). Strong clean dark contours, earthy palette, modest matte stepped shading, crisp hand-rendered fantasy game asset style. Transparent background with genuine alpha, no black backdrop, no shadows, no scenery, no text, no labels, no borders, no cell guides. All three views in strict NORTH | EAST | SOUTH order.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_071eaca1cee25ccd016ade2905305c87d298e9cc99576d564b",
+    "object": "response",
+    "created_at": 1792944389,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792944421,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_071eaca1cee25ccd016ade2907035887d2bfa1551cc8e406af",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3iklnV8g_EV8jZ3qj_yFqRf-mHAzp78k0IevP4P3BgAR20rXVwYx5ACSndYDEZFGwNXL4wNEEguXUvxl0EXHfHKf40YAkhGNBziFOBgTil-n1k2pNjNCaevGN-w9VJo7UqMe-J491d72JxjK1bayVBWayWrPKWlkmc8AEl2luc3d61DcbQhyDmwmg892XslWMLsITuYOMjMkVN2SRBJatHHkSRBQy16VMSilhU24_A8tThcwm_f8zL4m4IJnhiTVAjGNfuFloOYYQRu6bw7PrPGDiZ8tLZd7S5H-g9uJ6KnXcy7GS0kaIwWXG3yM-CKr5F6IkI0IbzKoc5gC3SSt3cHiW_Gdtt0L0wFCdOYVZBDRCq-DXBtZ2yk44Fkj84K6CuDRKthtpUkhN1NVuQTkKof_5eibI4AZoJVxw1uBmQwDKRj15ygAYkjMrZ84loyIp24orHGaNoA9y1W_cpNiAVnZHi_MwrMm7ky320QcIgiUUJaha0fDFaGZEUd48lsQKnRPxNNue2zplbvsMqwyFyprcBAkEQi89H7jkx9lAnbz-biaFU9QeDtqsxdyBp34jvh-2vlCzR7QdcH1mZgGJPtCn80HGXDxDEyPP-D2voqvxIwhkIXoUJeZOlxqsMc9P3XWn7iJoacrE-YXucHLzNO3cWtuK5-7qZrO_r785si-ehna8qX5u1HSeonPFNClsm9oFHmJ9pA0UVpDDMlh9A87X08Zf8A3NP-odsaVgg0ldRLj6AkPyM5QTgJMIJQ3J0TrKfw8rJN5wnPVDlFhD5CBucHjmnCH492rG3ib6zilAAcDCUnQKOaY29U85Wy-DWXEZ7-Scqrw8jwhNuI4Ssw9VbVW2bO6JlTC1lIyVn73vCvYlhpou5wtVDlmU69cjC88U7NRYV398MjEERgDC5nn7LcYb39dboUZ35x28A-gUXfUSbqQziLU7nORYqDHyG_coZ03AjTW_ytnJm_06DAt_WcSFVoinTYyDrntFTGQS-AKEfwkot9LfifejI8Jb-b3v-nZdqDcHi9wh-W3ACr4E23UTN001f-mxlCIQpfC1utMncEV3bZC90gPYadlRXSMCjOv9Tot4FwfC2L5C0uDqObfMWqY8OdwJQsVXcDa9mU39V1I0a1udz-gk7MA45Q7qXJL--Dfk4-OjTR0qi1NO5M6VZSyCP6SOTRbepSXGzBCoGKyOKrrTGanpWBnYdmDkgv2Ib6fmCmqKR64Z_SnCD4ne77qVpgVTtteznQyBRP3ZlhNkXFaBUYK3fRn00YmNj8AoT7tSIOMczb02IVKjHq7_R4ktab22dh589PJJ7Dk1ddu2hkaCdKEnPBZYlnc3bAI6TbIAVP2SN7w5mZwvmImbJxLoIxxOoGlUUKR-nkvXK7y41IiDcVfAepzHDbkGMjo1u55XZ4xHpcyoFH3jBaq77N3MR-YwqxBG-ZOctri7JfwSm3qekSc5agR8BAu7fLc4GzjteqCtM0i4WmLF-pMmN0Lbzgxg9kOpWsiD0nh1hOCeGhMaFs1blLoDYdlzxmUXcuE1lnZ4aC6HpOn7rSsfTYQ2L2YBZMSpBk6j2_t1_8aGOH285Q-vvbgSLoMu0ojNJt67CfVWbZggfEJj9H9hM2jQ2Rq0hmoHjbZUO_NqCeUJSwPSFS_Wvfdcd_0x822Qki3P5j62AHdGNstPR0iPr2AdfEKTIsHXWO_A-bbWsFWaC4UMxkKNdZG3yeB8TnsSk7cA78PQ0nFvCPEC60VMzydMw3k_XGT3pBXFCIg3fkv9iwyqlAvTPP_TAQZhq44ppKOHuzMz_hMC-Wp-oh4K42fUlDenet78ZzErai6SOn8vQ2Jgt86m3v_ZXLCT6l65f6QboMXpou_SMAS04gguq_O-k0e58uPzZjhAlD9ClRKLgHhNa3SyGF9zWcTLzI6DqzOEi5O7I4RRE0FExXixUqahZfAxudTgiyaMLvWiNgib9-MpbdjOCBEXYVxiUXqMy2jRAVIRQ013nIjUUXMfW5vVAA7BAtHFdUnqCBpfluyvXKyHI7KUnEitKmCdu-7n6cB5wAQ6AgXOml3iRqa5obJlPuIkXjuOffn9IfW25II-yHv5px1TWvHSh0Z01X8-K6BPX16Pb1KpcGAtV2uUBNG8YdhYqRZqZSCDWVb4LnXGrgSDquAySlA3-qX2hwitQ7JR7rnoR5ZFJ_AFk60BuqMI4-UNUjgWexUsKBMloFBAwS2x39btAaM-oPoU2o5_wO2QLH-jJZFd8KNYBu5lvBpaF_fbeF_C-g8bUiiSAhAUZs52HBPKES6CKlWzQkMWyVZShtHfDPCWqpmEV-U16oK-BXALa7zvr_SPR5Zj-Ugn2oTWXbO7S_vM9HLD3JzUM2L4IeOJ-3drdLpJBUmmydJrdW6B2LEMpPrHCj1Y-KrPBRlLkOjprr0dTS9ncLZfCWrX6LMcwuURWCAS-E8IlLkGQ1QEq99El2EMrzu10m-FBUiLTYpH3rFaCM4z-Jm-5ZOkmIbZAf7WmWXPGhKI8xZuCzjyXiwoIvZLgho6kVFGZ0vsNGeuM0ZK3C5MOMeXOUgSAPDneofAZCVl9-mYiq-909s0IU44For_3hwyoqbkYRRoat22lgZ5_5xtE2TKcy4wc3rYiEjnLQ9lcuxLgqlPdmK-1DbyaPxSiLys3cB1u47Mn2DNUncmUajbGe30vKE9Y2-YZSjl_vTkvS8eX1iPZgzVpd706J35J8iC4T6FyvC9ccTbPKnK0zgKYmXn8b8N0QxPomkVfF2A-qYPI2x7hDjtYDyYHi_azOP6w-49f_vl8qE4ZkaSmM0snRpwI1nnUW7QN5OI8NYCXEd7GxgenS3-xYSEiAOj7fsRRDM7Xwi9oNS38QICJrPxlBbzrcsE0G35eGz9g5XdnYjRasMhJYOjm7gCnP6OpX8TJBjnSHdoxaieRR7ozXChDjSe4O9oYprxVRZ3jZyb9VAFLD0f1GkQ4gPhh-7zWHVc6QlGZBN2wWdO6g8OJI11xuDrZsRqEAln0pj4SEQ59dkFmgi93u1bNl9p6J01FotHQ2JgRuEtgjNkpQxyHgPPliBOL30f9k1fzoCcjY5qhmyQ6MS7Df_C1nH166WC5JSiWBWSwthNAo3oYPpgVckaDcSPbpYIjdjUajSI7CrTq4loT9L_O1NAKT5SicWwrlivAJhTCq8sJThk9QYh_wK9jo_iFtvlg_uJhIvloErbDtinej1kgEOlf-vZfbTkJCro8zcVJmSfeTuDHLr-8HaFQlxGyZAD28D1JVBMZ0EzepBZGXjeoDHJ4mb34sbXQsIjlp3kUgXFLrmBT7oM0fwXyZqejORmfq8kCKvkoKbM9VhN5j2yfe91HdSCBXsRkYBVvxJztH3N2MxGc-riNijbIYtHU-pmmwKh4PbxVP7YgOaar721IbzJixWurOLSh_8lEnsJuvE_9PCBfJhtAa-_dH-WkJPYpaSL6PDD4MdI2YOL3HyMAY9Pn1rM2V6vj1Q0kMWFbKgbQuBdUmYA4k2zyihIKs-zUUfIUOMp_w33GYeZefv3xU8ChSVj2y8MjQI8dgwmQtAgGiV3QFaLsBlgcYjk3DGqPK7oB_Wi3TDmPKsqQCM7rsw6hoz9E2pw3zHmhIsdbWh0Kuy6igiJWw6DydZYcwJvwo-pO9ps6SyENhfnLHuYWPqa5YsxVsD0unvISaBcWpFgxOuzKU9-vYTcy2RcGYU3YwWMdZaNuboURvdTn_EtX4xAArqGndpmQnolonOwh7cOOCa4RX5CXZSh8fsCu_Wn-_Qxib1C1xjZnle_dEhgGqOwP-l6Je1W1GS712hCm6BRADYC8b01arozdQBRw6C86AHzbSb2y-MVk0JbeV3FEF7jIkW-5YXeOIbla_fR_V6NYb0kyu7ptulamUT8g9_rHK7K1-U1JeLfMJa9NxOnqe-Ky_jmNgsL0ZmkuaDBSeXXnxoBbsvauCFspsm_kB3tSGCCvi8-uWd513Mnt13Eap_qaE21cd_K3evloYjsI7l8rGb3mK_y4IHVVxFH6zDgXGtMN2EoNsYu_QWTRUE1vkOIjEwKiaQYd9Bszw-4P9yr3WotDfia4AumnAsOPRv_FT8d1Oe01lZesg-NYbSOX7ksH0SXMwZBN0Hve-lVw2_gSOeN-PNgZPG27ht0dIvtpBDqX_Qwq1gqhWjdPUt64Vn-lHVkIanxCaig2V_fPPMkjKVvtgzKGtrb16EqgNrqsDJl529JD31n0-YORpq4VlRYBbv1eegwfN51RWicgZc_mp9_D-nwh_wOOHz-PIMbNx3DavlXY-TE1370KLz3oqxjm0NNuEhIN5S6a36tsXd76X7F5g1kASZ65XNY_lp-q1VbcqV72piCh2l2e_CzwbiKMp3uravPgiaCnRSUk_YpQL8pBv9ySTHvxPhZvIfB44_cwKFgMi3jX2uBVfmNuvjal2KCKmZor_5b5EBI4bt2efTsYHbGplOLIb0fbLzQ5whiRbyrql719gXaBWqta1aG2XwMq2RFNc-Rtsnukai5NtolYcHvNg21x-3AikmRaX8U9eGv9Mmg4qPZciwTo4_9QfweMvPqiwPgKc0ot_3cdf7FdKJJUHgOrmqNJC1VMbbEXebgW2WIFuplO_P1QeyZDy6lQ98Doe5C7WAImViZC5__7ntnpxhzVDlTg6GyJQySzMwrwYq6MXzaQL8JKDEm-MTytCvmeJ0AKbZIQ9cIT-wppRqRQosiTNgvIh_3KAu51HsRQ5SM5EtMqThB0sqFNND2YomgnLV-mN2nHrvd8wH1D0O8ni0rJR_XTiFmx9AhN76iSpqbAP64Phzyz9PY7OxrVqutoXEDh55yfwM36L2DiZzW3IWK8HzPivLo-im15YC-jTFQT-2lSmGvX-u4VtlgLzkwv2wPaGTa8xQXUVE7S7bxYJJwa0lLSmOQrwHhqKLG8fsTZw3tlnILLBJOwSNMg8zebrpNK8284BSHaMXhwSmf33y0uSEqWQaaVe1MmimciGkMzGwJm4LpI0LIw2biqfVRCZSAzEq3-UzsJ8LTc__Xl6-3L8p0vlLDJK6NhtsxXAUqJ_68jd9HEVkSMuFi_gy8Ey4z-QBWo7peUtAHCM4_ZgHD_wQgxDkveTrBOQzcbTUcmL__ZdwtsAhHvdH6cz-0PB4f_YSXvG6cuZSDYoNaDElY1FSNtvlpiNHgAGk3Vz-itjj2Jbrut6OJ0nKkaRDX2Ioy8hs62S4jH222U1B-u8j8TihGyh8x5ehKx0pRW6wuSbIgaZLmsUVrhn_K4NuLX0iCPdSHUiV3yTEz0SQqmPiXIr8ec94aLnRdzuPj2DEzE96Mg0sjCY3YW6VV2DHaSoF_ywgFtkla9lMj-fti4aSsausLQNFdwd0zInroMFeBc1_jBKOVR_YSJM6AiWPWHx2UpOMsMlaIy4gRantc5-zp49FpBN84wYaS-xW2bFOgSKKK5VTx6SwuT_jm1v0G8UA4dj4OkAXyG5JlSH36U39RX4ELRcETL7M0mz1J-nXpzHH5UeyusxjQfj2-uNEAKuemMwicVx4tLbQWN5_dLE-QGewfuMjZO_k1tO4sSgQwBmBGqMsH122Hl3XdB9kDpSHHGMQtNnpBgDmSCUnCOQL-Emh10CEaiNkmI469w19y-e35DtgfsogeW_TRhSxn3fzOgx0m6A6z8w0GNIAAfcIsgQX4dwfOUxoh_CWpbAJB56-vUEnGVDDhbe8cEE2XWKGxjYT3j-hMRquySZNh266-gFmU29GPU5gETBTEg9sH74ChZUyeMpmKdMnBv6yDu1Fk-kPDdVEQxFKwF-h8DwOU6eDhWdhkwI5C_ucD6Eb4GX3A_Ixwa09S2Gz4BgQQKF5J61hEq9qNREB02H-D4r_zbpqs1_B_xiwY0rADL_psqfk0sNesildBLceZNdwJgmcxR8qYbssAxcpvfS0_kyFhlDFlxgtSywJOLugF2vsqdZSF6DODtl1mnzccHPc7I9SOs5KmMGB0PMjZmbb5wwqJfSJqPpbYF-zVC3OkCWla4Qo3zUAus8CCNsF33lUqiSSFTBFRQdq8-sLEQRwGNGZICd5kXjbSmNT2D605MdBGeHtdNLC5btUJPDmRks_LoIrghpnCF3ZsMfEmKUb9DvG8VcQH2JsYNCWef8y5ikYhhTz481BJOGIrnEOGjGqnRb8T4M-tWDGWbGdf7GUNOfLq05ZCEi0i4vUyWzDhKgv7K8bZv8s_QnHy6FOvq0UHzJalIhqilnayF2TOiKG9tXLcdtSHv1ZiarabErm6oJa7pHuDp6wpUk1xydfdBDO9K10lFAdAUGgm96jLT3yZzL8-0ihA6d2EMf25q6yr4qLabipWhL9HynxXWgBPqmiwTWfSbxoOytUUFoLngJYwWI9-f8p7LEPgj-YYUWQOjGgUCKbb3iEtHKU8wfGmUKdXnLnOpbv_YdN2ARQ_2OuJr6mnRy2FJhLe7z5c-QvQYV_fKbNTZMsf7tDL9jfOyJL7TTDOsHPjRZqlnnmLoC50hTuWyk71bov1g8_UL14ZbgzWxDFkmbcOo3YiXpop09u-NdFVuU6DlrglWJ9BJMSg8QvzOCTIJkmLyAM4JHWvNmwha1zyWDbpNOqDLaNB5W3nko6hI-YyQOcGlmm0_JE5EO4ZumCqbFWiLNwrDKhtJ1coRZiA3pdl8_Gr8swBrUYuggKkZZkbIjdVqZt5knr_S2i4jwA7JM-PsBvihHo7oJPgU-beIOQ7gcVru7OxN6yMPxRg8ZS9Kokjx5wJ-KOY4Cs_8WrHTATij_WTVVUCFBvqbbguoqsAH2EAwktZ-cKSdjwmPw46ioT08nSv1tZ4vyflYJyt7Y3o5EAfkUECurUHLRrduJNIlBLsRUq13SBxczZzdjaB7ms0j0oc5yagt3h8KZ7OqWYxZKs1IooRUqrocBkKkaJU-uRYEegoNN9RyFOPkQJ4ieK3sscAP_cQIxNMooLvMWYYS6YiEnnHTlevBDMqnbLwA29XdYkWIcaFW0-NmkxPw2zxRC2s0-zatyVzxIKGerNk--PQi1PWdVkW4YA-E13Icrs_mVCqWbl-lfXwD25olXSg2sjS5zLQTdL96d_A9WonNlU-5D2fY6CYUjONhxMImzGzQuc63iPf6GKAAV7i5T4Q4CG5LTYlyxRDJjDdPoXSkFucRH-tYyBDXtyAPLhvM0DlP_NrM37CSaeP1egYtiKGYPxFoMImYYNE-mXdsGYy-5pXfXjnO5KJBlSgGujWXQ2xtjIItNzP-5s9wKcSCG_dmb-25Vu4mHmvPi29QmwLWBuAj3P0OVdNe3Y7foNFx0mz0nP4nkSnK3FJy1qiIstbBwqvpNLJ7CPi2xgBoXGP9cl6sYq9kOxTrvoQ4tnS6qBUESODKQ4KbTjYRcf2Tt1GIfWorNOQTsJmInfQxtZs2yrZDqRF0UX5YL9HtmSn1yYZVWvNsu9VCRuUw1889u6rjxPsvGwLqsxuYNPxBA9rCPH9zSss5B1SsULI_PTKCg-OV8nbTHSpc-Bd75pGPlFU2xepxkFA_Aqb7Bvrw-ZbLqgaHT8wOx6xLjMbwbbB_7v0ojlAPwjJ83OQrQavrsiG1AOtq5cPwvP1SE_QU_G-z2STlcBEYL4gv037K1f-R5SgwFO29NKJS4PK4f0GT6NaIFhylUYr7dOfyQSQ3glrwp9NxWBUYIZ4XrlxnMNN-T_rzl5m0bqeVBtuNOBa3FltbCueztPeMP5ZdedFteKMmbI0CpVDbaVbUZSD6rJicf2EE2kA9JIZF8JvGLiQwnyivV_BKNDDJDzTaMJHv4Q9qQHpzc_EwuNpLXf9Oc4VN0hiEaKpGz8j8UNskdbpSEfVmfegLK2Yk-fPLUXUbPYFoNwB8726V_aINt30CwIrsQb1B10fInLTGyHqY3ZysEfkJ8LjGvhEc4T74hWOftF56rXNohQdfErFI604yDBAfd-mZtVnyKFTupLkWnIKpQdv4tdYJNU1qCl4VgsYOqgKslNRPHyC2x3c8-OAOF-cGOwjIbQIk_BA1xJ4ltJKqng4mAvYBiKb4Nzk4MUW7v8mO0dGJJ6FujWv9lCsqFVz65Bc1YfnJSER1qSAWyv8u-vrpO4snn1dA7FosmWqO7V8LZnAZ3moDQ_QUY6NjqfGn3L2t0yXb5o4jgsCKPGFmKswKOn9mSXZ2_lIDPXyKyhwAeXYxblRo5PrFfULGoX3bgTSgXEuDWXrjJ0gftRSWtzoX39SEOrVqBC",
+        "summary": []
+      },
+      {
+        "id": "ig_071eaca1cee25ccd016ade290d993087d2b0ba6b3ba529e5c4",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one transparent PNG sheet, 768x512, using the supplied source creature image only as the source for garment identity, pixel placement, scale, alignment, and visible construction. The requested asset is EQUIPMENT ONLY: isolate only the existing torso tunic / leather vest / torso armor from that source. Exclude the green cloak completely, exclude the belt and pouches, and show no creature, head, hair, face, skin, mannequin, body, limbs, hands, weapons, or props. No other items.\n\nLayout: three equal 256x512 horizontal cells, NORTH back view in left cell, EAST right-facing profile in middle cell, SOUTH front view in right cell. Preserve the source's original body anchor, garment scale, and normalized placement: garments sit low in their cells in the same torso position as in the source, not centered or enlarged. The east garment is a narrow right-facing side-profile view; the south garment is the front view. The source north/back view is fully occluded by the excluded cloak, with no torso garment visible; therefore leave the entire north cell empty and transparent rather than inventing a back garment. Keep empty transparent space around and inside the isolated garment wherever the body would be.\n\nIn the east and south cells, reproduce only the source's visible existing dark brown leather torso garment: high dark brown collar/neck opening, fitted chest panels with the existing subtle crossing leather seams/panel divisions, understated warm brown leather shading and restrained edge seams. Preserve the garment’s visible cut-off/occlusion at the waist where the belt covered it in the source; do not add a belt or extend the garment into unseen regions. The front garment should occupy approximately the source front torso location and width (within the rightmost cell, around x=570–684 and y=210–444 in the original 768x512 sheet); the profile garment similarly matches the source middle-cell location and silhouette (around x=392–472 and y=215–444). Strong clean dark contours, earthy palette, modest matte stepped shading, crisp hand-rendered fantasy game asset style. Transparent background with genuine alpha, no black backdrop, no shadows, no scenery, no text, no labels, no borders, no cell guides. All three views in strict NORTH | EAST | SOUTH order.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_071eaca1cee25ccd016ade2924928087d2bebc213c81bc7c63",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3iklJsAhLhrur0ebtMqS4VMV-p7JCBvsOLhFoz8mE1uLGdIsSePPfcRLsuaCsB3pyFYHIOvDIslPGAt9QtQllpYqZEf7TLpExdXk3q8Bj5d_rg9sbd9PL7vKa07zPj2-9x9XzdJlRqAeyCDwNV8v2Z-dxHBP7Ils1r4lw-6eT2_D1n5jqB9zjvc9B0NE1dSOzM0zwk6SWsND20kcr1pdM7r1H9i7CVrk_Svcpq0VfwYA7yZKmIHYjAR_rny7I93Hv7Q9j9K5eOPkBRt6z-f6-G1pP5EfoufQlKY8QjW81Ehcq-DDEK1ebS0L7zAMqzhxGgnWvq2DjJgPH3qaUo37SwGqkl74zwSt5ctOx7hpHa5K8nUFD1Mc5sexR3lm1yT-SeAvqivQqKTiAg09e8G6PIhmvwXh65pH5SKZwBZfk0wlgFAH4lFwrJA6v2RspgnNtKJBExPwGcaaU_VYRsgWAuKNwk2bvY76t76bv_Ignu4Zf4GjLQphPaE9tiM2gQJjgU6dYK_TKNiSjrImzIlMKzSe3CilbVQLsPsUuhNTTqIeYDtBc8D3s-pVrtIg0d5D2o4G0Ek2XP3XI30nv0YROxdVmzbMMAI9ImdNLay-lqhRHTi7xZjx6nKA1Zg3OfC0eWyg7Zs6tWcrRY2aqq4bzteZHiQYXTZvGmhgShVsLiFCHfPziAlEoIcUbdYY-josvZ_GxQ9dOF37wOhRSRBlCL2fLdHjqk2PQQra_zeIsUUizD_BlxhqfM-Shq2aKFdfjvs2AbPwbeoqD5tlBfAseaay3aSmSiIw258wfvXxPuWPIl48tu-JKNB1WMyxcYUHiigIQf_O6Eoe4up-Vefl1v-kVzG9goZH_I5hCDc-PA9VBA9Vnz-_2I-PHHmv1ODOwoeKR-xAxsZgCf2JohaiVa27u1wCLowq9PLkpfI8ViL1aJaYko9qhvfOR9gmyk5SLDNkvOYSXTwAdhiZJM0MtwaGiE1MBATS-jpeBfeGwpJV60tx70Q6DiEY8fRqBqEv6lPwK_SEwtK1avKDvvnbAbUk9IwEwVQVn9NB_WkcITjuWae4bGrpW5RyaltT1Ep4nEzi4wkvtnsbd3prLSxLENwN3vH1uUbXkUcv-9w_iRzi2sA920Vk_dU6Uy7TeX_8HjazWL-EIeyp8PjVhFX3mqgA-gNyBO0_JuGeceYLa0WfwECeItVpYDDnK5TCG3pXrgu1tyiJV6fXn8lWC2GmS7fKOZh8fQFdrvIPr-w9OkXis8ub0haJuScX9lunBvxA9w1pGLRurCfaXNj8LfXfkNhdOjxKwnr0JrEb_0JNnTNgFsSbu3KgkKhkYs2s-CnY3d2iq1Y63J83fGGCMZg5fif8uLGa3zH0Bqn6Wl9z_xl8yAqQuz5CTeuzDd2YcDRWvrRuOo8xCxDKENkp4mc4pSuMhgCTKNFzW0YhVR6j6zFGLZS9l92fOkJq4pzc95OCHIQA_H8LAWJ4oulCoivAati1UIvE4iDaJFP276vzsjHs3i0MsCGkBHL2-0ixOhBJ1aqY5LP1uTFcAq7017C2NL3yh3--B1nGZxZTba4QAZHL4imvtU7TypDyOBZiJec0B1ilBg5d0YK43x8ubvVD8sQOA1SySuM_kZwJ1BoraekvklMmmVFpU53jSdIN9nOcM8HtgY7irRhAOPCsrjP8fDCDqvBNO_6xmdXfy8UdJ0Wnrex3RqowOzFT6fvXJUfpoWK9rUg6FRaTGYXmfm06CYb5oGTKjensonUB5EJDJsm_Hlo=",
+        "summary": []
+      },
+      {
+        "id": "msg_071eaca1cee25ccd016ade2924f87887d2ac439ccb6e0b935b",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2091,
+        "input_tokens_details": {
+          "image_tokens": 1600,
+          "text_tokens": 491
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2434
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8603,
+      "input_tokens_details": {
+        "cache_write_tokens": 1191,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1191
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1035,
+      "output_tokens_details": {
+        "reasoning_tokens": 543
+      },
+      "total_tokens": 9638
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

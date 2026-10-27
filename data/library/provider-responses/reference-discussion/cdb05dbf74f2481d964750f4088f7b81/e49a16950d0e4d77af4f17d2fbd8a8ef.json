@@ -1,0 +1,132 @@
+{
+  "responseId": "resp_016978a73c7caeff016adcf4b676ac87d2a2ed774408d2704d",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 4848,
+    "input_tokens_details": {
+      "cache_write_tokens": 96,
+      "cached_tokens": 4749
+    },
+    "output_tokens": 342,
+    "output_tokens_details": {
+      "reasoning_tokens": 229
+    },
+    "total_tokens": 5190
+  },
+  "imageUsage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "total_tokens": 0
+  },
+  "revisedPrompt": "",
+  "imageToolCallIds": [],
+  "imageToolCalls": [],
+  "envelope": {
+    "id": "resp_016978a73c7caeff016adcf4b676ac87d2a2ed774408d2704d",
+    "object": "response",
+    "created_at": 1792865462,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792865466,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_016978a73c7caeff016adcf4b7536887d2a09770153d56cedd",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3PS6-M8KawQ-kpWw4T1WWlYp4ASpBNqsFe25Ynp4u8UHjWrrq4_GmvW03_Y4PI9CXlqne54vw0lPyRn5bDFi7SM51XvUO6O5V0ymbOfbxUEeDNgFKgy9q7Oze3CwXLYG9Ow2Le6BOROZCO19FHTAetISrEOahJ3idmS1xLT2YVRvlYv3-NVd7P1XDhHZ3dV0djIbcou-0jXFaByM65ammhpjdGAOWBjMFZellB8D86Oxwu5esr0r2P4_K8LS8Zsmt6ECYcfpIG8ehmpTFOrszg4cBz4pmTzmxYw6aGvy1JO0AHLoYSZs8wgg2PScGGQRBX5bKvRwPvciv8v5d-3BvyRwNDZE5lFyXvC9krvkMQt7HrmdAokyASQKGz2vnwFRWO9q6qU-JqllCkXSLGz-tFh_3MyXe7zNwipvn0BLOotZEybmqSd7vs31yD66L6qTnIlyJZfIupKH5FdUWTMgfGu3gP0fTKlS8oPCrRVTysUhE3qC7swxSG0N_IttvwvHB8UkWtC0zWiy21omVSlGFjyxxA4VsasGcInAXr6WAryuU4-xjLsedg2IqB7sFAjjMt2RgQdBNbyV1c6BnWRnvGU0YXI6DipEzwkQoVRV_0VuRNpxwfpgJb8L8C87dSTJSxe59H52VsF3v9KjHgfNU9HqbjX5BFoV30QoYBwas8409uUw8kR1HYM0eQOLIApu6mVe8EInKGGyu1CDTUXce-s5DjgP8sxuTC9uxcBzbkg_bEzyznWfHlttZm9Vvv_sQXdMej6vp71ReTJxuWgH0pZWnuz388SyUjEpo-63e4NjixPRdhaj5XjTEcsUIB38sUwM7O1IIhFHzymemsjXynTHnjeNfl1pPBP5XLHNMMgTaOWeUWEeMozLOR0jZ6RWg7fIgIzJXqIiGwTUpTC77CTrBYnC9rbfDaLzlj09Nz711nV9SzOFzGk-zPJ_kmXldz9zv9xb5UGlRKN2F8vRMob-pbwvurumb-UBRLE4IK_H0_KpD_A9fL9z91itp7kXRv8wGYHh1UBaXQ8Bo-5YKDpJG_2a6rbO-4JAuBspKTMNPniTJ56Y0f3F2q--eJAu81PeIEVrUnVJXhKq3e21ItNcWvTnWI3S6nQkvSXJgWNAGzozi_nuLJxWGFAZp0_0QwAVMHreH4Eico2omCKC1Pm5vYpVHMBYBNB7GC3UwO5o-6KyHGvL6Xqsz4wobJQIdc89JkzWNsgfJYut1BAvtIEOj5FIiWcmATyydjIzdr3fb4awXxwN8hJnhWAsafkyyElC_R-CvpAo5OSDXGjxaCd81M9dab7hyU1Uz6wlG4xw2cqx6JlvjyK6_xdvl3dstbu15X-gCZfb2Oyl20aj9lOhvVL7wX93NyUXeL0YQjImG59d8tmYTzck1iyVRkcHVSRuHhI9dikXNrZZpyB-OqpGrTD6HgVLbha89yXoLbk6BqSqg4RuqXkIchy3Go2oqTCG7FbMb9i0Et8kEZLvxSzjP5KhyNF4agKbPPHSaRjZ29hexgpunoFpQamrTDVBzwaoHvdQpEWkGj4JxAEKg-5z8AlLaI0BVsCqtjfP_F-LN8NFYl4UCkXKjx4IvSrrSvO_LW_dPfx-mE8I98tG_-C0Wdxw08RasEfPVt9RyQLLX1k5vTmgFgOhGMtPH_uYs88BpW1RF37RO-T_LVBRENmv2is7YrVq4zgUA6XBQsx9G5dinP94oGo3ovN3_bX0GJij2JRS5rC5UeavUhkEFkfbdKmspu5n2EuAcGetSCkz1cPJMuNNH6pvvQKMkOOn_CZdCeRPaZ2Aa9iIKcpmGgxwLzE13rOETmSRvUBSsynmYW6v8rbz_DFm-GasKEw3Z9f50bQZCB6ziVOLBCnOfjb24Uq3zvYYaV6PVkl0RDBXsFXxTy-x_zw1rPgUdgygMgZlidn0nx9ooMV7ACSZkX07rNhFyr6vS_jr-W-_aOuRhkc0WQy32AhKE7eUrBRoTNJXllP2F8R4_BB4v-uF7-6ChKP1DdUrXWFGmHEIW5InVnaX9ZJfFLkAt8OdUolqhAcXw0euS1sB3FnLnmE2B3JhA6r_sT5MHl_Ke4H-9CyWzPa6nig5vEbQDLPxCdwzw65KmwXc4kNaEX2JnGJ6RvugiCsnkB2udvgg1hemINJjYsiWY-r9721B-Nq9ePh_Qrl3YgLj3qUtsNMy9S3C_aMhHuJLgnWqpya7O0RRv4cFwEp0mUxdxBfChPpLPMw8IpYliBIZdBfzRHDySMR0gIL4EwyzpYc7q5oRsKCn_9X8i287gpExiQbUJFnqXgfx2S2MVC-00_rc_rS3tOBgkOwt9-9EK9dfzF3xCenwDBm3WALvK5KbVnd75eoVXmcyIe9du4N8qd6Hysfb1-4b-_hGU2fwCIUKo8W0RAE_T10M35sf8-qxDjpdLvAFN1C9CfRBrOnJY1kJt_7KQdwrCPoL0P0O4yE_oVsjDihQq89vEerwfXHketvcpw_j6QqYuBRUDC_wKYvi_F7YVVmp5b0f1_eMPHE3Iwv3yCLWcwelVQaDAsLw8ClZl4nCozhFcrvlHeUMV_DWtigjiPFNyXpBKSMUMzZvA5UiR7lmy7PX0p4n0B1briWSRW4ipqA3sUPcv1-IlBcRqAnxXrXTyXIDIDFUvhp_rggMqn0ZNCPjHcpBceBAHkI21x9kPSdmrYKGwafAKo8pCdUk4UnaQVyY92kv3UCccUpz2QyqddxaO200z81V1pFgnImn3p1_qhTGz0cT39N_fHTyJu4Hy8t94luUQ4iLy5_eGQb2HcFivi04rrK2XIBXzI19MTZbIHx1kShifBRff2XdWR9pSf9jfKD5D93Klyq7Ds3QaY-6yqn86vg6Qo3OH6dUWQ5_oDN1zgMjWLJN6TVmK7c5c5qw0TeN8edMQ1Cqi8xJCt65gz2gnE9X0dxzJzSHm3CUoI7WD_slo-mmRisvYJ_mvAkLheyC1dWMFlrM25o8ZdPIOjMHGLiW9Uxvx2lRE5_VvSfiLhqGQhmKPATBic60wV1Ky5AMMHTqKfbEoclOpjp2WhnjW2QOHHFx4bCPiZqlJmE9GzbKBv4v6exkMaXKe2L5sgagKrQ1X50YyqtmirX7SCPmuFk5WXiaaogtLOizdUSAezsKhJKGBtFcu2qm2aPIqSgbsWfVQgiUYxodtvysSp7IaHN5Cu9V8cyw0TE_MN7Sde9l4oyzjmcfG3jQ6rzj4G0-jDN5Dof-OeIw6eaaYiYOHuVsGc7hvtrCO7YKHnxMX2AwbFi9KRZijgAgxYgL19Kf8mVGz8HO6uG_wL3ThcCJ6On0e-5MgD3LUltne4P8AQxgY-_JvDccKYvumDHRMToXUT5v0Snxi1XVSuYeenlM_y1jKxwJB5EPLYQxFldWh6I7J9xRppAsx5G4AKmvcabi_D_mk0SRVf8MVbEC3LEYTg_pejuHcF-IA1b50VN6yZVZDzVBOcsUTM-w0I76t24XkAcrD_pFYHtdg0xi_Hhrh6UmSVZ4xqMrW4YbME-KFlUu5l_iCXD080n5TewTpfanryTkMqIB-w-qEZp4z9L-eLatlxZI60ep0syjvpZmERAU3P5zdGHqYeo_3JlRLFO1UWfcy0oZTeltbeaukCg1slrNDKeoXLJBvY5w0YzpHLaXl_uFkaLbi-oobR5Xo5OxqhssX6dYj1cp7_msOMbsBOpQZx0bDpBOv0rkvzaSrQ9GcNYgiwDCKU3AabkI1V4iDDO6YimwuqxtU4Ct1NvSipjM2u5brZEUwMTDSPQoctjpVbmkNtzfBoYc_QllDh6sCk6QpoTWl-K_0b__DdsrS2cDIjj1F9IZZb8wet3aXWqDAcRdKbwd_KxoAKTCnYrm7zzawbI9IQk1taoaSi7vQzz5gAIIpYehWpD2ZPjkZPMxz86VAIFRydOz_Kp_DtoIARKET65WhjhsELT2sVwdme4Fnl3Ctq4IZd-Jyy3IdPvrJXfGj4P4wyvFtlQSpBuOVZYDyJHNUX8I65Ojz5jWI7s5zCYxyLw6UIpYdsZuQVBgeNTfOimdHuMif-52IxQwfqA3343dV7rFwGO5Yo_kg5iNT2vfVV2iTAUHZNFCvNtjMs_QZjJfXv6llmnRmQzwe-9OFR3qLesEmhW1uft7EqqopQ8_n3s7W_otH8CAzr5bvnXvo9eaaGGu5OgZNPh79eZtkbtavR7_QGFOKZ2c3JLzFKJrrm3ZoTheWd975jnrwokFdUbxzcfIg9POPdfskDEB3DyvEuoWtHB3zdSB-KNP9T6i9rBXwVFizjE0vupZtTOGoXnlVEE2WBu65Pwl0egQ5CY5CX2P2sHgdTFr7OF8AG9ZjhcsYqg_ybxfdlHUlaww05QBPYcC3fw1xuSE_Qxdz8sKNCHluSeZMqPJH6EAMsg6bVSI5vXCA8VUwCiwFiX0qd_Z1-5PU-Xr5EHaiGU3PeGy1BG52-4K-EFSyAt7TudOaSsguVwPX5BE6QbJT3m6ShhcojPPuPS7RIL01n7AXfQd_gqDTi1vg4FkOY2P2bfOkl7o6faoQy89",
+        "summary": []
+      },
+      {
+        "id": "msg_016978a73c7caeff016adcf4b978ac87d29700365c2a7a4ec7",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\"message\":\"Added as a reusable rule: wall tiles across adjacent cells should connect seamlessly as one coherent tileset, with consistent geometry and clean transitions at runs, corners, junctions, and door openings.\",\"highlights\":[],\"quick_replies\":[],\"instruction_proposals\":[\"- **Masonry tileset continuity:** Across adjacent cells, connect wall segments seamlessly as one coherent tileset, with consistent geometry and clean transitions at straight runs, corners, junctions, and door openings.\"],\"explore_another_detail\":true}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 4848,
+      "input_tokens_details": {
+        "cache_write_tokens": 96,
+        "cached_tokens": 4749
+      },
+      "output_tokens": 342,
+      "output_tokens_details": {
+        "reasoning_tokens": 229
+      },
+      "total_tokens": 5190
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

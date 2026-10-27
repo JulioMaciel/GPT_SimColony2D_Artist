@@ -67,9 +67,9 @@ try {
   const originalBytes = fs.readFileSync(original.image_path);
   await page.getByRole("button", { name: "Highlight region", exact: true }).click();
   const box = await page.locator("canvas").boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
-  await page.mouse.move(cx - 45, cy - 35); await page.mouse.down();
-  await page.mouse.move(cx + 45, cy - 35, { steps: 8 }); await page.mouse.move(cx + 45, cy + 35, { steps: 8 });
-  await page.mouse.move(cx - 45, cy + 35, { steps: 8 }); await page.mouse.up();
+  await page.mouse.click(cx - 45, cy - 35);
+  await page.mouse.click(cx + 45, cy + 35);
+  await page.getByRole("button", { name: "Use selected tiles", exact: true }).click();
   await page.getByRole("button", { name: "Draw seamless terrain", exact: true }).click();
   assert.equal(await page.getByRole("button", { name: "Generate 1024 × 1024 texture", exact: true }).isEnabled(), true);
   await page.getByLabel("Terrain description (optional)").fill("Dark grass only, preserving the muted green palette.");
@@ -95,6 +95,7 @@ try {
   const first = await snapshot(page), terrain = first.library.scenes.find((scene) => scene.terrain), tile = first.library.revisions.find((r) => r.scene_id === terrain.id);
   assert.equal(first.library.annotations.length, 0);
   assert.equal(terrain.terrain.source_revision_id, original.id);
+  assert.equal(terrain.terrain.regions.length, 2);
   assert.equal(first.library.revisions.filter((r) => r.scene_id === source.id).length, 1);
   assert.deepEqual(fs.readFileSync(original.image_path), originalBytes);
   const edges = await app.evaluate(({ nativeImage }, file) => {

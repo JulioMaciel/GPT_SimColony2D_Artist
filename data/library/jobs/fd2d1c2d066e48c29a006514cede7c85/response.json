@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0b5818016d162a08016add50dfef6487d292d90bb1398aa82e",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8217,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1180
+    },
+    "output_tokens": 1551,
+    "output_tokens_details": {
+      "reasoning_tokens": 670
+    },
+    "total_tokens": 9768
+  },
+  "image_usage": {
+    "input_tokens": 1877,
+    "input_tokens_details": {
+      "image_tokens": 1001,
+      "text_tokens": 876
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2220
+  },
+  "revised_prompt": "Generate exactly one PNG, 1536x1024 landscape. NEW ENVIRONMENT SCENE: “Blighted Farmland · 33,” a paused 2D dark medieval fantasy colony-simulator environment, no characters, creatures, interface, text, labels, grid lines, footprint boxes, selection markers, or borders. Use the supplied character-sheet reference only for its clean shape design, muted earthy palette, contour hierarchy, and modest matte cel shading. Use the tiled-stone-wall reference only as a style anchor for masonry construction, not its composition or surrounding imagery.\n\nFixed camera and construction: fixed orthographic mostly top-down gameplay view, north–south vertical and east–west horizontal, square ground tiles remain square; no isometric projection, horizon, vanishing point, or tilted map. Architecture and rectangular props align to cardinal axes. Arrange all assets on one invisible shared square grid with whole-cell footprints and snapped ground anchors, but do not draw the grid. Keep paths cell-width, right-angled and connected, with generous usable walking space. Compact scene, viewed clearly at gameplay scale.\n\nScene composition: a coherent, failing farmstead centered on a single-level, roofless timber granary cutaway with a visible south-facing entrance/door. Show a readable interior with plain functional work space and warm weathered plank construction, dark timber framing, clear joints and restrained hardware. In front of the entrance, create a seed-sorting yard. Cardinal dirt lanes visibly connect the granary door, one plain separate workbench, several separate seed bins, and one repairable handcart; these are individual gameplay objects with distinct snapped footprints, not fused clutter, and their working sides remain accessible. Arrange short orderly crop rows in a few compact plots around the yard, alternating with quiet open bare soil. Every small harvest plant fits entirely inside one cell and never overlaps the crop above it. Blight is suggested by restrained muted yellow-olive foliage, sparse damaged fence sections, and tired soil rather than dramatic effects. Add low cardinal field walls, spaced broken fence segments, and a few sparse separate edge shrubs with gaps and quiet open perimeter space. Keep plant groups distinct and the central work area uncluttered.\n\nMasonry construction: field walls are low profile, follow straight cardinal cell rows, and stay within their footprints. Each vertical wall run has a narrow continuous cap and TWO visibly distinct, short, thin lateral faces on its left and right, with readable block courses; horizontal runs likewise show a narrow cap and two short north/south faces. The faces are real planes, not merely a dark edge, contact shadow, or capstone seam, and must not rise tall enough to overpower the cap or hide the cell beyond. Use interlocking corners, simple consistent blocks, darker faces, angle-aware subtle plane values under even ambient lighting, and selective wear.\n\nDrawing and control treatment: clean crisp SVG-like contours; broad flat matte color shapes; rich, readable construction divisions, plank joints, masonry boundaries, capstones, component separations, and broad rock/leaf forms. Keep surface marks especially sparse, quiet and low contrast; no grain, stippling, noisy weathering, blur, smear, or photographic texture. Use orderly grid-guided placement, but no checkerboard patches or repeated square seams in natural ground. Quiet continuous soil and sparse grasses. Darker midtones and reduced ambient brightness while keeping all gameplay forms legible. Outer contours are clear, crisp and relatively fine/light; natural standalone shrubs remain strongly outlined enough to read distinctly. Slightly deeper, distinct matte stepped form shading with readable top/side planes and overlaps, compact contact shadows with crisp controlled edges. Softer tonal separation between adjacent materials. Use fewer small hinges, bolts and fittings than typical; keep necessary functional details. Palette: charcoal stone, weathered warm wood, subdued olive and forest greens, muted yellow-olive blighted leaves, restrained burgundy/ochre accents, dark but readable. Even ambient illumination with no pronounced shared directional bias, no local light sources, glow, halos, bloom, cast illumination, or long shadows. Keep functional plain furniture and props, no ornamental carvings or decorative metal motifs. Maintain quiet open walking space, strong visual hierarchy, and clean readable silhouettes.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\fd2d1c2d066e48c29a006514cede7c85\\bf5fedbf6a5244cf9256c55b814e5f4f.json",
+  "generated_at": "2026-10-25T00:43:52Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

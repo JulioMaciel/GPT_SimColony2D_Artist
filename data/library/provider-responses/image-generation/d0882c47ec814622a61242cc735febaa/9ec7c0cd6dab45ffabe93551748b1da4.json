@@ -1,0 +1,183 @@
+{
+  "responseId": "resp_07dbe922a03e7ca2016ae0040f014087d2aa2b7950b61c2528",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 13470,
+    "input_tokens_details": {
+      "cache_write_tokens": 1195,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1195
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 621,
+    "output_tokens_details": {
+      "reasoning_tokens": 118
+    },
+    "total_tokens": 14091
+  },
+  "imageUsage": {
+    "input_tokens": 6061,
+    "input_tokens_details": {
+      "image_tokens": 5529,
+      "text_tokens": 532
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 6404
+  },
+  "revisedPrompt": "Refine the supplied Parent image, Cursed Woodland · 37, using it as the exact starting canvas. Produce exactly one PNG at 1536×1024. This is a drawing-treatment refinement, not a redesign or file-format change.\n\nKeep the scene identity, object count, overall composition and placement, camera, orthographic mostly top-down view, cardinal orientation, square invisible grid alignment, snapped footprints, and all unrelated geometry unchanged. Retain the roofless single-level timber workroom, its visible south-facing entrance, the central work area and functional furnishings, separate preparation bench, sealed resin casks on their stand, woodcutting block and logs, and the connected cardinal hauling path with clear access. Keep the existing compact twisted trees, thorn shrubs, selective dead branches, restrained burgundy foliage, open clearing, quiet dark soil, and perimeter gaps. No new objects or removals. Do not add people, creatures, UI, text, labels, selection markers, snow, glow, flames, or supernatural effects.\n\nApply the requested pronounced increase in clean SVG-like drawing treatment relative to the Parent, visibly above the baseline: cleaner, more controlled crisp contours; much quieter, sparse low-contrast fine surface marks; broader, flatter matte color areas. Coordinate this treatment across timber, stone, ground, and foliage. Simplify excessive tiny grain, mottling, and speckled ground variation without blurring or smearing. Preserve material identity and structural richness: clear plank divisions, timber joints and hardware; readable wall edges and capstones; broad distinct leaf groups, recognizable twisted tree silhouettes and branches; broad wood and stone facets; legible props and their functional construction. Retain strong, clean dark outer contours on standalone trees, shrubs and objects, with finer interior divisions. Keep the forest soil continuous and quiet, with no grid lines, checkerboard, square ground patches, or cell-boundary seams.\n\nPreserve the Parent's muted dark medieval-fantasy palette, ambient brightness, even ambient illumination, subtle matte stepped shading and small contact shadows. Maintain readable midtones and clear top/side planes without adding directional lighting, dramatic contrast, gradients, bloom, or local light pools. The result should read clearly at gameplay scale, with a calm playable clearing and connected walking space. The selected reference images provide drawing-language inspiration only; do not copy their layouts or incidental contents.",
+  "imageToolCallIds": [
+    "ig_07dbe922a03e7ca2016ae004136a3c87d2bbda47a39634536e"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_07dbe922a03e7ca2016ae004136a3c87d2bbda47a39634536e",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Refine the supplied Parent image, Cursed Woodland · 37, using it as the exact starting canvas. Produce exactly one PNG at 1536×1024. This is a drawing-treatment refinement, not a redesign or file-format change.\n\nKeep the scene identity, object count, overall composition and placement, camera, orthographic mostly top-down view, cardinal orientation, square invisible grid alignment, snapped footprints, and all unrelated geometry unchanged. Retain the roofless single-level timber workroom, its visible south-facing entrance, the central work area and functional furnishings, separate preparation bench, sealed resin casks on their stand, woodcutting block and logs, and the connected cardinal hauling path with clear access. Keep the existing compact twisted trees, thorn shrubs, selective dead branches, restrained burgundy foliage, open clearing, quiet dark soil, and perimeter gaps. No new objects or removals. Do not add people, creatures, UI, text, labels, selection markers, snow, glow, flames, or supernatural effects.\n\nApply the requested pronounced increase in clean SVG-like drawing treatment relative to the Parent, visibly above the baseline: cleaner, more controlled crisp contours; much quieter, sparse low-contrast fine surface marks; broader, flatter matte color areas. Coordinate this treatment across timber, stone, ground, and foliage. Simplify excessive tiny grain, mottling, and speckled ground variation without blurring or smearing. Preserve material identity and structural richness: clear plank divisions, timber joints and hardware; readable wall edges and capstones; broad distinct leaf groups, recognizable twisted tree silhouettes and branches; broad wood and stone facets; legible props and their functional construction. Retain strong, clean dark outer contours on standalone trees, shrubs and objects, with finer interior divisions. Keep the forest soil continuous and quiet, with no grid lines, checkerboard, square ground patches, or cell-boundary seams.\n\nPreserve the Parent's muted dark medieval-fantasy palette, ambient brightness, even ambient illumination, subtle matte stepped shading and small contact shadows. Maintain readable midtones and clear top/side planes without adding directional lighting, dramatic contrast, gradients, bloom, or local light pools. The result should read clearly at gameplay scale, with a calm playable clearing and connected walking space. The selected reference images provide drawing-language inspiration only; do not copy their layouts or incidental contents.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_07dbe922a03e7ca2016ae0040f014087d2aa2b7950b61c2528",
+    "object": "response",
+    "created_at": 1793065999,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793066029,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_07dbe922a03e7ca2016ae00412405c87d28dcb06b8a7d66988",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4AQueTFEjLtHTlH7kYmnLwka6Z-g7jL9UWwsOGzc-zHwzoXDJMeGi72D2ONkA0fVn1UWhqGzbgxN63fZxvPcX5K_od1_VOA9Xf_jqHeTw5X76kUf63A4Ovz43iPXf53lNRzuzKUdLN0A5jzdXv0zBC0VHLQm_MzBiqjDLwlSkD_u_GKowv165oNZMUvZ1oQMzaxqTmjIsixKArB4hLF7HYVFCUmwalicup8pvYFL5rS5kGzLWb8mORcP7OwGvSyv5AUupjJYaVcNq7ZYD2wcqAi25hi261sdBkDC7Ygk9_1G2cDa_d9IIOKJ2d2vGuY5qaHsblxm5Yl6Cl1oSzy3J3U4BiWN162mcm0E6ZlJVb7c5Ia_Rn6AblrwoPlZYq7OELMdNLB6i_4C-A1eGfhOPVCfbUKgUN8uBtEk3koM0JDn2CAQ0FyJW_UYQ4aE5msJbZsH1r50PKE6mOPtMKVPw4Z0WvqTxPklEOSIffmvcpHmpWj5-jKeJC8ENblkqgUtZjXub9NaGlnbMIO5QuaaU3JeF9RvyGnk-16ZiK8_gsWogOWZkRkb9Uo1lk5Rhn1W_S1GoBXxtG0OWNmsB0zWZ7uvqv9jVsfG-cnnbVuii6fLvGkDjw6n_PrK3pXUQyea5cNRbZQ3FpoRbcEuSTATSlaEfyiWKZJkhHIYV0K7UzHyxFbixFpgwOM-QG2n3IQ1jsc-ffj2ko99ujeFaGr4g0G4YWR3sYsYyg6fj2i6J1t8vkjig1_2kkPijl8baUWSOKWcZ7PSxQ7jM6_8jz5IYHw1AKOVx3_HpGj-fpsE4-opWkOHndAo3PG5u2zHg206mLRRHkc-TPJzWwLhWvq4V2DHmhGxQUj7I38JNCFgtreWLzOb8TUXd1SPZ9B-UxZmBRLiTuRLlQzfTCqcR2NDeYQJ8Q_3TSjGg6ycCVVcao5B_oI2e2Ne36sJlYJcIreCYHE4HOcGrDqDSY59eb_6m6nqS2g4V3C1NYYuWOwqkjYXey6-icyWSCikun17midx7P8zlA2rGjbh4RaOkDIrP5nNlIQAAjbuHRWTQ7xRstTXQ8uRDLz5sG67wZb8r91wwhn5I1eHj6bj0uhgrxT8xVL4ZVYzJnusocsCxJRU6ChLnjf-8FI0wGX3mocEqXlQbo_4_5e-mXnjbCK1bl4BMycBo2LlkrN_aItyCrmmyHyQQ3wnVLVicpKuyCAmWG1nav05rIzFOxhuMTjx7o77Sl8avsWdDfSwwNrnk63X7Gdxw5EVMYORRz-go_nzJI3SqL6WpdcnZ8YmOcKvE4xB22B564jVG-3tcvzoGyCkmsruRv4URC4x156q_-GF3H8KRh1bleGqv71QUGkus32tRMxqwr9xIXkIXUETI5NL2fP3-31hb_i_K4rlTQPWGUl00-49sHs6n4uM9I47LqziVF7n6dWcFezZG3Ovn3SyYqQIBFrqzSGwl0PGU6wc2EuCV-PHuWWcsprv70UDEcAVJ9aIf8JklMY3SMN9wr9-KejzSSLqTdr4DUUAXo5yThIQPay6V58kq2bW59UNxmq4rfNp84KyxvVvI_VkYMpvOjjYFy17fWo66tCps_ymLjO3xmM-TMKyO7K3_L2BIcjUEq1ZgVQxRnJ02p5BoNo9mGuqttLtlIiDfrmVPKbL4pY4ooZy7ppeQne9ztthulXz4-oQRHyeljqkZQnmwhXPU0lr-VYFBpzZJptvnxk1mtxHLhGIrMAfJI1q_ph9b9VruQ2H9wChYvaWMIebJWCaE0TtTcJZqX5rzvITbrm4l7NtzCn_IWJ9WNg7XSS0SOVqCpcB79HzWMzMY9UydPUej5PJpHpLexkC2001TlK5_TemA41Z9ymsv7qkvmIrNxW3TInJpIbeiw8tPKDkFzTTcjCsCyvV_82Z44W0okA2mvn_RKl0L6Xy68S6pKRd8auhl9U2cpz5EI9bkjz1urTAH73c6u8lYxTRO6l46Ja9kFoMh7iWOmjvhyU9EwHmoK8FWl25_X2ri1jYnGFdKz1jbt6gew4RJ0yongBB0PjFAtn1v1BDac_TU3bCFsJVE2CTsuyL_p4iqpMv3F0TNf9ArzpLUvGFCBgXJ5uQ2RpNeGRInRdAYV-8Ed3S5D2kEOEBLO6mZtwdYQdH0vRICURKL_ECoEhZvakXGdFEKriwXXXOyV0dAlSi2BGYwDyE--y6bIt-B5-Gv8xS5afbqfT59yaYb96ny2yP6PY4o6TGZ0hfGxQ9pz3wL0IzTijw3ehPlDgCbnVXKuCNnQOwNgysMQuSth6hwVkH4DUxwAu3J2PaUBjrmbqWChqk_DQarOrgDbUE2S0r7cHqhDx6h9HU7vYSfl0XKX4tviB8IgiBc1D4433EiPWxxJyPN41kM-X8wSaKZT4CNJC2FwfmmQlEJMPgU9QDkWIdDYwEdb5ze0NVLkdOHQc2W47LSBWNGmskULT2uMVBdCphWyt5s0abXTaIZVO6h-VQ5K2aeHNn9M7Hd0it6UPHrDeUPEFns68xcxWCyBHNlAMzbmmYH-D0z3U7pw_Y0quscLRjCiV3J9eNmXrUV0fHpTMO8WkeXcP40bkTCGN9UuZIACsDysfQlwccBQRyhdSCzzr4aFOipxi95AzJ-5E39cV_A_AfpTI7P9Uojwv4eL2hqmgDooljUbZCQbezXbOuToKRV1ezX7gYwIjtd8stGfHj5owmGj44HFQWokSq8FtR62wG2EIEVimHt_0J59jEfDQ4Ul9OsB9sJLTNQCcpRhA7_Ia_ojGt4h0X09XoEwAYdxHN58Zyz5ozo-oO-EJ54mWSF1-dz6G-5rJyeoWMzoTxzHI3SNB3NulcXxsk3vkBovAg0H-vuEFasrTTaCo4TgJT_3I3KRxGNe_S4s4DxjZwqix1FpCPO4XQX6RLiPGZKOKZgJUSEzGnZZ-wuSWoWbw-SHBKfn-UZu4p",
+        "summary": []
+      },
+      {
+        "id": "ig_07dbe922a03e7ca2016ae004136a3c87d2bbda47a39634536e",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Refine the supplied Parent image, Cursed Woodland · 37, using it as the exact starting canvas. Produce exactly one PNG at 1536×1024. This is a drawing-treatment refinement, not a redesign or file-format change.\n\nKeep the scene identity, object count, overall composition and placement, camera, orthographic mostly top-down view, cardinal orientation, square invisible grid alignment, snapped footprints, and all unrelated geometry unchanged. Retain the roofless single-level timber workroom, its visible south-facing entrance, the central work area and functional furnishings, separate preparation bench, sealed resin casks on their stand, woodcutting block and logs, and the connected cardinal hauling path with clear access. Keep the existing compact twisted trees, thorn shrubs, selective dead branches, restrained burgundy foliage, open clearing, quiet dark soil, and perimeter gaps. No new objects or removals. Do not add people, creatures, UI, text, labels, selection markers, snow, glow, flames, or supernatural effects.\n\nApply the requested pronounced increase in clean SVG-like drawing treatment relative to the Parent, visibly above the baseline: cleaner, more controlled crisp contours; much quieter, sparse low-contrast fine surface marks; broader, flatter matte color areas. Coordinate this treatment across timber, stone, ground, and foliage. Simplify excessive tiny grain, mottling, and speckled ground variation without blurring or smearing. Preserve material identity and structural richness: clear plank divisions, timber joints and hardware; readable wall edges and capstones; broad distinct leaf groups, recognizable twisted tree silhouettes and branches; broad wood and stone facets; legible props and their functional construction. Retain strong, clean dark outer contours on standalone trees, shrubs and objects, with finer interior divisions. Keep the forest soil continuous and quiet, with no grid lines, checkerboard, square ground patches, or cell-boundary seams.\n\nPreserve the Parent's muted dark medieval-fantasy palette, ambient brightness, even ambient illumination, subtle matte stepped shading and small contact shadows. Maintain readable midtones and clear top/side planes without adding directional lighting, dramatic contrast, gradients, bloom, or local light pools. The result should read clearly at gameplay scale, with a calm playable clearing and connected walking space. The selected reference images provide drawing-language inspiration only; do not copy their layouts or incidental contents.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "msg_07dbe922a03e7ca2016ae0042dcb4087d2b7421f016030c313",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 6061,
+        "input_tokens_details": {
+          "image_tokens": 5529,
+          "text_tokens": 532
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 6404
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 13470,
+      "input_tokens_details": {
+        "cache_write_tokens": 1195,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1195
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 621,
+      "output_tokens_details": {
+        "reasoning_tokens": 118
+      },
+      "total_tokens": 14091
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

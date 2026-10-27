@@ -1,0 +1,132 @@
+{
+  "responseId": "resp_0c5bbb24a48ad7ed016adcf3efba3c87d2b38ed87ccf08f9fc",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 3272,
+    "input_tokens_details": {
+      "cache_write_tokens": 3269,
+      "cached_tokens": 0
+    },
+    "output_tokens": 686,
+    "output_tokens_details": {
+      "reasoning_tokens": 360
+    },
+    "total_tokens": 3958
+  },
+  "imageUsage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "total_tokens": 0
+  },
+  "revisedPrompt": "",
+  "imageToolCallIds": [],
+  "imageToolCalls": [],
+  "envelope": {
+    "id": "resp_0c5bbb24a48ad7ed016adcf3efba3c87d2b38ed87ccf08f9fc",
+    "object": "response",
+    "created_at": 1792865263,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792865270,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0c5bbb24a48ad7ed016adcf3f0a24487d2a9e9bedced9440e1",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3PP2oZ1_L2-Ae2E7KrlCr7oxlp2syzQXLQzDNGFDJ2at7uMRykDu3cjFTb6N-0GGbpYTCXMZbGbWecFq1O25uBEsq4bjUeuB0tcamfuh81V9vaD6WeCTPD9c-8_-4UKYg6jTHgA-EoNx7513_WRlRTT98FWANz1gzhtAltZsjMi2llAABZo04_y2oGjqdQZAI9D4zNNu8xGfWAYGXRMb3kruU1oShtIAZX7gOOI_QUryLBvGucAXQDSE__hE4OGnDPSAhLNtfGrjDfm9QCL9SJeotkO46cl1OGGJbFlwrzT6cH2Rj1Gnhur1xIlJPEyMjpDnrGAAbW4vg6N29JhrOiRb9v1w_Sje88hn7xppYyHcj__5IKtqMwZUUW7vExzyomCkQ4AuZ4GZ71YK2t0HyK6NRA0xwXFalib06hwdB7pS-xWriG_hgU458WjlfEq25JbHM246zMTNZSxoj_wEmB4IeAtesSXs1brDda1VLdyLgL7gspnSFNENfirmNnTnXwU09oQ_fi8-sZxilbiXKRzrN_g6Nzl8CQaT78z-O4s1UClIOfl4ZHfqBbF03hwfrPT1lb81lHzF0OBlIqjZb_c155dH9sfM5ogp00rcH4v_xlakfsfg4X9OEuyidClNjRKNbYTLPyYw4_oI4xDz-IpSB3SvXOCdX7fIEho1ysmOeZliHBSjH5JdyBHL4gEIUS-fa0N5jKGuwwBEOcGPBxOgKhIfYGtXYwgY2JEVzYA0IlwEf1DfUR2AnZ_fnybihgpro9jkVFFZEyte-HhAeQoBJoZa2dieOgE3qh6hsPM1ERU1ev1mSPdfiQ1gL_A7XI22xAx9ORwKNBhm-KY9KS56vI_NthrT5LibGH-9AtTmxzwk_DAyTHcQTXEiCPY20M9q_THolFbNgYfxNk86kuesexPRLWr-lnT_d5FR8Qx008aH2AVVGyXfJW7cIIWjpXEkvBLfMmXDxsGcNs1juFS6siKtrGtwUjJo3gTRGG1DNt6ayzZ6Mo8ssWy8HCq9auIvKqHfqJyxGkAWan2bWwjLNjMsl3rIZKXPh3el2ZbWw_Wc9vDeuPF0zwl6TDCh2PeecV60U0LU-XgsHI103hQVZ6G5u52fP1UfOZ7mw8vTIzRfi1MhgBkx417KOxxye-O1pmODgCWAriAG0hX91JSUg3NhXv_ulORgg-vswqClJB6MsNYSmc6vaXLMyNz_Nf98B6tybh3DkVsILZEI5PY8MHO-WJK9zPqakFR_KXB46TWXOIfWGn4ndpKqTC7W2gpVZnmyq3xLblNWranE2tY36xB3oN4PJwDeWFnNTlUZT2KlunDjALMLthkOUHjLvls7GonuSqzSl1GduU9ZZyUDmxrrXoLjUJZheeWy1VeGt9r6iDaRr5XlBvMsseAMZ39Fpq_Qvan933TgHgypy5iwy7PrNiBBfWr-NE0ktklbu_pYudGrzxGNkK-JGSvmgc8xLiTRR555yhYe0Yrp2JUDhvYkQ6vC4mVKjk_1M3W7mKLdZDq3NDc2mkmbTaQVKamIi2Aj411B3FmZbQ-9eLAyg5t7u4ywPHoG-vtjYdNv3-k4bXMHQ9teIhSyoOlFZCevHzqJYnw8mcGutL_pEVmR0qmgFva4MwG0JpIGWyxO78U2Dtaoe5PMZH-d-dFDDgqamL6He2q8qrWDwhUDJWsF-EkVhaFY0-5j2Q5Slxoi1tKeIGYMQ137mFmS2_dJTPhUHqvA_6K-6hZ01Do0ey9nOQH0dgKbfZpE1KGy9WH5W6zP1O0F8atK1jOojECdRUMjFG20aazVvWXsEacpJL914uYVwZ2Gg5z-eBWMI_CCvwUgFW7e6Zv7RolYVQranZNo4pVgb9zydqXcUD066qf3gW-hr_3ycrRV2Y86gF4j6zhUIUqthC1MF9ilMC6DmhMl-D2r--qX5xB47VNFsHRWMXgbeR3GzgR3Ld65liA5zS0Xl9AfasYrJxAJX6irhcJCTU16QVbdo-XL5-NoyfNt2cgwBDDeFuRJ-8hQtmkJeaKTbgyyRJHYvBIwjVci0V5t9D-5dWnlwv0Jgw4XgeI7fmLWbpP_16EctTL7kCof1yRLbYKTm4NohJwlzoJBDQULOGq_ZcZchyj81MtlRL9RNgdzAxtSlrHCZi18HxVzJC0n0ClvGWdMjGBD7gRQnsL13WVe-TJOuW4asS34mDpXMDCdSx-rM8TShNLEMAELtHBtNM-TR5MxC5hY22QBUoZT6MazX0zN9Vd-exclWc1sRNrC0CXMLXIkQYh152r5crB37bZ7uH4DFMy4W5V5e8HCb4_03k5YVckd636k44MAJRyV0qJnMZ6kH8HmLDzrJYvzpzGrN4_lsoPvygXMoCFyfq93lnNUbgs6ZYCmGh55m01LWWm40Kr6-1vQ4E4FHyg55bRzF0V_MIjfxsOr4bfZ2bHIHMWkZpURd4hhei9fyTFUoowwDGHdaefl1_wYzQ0tMQD6n2udkoC2BISqUq7Rau1RjvmInRKF0V_pa6eCFt2PyC-GrHyIjykU6hZ7NsVMqmVzYsbLSUOC1GpLTwSU6GkNisiZ11TwGf9hvuFdJwWB5ZRtUWsxrFBM-caTabA7nmjo5EDDpupoJON8ALpO501VE5f2lKC96TVHb1k2GaRzQVYxo-1IV5bVOMSTAq-J2qnGZ0P5A24mfsiVKkhT9clRDWflCzbSTQCxDTzarWi259dR9C6dE-_GFfft-dFTCOEiZ-1xG5R9FFeJw_vQWUMMIXgigSUkPzyOJJ4p88oBuoYv1hBi2GumWM7eAqNBKkyfZ7LWLHHJdOngxb9xxHepsoEJw96f-Ys00G9T11zfYEm6rqn1jss1HLmBJpSEP4jPCV1Ewx7jjpvSRrNB_5rk57M0Bun0JdVE9Cpwkhno3Et5-eKH9nBoU52q0eaQTiTppakaJc91xOpLhZLy2XvwlVKt2aom4fU6m1IIzOWVJ9WFj68jHumEQ6w1PXvMsq0TNubHeykInYVRF_kea2YUTM4LmfRcJ48HzkQ5-4RhEwKpg7TQJHPRMykMT6ovVL7XsTwsJCod_05nua7s-A1elfaoTKqJygZpn8t9Et28eb9fwISjecPb8w_kG4iFpUt0r8a63upEM_HX-HgtDXykvmfoIaMVlH_WW_eiERi1txhT3YVH5NLtD9qgfpjQkCJ53f-d8Kb-gQtkHraXGC_GaHC_VXmQJ7_RZt7cTJIO3zTBRhPSpY4WA6Es6qmjDbWxrZWlLmWH2Y4hGInbFtYf2c91QPWz9Yyo56zDPLF_GnuIWkUIceFIrM276LEvFyocuRaGD-IRzV_-otmWFbMmnCyftrVKApn6mcAGP-nEr9rbZMeqhm5fmM2m-Kdg9dA7Tviy_Sz0qwx6PCFW-k4ToDOKxW7d9ktRo_ar1j0HFoff6RdFlTAMo_01DzN2Cc7-O32DD7VySB5i-tabF0GdFyXjDlik0s2sYCbT48hd3sK7qtklvth5Xiaq_HrtdB7FlD8zJmihXFfl9fG4YRePg9foi5iOxa8GKmyi6wKsvjgpRJeOtPyRAgB8HFXM0nvKQc4f96WLJCxjdled3-1AyUCjk__cvsYfoXNnBgDPIJZqRPfOIpbAV1JdFP_J17HhTuOQLnekkG2GFPTAu7cCBexrF2HuMMVPEO1mp37mMLA9F_RzkXAjKuQxzGeM8U_udlHz24FT4jB6pCGbVezRnxcn7c7WRY4JYIfFx1Q7aUwtb6jOAc6kJI1WJSycA0RJCl4sgVdPkzv0VX9KgVap6AV9DgMfFgWDaiBkZdr3My9ZEkuJ4eI8Vif1TlhSujpLh7m79HRbz3urE2qY8Q0i5fXnfyCDGx1yV23612G792l8h0ESQHKoEjOJT7IDrQ9LhHh-yDcYD_4TfwOq-PPpaym2c-A4DWQQHRyic_M1LPpKjM3RhD1xQ4RSUxBeHuavH6W8qlw3MdBlckz9YvmzwxXYqUf8euSbgrYzAgSx9wTujCU59lY9uLupeBnjnvOD-IA9XutNOR4k6nlGyzcsQrJhOPFNyyfR3gbsavBFMtYKeyQ3fand4SAgM8qGNinQssx-vRkCu0rJK7R5Hx6MpbtxcoEHb2q6_1-xia-ShMbMWRTIYBPLTZlrlTzUNL_3GoBW8ANnjP0zXROrgdn3bYiDbK8p9Oh13AB91P2X_xIGOpNS7YJeVdOA8K_ZravAfk8J7JKgZXJxK9Q_tqAqhrlNFFGcAjc6idntFU1j2ba7EZIgsbw05-gHqXXfrP0uhdmyKLt3N-8qFnbLVMlL9bfOJdld8mM459g8L9Sa7N9rqRcssgX0e1jFAOwPCRfwKagvLKmDe3O3WWrgqEi4d4Yk3S6SSQ9J_3VmDCGOHrzECRv_g3nRH0Pm_MalgiphC0DXnvEOHU799-l6XxXfYjXrYP9-MCXz4xpK5ZgqlNaQEQkyOO9zCbKcvYYqHzUiqhMeKvPDHEJq8zoVnOR7Da2EBo4EmIvhWrWVrmVDcOvQYQtozkunF83RvLFJFc-QuDdcGZ_c5OwBRDlkmQsCmp_lVVJfi_0L7ITlCq_-26WeWzijUM5_GjE1-g5SOXAVvMwc5PH6AQy7QjUWIIEo9vhyKaNZ_LBUlEMrG393anLTmUp1_XiuoiwSSSLAU9BlSmBEC5uzlxQMcXs8aptdSbH8CA0glDJSWCKgwfgnqqrs4sIs03sXZWuMWvRuNVp5ISyPmsWP3FOodt335hYT093w-X8HK1QKa80ILWm_dxgCkii9npimL4gQfm0paEJaswdtGu3DPClfX20Cya-GUpBlESkfCBHSxVDVg816cIdYn9StjWGg_cB3QJkfCOx6u7gACCYX7EPa1gl6gVah0bs5ov_Fh26htKXzeI6A-c3stgkTFSvwgV-e1JkAsQuj-mGbwT-PVZXT0-crbqPLRzaCjiWcwQbtuEBfxoVRbB2mgpHb8Rnge-SRV_KuP-LPQPj8gNUlqHeeXHOK-eig04IG_jh5Rosmz1Ja3PfO3Y0cffN2wmyQej0q6Xvgm4QpixrlPq5zMNjmgeeU5r7h254Ur3uZ-B43mEPG8WRumaj97Kh09ND7qHQG0J3cjoi_S6o-v4WBIu3rYRhkl7vflQW_4E6aL9x4RDz_VvI7Hpe9uCImENObEKvxMUqv_TAWTuxLzkSV789NGAvZfEG0L0Sy6fKCYMHePn8hWb7o161JgOmX2Rp1jP9Akbx_qtZd11xfdee31fyr_IjXcwEuLMJpH31rhVRdwJdjLinQNWfmYumX6cu6UvwxOcGeEIHXgxIci6lUWlRmlewh1hmLwkQQ0dd15X6HOotn7wF7om4G10NqSiBzLHYIT2BytIJ4AuZXNEO8CIZeagA-kREH1zDL49ayi3KaxMlqmhewYbPOrvJYa_No7QYuwx76MlJqQqTCVnmRkGUD5U-zYRpo93X2j1c9ahq-fUwddB6FJIIQtOvgL5W_KbuG_4M3xTo6VHfWnt9EY-UX3ao1PmZOWviKsE-VABSJcMTCq7X1GPQfz5QUvnDj9O-C5Dty4-Wt4Gs7qr9hMK9fzAsxLtoxx65qZ5LYURFtcTEVKO7JgqhS1U5EdBvERFASC3W9e2svPP__Roh3ps7eEn9z58dsfsFra6UiRwyoEmby_p_ROvZE9vVgQVtkzIqr35iF3ByikX4oHlYePu_bIpBFlvKQ1tFF9MCPmBpekmC8dxH1p0g5OXd5nxo2_eWF72b0udOa8t29bUfr81E5BImpnu9vqFm_z0Qj__q1BM1fN7qTbFicxprgpl_p882gepPtFTj0LYG9CfkDNkAEbMPTqCzoPlX90e0bvIaVXRrzdpSyCT789Nyyg5QmP3xAvZYMHe71c6wv0zeoxx7FbYfO-bCSKm-qAjlKaKGB-tVAG3MwKUoUFH7ah0NPbfG-Qm-gcKc8PrMcqV8PT-tVpZDl-Q05Gq-oBqyE2l1LBTqZkEnxxbjmMAjlQ6Z4ZXT0j6ZbDTBPyZ4X9lQ87uVbHbgVQt2MymnpUlsoJX2S2ZHDOwjcYuwbVpcOULVmQpz_XAe4eSRbY6GmJDl89psEmeSf6up6gJt4ofAIpo8Wx3JaRRo2lHo6RK0gHl1aVJEqp3ej75Sq08RdMT_U4sKz7mpNzzwdgAsYC0rbZ3qJyqSbUdPmtwf1ACCGzQZH-2OOj6uQrwv_6BK4PyvFwBD5P3pgV51s3d1yY61wNMggF4Wqsg==",
+        "summary": []
+      },
+      {
+        "id": "msg_0c5bbb24a48ad7ed016adcf3f4433c87d2899e3f02800669b7",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"message\": \"This is a mostly top-down, grid-aligned colony view with roofless rooms, readable wooden and stone construction, and a muted dark-fantasy palette—strong matches for the guide. It differs in its heavy ground texture, pronounced light pools, dense perimeter vegetation, and busy prop density; those are not necessarily traits to carry over. The figures are scene content, not a style cue, and the guide excludes characters. Which aspect of the reference would you most like to learn from?\",\n  \"highlights\": [\n    {\n      \"x\": 0.27,\n      \"y\": 0.28,\n      \"width\": 0.36,\n      \"height\": 0.25,\n      \"label\": \"Stone construction\"\n    },\n    {\n      \"x\": 0.69,\n      \"y\": 0.46,\n      \"width\": 0.31,\n      \"height\": 0.51,\n      \"label\": \"Timber interiors\"\n    },\n    {\n      \"x\": 0.02,\n      \"y\": 0.36,\n      \"width\": 0.22,\n      \"height\": 0.54,\n      \"label\": \"Crop layout\"\n    }\n  ],\n  \"quick_replies\": [\n    \"Crisp construction and outlines\",\n    \"Top-down layout and grid\",\n    \"Muted dark-fantasy palette\",\n    \"Room arrangement and furnishing\"\n  ],\n  \"instruction_proposals\": [],\n  \"explore_another_detail\": true\n}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 3272,
+      "input_tokens_details": {
+        "cache_write_tokens": 3269,
+        "cached_tokens": 0
+      },
+      "output_tokens": 686,
+      "output_tokens_details": {
+        "reasoning_tokens": 360
+      },
+      "total_tokens": 3958
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

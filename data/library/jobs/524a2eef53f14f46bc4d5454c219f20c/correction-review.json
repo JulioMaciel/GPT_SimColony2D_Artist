@@ -1,0 +1,586 @@
+{
+  "id": "defd933724854fe28e30cfb03b54b8ea",
+  "created_at": "2026-10-25T00:59:09Z",
+  "status": "needs_changes",
+  "corrections": [
+    {
+      "annotation_id": "control-saturation",
+      "status": "satisfied",
+      "evidence": "overview: The Generated result has clearly richer, more saturated earthy greens and browns than the Parent, particularly in the ground and orchard foliage.\ndetail: No additional comparison crops were supplied; the whole images show a clear increase in saturation, especially in the ground, foliage, and fruit, while retaining earthy hues.",
+      "visible_change": "changed",
+      "progress": {
+        "version": 1,
+        "outcome": "improved",
+        "evidence": "overview: Palette saturation increased visibly from the muted Parent to the richer colors in the Generated result.\ndetail: Earthy colors are visibly richer and more saturated in the Generated result than in the Parent."
+      },
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-texture",
+      "status": "unmet",
+      "evidence": "overview: Fine mottled marks remain prominent across the ground, especially around the central road and orchard; the Generated result does not show the requested reduction in surface marks.\ndetail: Ground, foliage, and stone still show numerous conspicuous small surface marks; the road and soil remain mottled rather than having fewer, quieter marks.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Surface marks became more conspicuous in the Generated ground rather than quieter and sparser than in the Parent.\ndetail: The density and prominence of fine surface marks remain much the same between the Parent and Generated result."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.2,
+          "y": 0.48,
+          "width": 0.58,
+          "height": 0.18
+        },
+        {
+          "x": 0.24,
+          "y": 0.68,
+          "width": 0.65,
+          "height": 0.23
+        },
+        {
+          "x": 0.36,
+          "y": 0.08,
+          "width": 0.6,
+          "height": 0.4
+        }
+      ],
+      "repair_instruction": "Reduce small, high-frequency surface marks across the ground and other materials while retaining crisp edges, silhouettes, and structural details.\nReduce and quiet the fine surface marks across the ground, foliage, and materials while preserving silhouettes, structural details, and crisp edges."
+    },
+    {
+      "annotation_id": "control-outlines",
+      "status": "unmet",
+      "evidence": "overview: Outer contours on the orchard trees and stone walls remain dark and prominent; the requested lighter, finer final contours are not clearly visible.\ndetail: Outer contours on the orchard trees and stone walls remain conspicuously dark and heavy; they do not visibly become lighter and finer in the result.",
+      "visible_change": "unchanged",
+      "progress": {
+        "version": 1,
+        "outcome": "unchanged",
+        "evidence": "overview: Outer-contour weight on the trees and walls appears much the same in the Generated result as in the Parent, with no clear move to lighter, finer contours.\ndetail: The dark outer contours on trees and walls remain comparably prominent in the Generated result and Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.59,
+          "y": 0.08,
+          "width": 0.37,
+          "height": 0.4
+        },
+        {
+          "x": 0.27,
+          "y": 0.67,
+          "width": 0.63,
+          "height": 0.24
+        },
+        {
+          "x": 0.11,
+          "y": 0.07,
+          "width": 0.48,
+          "height": 0.42
+        }
+      ],
+      "repair_instruction": "Refine outer contours across the scene to be lighter and finer while keeping silhouettes crisp and preserving interior-line emphasis.\nAdjust the overall outer-contour strength toward the requested lighter, finer contours while preserving crisp silhouettes and keeping interior-line emphasis separate."
+    },
+    {
+      "annotation_id": "control-warmth",
+      "status": "satisfied",
+      "evidence": "overview: The Generated result shifts the ground and earthy palette toward brighter ochre-browns and warmer greens compared with the Parent.\ndetail: The road and soil read as more ochre-golden, and the wood appears warmer and brighter than in the Parent, consistent with a slight increase in earthy warmth.",
+      "visible_change": "changed",
+      "progress": {
+        "version": 1,
+        "outcome": "improved",
+        "evidence": "overview: Earthy material hues appear slightly warmer in the Generated result than in the Parent.\ndetail: Earth and wood hues shift slightly warmer in the Generated result than in the Parent."
+      },
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-material_contrast",
+      "status": "satisfied",
+      "evidence": "overview: Adjacent materials, including the pale stone walls against the ground and the wood objects against their surroundings, have slightly clearer tonal separation in the Generated result without an obviously exaggerated contrast.\ndetail: Adjacent materials are somewhat more distinct: the brighter stone blocks stand apart from their darker joints, and wood and ground are more clearly separated, without an obviously exaggerated contrast.",
+      "visible_change": "changed",
+      "progress": {
+        "version": 1,
+        "outcome": "improved",
+        "evidence": "overview: Tonal separation between materials is slightly clearer in the Generated result than in the Parent.\ndetail: Tonal separation between adjacent materials is somewhat clearer in the Generated result than in the Parent."
+      },
+      "remaining_regions": [],
+      "repair_instruction": ""
+    },
+    {
+      "annotation_id": "control-foliage",
+      "status": "unmet",
+      "evidence": "overview: The orchard crowns and other plants retain highly articulated, individually distinguishable leaf groups; the foliage does not appear simplified into broader masses.\ndetail: Tree crowns and shrubs still retain many distinct, small leaf groups and layered edges; the orchard canopies do not visibly simplify into broader leaf masses.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Leaf groups in the Generated orchard crowns are at least as distinct and conspicuous as in the Parent, moving away from simpler, broader foliage masses.\ndetail: Leaf grouping and layering remain comparably detailed in the Generated result and Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0.59,
+          "y": 0.08,
+          "width": 0.37,
+          "height": 0.4
+        },
+        {
+          "x": 0.27,
+          "y": 0.67,
+          "width": 0.67,
+          "height": 0.24
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0.16,
+          "height": 0.43
+        }
+      ],
+      "repair_instruction": "Simplify leaf layering across the scene into broader, less articulated foliage masses while preserving plant species, counts, density, and footprints.\nSimplify leaf layering into broader masses across the scene while preserving plant species, count, density, occupied cells, and footprints."
+    },
+    {
+      "annotation_id": "control-svg_style",
+      "status": "unmet",
+      "evidence": "overview: Across ground and foliage, small mottled marks remain prominent and color areas remain visibly varied rather than broad and flat; the requested coordinated simplification is not achieved.\ndetail: The result remains heavily marked and mottled across ground, foliage, and stone, without a clear scene-wide shift to quieter fine marks and broader, flatter matte areas. Contours also remain strongly outlined.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "uncertain",
+        "evidence": "overview: Fine surface marks are more conspicuous in the Generated result, while broad, quiet color areas have not replaced the Parent's detailed surfaces.\ndetail: The requested contour cleanliness, quiet surface marks, and broad flat color areas show no clear coordinated improvement over the Parent."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "repair_instruction": "Apply a coordinated SVG-like treatment across wood, stone, ground, and foliage with cleaner controlled contours, quieter fine marks, and broader flatter matte color areas.\nCoordinate cleaner controlled contours, quieter fine surface marks, and broader flatter matte color areas across wood, stone, ground, and foliage; preserve construction, geometry, outline strength, lighting, and output format."
+    },
+    {
+      "annotation_id": "control-gradient_colors",
+      "status": "unmet",
+      "evidence": "overview: The ground and tree canopies still show mottled, gradual color variation rather than clearly stepped matte fills.\ndetail: Ground and foliage retain mottled, gradual color transitions rather than flatter, clearly stepped matte fills; the image-wide palette change does not visibly flatten those transitions.",
+      "visible_change": "unchanged",
+      "progress": {
+        "version": 1,
+        "outcome": "unchanged",
+        "evidence": "overview: Color transitions across the ground and canopies remain similarly gradual and mottled in the Generated result as in the Parent.\ndetail: Color transitions remain similarly mottled and gradual in the Generated result and Parent rather than becoming flatter and more clearly stepped."
+      },
+      "remaining_regions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "repair_instruction": "Flatten color transitions across the scene into broader, clearly stepped matte fills without blurring edges or adding lighting effects.\nFlatten color transitions into more clearly stepped matte fills across the scene while keeping silhouettes crisp and avoiding blur, gloss, glow, or new lighting."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "80c2b96ed6fb440a9ba0619124841ff0",
+      "created_at": "2026-10-25T00:59:10Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-saturation\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Palette saturation [control-saturation]\",\"original_user_comment\":\"- Palette saturation: make a clear increase relative to the Parent, toward richer, more saturated earthy colors; finish above the documented base-style level (muted earthy color relationships adapted to the biome) with richer, more saturated earthy colors. Change saturation only; keep hue balance, brightness and lighting independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":2,\"annotation_id\":\"control-texture\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Surface texture [control-texture]\",\"original_user_comment\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":3,\"annotation_id\":\"control-outlines\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Outline emphasis [control-outlines]\",\"original_user_comment\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish below the documented base-style level (strong dark contours on standalone natural and built objects, with finer interior divisions and quiet continuous terrain) with lighter, finer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":4,\"annotation_id\":\"control-warmth\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Palette warmth [control-warmth]\",\"original_user_comment\":\"- Palette warmth: make a slight increase relative to the Parent, toward warmer earthy material hues; finish above the documented base-style level (muted warm wood and earth balanced with charcoal stone and biome colors) with warmer earthy material hues. Change palette warmth only; keep saturation, material identity and brightness independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":5,\"annotation_id\":\"control-material_contrast\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Material contrast [control-material_contrast]\",\"original_user_comment\":\"- Material contrast: make a slight increase relative to the Parent, toward clearer tonal separation between adjacent materials; finish below the documented base-style level (clear material separation without exaggerated contrast) with softer tonal separation between adjacent materials. Change material-to-material separation only; keep form shading, outlines and palette relationships independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":6,\"annotation_id\":\"control-foliage\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Foliage layering [control-foliage]\",\"original_user_comment\":\"- Foliage layering: make a clear decrease relative to the Parent, toward simpler, broader leaf masses; finish below the documented base-style level (distinct leaf groups with strong standalone plant contours and quiet continuous ground cover) with simpler, broader leaf masses. Change leaf layering only; preserve plant species, count, density, occupied cells and footprints.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":7,\"annotation_id\":\"control-svg_style\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"SVG drawing style [control-svg_style]\",\"original_user_comment\":\"- SVG drawing style: make a clear increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas across environment materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, surface marks and color-area simplification across wood, stone, ground and foliage. Explicitly submitted fine controls refine only their named property and material: Surface texture may restore grain while clean contours and broad color areas remain. Historical nondefault values alone are not new fine adjustments. Preserve overall outline strength, construction, material identity, object count, geometry, ambient brightness and lighting direction. This is a drawing treatment, not a file-format control. Preserve PNG output.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":8,\"annotation_id\":\"control-gradient_colors\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Gradient colors [control-gradient_colors]\",\"original_user_comment\":\"- Gradient colors: make a pronounced decrease relative to the Parent, toward flatter, more clearly stepped matte color fills; finish below the documented base-style level (broad matte color shapes without elaborate gradients) with flatter, more clearly stepped matte color fills. Change color transitions only; keep silhouettes crisp and avoid blur, gloss, glow or new lighting.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-saturation",
+          "status": "satisfied",
+          "evidence": "The Generated result has clearly richer, more saturated earthy greens and browns than the Parent, particularly in the ground and orchard foliage.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Palette saturation increased visibly from the muted Parent to the richer colors in the Generated result."
+          }
+        },
+        {
+          "annotation_id": "control-texture",
+          "status": "unmet",
+          "evidence": "Fine mottled marks remain prominent across the ground, especially around the central road and orchard; the Generated result does not show the requested reduction in surface marks.",
+          "repair_instruction": "Reduce small, high-frequency surface marks across the ground and other materials while retaining crisp edges, silhouettes, and structural details.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "regressed",
+            "evidence": "Surface marks became more conspicuous in the Generated ground rather than quieter and sparser than in the Parent."
+          }
+        },
+        {
+          "annotation_id": "control-outlines",
+          "status": "unmet",
+          "evidence": "Outer contours on the orchard trees and stone walls remain dark and prominent; the requested lighter, finer final contours are not clearly visible.",
+          "repair_instruction": "Refine outer contours across the scene to be lighter and finer while keeping silhouettes crisp and preserving interior-line emphasis.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Outer-contour weight on the trees and walls appears much the same in the Generated result as in the Parent, with no clear move to lighter, finer contours."
+          }
+        },
+        {
+          "annotation_id": "control-warmth",
+          "status": "satisfied",
+          "evidence": "The Generated result shifts the ground and earthy palette toward brighter ochre-browns and warmer greens compared with the Parent.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Earthy material hues appear slightly warmer in the Generated result than in the Parent."
+          }
+        },
+        {
+          "annotation_id": "control-material_contrast",
+          "status": "satisfied",
+          "evidence": "Adjacent materials, including the pale stone walls against the ground and the wood objects against their surroundings, have slightly clearer tonal separation in the Generated result without an obviously exaggerated contrast.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Tonal separation between materials is slightly clearer in the Generated result than in the Parent."
+          }
+        },
+        {
+          "annotation_id": "control-foliage",
+          "status": "unmet",
+          "evidence": "The orchard crowns and other plants retain highly articulated, individually distinguishable leaf groups; the foliage does not appear simplified into broader masses.",
+          "repair_instruction": "Simplify leaf layering across the scene into broader, less articulated foliage masses while preserving plant species, counts, density, and footprints.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "regressed",
+            "evidence": "Leaf groups in the Generated orchard crowns are at least as distinct and conspicuous as in the Parent, moving away from simpler, broader foliage masses."
+          }
+        },
+        {
+          "annotation_id": "control-svg_style",
+          "status": "unmet",
+          "evidence": "Across ground and foliage, small mottled marks remain prominent and color areas remain visibly varied rather than broad and flat; the requested coordinated simplification is not achieved.",
+          "repair_instruction": "Apply a coordinated SVG-like treatment across wood, stone, ground, and foliage with cleaner controlled contours, quieter fine marks, and broader flatter matte color areas.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "regressed",
+            "evidence": "Fine surface marks are more conspicuous in the Generated result, while broad, quiet color areas have not replaced the Parent's detailed surfaces."
+          }
+        },
+        {
+          "annotation_id": "control-gradient_colors",
+          "status": "unmet",
+          "evidence": "The ground and tree canopies still show mottled, gradual color variation rather than clearly stepped matte fills.",
+          "repair_instruction": "Flatten color transitions across the scene into broader, clearly stepped matte fills without blurring edges or adding lighting effects.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Color transitions across the ground and canopies remain similarly gradual and mottled in the Generated result as in the Parent."
+          }
+        }
+      ],
+      "response_id": "resp_0c909afb214b47e7016add549fb1e887d29790f0c26ca9f5af",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 5978,
+        "input_tokens_details": {
+          "cache_write_tokens": 3998,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 3998
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 3893,
+        "output_tokens_details": {
+          "reasoning_tokens": 2336
+        },
+        "total_tokens": 9871
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\524a2eef53f14f46bc4d5454c219f20c\\80c2b96ed6fb440a9ba0619124841ff0.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-saturation\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The Generated result has clearly richer, more saturated earthy greens and browns than the Parent, particularly in the ground and orchard foliage.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Palette saturation increased visibly from the muted Parent to the richer colors in the Generated result.\"\n      }\n    },\n    {\n      \"annotation_id\": \"control-texture\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Fine mottled marks remain prominent across the ground, especially around the central road and orchard; the Generated result does not show the requested reduction in surface marks.\",\n      \"repair_instruction\": \"Reduce small, high-frequency surface marks across the ground and other materials while retaining crisp edges, silhouettes, and structural details.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Surface marks became more conspicuous in the Generated ground rather than quieter and sparser than in the Parent.\"\n      }\n    },\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Outer contours on the orchard trees and stone walls remain dark and prominent; the requested lighter, finer final contours are not clearly visible.\",\n      \"repair_instruction\": \"Refine outer contours across the scene to be lighter and finer while keeping silhouettes crisp and preserving interior-line emphasis.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Outer-contour weight on the trees and walls appears much the same in the Generated result as in the Parent, with no clear move to lighter, finer contours.\"\n      }\n    },\n    {\n      \"annotation_id\": \"control-warmth\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The Generated result shifts the ground and earthy palette toward brighter ochre-browns and warmer greens compared with the Parent.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Earthy material hues appear slightly warmer in the Generated result than in the Parent.\"\n      }\n    },\n    {\n      \"annotation_id\": \"control-material_contrast\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Adjacent materials, including the pale stone walls against the ground and the wood objects against their surroundings, have slightly clearer tonal separation in the Generated result without an obviously exaggerated contrast.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Tonal separation between materials is slightly clearer in the Generated result than in the Parent.\"\n      }\n    },\n    {\n      \"annotation_id\": \"control-foliage\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The orchard crowns and other plants retain highly articulated, individually distinguishable leaf groups; the foliage does not appear simplified into broader masses.\",\n      \"repair_instruction\": \"Simplify leaf layering across the scene into broader, less articulated foliage masses while preserving plant species, counts, density, and footprints.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Leaf groups in the Generated orchard crowns are at least as distinct and conspicuous as in the Parent, moving away from simpler, broader foliage masses.\"\n      }\n    },\n    {\n      \"annotation_id\": \"control-svg_style\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Across ground and foliage, small mottled marks remain prominent and color areas remain visibly varied rather than broad and flat; the requested coordinated simplification is not achieved.\",\n      \"repair_instruction\": \"Apply a coordinated SVG-like treatment across wood, stone, ground, and foliage with cleaner controlled contours, quieter fine marks, and broader flatter matte color areas.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"regressed\",\n        \"evidence\": \"Fine surface marks are more conspicuous in the Generated result, while broad, quiet color areas have not replaced the Parent's detailed surfaces.\"\n      }\n    },\n    {\n      \"annotation_id\": \"control-gradient_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The ground and tree canopies still show mottled, gradual color variation rather than clearly stepped matte fills.\",\n      \"repair_instruction\": \"Flatten color transitions across the scene into broader, clearly stepped matte fills without blurring edges or adding lighting effects.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Color transitions across the ground and canopies remain similarly gradual and mottled in the Generated result as in the Parent.\"\n      }\n    }\n  ],\n  \"remaining_regions\": {\n    \"control-saturation\": [],\n    \"control-texture\": [\n      {\n        \"x\": 0.35,\n        \"y\": 0.5,\n        \"width\": 0.3,\n        \"height\": 0.16\n      }\n    ],\n    \"control-outlines\": [\n      {\n        \"x\": 0.6,\n        \"y\": 0.08,\n        \"width\": 0.34,\n        \"height\": 0.32\n      },\n      {\n        \"x\": 0.68,\n        \"y\": 0.42,\n        \"width\": 0.27,\n        \"height\": 0.06\n      }\n    ],\n    \"control-warmth\": [],\n    \"control-material_contrast\": [],\n    \"control-foliage\": [\n      {\n        \"x\": 0.6,\n        \"y\": 0.08,\n        \"width\": 0.34,\n        \"height\": 0.32\n      },\n      {\n        \"x\": 0.27,\n        \"y\": 0.7,\n        \"width\": 0.3,\n        \"height\": 0.15\n      }\n    ],\n    \"control-svg_style\": [\n      {\n        \"x\": 0.35,\n        \"y\": 0.5,\n        \"width\": 0.3,\n        \"height\": 0.16\n      },\n      {\n        \"x\": 0.6,\n        \"y\": 0.08,\n        \"width\": 0.34,\n        \"height\": 0.32\n      }\n    ],\n    \"control-gradient_colors\": [\n      {\n        \"x\": 0.35,\n        \"y\": 0.48,\n        \"width\": 0.3,\n        \"height\": 0.18\n      },\n      {\n        \"x\": 0.6,\n        \"y\": 0.08,\n        \"width\": 0.34,\n        \"height\": 0.32\n      }\n    ]\n  }\n}",
+      "duration_ms": 44269
+    },
+    {
+      "id": "752361875fdc4ce3a763653791816e43",
+      "created_at": "2026-10-25T00:59:54Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-saturation\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Palette saturation [control-saturation]\",\"original_user_comment\":\"- Palette saturation: make a clear increase relative to the Parent, toward richer, more saturated earthy colors; finish above the documented base-style level (muted earthy color relationships adapted to the biome) with richer, more saturated earthy colors. Change saturation only; keep hue balance, brightness and lighting independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":2,\"annotation_id\":\"control-texture\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Surface texture [control-texture]\",\"original_user_comment\":\"- Surface texture: make a clear decrease relative to the Parent, toward fewer, quieter surface marks; finish below the documented base-style level (sparse, low-contrast selective marks) with fewer, quieter surface marks. Change surface marks only; preserve silhouettes, structural detail and crisp edges. Never substitute blur, smear or photographic noise.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":3,\"annotation_id\":\"control-outlines\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Outline emphasis [control-outlines]\",\"original_user_comment\":\"- Outline emphasis: make a slight increase relative to the Parent, toward stronger, clearer outer contours; finish below the documented base-style level (strong dark contours on standalone natural and built objects, with finer interior divisions and quiet continuous terrain) with lighter, finer outer contours. Change overall outer-contour strength only; preserve crisp silhouettes, material-appropriate colors and separate interior-line emphasis.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":4,\"annotation_id\":\"control-warmth\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Palette warmth [control-warmth]\",\"original_user_comment\":\"- Palette warmth: make a slight increase relative to the Parent, toward warmer earthy material hues; finish above the documented base-style level (muted warm wood and earth balanced with charcoal stone and biome colors) with warmer earthy material hues. Change palette warmth only; keep saturation, material identity and brightness independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":5,\"annotation_id\":\"control-material_contrast\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Material contrast [control-material_contrast]\",\"original_user_comment\":\"- Material contrast: make a slight increase relative to the Parent, toward clearer tonal separation between adjacent materials; finish below the documented base-style level (clear material separation without exaggerated contrast) with softer tonal separation between adjacent materials. Change material-to-material separation only; keep form shading, outlines and palette relationships independent.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":6,\"annotation_id\":\"control-foliage\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Foliage layering [control-foliage]\",\"original_user_comment\":\"- Foliage layering: make a clear decrease relative to the Parent, toward simpler, broader leaf masses; finish below the documented base-style level (distinct leaf groups with strong standalone plant contours and quiet continuous ground cover) with simpler, broader leaf masses. Change leaf layering only; preserve plant species, count, density, occupied cells and footprints.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":7,\"annotation_id\":\"control-svg_style\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"SVG drawing style [control-svg_style]\",\"original_user_comment\":\"- SVG drawing style: make a clear increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas across environment materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, surface marks and color-area simplification across wood, stone, ground and foliage. Explicitly submitted fine controls refine only their named property and material: Surface texture may restore grain while clean contours and broad color areas remain. Historical nondefault values alone are not new fine adjustments. Preserve overall outline strength, construction, material identity, object count, geometry, ambient brightness and lighting direction. This is a drawing treatment, not a file-format control. Preserve PNG output.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\n{\"correction\":8,\"annotation_id\":\"control-gradient_colors\",\"source_revision_id\":\"916ea7cc4aad4e5ba4f19b9a9f713021\",\"locator\":\"Gradient colors [control-gradient_colors]\",\"original_user_comment\":\"- Gradient colors: make a pronounced decrease relative to the Parent, toward flatter, more clearly stepped matte color fills; finish below the documented base-style level (broad matte color shapes without elaborate gradients) with flatter, more clearly stepped matte color fills. Change color transitions only; keep silhouettes crisp and avoid blur, gloss, glow or new lighting.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status unavailable. Canvas 1536×1024, normalized to saved Parent dimensions.\nParent source 1536×1024 (identity; sha256 ee68e3447b1f8e91a9bb8ea8bde754cbcf054f2bc2071bbd6b0d1d0d879a30ec).\nGenerated provider PNG 1536×1024 (sha256 ec95a68e8c4caae258ef2dd8c80798cf7d173bc8e4a814180a29feaf12859db5); identity transform to 1536×1024, scale 1×1.\nUnavailable or skipped evidence: control-saturation: no valid localized bounds; control-texture: no valid localized bounds; control-outlines: no valid localized bounds; control-warmth: no valid localized bounds; control-material_contrast: no valid localized bounds; control-foliage: no valid localized bounds; control-svg_style: no valid localized bounds; control-gradient_colors: no valid localized bounds.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.\nNo additional crop evidence is supplied for this detail pass; say so explicitly.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-saturation",
+          "status": "satisfied",
+          "evidence": "No additional comparison crops were supplied; the whole images show a clear increase in saturation, especially in the ground, foliage, and fruit, while retaining earthy hues.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Earthy colors are visibly richer and more saturated in the Generated result than in the Parent."
+          },
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-texture",
+          "status": "unmet",
+          "evidence": "Ground, foliage, and stone still show numerous conspicuous small surface marks; the road and soil remain mottled rather than having fewer, quieter marks.",
+          "repair_instruction": "Reduce and quiet the fine surface marks across the ground, foliage, and materials while preserving silhouettes, structural details, and crisp edges.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The density and prominence of fine surface marks remain much the same between the Parent and Generated result."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.2,
+              "y": 0.48,
+              "width": 0.58,
+              "height": 0.18
+            },
+            {
+              "x": 0.24,
+              "y": 0.68,
+              "width": 0.65,
+              "height": 0.23
+            },
+            {
+              "x": 0.36,
+              "y": 0.08,
+              "width": 0.6,
+              "height": 0.4
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-outlines",
+          "status": "unmet",
+          "evidence": "Outer contours on the orchard trees and stone walls remain conspicuously dark and heavy; they do not visibly become lighter and finer in the result.",
+          "repair_instruction": "Adjust the overall outer-contour strength toward the requested lighter, finer contours while preserving crisp silhouettes and keeping interior-line emphasis separate.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The dark outer contours on trees and walls remain comparably prominent in the Generated result and Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.59,
+              "y": 0.08,
+              "width": 0.37,
+              "height": 0.4
+            },
+            {
+              "x": 0.27,
+              "y": 0.67,
+              "width": 0.63,
+              "height": 0.24
+            },
+            {
+              "x": 0.11,
+              "y": 0.07,
+              "width": 0.48,
+              "height": 0.42
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-warmth",
+          "status": "satisfied",
+          "evidence": "The road and soil read as more ochre-golden, and the wood appears warmer and brighter than in the Parent, consistent with a slight increase in earthy warmth.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Earth and wood hues shift slightly warmer in the Generated result than in the Parent."
+          },
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-material_contrast",
+          "status": "satisfied",
+          "evidence": "Adjacent materials are somewhat more distinct: the brighter stone blocks stand apart from their darker joints, and wood and ground are more clearly separated, without an obviously exaggerated contrast.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Tonal separation between adjacent materials is somewhat clearer in the Generated result than in the Parent."
+          },
+          "remaining_regions": []
+        },
+        {
+          "annotation_id": "control-foliage",
+          "status": "unmet",
+          "evidence": "Tree crowns and shrubs still retain many distinct, small leaf groups and layered edges; the orchard canopies do not visibly simplify into broader leaf masses.",
+          "repair_instruction": "Simplify leaf layering into broader masses across the scene while preserving plant species, count, density, occupied cells, and footprints.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Leaf grouping and layering remain comparably detailed in the Generated result and Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0.59,
+              "y": 0.08,
+              "width": 0.37,
+              "height": 0.4
+            },
+            {
+              "x": 0.27,
+              "y": 0.67,
+              "width": 0.67,
+              "height": 0.24
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "width": 0.16,
+              "height": 0.43
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-svg_style",
+          "status": "unmet",
+          "evidence": "The result remains heavily marked and mottled across ground, foliage, and stone, without a clear scene-wide shift to quieter fine marks and broader, flatter matte areas. Contours also remain strongly outlined.",
+          "repair_instruction": "Coordinate cleaner controlled contours, quieter fine surface marks, and broader flatter matte color areas across wood, stone, ground, and foliage; preserve construction, geometry, outline strength, lighting, and output format.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "The requested contour cleanliness, quiet surface marks, and broad flat color areas show no clear coordinated improvement over the Parent."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            }
+          ]
+        },
+        {
+          "annotation_id": "control-gradient_colors",
+          "status": "unmet",
+          "evidence": "Ground and foliage retain mottled, gradual color transitions rather than flatter, clearly stepped matte fills; the image-wide palette change does not visibly flatten those transitions.",
+          "repair_instruction": "Flatten color transitions into more clearly stepped matte fills across the scene while keeping silhouettes crisp and avoiding blur, gloss, glow, or new lighting.",
+          "visible_change": "unchanged",
+          "progress": {
+            "version": 1,
+            "outcome": "unchanged",
+            "evidence": "Color transitions remain similarly mottled and gradual in the Generated result and Parent rather than becoming flatter and more clearly stepped."
+          },
+          "remaining_regions": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            }
+          ]
+        }
+      ],
+      "response_id": "resp_09ee0ab8032e470c016add54cba63c87d2acf7ee686c676686",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 6416,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 3998
+        },
+        "output_tokens": 4234,
+        "output_tokens_details": {
+          "reasoning_tokens": 2588
+        },
+        "total_tokens": 10650
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\524a2eef53f14f46bc4d5454c219f20c\\752361875fdc4ce3a763653791816e43.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-saturation\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"No additional comparison crops were supplied; the whole images show a clear increase in saturation, especially in the ground, foliage, and fruit, while retaining earthy hues.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Earthy colors are visibly richer and more saturated in the Generated result than in the Parent.\"\n      },\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-texture\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Ground, foliage, and stone still show numerous conspicuous small surface marks; the road and soil remain mottled rather than having fewer, quieter marks.\",\n      \"repair_instruction\": \"Reduce and quiet the fine surface marks across the ground, foliage, and materials while preserving silhouettes, structural details, and crisp edges.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The density and prominence of fine surface marks remain much the same between the Parent and Generated result.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.20,\n          \"y\": 0.48,\n          \"width\": 0.58,\n          \"height\": 0.18\n        },\n        {\n          \"x\": 0.24,\n          \"y\": 0.68,\n          \"width\": 0.65,\n          \"height\": 0.23\n        },\n        {\n          \"x\": 0.36,\n          \"y\": 0.08,\n          \"width\": 0.60,\n          \"height\": 0.40\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-outlines\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Outer contours on the orchard trees and stone walls remain conspicuously dark and heavy; they do not visibly become lighter and finer in the result.\",\n      \"repair_instruction\": \"Adjust the overall outer-contour strength toward the requested lighter, finer contours while preserving crisp silhouettes and keeping interior-line emphasis separate.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The dark outer contours on trees and walls remain comparably prominent in the Generated result and Parent.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.59,\n          \"y\": 0.08,\n          \"width\": 0.37,\n          \"height\": 0.40\n        },\n        {\n          \"x\": 0.27,\n          \"y\": 0.67,\n          \"width\": 0.63,\n          \"height\": 0.24\n        },\n        {\n          \"x\": 0.11,\n          \"y\": 0.07,\n          \"width\": 0.48,\n          \"height\": 0.42\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-warmth\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"The road and soil read as more ochre-golden, and the wood appears warmer and brighter than in the Parent, consistent with a slight increase in earthy warmth.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Earth and wood hues shift slightly warmer in the Generated result than in the Parent.\"\n      },\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-material_contrast\",\n      \"status\": \"satisfied\",\n      \"evidence\": \"Adjacent materials are somewhat more distinct: the brighter stone blocks stand apart from their darker joints, and wood and ground are more clearly separated, without an obviously exaggerated contrast.\",\n      \"repair_instruction\": \"\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Tonal separation between adjacent materials is somewhat clearer in the Generated result than in the Parent.\"\n      },\n      \"remaining_regions\": []\n    },\n    {\n      \"annotation_id\": \"control-foliage\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Tree crowns and shrubs still retain many distinct, small leaf groups and layered edges; the orchard canopies do not visibly simplify into broader leaf masses.\",\n      \"repair_instruction\": \"Simplify leaf layering into broader masses across the scene while preserving plant species, count, density, occupied cells, and footprints.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Leaf grouping and layering remain comparably detailed in the Generated result and Parent.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.59,\n          \"y\": 0.08,\n          \"width\": 0.37,\n          \"height\": 0.40\n        },\n        {\n          \"x\": 0.27,\n          \"y\": 0.67,\n          \"width\": 0.67,\n          \"height\": 0.24\n        },\n        {\n          \"x\": 0.00,\n          \"y\": 0.00,\n          \"width\": 0.16,\n          \"height\": 0.43\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-svg_style\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The result remains heavily marked and mottled across ground, foliage, and stone, without a clear scene-wide shift to quieter fine marks and broader, flatter matte areas. Contours also remain strongly outlined.\",\n      \"repair_instruction\": \"Coordinate cleaner controlled contours, quieter fine surface marks, and broader flatter matte color areas across wood, stone, ground, and foliage; preserve construction, geometry, outline strength, lighting, and output format.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"The requested contour cleanliness, quiet surface marks, and broad flat color areas show no clear coordinated improvement over the Parent.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.00,\n          \"y\": 0.00,\n          \"width\": 1.00,\n          \"height\": 1.00\n        }\n      ]\n    },\n    {\n      \"annotation_id\": \"control-gradient_colors\",\n      \"status\": \"unmet\",\n      \"evidence\": \"Ground and foliage retain mottled, gradual color transitions rather than flatter, clearly stepped matte fills; the image-wide palette change does not visibly flatten those transitions.\",\n      \"repair_instruction\": \"Flatten color transitions into more clearly stepped matte fills across the scene while keeping silhouettes crisp and avoiding blur, gloss, glow, or new lighting.\",\n      \"visible_change\": \"unchanged\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"unchanged\",\n        \"evidence\": \"Color transitions remain similarly mottled and gradual in the Generated result and Parent rather than becoming flatter and more clearly stepped.\"\n      },\n      \"remaining_regions\": [\n        {\n          \"x\": 0.00,\n          \"y\": 0.00,\n          \"width\": 1.00,\n          \"height\": 1.00\n        }\n      ]\n    }\n  ]\n}",
+      "duration_ms": 47157
+    }
+  ],
+  "crops": [],
+  "crop_evidence": {
+    "version": 1,
+    "status": "unavailable",
+    "reason": "control-saturation: no valid localized bounds; control-texture: no valid localized bounds; control-outlines: no valid localized bounds; control-warmth: no valid localized bounds; control-material_contrast: no valid localized bounds; control-foliage: no valid localized bounds; control-svg_style: no valid localized bounds; control-gradient_colors: no valid localized bounds",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 1536,
+      "height": 1024
+    },
+    "parent": {
+      "sha256": "ee68e3447b1f8e91a9bb8ea8bde754cbcf054f2bc2071bbd6b0d1d0d879a30ec",
+      "width": 1536,
+      "height": 1024,
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "ec95a68e8c4caae258ef2dd8c80798cf7d173bc8e4a814180a29feaf12859db5",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "ec95a68e8c4caae258ef2dd8c80798cf7d173bc8e4a814180a29feaf12859db5",
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    }
+  },
+  "disagreements": []
+}

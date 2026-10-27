@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0ab5d4ffef432389016add53a5aa7c87d2a9d91d899a67aa8e",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 8588,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1180
+    },
+    "output_tokens": 1624,
+    "output_tokens_details": {
+      "reasoning_tokens": 551
+    },
+    "total_tokens": 10212
+  },
+  "imageUsage": {
+    "input_tokens": 2067,
+    "input_tokens_details": {
+      "image_tokens": 1001,
+      "text_tokens": 1066
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2410
+  },
+  "revisedPrompt": "Generate exactly one PNG image, 1536×1024, a paused 2D dark medieval fantasy colony-simulator environment, titled “Orchard Border Village · 34.” Environment only: no people, characters, creatures, interface, text, labels, symbols, selection markers, or UI. Create a coherent, playable border-village location centered in the frame, with quiet open ground and breathing room at the perimeter.\n\nCAMERA / GRID — immutable: fixed orthographic mostly top-down gameplay camera; north–south vertical, east–west horizontal; square ground tiles remain square; architecture and rectangular objects align to image axes. No isometric view, tilt, horizon, vanishing point, cinematic perspective. Use one invisible, consistent square construction grid and origin; every object—including all orchard trees and perimeter vegetation—has a whole-cell footprint and snapped anchor. Do not draw grid lines, footprint boxes, checkerboard ground, or tile seams in natural terrain. Rectangular props face cardinal directions. Keep pathways connected and clear, with right-angle junctions.\n\nSCENE: A war-worn but working border village organized around a small apple harvest and cider yard. Place a single-level, roofless half-timber cottage in the upper-left/central area, with clearly readable plain timber-and-stone construction, visible entrance facing the cart lane, and a small amount of plain functional interior furniture. A broad, clear muddy cart lane crosses the lower-middle of the scene horizontally and connects to a short right-angle spur toward the cottage/cider yard. Beside the route, place a repairable handcart in its own distinct snapped footprint, aligned cardinally, with a damaged wheel or simple repair need clearly legible. Near the cottage, create a working cider yard with a readable functional timber cider press, separate harvest baskets (each distinct, not fused), and a few subdued apples. Leave walking access to the usable sides of the press, baskets, door and handcart. Keep any hardware plain and modest; damage selective, not ruin clutter.\n\nLow cardinal fieldstone walls divide sparse orchard rows around and beyond the yard. Compact apple-tree crowns occupy spaced whole-cell footprints with generous gaps between them; use orderly row spacing, not crowding. Keep apples small, muted and sparse. Add only a few restrained shrubs or ground plants, grouped with gaps. Leave portions of quiet open ground, especially near the image perimeter. Avoid huge trees, perimeter crowding, excess props, decorative clutter, or arbitrary fallen timbers. Natural ground is continuous, quiet, subtly muddy near the cart lane, with no square patches or drawn cell borders.\n\nWALL CONSTRUCTION IS A KEY REQUIREMENT: All low fieldstone walls follow straight cardinal grid rows and columns, with block courses, readable joints, interlocking corners and a continuous capstone. Give every wall a slightly taller apparent face than the inherited low-profile treatment, consistently for horizontal and vertical runs. Clearly increase visible side-face exposure: visibly narrower cap planes and wider masonry side faces. BOTH actual opposite side faces must be visibly distinct on every wall orientation—left and right faces on vertical runs; north and south faces on horizontal runs—with visible block courses, not merely a dark edge, contact shadow, or cap seam. Make the top cap and both side planes legible as separate constructed surfaces; keep both within the assigned wall footprint. Maintain the same apparent wall height and cap/side balance across all orientations. Do not let walls hide adjacent cells, block paths, or lose readable corners, intersections or door openings. Build these wall planes explicitly; do not simulate the requested wider side faces with shading or contrast alone.\n\nART DIRECTION: match the supplied master character sheet only in drawing language—muted earthy palette, layered readable shapes, clean confident line hierarchy, restrained matte form shading. The tiled-stone-wall reference is only a masonry construction/style anchor. Crisp SVG-like illustrated game-art contours, broad flat matte color shapes, charcoal stone, weathered warm timber, subdued olive/forest greens, muted earth and restrained burgundy/ochre. Rich, readable construction detail compared with a simple base style: preserve and clarify masonry boundaries, timber joints, plank divisions, press components, baskets, broad rock facets and distinct leaf groups. At the same time use fewer, quieter, sparse low-contrast surface marks; do not remove construction detail. Strong but somewhat lighter/finer outer contours than the baseline, crisp silhouettes, finer interior divisions, material-appropriate contour colors. Slightly deeper, distinct matte stepped form shading with readable tops, sides and overlaps. Slightly darker overall material midtones and lower ambient brightness, but keep gameplay forms readable. Softer tonal separation between adjacent materials without losing material identity. Fewer small hinges/bolts/fittings on existing built props. Shadows crisp and controlled with compact contact shadows; no blur. Even ambient illumination; no directional light effect, local light sources, glow, halos, bloom, cast illumination, or light pools. No glossy gradients, photographic noise, stippling, uniform weathering, smeared texture, or decorative micro-detail. A dark medieval mood with legible midtones. Ensure the scene reads clearly at gameplay scale.",
+  "imageToolCallIds": [
+    "ig_0ab5d4ffef432389016add53abcbf887d2b6d015c3940f3c42"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0ab5d4ffef432389016add53abcbf887d2b6d015c3940f3c42",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG image, 1536×1024, a paused 2D dark medieval fantasy colony-simulator environment, titled “Orchard Border Village · 34.” Environment only: no people, characters, creatures, interface, text, labels, symbols, selection markers, or UI. Create a coherent, playable border-village location centered in the frame, with quiet open ground and breathing room at the perimeter.\n\nCAMERA / GRID — immutable: fixed orthographic mostly top-down gameplay camera; north–south vertical, east–west horizontal; square ground tiles remain square; architecture and rectangular objects align to image axes. No isometric view, tilt, horizon, vanishing point, cinematic perspective. Use one invisible, consistent square construction grid and origin; every object—including all orchard trees and perimeter vegetation—has a whole-cell footprint and snapped anchor. Do not draw grid lines, footprint boxes, checkerboard ground, or tile seams in natural terrain. Rectangular props face cardinal directions. Keep pathways connected and clear, with right-angle junctions.\n\nSCENE: A war-worn but working border village organized around a small apple harvest and cider yard. Place a single-level, roofless half-timber cottage in the upper-left/central area, with clearly readable plain timber-and-stone construction, visible entrance facing the cart lane, and a small amount of plain functional interior furniture. A broad, clear muddy cart lane crosses the lower-middle of the scene horizontally and connects to a short right-angle spur toward the cottage/cider yard. Beside the route, place a repairable handcart in its own distinct snapped footprint, aligned cardinally, with a damaged wheel or simple repair need clearly legible. Near the cottage, create a working cider yard with a readable functional timber cider press, separate harvest baskets (each distinct, not fused), and a few subdued apples. Leave walking access to the usable sides of the press, baskets, door and handcart. Keep any hardware plain and modest; damage selective, not ruin clutter.\n\nLow cardinal fieldstone walls divide sparse orchard rows around and beyond the yard. Compact apple-tree crowns occupy spaced whole-cell footprints with generous gaps between them; use orderly row spacing, not crowding. Keep apples small, muted and sparse. Add only a few restrained shrubs or ground plants, grouped with gaps. Leave portions of quiet open ground, especially near the image perimeter. Avoid huge trees, perimeter crowding, excess props, decorative clutter, or arbitrary fallen timbers. Natural ground is continuous, quiet, subtly muddy near the cart lane, with no square patches or drawn cell borders.\n\nWALL CONSTRUCTION IS A KEY REQUIREMENT: All low fieldstone walls follow straight cardinal grid rows and columns, with block courses, readable joints, interlocking corners and a continuous capstone. Give every wall a slightly taller apparent face than the inherited low-profile treatment, consistently for horizontal and vertical runs. Clearly increase visible side-face exposure: visibly narrower cap planes and wider masonry side faces. BOTH actual opposite side faces must be visibly distinct on every wall orientation—left and right faces on vertical runs; north and south faces on horizontal runs—with visible block courses, not merely a dark edge, contact shadow, or cap seam. Make the top cap and both side planes legible as separate constructed surfaces; keep both within the assigned wall footprint. Maintain the same apparent wall height and cap/side balance across all orientations. Do not let walls hide adjacent cells, block paths, or lose readable corners, intersections or door openings. Build these wall planes explicitly; do not simulate the requested wider side faces with shading or contrast alone.\n\nART DIRECTION: match the supplied master character sheet only in drawing language—muted earthy palette, layered readable shapes, clean confident line hierarchy, restrained matte form shading. The tiled-stone-wall reference is only a masonry construction/style anchor. Crisp SVG-like illustrated game-art contours, broad flat matte color shapes, charcoal stone, weathered warm timber, subdued olive/forest greens, muted earth and restrained burgundy/ochre. Rich, readable construction detail compared with a simple base style: preserve and clarify masonry boundaries, timber joints, plank divisions, press components, baskets, broad rock facets and distinct leaf groups. At the same time use fewer, quieter, sparse low-contrast surface marks; do not remove construction detail. Strong but somewhat lighter/finer outer contours than the baseline, crisp silhouettes, finer interior divisions, material-appropriate contour colors. Slightly deeper, distinct matte stepped form shading with readable tops, sides and overlaps. Slightly darker overall material midtones and lower ambient brightness, but keep gameplay forms readable. Softer tonal separation between adjacent materials without losing material identity. Fewer small hinges/bolts/fittings on existing built props. Shadows crisp and controlled with compact contact shadows; no blur. Even ambient illumination; no directional light effect, local light sources, glow, halos, bloom, cast illumination, or light pools. No glossy gradients, photographic noise, stippling, uniform weathering, smeared texture, or decorative micro-detail. A dark medieval mood with legible midtones. Ensure the scene reads clearly at gameplay scale.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0ab5d4ffef432389016add53a5aa7c87d2a9d91d899a67aa8e",
+    "object": "response",
+    "created_at": 1792889765,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792889801,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0ab5d4ffef432389016add53a631ac87d28efbf7985bee73c8",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VPJNq7REhyhsL3Rl8-Ob26QSUh00RkCYAMCPVUOBfMnY69lHLyKwV8lnutVDp1K9uTb8zSmtpR8mrrZv6R_m0BSIITsMICNrr6d28eGAdwudh41MmQdtNenMpIlk8wyNwgsQm8nxLfxH-WkNdyVRZIoycsefj8uGwgdZHgqCZxPSJLA_ZTaqwv7cbTBCBRyNt5U5cUGQ-YboR-z72jayxxUZfdiyHQCWOONB2lcs1uWQO8hwqV9TSPozbOl5n4ntM8VCD1ZciEcyRR-lNghT-InuBlA643ZBNS_zJBv9TZ6Y4iOikpTDmwXyUzpbZ694zJaIQQU1uALtV_OzApjqwaTay1vbR-mVTORAj2KblF0TXrqXqpOfF0KyJKSXgc4SUd-u3mCdVwn8VbDpiY_w4aHC4W4qZkrRyCeDxcYNGDiLlpeFPyffGcIJ7igcr3SClOckWdJ9HS4TCDisglqxpoMdM67lzicJW2RKXu6PNBvEOFWmM9cXxJDzejYAki1ljBaSeccK0c-9aLDNa8XhiEWPQbEWdgEQ4HOI6ZJEY55aqkWTF9k40lJqD5kxzD3PBxs3MyVpeNY4gVvR_7IUaz54IvBdKVd-X8Rq0BSjEsZXfwgeQOIKOggVp4E1pPJnUEnT4LH3ZCVLn-hYz5moOzeIVWlmphk9djpt5mItQKTBf4EdnDJ-qG_ECitW2oEdHl3vdyUti6ZERzR4zRf8QMcRo6zeQfwAhVz_pDjQA302tGVEQgeeiI4qXcnrwd6kMmBLGduPLl6ljRWlTly6YWBC9YV1_heb9xPHIJvcazc60_RkrSzi7qhu4dSSX9ePKEtc1k6vb879nDRJXIc-PTs4fo0TQP0M0T8nRtjqmRLiXrbIBV00M6fSREeguPMiW81WkEoW_5sU5NH3YJw00WCQy8SPt6fKZ4XqI0RiFs-k9y5tPNxc8deRA3JKyxz6o_DvnremyrMR_tL3LGrkFZFuZGv88Yexw_ZN_Ay4Ja5anP6iS1FeCclLQ2KptdD-9sQzuHsZUt2P5AnAJhKqj8RVMMdNMvu6DuHbQho_JvD2mev9pu7eMhK34Lr0PjWY0rzfSY0V-0R0D9iJ2eYcGHBEDoTYpvvw_oYd_eZ3zfr3sNnRE5bb-CX1xs793miiARe7qZWCF5yzdWO3q63TudJRD9YbQsasWONlD5NxH4WPGUC5RDAD59L5m7z8GL1OO5kB471_sRiMcxcLHalSsj_mGZ6G4iHcqtbVZ_Lg5GBkhrWO4NFDbviu0zfvEE59CEkmyI7BI7flpm-gFOAFJ6rATl1NGeqjoTEodmdo0E7u1otCud8KhGl2_LhJzgMlBRJAIVmC2TRHBYvpM4Uy82u6o8MX6bjUKyEtk34YOiBrzYzCy5rZrb6im0Yt9RAqTp1a3qVSOlhZ1YAjYiiwyzoeyhpnParGPRpaSOeDRQYizRvTIkoPD7hFbMi3qKAuTxt_RO3-Zn3xmaBx5AZV2G78JrfzXbDX4Bfgn7oZ_2gYyKOc8XdhTIQRGq7K87KHX7YK62MUcbUqlN1sEYXv4uwBcAQEeZ7cVS1R5a1qg6jw9wz8VDofgJZkG3jneKkG9m_fRQxBqoHknhyI01vSenkY3DsSnG6X4d4atjB0dPjBa2oZIMxOQ9nOo3klFERChvP8h2jgu9lrReG7EcZsUNkP5F83fSC9ykOt_-1Qimpplz85IGdmjIOZmq5gGxll-chqscygbaumRHYQkukDnx_1vmUZzua0HvH-eARW3X1NWld7rBYRr_IqpO3LKsYTbUZPJB9VZ2kt9URrAn5pgaT6JU4-m4VaZBMoU20JzZnCJtsl35MVGAA-TEq_JjJcFZ-ll0YZyaANAGYmeYcq28xxBdIz9VKF1mt3toAytK7DYFcWBTrLC-dStlwmaa3z9FR-2_hrpOGgm_Hf21IQusU-vfD-RK7-PovX6W3T2hwi3usfqHoL3sLQ0kIgwB75rxw1fOHlE3Vblnn2WdIdOKAV80wExSq6bJ8tLtGe7vODOgHnz99HXbkm-fNN9ls0D1Arrmk05S9cQ0pNJ7VLdugQQFG7zuX11RrYxSYtaIhxmaGyXMasnCt-p87Fr5Lu2xtwvdLUuiE2lUJUrBJENnvIoIr7L34tUo4Wm52Tg2BvezmI9K0b4XCF3rpVu2C_kJ3ABJxRhrNEXuDNu1E-JDVJyFgl-rpZj0EZxH5SIoP0Weh9XU26uns0vjathfePatEXQsCPSOVYw56AQYFk43TgVsThQo3mh8dELE0RrVfWTb4n21rBT9pK6mFJD37LD5iatvoR3oha5MIkpqXpchSdEk9D3QhAD3ANbs4MprZrUTgbsNX_jcPBsXQKi2uRDuw4NsdENIDs1R1_pTl-BzN1iefhKk5Z7YHUOB9DUvhuTV0mTclpF0KWu0EsPHKzX9_VWBSLTGrYfuPhfdRwOPn8nfuktHQwArm15tDZYd4Fs38hls89p-IE4yvihEnTijJb9WvWGGgCbcY4QdxDgTdt3yJMYF662KUQHuQVCLhVxNcSYul21M33wUoTjH7ier4p-zRnudMxIL0lXt1kse71J6zGx64VPCgztA9qZZ5X1jjYaY5UhdyFj8a3ISMReUPzY5lQN43faAwVaKbRPBXqRsHpEEYDyPAABmEoyVckiYSKS1qq3dl-lGG8Ce1EsMcNPWDHiGeo9xCvT3UQMFHT5dKXJCWv2Y66bWMcryuEsCD0iwMT8_plVUCmlLAruVLHrAsKzFiu8kS_A7wG1cCbiENXo0uFzgv_RjlTigLydTMHNtzNFKDMbvIF8V-zzv0CT01BFF5BYtiCJTMdoWdiJkqHRfzbVmKuuthE9ECIHAx_8n5wVBTxyX1D-PdIb4dKfVudV_NjBPEsecCltqTz1EREI36ixYgNAn1LThhdqmhK9P4HaYtif01SWEcW138Ygojbs57R_FvAVG3INn3OfEvUdDJIdxmR95YR0Nao1h_awbqbcKiyZhNMM5UPrdyhsTwrREcJd5DNMFJGvKOBt7JPgP1VizdHNbkq1hzym9Y6Hf_aToKLN4V1F1u73lpS2794nKyFhFBtSR7GTNA723zLgTCM9DL1CcDcxzWCWhWLm4Zen7TjtEMKVVJ9LovqIP2TVxRAinEqNReN54XLAToE6rSubvGEq0GZ0NwKPmOvlANAhotCx2OTaAGm-qN7WbdgfkOjtudhzA1CVaQh8lpHjzSbhn5ERwXuo-cXLfGd5IKrJi0j359JI_LhatHoe4JJqMUio3xWYEFULJ4EiKs_nXzrt3W1P9OWoPPdOloMBtBdjDGcOVeLkQDiH9tIn3TQ8jipowdrHc_Xiv51-CllxEACQbARk6BxsV_UUI6sNG6Wa47mScyWLy-7BR3o3FPwdF6f_reI_RiJdphp7MIKP0dkOKxD5yQMBlQMjCQQOgHr2Kh87QXKgweXOc8-LrpraCkRJnzbTzXNiVADZoFuJ0E0LndYp9so5Ib4OeKEBBFrMap961LKUswVYVHUNmPb9qZSFZBDvAeSUkelgNXL1rxoHU-dgR82full-JTYnTnnzcfVlSbGE28ikMjYvx61DlubxTiwPz5QOv_1oCIhqtrw7p-A2tEXJOuUSCYquBxjjsQe58fdVDqmZa8QI5CajdXuqslr4eCqNCxxUtipVoKxFgzfpFlBIkpH3U9_JNhgrmUqkSoBO9XBORyb9S1DLMGT5eJrCTf-R3A9C2D4e37YOEAzPEW3md32bp9f5WpAuoDpxcVZklqhm_8hvB6b-utbfGpxm9hCJgQpBaix7TW9Wgzn47Q5m-Tj4jzeVKt7LNSvcErXOrTgjIau6rsgKcZd4rSJgQbX_NydobbfEikOPyGnayRiQQHGiYXfmF7eq7B8JFBkLnRzn6aGjVn1hh6p3pYEuuIzx-Y5HesA3LDp8siq1XNhK0Q1krUW0UlO14AmiffAtut6M4W-Re-cnkrgptLymQ5R-ut5qkSXNKwORPT_-MC8ni_KxIsyMKrI6tZqj-Y1YLV5NV7tZKo5bjhHDWFtnlljuqb329w-RDY9xOGKvTsO4FrMI079M7Tga7spRYS88Ngl4vudAqyW-uiVRL2PpH4qLNmsav_1yLfDXR52wvhy6DQfmvbvvO6ixIfYS3fTB5gFfVB3vTZnsxH-BWQEEQJlxKORsyoJRv5Jb_qdswfa8CHyXQRKk9B8HUyfGvRBMEhuX4jyEQoT6_XIaI8o3efv3CL1SXlsMHGa_o7Y1F4c3Zce9fFA9szNsh5MykShxsDBkWlAfX4yBGyrQQvdrgpthpRhupD1s9rNGHHqAJGUyWMoFEHtUdONPJKuswET3sExn80kvM8-e-YbEnYhEIco8Z7-V9LfdwyEY-ebyoXHmkyF9aAmQxmAl-7Vv0bWBnQYKHm71kyd6Wd9O2dTcQ0hKXyC0BCH7VxHlaSAJPLgnLRLTp6PE5INPod6U0VZ1bLBcsFFgNN9RL6E4F4qxOxG3b0HPF58M2NP9A_DKXJyThnKGHLxDGplN5pNvIyAz4LlDESShRiUNCIENerZRC7ed2zODTDT5v6HAO8F4oO96ypOnxEBP-uOwAxnhmBLrY2w5d7nBaC3sZsu3aJofRjCkYmq2ycaJtmJH6bqhFG8xSTHcIyE6EMy68zVt-4C4XJz91NRxcwQQmC_EKLvv-y-pkULfUE1r9n3LR2IuXKXeX1dMieDO9Tb-MhI3wJ8xR95EnMWrHlXfwdlAO_-bo0iBae_6S6cgtzO-v59icCPoEbS-NEhSTdQcqQUXj6ZMPN6KzXOQMsZwPt9j_-9ExHFglww2GvvajfizPu2m96mC2am6-mosHYgthC3UgiHFHatbzrWDzsUrP61jF7wZYRVyyPCJtEIOZsmXyuM465DmB3r79mnsMXCg8BtiYYoOTkz-cvNw0KmmwDRBmZdeemOGEhzp38mCD-5__UDnH6O1MhIIdNo6xDd5Cp3N7bUv6JJZVCuJKa8ee2rMTz6v7OhFKA_b4hAYIzHaOZs2r-cpQuH-uzakGSu4WxlCpEce62UAsajggJ-pWrk6Ae7XIxXPemR3_lrIuQGbK1AmJoCbg71pgYV0hdaS1i14aft3zgn81VJR7tgUuPXY3I8qBX7IOWOC0gantXwkARDf-RYTqnKnHz-VKyEANJH8NPYJs26LcwokF2UL0nWbyNjNKeU4O1qdjk5EnuzoN5lhpWMWAi-ymekYretKyx9BsgcRN7X4pPGbxco4gEgOjrJ4sJZ8960RFMgZaVEFHZpZiIXnIuNRIZhy9kaoxecq0-W3dMkDXQjt-w_sPBvY6idlej-GGABDcJtVEhihBPeuzJGzFrhV6a4A6MjDEYQvTRHJQMmrhpMGw7kbpwOqIyw2F_l3EmRACJDgQfLQk8yqB0e-vNO5vM9Mz0gX-mWiQYT4qQg1fncosn6dPq2TGfjY2fXBkajEPTVnD9rugheuFX6q0BN1mTpFJDXmF5Ji3WMamecydYINP0B5Qru9f8i8RZX2_ZpvyxeSuCrHcBUMsDjQogwYDxFOT2DR_jl4lmPtSlxef8JuyCRJnRXEHdLLoHltTdzPiYbPo2zXWF3OOT0pHrZAmg2CrBz71DYrlVUoqtCkr_G9rsnQrbOGM4AtA79ML7qgSNyoPy8CKnKVboj_e9WjzkUL0MvvtbdH11Rxyy_Yxd5G21nw2ydsssbBtk-O9-e2aennSgL2q0J09feP9o7-baePpdXA_YNKd2XtO6jf45vD9yNAm0UhlRvD7BdjVBvZi8mKddfIbcV-rHdzXaefluTIC6kxGwB_v22LIhUgHSstqF7OOmG35BMaJR-pXlCd5tQYJuc9CdOqXx-gaBKZCPn3cbN9IayBn9l0bvOqAtuXa2__-96MIKoF-9lAs6tcnuMGl0UM6cxjVFiec_ZxU_RmdV_g7wXOiIW0nrJCzhLxjW2goI3c_X6_rthNtd_Jv-ZwbhFMQW0tm8_7x2X7aRtst4MGzVyLonwjMWOs0NbbQOCzkWBBuRgt_eGMHnNtEYoFdG_NUTRW8x8KBiPMZGjGG5Mu_9soV7Lg4cW0VX3ixubev64GpKnVR4kp1KlMJlYFJBeMRzERD1btLKFq9mLPtuD7KVCe27XxHVfL8DVlNX11l1IA4d5dKVdT9gohC95sUJ5DIFZItOCTOuVMClcpAZhrN_teEGk7GwZu21ex-oJGP1acn3OkEEs0ujLmjAWSL68dygEQmJ6tluSdEIZGVzFo-CJS7HJ9YJmUmu54zx4qbTe1mp4dhXyHFbrnNSxvzdnd6D3W15QpYEsdhjLTUwoydHL-8t7AISfj2NCAkK1-aOokziq76cP7dIq8LDQip6uMPelNcTkszn-fer_EJcWUbfHtTCUZnB45-ZW4tdegU3hmkCsUPcbq6ZJK1HaY4qzEQMSlas1pacWedblA1-qHrosT04VF-zulbpRCHEqKuh69klpfZe1wCfOSmVTmndPQdqRGvbU9HeXQRwdavoh8zYM8VAE2n5zPTaRCF_JRxLUjP42Wui1ZXZFlmWx7pW1WrJFlk0IZ2Em7U76qWxzyFwzZvmKThvYj8qs3OkmueanNMAOTraCB6Xk0JyUiLTlvQwniWH6SPZkSvNOTT-x9OJQOzr7um86njtzkg9sWCxEI1TKC1a76zTrK0-WczBmcjf70aruu4Tc4Be4XrCtSX4Ba35FkoPYPZCha4e8IlkqvNCKslckrysQfMV68enxYK7uipo2I_ULYdSdYNl8N3rRTvzVEB_8F4PLXH5s1CV40jU8vMxt71pR4dkUKZdKI9EUfJ-gkoQG2re4WEzZkmh8fn2byo04sf9HWLqRSGPGHK4rJYJpzl22HZgkfPBeHapWUOIEvUXEZeyjYmMM8-PUHmkW962u1dLT7hZZkA9hbL1GsEzN07CCIz8DOFXuwZP8frYjcsn-c4sXQ-2MaRAIWWsD30N50AhlndV0vKCJ-dosvYXq1R2OVNjwK9htJhvfZtVod1B1pjIuZz2CZfC373Z1a5-xURn6eJZuQVORroll8n5LlwYz7CRDqNQKmjJlwvuuFQMSv3Hc5f-G5m7zx5Wn6fry696s81MBT8d5xPqNQCu6XOrbjqFMx-sdXABlteJwfJ-Oa218Gs1OmfNDSM4_ipqXINDg9EowV9EaIepEUtdVDM9_ep2H23oz_YsX80qiM0P7cYITzaM-UPrNTquk79Nt5x9lEOW4WIJpK5rT2xoa_Ifl0xMlYBp8ftq_1rulhJV2OTUPNgbmuW3AmCvwhJg5sb5C9YiyUSpB97neCGCaIEuwdVg-OdMS_WZrJ9h4NDH0H9Yf6lbyNL68rg5owMY3XBV_2x2jyTaFgeWlOp8hb3BHeAMMJwmxDkFLNwM7jRmBooLun-DA9MEAhKj3szq60L-5wGjEZYzsNwxwDe_L2r-LQbo6xotkRMs_i_Y3FfBo-oz7BBsFx7Tqm-KhMbb8M7ygf06zYKeJw6_tTOqFMsQScC9L8Hbuh9zVs7lA6uQ4R8qblzDJHd0dpUjwjJYTtHsaTIYhG3400Dn4-jAQY2fFgpZ_WrDqQHeiG8a5r2M3OEIz3JPqTJmf16Blbn9LTuEkgDIsuIp6jDZfYhE-QnQCU-WyNLBU-YYXer1R57D9W6t1Bs1CQ3VttE4eX3t5udXyoOYiOff1xd9nfAmm5LitTZuoCOoGAYYkigDKo_As64mC30R4Lu4lGQXGegj6fwXHyU7OoaWzBuHBqxcMQ-7928ON29j7yFItAbKZvBD7fMFU-gcWoGTwq8M42GF0XRpmO7KY-tdCOAkKQ2DQVDsqb_cQANX8tzTZW-vLKTPs86HjHFOhEaL6KP-ou7rAYeZ4eTKW29OhHvp2RChg0aV1SD6vM3SXsu0H8LRvJkk4Sk393LK97Satrb7lG_PipmpbGDyRurMHCNTPOzM9twDVfqFWV60LKaYqx1e9mNQnEcNh2oGZTtZVyTxVLUkpJpR0Qw2hA6YzOSv76zKGGZzKZliWBDU3VMVyRpC_JWiNL664cG6QxNG-hH1Ep4gha6BmnSONDcWnTOGzgCSGCFRBrolAIKBxv7_38waZGe9DPajgVffsjtnu-5-R6My3spgU5Pb1OwqHR39gpujtHi454PJUsZiriDnl0quhQLJmhBEXtDjwcalsDM9nRVhx8dZZwUS_sIpYHe9YyYHb8uNr_mV-_PfmyJx0Ti-FEj1YC38QSRkQLyeR45dGCl5QLdeX66I3Iu8BnGNx3qkkQyoxWxgQmdr_xw-rBYRdKZ650DQEqRbBk0yWVrcImFmvStEQ8BegTwOiU3JueplhNPuvbTM2zxIjIlca8GSwewzZhUPb1KZsvCpGoYUSRhYiYrHmMfE4v0sPym3c5liJ4aLAtC5Fj9tuv2PC1uTN4zUnxM-9Kre4z5T3w_J7lGYYdrDZoUYBYGF1H-1Dnk7Wkjj1VZ28MxU1IjxVN_mq-KjY-xtUf_O5JtI-I0XuNehHdUN6HgYT-E4l9QO_0O-YnlgUfngcJXh56TOcY12RtK7fGkLy9JZ3LcK-xcUuM8tW7-S90Vq8jWvLh-_wxbO2jyPtNnw4w50E1edRXuYLbKGtfs=",
+        "summary": []
+      },
+      {
+        "id": "ig_0ab5d4ffef432389016add53abcbf887d2b6d015c3940f3c42",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG image, 1536×1024, a paused 2D dark medieval fantasy colony-simulator environment, titled “Orchard Border Village · 34.” Environment only: no people, characters, creatures, interface, text, labels, symbols, selection markers, or UI. Create a coherent, playable border-village location centered in the frame, with quiet open ground and breathing room at the perimeter.\n\nCAMERA / GRID — immutable: fixed orthographic mostly top-down gameplay camera; north–south vertical, east–west horizontal; square ground tiles remain square; architecture and rectangular objects align to image axes. No isometric view, tilt, horizon, vanishing point, cinematic perspective. Use one invisible, consistent square construction grid and origin; every object—including all orchard trees and perimeter vegetation—has a whole-cell footprint and snapped anchor. Do not draw grid lines, footprint boxes, checkerboard ground, or tile seams in natural terrain. Rectangular props face cardinal directions. Keep pathways connected and clear, with right-angle junctions.\n\nSCENE: A war-worn but working border village organized around a small apple harvest and cider yard. Place a single-level, roofless half-timber cottage in the upper-left/central area, with clearly readable plain timber-and-stone construction, visible entrance facing the cart lane, and a small amount of plain functional interior furniture. A broad, clear muddy cart lane crosses the lower-middle of the scene horizontally and connects to a short right-angle spur toward the cottage/cider yard. Beside the route, place a repairable handcart in its own distinct snapped footprint, aligned cardinally, with a damaged wheel or simple repair need clearly legible. Near the cottage, create a working cider yard with a readable functional timber cider press, separate harvest baskets (each distinct, not fused), and a few subdued apples. Leave walking access to the usable sides of the press, baskets, door and handcart. Keep any hardware plain and modest; damage selective, not ruin clutter.\n\nLow cardinal fieldstone walls divide sparse orchard rows around and beyond the yard. Compact apple-tree crowns occupy spaced whole-cell footprints with generous gaps between them; use orderly row spacing, not crowding. Keep apples small, muted and sparse. Add only a few restrained shrubs or ground plants, grouped with gaps. Leave portions of quiet open ground, especially near the image perimeter. Avoid huge trees, perimeter crowding, excess props, decorative clutter, or arbitrary fallen timbers. Natural ground is continuous, quiet, subtly muddy near the cart lane, with no square patches or drawn cell borders.\n\nWALL CONSTRUCTION IS A KEY REQUIREMENT: All low fieldstone walls follow straight cardinal grid rows and columns, with block courses, readable joints, interlocking corners and a continuous capstone. Give every wall a slightly taller apparent face than the inherited low-profile treatment, consistently for horizontal and vertical runs. Clearly increase visible side-face exposure: visibly narrower cap planes and wider masonry side faces. BOTH actual opposite side faces must be visibly distinct on every wall orientation—left and right faces on vertical runs; north and south faces on horizontal runs—with visible block courses, not merely a dark edge, contact shadow, or cap seam. Make the top cap and both side planes legible as separate constructed surfaces; keep both within the assigned wall footprint. Maintain the same apparent wall height and cap/side balance across all orientations. Do not let walls hide adjacent cells, block paths, or lose readable corners, intersections or door openings. Build these wall planes explicitly; do not simulate the requested wider side faces with shading or contrast alone.\n\nART DIRECTION: match the supplied master character sheet only in drawing language—muted earthy palette, layered readable shapes, clean confident line hierarchy, restrained matte form shading. The tiled-stone-wall reference is only a masonry construction/style anchor. Crisp SVG-like illustrated game-art contours, broad flat matte color shapes, charcoal stone, weathered warm timber, subdued olive/forest greens, muted earth and restrained burgundy/ochre. Rich, readable construction detail compared with a simple base style: preserve and clarify masonry boundaries, timber joints, plank divisions, press components, baskets, broad rock facets and distinct leaf groups. At the same time use fewer, quieter, sparse low-contrast surface marks; do not remove construction detail. Strong but somewhat lighter/finer outer contours than the baseline, crisp silhouettes, finer interior divisions, material-appropriate contour colors. Slightly deeper, distinct matte stepped form shading with readable tops, sides and overlaps. Slightly darker overall material midtones and lower ambient brightness, but keep gameplay forms readable. Softer tonal separation between adjacent materials without losing material identity. Fewer small hinges/bolts/fittings on existing built props. Shadows crisp and controlled with compact contact shadows; no blur. Even ambient illumination; no directional light effect, local light sources, glow, halos, bloom, cast illumination, or light pools. No glossy gradients, photographic noise, stippling, uniform weathering, smeared texture, or decorative micro-detail. A dark medieval mood with legible midtones. Ensure the scene reads clearly at gameplay scale.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0ab5d4ffef432389016add53c9142087d2be6d7c54392886f6",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3VPJgB4wNNVwfahU24KEu8aiijSH1j6jSBx7_lQ3aD6KTS3Mmjwh3gzmS_SWG4kIu3dBvsaoMRttaG2xZT2X1_SlLhm0YJPkwbDwnU2UXM8Lge4zyhLCGWQuelvxJ0TZI2fm1j9W9X4cQpKgARuKH_jSLW4x1tEBL2zWmim3Nkys_UUOOB0N4RBtT6Xw3Zb6CgYG9T1p2PILtt0WBbImZkXCLJFfbnUWXzt0WzKQU4Mmtcbfe6g9xN3kEDzt0SXbvunsbiw5RK5O9OMe9p348b-PBmJH12zX3xHZRiIdzkGJjmAoUeHX7nV_XTjuSVJmChnw9y8vi50DKgsCmuB6DkZY3S62amGiQ970dIF7vel4j0-sA19uyxljWdZyl9pmUhPUG2ElRZ6tIrkcefwMmypdTKiysJolJm_xQF9i4811ViXpWhdruCko-2EKJoQz1usMEzKFMUD1K6ixRhug1TCHrO5wF6PTnytseSdi_ji-ond_83ifcL5sMlVjbhSuf-H62bkpM1UpMLudfaERCuLMATIUn_E6Eje6lUsjlWB5k6kdFp3X4weOnOsiRJu-MFFTupoiigN3Mo30aC4kTkqH45N5_6Q9mailbQAjOk2c34nRLhn8LkIBAc5_XSa4EXlkm2m0ZhKk9NwhuNSbdsbviENtzDlgSYxXKm_kh0qAN43QA1ORBHZ__mTv6M0dgpBsix6v29xr-ksAJnnegPv9rUNia2QcgvY-QbhT5O2UyOy7kZWuOatE8nBcBS8f-8m3KDs7zfLlyFI2sz2PBAYJ3TaVp6Fi2lntVHJvsBidimlzWWDgGd-iJjMU9MnIWvae3vyyUiXMopyTXpWheIL5YWccwTLCGDawIuanYnr9bhDJwwMQVTWsCDb07HtZ-TzXmwlOCEoe4D-xYlc-ODSY-DQAx5gWcXN5hOLxcyBKHLAH248w_GR3EubiEZfs7F3YpBZGvLN0IKGRJFW9EYv1SZ5W6eEG8_Ja-kRQcK2n9BqDCAqndiau91p-LmYaFcQ30s2iQ2U_8FOGkaPs9q1pR9s7WKjGsTDh0PnQBXn_h2auTT5UDt7__x8G4umvLID0fJ2FIOpWvyDbgPSVvVshLawnp_ZVSxCDVO9RvLlq4A0L7SN5uRIUsQrELcUAZh844JLKPT9Bjc0RFiDInJgNUVlkvv6umuexpl17moa5Aj46qJ6sotxk2pWfKLf8I2-gBgrpVsQA3MA5ZeeEwKZxsY9UUyucg4WO7A2zDDV07vQ-2Dmt1nyUoyjrEW4Cvl3EuNAHis9SA7P_SC2CE2vzz5eiu5GimCDYVor8dbE19fmtOvbi0d39XKoqmO3PfE74QuMOn_ERaa7ywrcX0fRA4KrbdV2NxAjy3BQLO2E-vCVg19_-KJskvf3grJvjZYGqNEEsV1M-dcHiEyFcXKih21Venq6TvxMCiGlmZ5zpgUb7g4VPHrs78tLmAQ4oQOwv84RKfPMxKQb68CJvRMGB7fJgCDOdegrUO2w9cVk1L2C-zfbvmH9_LbYejbR1IiuJaNWLAbmetwpJhFhq8aqbrsNXHLFjmHYtAWApOHorL60_ihoeVeuJCs-Rc9Z3asa_OtUZdjJDYaMvjevwpQWe5IO3ogH93mH6J5yfE4TJM3MIyHuYwKhN-Zwh3Dg5DDsi7TLpnImMg-LJlEOMtR4XuOGAmnW1hmN-ZXWeunvuFjkcEWeTkjLFX2VWmG1Xu8hdFY2icjSRr2oDstuO5DfE3_7S6i2DmD7LHes31nEiCbFwqU7YvqcJHQcufBF4OwB4vctSz2eoUSBtpGOTJGHWqJAEbY_dROhV2FnxWraHrcEmEHeaLJ8nxhypFQTBmCj7",
+        "summary": []
+      },
+      {
+        "id": "msg_0ab5d4ffef432389016add53c978a887d28b2ba304868934a4",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2067,
+        "input_tokens_details": {
+          "image_tokens": 1001,
+          "text_tokens": 1066
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2410
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8588,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1180
+      },
+      "output_tokens": 1624,
+      "output_tokens_details": {
+        "reasoning_tokens": 551
+      },
+      "total_tokens": 10212
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

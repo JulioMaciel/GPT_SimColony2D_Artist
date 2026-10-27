@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_00c5fec3eb808a2d016ae0bf94d0ac87d2bca3ffaf1131bfc9",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7774,
+    "input_tokens_details": {
+      "cache_write_tokens": 1300,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1300
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 848,
+    "output_tokens_details": {
+      "reasoning_tokens": 256
+    },
+    "total_tokens": 8622
+  },
+  "imageUsage": {
+    "input_tokens": 1475,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 579
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1818
+  },
+  "revisedPrompt": "Generate exactly ONE PNG creature sheet, 768x512 pixels, transparent background (alpha), arranged as three equal horizontal cells in one row, left to right: NORTH (true rear/back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). Show exactly the SAME single adult male wild tortoise identity in each view, consistent scale, head position, proportions and alignment; full creature with even transparent margins inside each cell. No cell lines or borders.\n\nCreature: an ancient adult male tortoise, recognizable primarily by a broad domed, weathered natural shell and a blunt, beaked-shaped head silhouette, with restrained earthy olive, warm brown, and muted ochre coloration. Compact pawn-like body masses, slightly enlarged head relative to a short compact body while still unmistakably adult. Shell is domed, structured into clear broad scutes with restrained selective wear and only sparse quiet surface marks. Natural skin/scales are represented by a few broad, clean grouped forms. Use subtle male cues only, nonsexualized. The back view shows the rear of the domed shell and back of the head; profile clearly faces right; front faces viewer. Keep these three views as the same creature, not separate designs.\n\nSTRICT anatomy and feature exclusions: no arms, no legs, no feet, no paws, no limb-like stumps or appendages, no detached hands. The compact body is a smooth continuous limbless silhouette beneath/within the shell, with only the head protruding. No clothing, armor, accessories, weapons, props, scenery, ground, cast shadow, labels, writing, UI, or extra characters. Nose = 0: no nose or snout detail whatsoever; preserve blunt beaked head identity through its overall outer silhouette only. Mouth = 0: omit mouth lines and openings entirely. Teeth/fangs = 0: none. Eyebrows = 0: no separate eyebrow marks. Ears = 0: none. Hands = 0: none. Scars = 0: none. Tattoos = 0: none. Waist definition = 0: no waist division, lower abdomen, or pelvis. Retain species-appropriate eyes, but keep face simple and omit all explicitly zeroed features in every view.\n\nArt style: clean dark smooth contours, earthy and richly saturated but natural colors, modest matte cel shading with clear flatter fills and stepped transitions, gentle even ambient light, strong clear outer contour and finer faint interior seams. Compact readable graphic illustration with slightly broader smooth natural forms, simple facial details, rounded gentle planes, restrained markings, very quiet texture, clean undamaged shell with only subtle localized age wear. No gloss, blur, glow, gradients that obscure cel steps, photography, or visual clutter. Transparent-only background.",
+  "imageToolCallIds": [
+    "ig_00c5fec3eb808a2d016ae0bf98caac87d29185becaf68fc74d"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_00c5fec3eb808a2d016ae0bf98caac87d29185becaf68fc74d",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly ONE PNG creature sheet, 768x512 pixels, transparent background (alpha), arranged as three equal horizontal cells in one row, left to right: NORTH (true rear/back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). Show exactly the SAME single adult male wild tortoise identity in each view, consistent scale, head position, proportions and alignment; full creature with even transparent margins inside each cell. No cell lines or borders.\n\nCreature: an ancient adult male tortoise, recognizable primarily by a broad domed, weathered natural shell and a blunt, beaked-shaped head silhouette, with restrained earthy olive, warm brown, and muted ochre coloration. Compact pawn-like body masses, slightly enlarged head relative to a short compact body while still unmistakably adult. Shell is domed, structured into clear broad scutes with restrained selective wear and only sparse quiet surface marks. Natural skin/scales are represented by a few broad, clean grouped forms. Use subtle male cues only, nonsexualized. The back view shows the rear of the domed shell and back of the head; profile clearly faces right; front faces viewer. Keep these three views as the same creature, not separate designs.\n\nSTRICT anatomy and feature exclusions: no arms, no legs, no feet, no paws, no limb-like stumps or appendages, no detached hands. The compact body is a smooth continuous limbless silhouette beneath/within the shell, with only the head protruding. No clothing, armor, accessories, weapons, props, scenery, ground, cast shadow, labels, writing, UI, or extra characters. Nose = 0: no nose or snout detail whatsoever; preserve blunt beaked head identity through its overall outer silhouette only. Mouth = 0: omit mouth lines and openings entirely. Teeth/fangs = 0: none. Eyebrows = 0: no separate eyebrow marks. Ears = 0: none. Hands = 0: none. Scars = 0: none. Tattoos = 0: none. Waist definition = 0: no waist division, lower abdomen, or pelvis. Retain species-appropriate eyes, but keep face simple and omit all explicitly zeroed features in every view.\n\nArt style: clean dark smooth contours, earthy and richly saturated but natural colors, modest matte cel shading with clear flatter fills and stepped transitions, gentle even ambient light, strong clear outer contour and finer faint interior seams. Compact readable graphic illustration with slightly broader smooth natural forms, simple facial details, rounded gentle planes, restrained markings, very quiet texture, clean undamaged shell with only subtle localized age wear. No gloss, blur, glow, gradients that obscure cel steps, photography, or visual clutter. Transparent-only background.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_00c5fec3eb808a2d016ae0bf94d0ac87d2bca3ffaf1131bfc9",
+    "object": "response",
+    "created_at": 1793114004,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793114034,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_00c5fec3eb808a2d016ae0bf9621fc87d281af11aa2dc4194b",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4L-yUZa5vozA9XZCKlIk0vn-vrUGO_KTJUUA4ItF-rESBit6fFZxtm0fDy9ANpptTCjMnjcZJ8b44EzssL3nSPvjaY_xfxU9u6vApvh3gaxCKwBcXJASpSHhvkVdczWdHAUp2mAhHXFZYkPZ5dQDYfBy_snBbF4nX5bDCW3XnirXlxUt_JwDKKVWSzG_UtuNhtVCZt0IgajRyorJs2CtrHxHDBClqILoBBmwxRbuoN4SRf0VQfQOXA0-X0cLWwt8XKOBIVEA1LLG8Tj9-PFy56SsjYB3j7cWfB8KQWfEJFmV8LXjXNvQ7fZ36JKXUpwtlyszqEpbV_CXH1EgfHdJY4GZvRyPSLYW8CUQzuRGqdEB9oVhsqLsuqEUMkz8cJzySdX1jrF88GHLuFvxQMs7vOC-QuZ1Fcb_Cgdpa4fxdLqkfZ9K8YWjMRhlYGt_NNRY8RQnmXgFpH2xUurVnyfhoBAjaj24lB6oTJko_Xz3ocPUWooO-JMPb8I4Jc3VGek0iENnWwccX0F7rh3lPFfLQ2s5rNy4523t0-Lv6I_lP5pQO1Luf55dr9-hZh-pGMcPiYuabuVrtD5ICip-C5poe02AApUMNiyxzeaZQGhA7t9v0VWKwqIWIHBUdCefy_3hGL-DKTkvitgClJhlmuh2wOQL-9e5EgjY4HL4rihYanqZQ4emlwzEUHPjsEnjtKM_me7kwXmM9BeOD5wUpnWVPiC0u1OO8rXvJ_gUBjAeEtrgSKnnBuN_RCIZpDdHwm0RliRv5TzXNGytwLM1B53BZWPVLxCYaJD5SSQHnm5RcGdcrAmFPXQYl7EJGPPWBGTpxi03yqYXrdyA7-6y5Gku5tYCJwOY0k3bHUwUk0dddk2ksJvrCqDFYXD4n10cfnp0_ZMrvXr3tutR0u3w9rQFZD7hwQyBWVIsFmW78mJf92ruLXv4b1XFoz0g3_fzvEhZFuLrBvFMdtQCEibumcR_7KEXS9Mm6HsCpw4RrZDMcJ9HHwid0Co0MAeVC0yfHVFUpTAwO5ykzt7IzOc8cQG8OyQ52exckixwf7Sjd-ScaVnlwkJsCG0zLFNAxBMDLHDDreK6lymrPPJNICUxHw_6G4SvL8BVQCiWsUBVKN6vmIwI5w4feziVxe79i24UXJapvrQ0UCIhHsrFU5A57ki16e9XpCaa4aM0o0pEC-9S1HlOjzE-bJAifgHT8OiyDUnR90MKgaBtD-WOeyDpItWjpuzK6-rMiTX13Fgz6w0eVjoIway4ynVDgiviDiIJwbveVpw56R1RTCDQv_x25UKovfh43uzbt0aSjVmYpCnMJV1PsIEE-_Z2S6WlKSRbbyrgDwSLCMhp2d0Du5MzWLyaEXQM3QlembDP1iD6bu9SpDKx1eJsU-Is-jLY75SCgOQYvS6fbwfLnETx0GrbyAh3q_b2obS-8x74FM23QjlwfAVR7KJqCvZb83WDhg0K-48jgK2ruDHVBKziqh-ZZWj2WcIFXrddmqGxX936wkDR0fAqLl_bDu_fzeppew2snIwOrRXTj42PlFMU0dgIfgRqNkRH-wLlzEFYX9P7ztilyT6fFefLzWL5Jeahnq_70TlSLh82OKY8BjbbStxTuM1YQQ79vNKRK3I06MfJ7p7dVsbgKfGGsoZoOicIPPOt03pzKFLOR83JxRk50hgdbDBZkHov_XTj2YZ2jPhZcZEtUxvsarGxcdnFEiC_he15jpskCz-5g9I7p7f_OcpFZuP8Bi7WUUBOkQAI10jFPAVWe8a0wuNzKCoQH_Bs8y87M6oBFLA473HFFgNb_vwnTe9U1sIW4agva1L3_35GAHU6BIRz6HJRTjp39xMSTN8QU5wNUbhyME8lwt7FN5D-F7P_aaZ5hYOgnkKw3nMN8qD_vprAg8KVitD5uZSQecoeMbf4WlvJhYhcsU3tw5KWq5_mTJ0pP-sN86EkE_OfK4TN6UikqwLuhHOT5MHZppTJoGBVSwThaSWufs0GDqUOUwfHlnAGLIwkjYqvFHQbqVunLr_ihN1UTl2zt6mMb1oivjZ30Td1GCOwniKtpGd4BR0PaLeMe8efdCdsw9-Z4PrpknNBjwWxn4L0pyZsPCmkHFGt0WSBZv5LKo849YeZJkzKwGgy_0sQrFZk09Aeo-22gRFXbNw3afMTDszREajNNb_mS-lSTGsUpTEYOyauC1dsJ123f-FfGOmWtJ4FiJ1jiMyq44t9Yg1KiOo_YowyePkyJTeQPtzMKQjmHynOo9VLMQY98ZGL2uuPiwtgW06-yDFzS6HRKtcB_t0qQ04oOj_ju8gAzm5X6U0TuNl9OYN4IcN7xRgfMgvMhZVxsJjZL1zlKVW0I1BHaPY7GMogNlnPYbQyezrtQ5_Fc9SRYTojEuvHANKcXdj0w4Hco3ccpyx7d_6Cdop-UgYlND70H6_-kUUnzyzyn8lFRTOB0rKtJK-1zuLXTJJDMRH3pW8ryi55_BhKuN5-bkf_GzAT5nzZlXz_G8a6y_cvGu4w0tbjSF1Vbph9Ga8aMtG7EuC9GkLqb1P9C-kPBE86ISnESEFnDtqJBrTczFHzOCK9Sl0uSSQGHLCaWcmmUjD27u8kfuDqQMVsmBtotRbXDwmvPUsMrVRzfKQh3rCwla3Txqu-nwIQiX9Ms8K17fq76hAEUnaCfP-SQRMz_5yBFjtokpB2qemjxc1zTBMPROKFXLFfrgHBV6Qme5nc2f0WF3QNCCp11ddw4aYjfGQ9HbERax_kPnsGI4a0WCZk9c-96qHTgem0_0BLBhyIDMEVjDoSPFE3L2Eln3gxnKAq8VeIryc-gPgdKhV4YsWye4zPJIQNuUZIaOmiJW3hDJFFLSPxgy51Xvjg2cV5JGnruHcWIfw4dL1FxdcjNX3zUsRjjxfHyNNF3ZPOA5A4jsGReO4uwwplpZsJ7vnXHzX-jmQoExiPt_ySU0yIEAw74Uc20lheNtK7Zd4ReItFHETCOWmJNUD4gUfBAvTKkXqotlZ0ROB_JuWPL7DU7OOw0vrAq4bHpSpP-hl-U7nE8IL5go0yDed6ae9x6mJ9Os5C7qZiEt8pa-R0iX45EDCvKoq2MAjEUHltM5XyI-9ZiC_OBDAtGT56tvooAPaupzCETOkY3tCSykMtmU20EF3gNBxkUlOOdHB1njXbxcZ8RZB5vKUjzxIi5lTTMUeogz8l0W9kmdOzTVnRM1OamQR5LJ9hCjyzpPwSwU-j9zLvKCa3iJJiwk31CJ0BPXTooFYiWjXnl6Sr7XJMl0VXLyqv1k6xE__vnrFaO5BYtB3Aiu0waRa0jjfnkmbWaWOSMMzkhIjl--AmqtXry9khqzA7i6TTCYs2GhAGO7OJ0-Oggg_6-M7fJprpgaaF5EbCXPEf-rcwj5rWy56HlI7d8rMlt02QUUspI12nrOZuleW4FjulErZlP2p5-hJ1wpcGu2ji4GettgPbCpmL--fdWMP4v0aGW8nVgvRtkOsVs3qjRzoZPKj5WTD0OUyOiHaup1EoBPG7Do14UYfyM7I6UFsxADMCuAAoQtIxRF5kj9jdiMphLKlBt13-fYOnyV7KaaxYlQGuQxBDBXgrcYSn5op_B6hJ0ZJFrJNGyOdf_uTpLFjBlzQugtGUC3g1ExED1omu4o4MpyG_l05qqLtNSRNO5TuCEAUx3W0Swmmaz4LRDmxj6DziCxUArcWDR4KOXnWFKRSqQyfuUVsArKsPz78Sku7nPzhmXu0RSPLtDhAvyaHQFz3rUriXwpM6-BHQLhQtW0ofsS6uKUFtGcG9QTPl9tkXT4C04H6l-Qz3gljgywWu-UYM5wUbCFc5uTE8ML-qnvrtkKf4H_1oQlUUmJnjcfDZb9KbbqEXpG9vclgUlq1UcZJ977NoWUnL27NJZeyP2greTfbZGv8SukbsB2Kf5W6-u4FNv-lCcsq1Hh5m3LgtdO-0U9r0hs1G2HRcvnl1WSzhWxU2ieP2b6jD5h8nqkUsR-GooH6rMJnW-u96P6iUvI3_GLGCIr-g_L8W1I_GOcJMJI12HejAThi9ooHaQhla1_yvltPMbU0cPFvAoM345cJG3A_Zz5bHfeaWVnIktVUgyUOKEkG2ULvZhwhT8BIQFUexpqGR7iP2hnkvuspuYHhwtQOaOWkLAakeUj0u3RXdI7E-HG-Va7tqTFTKlnqbua4An-JPrVIPK30wBDIEFyujUtDcg3DHETtNSqJErTlzTjIlSZd4zcnaVB4GETElmJ2nzmutNvgc2vJita4cIaSQcXA1rEu0bIWxVzZRt_RZfaIed4DuIWs-Wsy6owvTIBQeanB5HXMPI2f3tWvVHA5CLfRME8CXao5gtZZoP-f091lG1inLD-a3BnTHN7VVOH6kcOOJOcWfiClukeqy-AvFFPFFNs3ZgUHGP2olwuChEKbgvEN-Z4N_P88hrYAy9vnAxNIQCkcP0uxxeBJYFOssRh5SRc8PIJ8stmXAt9kTe81axuM3",
+        "summary": []
+      },
+      {
+        "id": "ig_00c5fec3eb808a2d016ae0bf98caac87d29185becaf68fc74d",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly ONE PNG creature sheet, 768x512 pixels, transparent background (alpha), arranged as three equal horizontal cells in one row, left to right: NORTH (true rear/back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). Show exactly the SAME single adult male wild tortoise identity in each view, consistent scale, head position, proportions and alignment; full creature with even transparent margins inside each cell. No cell lines or borders.\n\nCreature: an ancient adult male tortoise, recognizable primarily by a broad domed, weathered natural shell and a blunt, beaked-shaped head silhouette, with restrained earthy olive, warm brown, and muted ochre coloration. Compact pawn-like body masses, slightly enlarged head relative to a short compact body while still unmistakably adult. Shell is domed, structured into clear broad scutes with restrained selective wear and only sparse quiet surface marks. Natural skin/scales are represented by a few broad, clean grouped forms. Use subtle male cues only, nonsexualized. The back view shows the rear of the domed shell and back of the head; profile clearly faces right; front faces viewer. Keep these three views as the same creature, not separate designs.\n\nSTRICT anatomy and feature exclusions: no arms, no legs, no feet, no paws, no limb-like stumps or appendages, no detached hands. The compact body is a smooth continuous limbless silhouette beneath/within the shell, with only the head protruding. No clothing, armor, accessories, weapons, props, scenery, ground, cast shadow, labels, writing, UI, or extra characters. Nose = 0: no nose or snout detail whatsoever; preserve blunt beaked head identity through its overall outer silhouette only. Mouth = 0: omit mouth lines and openings entirely. Teeth/fangs = 0: none. Eyebrows = 0: no separate eyebrow marks. Ears = 0: none. Hands = 0: none. Scars = 0: none. Tattoos = 0: none. Waist definition = 0: no waist division, lower abdomen, or pelvis. Retain species-appropriate eyes, but keep face simple and omit all explicitly zeroed features in every view.\n\nArt style: clean dark smooth contours, earthy and richly saturated but natural colors, modest matte cel shading with clear flatter fills and stepped transitions, gentle even ambient light, strong clear outer contour and finer faint interior seams. Compact readable graphic illustration with slightly broader smooth natural forms, simple facial details, rounded gentle planes, restrained markings, very quiet texture, clean undamaged shell with only subtle localized age wear. No gloss, blur, glow, gradients that obscure cel steps, photography, or visual clutter. Transparent-only background.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_00c5fec3eb808a2d016ae0bfb2775087d29eb0c857f4505e8d",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4L-yim8Y02hMovQDXiLRF-7-4304Q8J6QvnUzwU8_H8q-uWg51apxb7Z1rH-rKSvvHm30s_yjHy4MofIVr9exqYwFdYkOhwSci0SjjmO17SxfXus4I8aIYJfAucYOYaXLzI1Oj4RACNtZhremOd10pcT4zwVv9EAnuVHOvLAV8I_oIfuoKdmnjiXk-kBVq_EXIixhQEYFCh66CWWTl5A0iY1V2SQX0RYX_-SBREpyvn9oaNl_r8MIBJEHzOk4NwxoCTMbqllilWMJB6XlcTsLVdQ4t7acJN37tpqNXeqBviGvMOHiNPBOPDbatt5IskWDyPHbfNFJ1WiLe2Xa93D4-A27HXSYwdVO-xb-bNY9ARYkf6POAru8TNtzsczTQRyBvvDm6tyNR4kn0EjBq3lrmziBQtFle4rixMXlVeHCIOR9o6l_UxwE0Ryks7n17iBrteQpRqc9xf8SOGWAPVe0b1W0kvEkVdLUPwhyysVhhuGJiDy7lIJF4K-TvcwVw6gRKn4CB37S3AIo9XTe8IRQc9a6Do9FBZMZB0tj3bC8B3uf3MzGC0Fkyb_KpKzTIa5HjHpNjyBB3wD_grJxeSBLP8Lkohk3YbXsF4FduBnrCHNvPEH6y5Z8m1P3QfShJmVx5iJG2N57TOHGBlaOyGmjvpQ0l-b9A6702nAYmlWEHcQqA2OGFpzP1WvLcSDNYHlgxy4e9CAaKi2ye0gbWyhGh4O9kbJbA4LzORN4OHhZx0-4cZNqUOfKfyDRAm4sQxqeY-Ad-ZGWt7G6n2IWQ7n_7HcEoukZbvBV5jRSlSGre9Mr8rkIcd5Pimr_NwswtECasvLLU3sVCcHsSTIoGEjv8IItSW4q1Xan7wJhG1KK1othtOYSjqiKcALzYjrcQdMSLTywfzWCDm-kCEijUZFp6593Kde71leUGd4IQn5MChGIHPUqaVtQZVPwKeTwPnAMYKOlyafdJPVqh33zVuRQQzdcJav9lxGuXXVEvlKSTXDoA5oMOKlEP5WX1KfLWLEbYKVVsG99z47Gqu_sMeX-f7iQfI76p1pGSTGtdYSH_hw3qfat61Uz3kXRnmhHf7XgsTIdWo5nMUdXTxg99ikwKtjdCmI7O6lUp4qGWRQt8Ldez8lVZ-lTn9uzC-nM76LCrei77Dyac60S7WK4BabM4aiF-uUFb4SyWSQ--pKm4bFM8j8pFjxXq-kYL0OFR7AWPelgTIZmf6glJnDnAR5hfUfpMFnzjkk1u0z4xx1sAGTXbrEGaEZMbP5809ask74QWvsgrXXxvzVgYHDZmS7DtEBuj8gO_ozZRVQXbQ0_eJcTt9yzgfaeDZmdKMfiaMcykd70U0OZNsoE1P8Dlx0le72mEfu8H-Rugh7lGM0hvbBok93aQabUdIFNvlTTnSsC0jCs-Afute3RqxaOmfsHn_empodIT5LP-it_guBA4HgdObUHrJjyRzOKG4Z8pHpJ83RZ0BNTVWpDm8UENcMe6zBH3DK3cQ39ex_tXs0NwyPXLdkfv5TcD_n9s0wQaDz__-azYWWx8QnMXnOBVHxyL3h9LZHpD6ddu5dElSrIs0jnOwZWMQlfid4b6OJtx1-n5FN",
+        "summary": []
+      },
+      {
+        "id": "msg_00c5fec3eb808a2d016ae0bfb2b19487d29f1f863f505ae85d",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1475,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 579
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1818
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7774,
+      "input_tokens_details": {
+        "cache_write_tokens": 1300,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1300
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 848,
+      "output_tokens_details": {
+        "reasoning_tokens": 256
+      },
+      "total_tokens": 8622
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

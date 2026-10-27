@@ -22,11 +22,12 @@ export function terrainRect(points: Point[], width: number, height: number, subj
   return { x, y, width: right - x, height: bottom - y };
 }
 
-export function composeTerrain(scene: Scene, parent: Revision | undefined, weights: Weights, note: string, guides: Guide[], annotations: AnnotationSnapshot[]) {
-  return [`SELECTED TERRAIN\n${scene.terrain!.description || "Use the ground material enclosed by the highlighted region."}\nSource version: ${scene.terrain!.source_revision_id}\nNormalized polygon: ${JSON.stringify(scene.terrain!.points)}\n${scene.brief}`,
+export function composeTerrain(scene: Scene, parent: Revision | undefined, weights: Weights, note: string, guides: Guide[], annotations: AnnotationSnapshot[], submittedKeys?: readonly string[]) {
+  return [`SELECTED TERRAIN\n${scene.terrain!.description || "Use the ground material enclosed by the highlighted region."}\nSource version: ${scene.terrain!.source_revision_id}\nNormalized ${scene.terrain!.regions ? "selected tiles (gaps are unselected)" : "polygon"}: ${JSON.stringify(scene.terrain!.regions || scene.terrain!.points)}\n${scene.brief}`,
     ...guides.map((guide) => `DRAWING STYLE ONLY — ${guide.scope}\nUse compatible ground-material rendering preferences only; do not add scene content or impose world-cell boundaries.\n${generationGuide(guide.text)}`),
     controlInstructions("scenes", weights, parent?.targets, {
       keys: TERRAIN_CONTROL_KEYS,
+      submittedKeys,
       title: "SURFACE CONTROL INTENT",
       scope: "the selected ground material while preserving its identity, seamless repetition and fixed square output",
     }),

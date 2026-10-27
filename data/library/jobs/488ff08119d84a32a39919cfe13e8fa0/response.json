@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_00c5fec3eb808a2d016ae0bf94d0ac87d2bca3ffaf1131bfc9",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7774,
+    "input_tokens_details": {
+      "cache_write_tokens": 1300,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1300
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 848,
+    "output_tokens_details": {
+      "reasoning_tokens": 256
+    },
+    "total_tokens": 8622
+  },
+  "image_usage": {
+    "input_tokens": 1475,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 579
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1818
+  },
+  "revised_prompt": "Generate exactly ONE PNG creature sheet, 768x512 pixels, transparent background (alpha), arranged as three equal horizontal cells in one row, left to right: NORTH (true rear/back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). Show exactly the SAME single adult male wild tortoise identity in each view, consistent scale, head position, proportions and alignment; full creature with even transparent margins inside each cell. No cell lines or borders.\n\nCreature: an ancient adult male tortoise, recognizable primarily by a broad domed, weathered natural shell and a blunt, beaked-shaped head silhouette, with restrained earthy olive, warm brown, and muted ochre coloration. Compact pawn-like body masses, slightly enlarged head relative to a short compact body while still unmistakably adult. Shell is domed, structured into clear broad scutes with restrained selective wear and only sparse quiet surface marks. Natural skin/scales are represented by a few broad, clean grouped forms. Use subtle male cues only, nonsexualized. The back view shows the rear of the domed shell and back of the head; profile clearly faces right; front faces viewer. Keep these three views as the same creature, not separate designs.\n\nSTRICT anatomy and feature exclusions: no arms, no legs, no feet, no paws, no limb-like stumps or appendages, no detached hands. The compact body is a smooth continuous limbless silhouette beneath/within the shell, with only the head protruding. No clothing, armor, accessories, weapons, props, scenery, ground, cast shadow, labels, writing, UI, or extra characters. Nose = 0: no nose or snout detail whatsoever; preserve blunt beaked head identity through its overall outer silhouette only. Mouth = 0: omit mouth lines and openings entirely. Teeth/fangs = 0: none. Eyebrows = 0: no separate eyebrow marks. Ears = 0: none. Hands = 0: none. Scars = 0: none. Tattoos = 0: none. Waist definition = 0: no waist division, lower abdomen, or pelvis. Retain species-appropriate eyes, but keep face simple and omit all explicitly zeroed features in every view.\n\nArt style: clean dark smooth contours, earthy and richly saturated but natural colors, modest matte cel shading with clear flatter fills and stepped transitions, gentle even ambient light, strong clear outer contour and finer faint interior seams. Compact readable graphic illustration with slightly broader smooth natural forms, simple facial details, rounded gentle planes, restrained markings, very quiet texture, clean undamaged shell with only subtle localized age wear. No gloss, blur, glow, gradients that obscure cel steps, photography, or visual clutter. Transparent-only background.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\488ff08119d84a32a39919cfe13e8fa0\\c2e7deebb77e4885baba80fe4b23ec49.json",
+  "generated_at": "2026-10-27T15:12:41Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0a8eb9150c3bfae1016ade434b09cc87d284b1234ccd282a78",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 13729,
+    "input_tokens_details": {
+      "cache_write_tokens": 1180,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1180
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1540,
+    "output_tokens_details": {
+      "reasoning_tokens": 331
+    },
+    "total_tokens": 15269
+  },
+  "image_usage": {
+    "input_tokens": 5190,
+    "input_tokens_details": {
+      "image_tokens": 3970,
+      "text_tokens": 1220
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 5533
+  },
+  "revised_prompt": "Generate exactly one PNG image, 1536x1024. New environment scene: “Snowbound Barrow Approach.” A single coherent playable location from a paused dark medieval fantasy colony-simulator game, environment only. No people, characters, creatures, UI, text, labels, selection markers, or decorative unrelated content.\n\nCAMERA / GRID — fixed and non-negotiable: orthographic mostly top-down gameplay view, no isometric projection, no horizon, no perspective vanishing point, no tilted map. North–south vertical and east–west horizontal; square ground cells remain square. Architecture and rectangular props align to cardinal image axes. Use one invisible square construction grid with consistent origin and cell size. Every object, including every perimeter tree, shrub, urn, stone, and rubble, has whole-cell footprint and snapped ground anchor; matching assets use consistent footprint and anchor conventions. Do not draw grid lines, footprint boxes, checkerboard terrain or ground seams. Paved route uses whole-cell widths and exact right-angle turns/intersections. Keep the whole route and approach connected, open, and unobstructed.\n\nCOMPOSITION: orderly, carefully spaced layout. Feature a low continuous snowbound burial mound as the main focal landform, with a clearly visible, unmistakable stone entrance in the front-facing/south-facing side. The mound reads as one continuous low earth-and-stone mass, not a building and not a row of separate boulders. Show a distinct doorway opening, dark recessed interior, and simple structural stone doorway blocks/jambs; entrance is clear and walkable. A cardinal paved stone route connects this entrance to a small ritual court, with a plain functional offering slab and a few separate sealed burial urns, each a searchable-container-sized gameplay prop in its own snapped footprint. The offering slab is plain, not ornate. Keep urns visually distinct and individually accessible. Snow forms broad muted continuous patches on open terrain around the route and mound, not checkerboard tiles or isolated squares. Add a few compact separated evergreen pines in clear groupings with open gaps between them, including at the perimeter; no perimeter crowding. Include only restrained existing natural ground cover appropriate to a snowbound biome. Preserve plenty of quiet open ground. No torch, glow, fire, characters, or unrelated props.\n\nSTRUCTURE / MATERIAL: crisp readable medieval construction, charcoal-gray stone, subtly warm earth and weathered wood only if functionally present, muted olive/forest winter greens, natural cool snow. Mound and nearby natural rock tops are prominent overhead planes with short side faces. Natural rock has a few large simple crisp facets, not many small facets, and preserves geological continuity. For constructed stone doorway blocks and any matching wall runs: consistently taller apparent wall faces, with narrow top caps and distinctly wide visible actual side faces; show BOTH opposite masonry side faces in each orientation, including left and right on vertical runs and north and south on horizontal runs. These are genuine separate readable side planes, not merely dark edges, seams, or shadows. Maintain one shared apparent height across both horizontal and vertical runs; preserve footprint, wall width, corners, and clear doorway. Stone blocks, capstones, block courses, and meaningful joints are legible and orderly. Structural detailing is clearly readable but functional and restrained; modest existing hardware only where appropriate, fewer tiny fittings. Do not add ornament, emblems, carvings, decorative bands, or clutter.\n\nDRAWING LANGUAGE / PALETTE / LIGHT: match the supplied master character sheet's disciplined shape design, clear dark outline hierarchy, muted earthy relationships, and matte cel-shaded illustration language, adapted to a winter environment; style samples inform only functional medieval construction proportions and compact evergreen silhouettes. Clean controlled crisp SVG-like contours, broad flat matte color areas, simplified bold shape masses, and very few quiet low-contrast selective surface marks across stone, ground, and foliage. Keep edges crisp; no blur, smear, photo noise, stippling, or elaborate gradients. Use somewhat richer earthy colors than the base guide without changing hue balance, brightness or lighting independently; slight warmth in earthy material hues, while snow remains natural muted cool gray-white and stone charcoal. Keep adjacent-material separation slightly softer while materials remain clearly legible. Slightly darker overall midtones while retaining readable gameplay detail. Use even ambient illumination, subtle but more distinct matte stepped form shading, readable top/side planes and overlaps, and compact crisp contact shadows that are lighter in darkness and do not become long cast shadows. Reduce shared face-orientation bias so illumination feels even. No light sources, highlights, glow, bloom, halos, or localized light pools. Make outer contours slightly lighter/finer than very heavy outlines but still strong, crisp and prominent for all standalone natural assets, with interior seams quieter/fainter. Broader coverage of existing accent colors only, no new decorations or objects.\n\nGROUND / FOLIAGE: maintain continuous natural terrain and snow with more uniform broad ground tones, fewer tiny ground marks and less secondary ground-cover patch coverage; preserve terrain boundaries, open ground, paths, and material identities. No surface clutter, puddles, checkerboard, or grid seams. Use a few distinct suitable existing non-crop plant types across already occupied plant groupings without adding vegetation, increasing density, filling gaps, or changing footprints. Simpler broader leaf masses, distinct group silhouettes, compact evergreen crown-forward overhead sprites with less visible trunk; keep tree scale modest and grid-fit. Natural boundary contours within assigned cells should feel less rigidly stepped and more natural, while all placements and anchors stay snapped and all geological continuity remains intact. Shadows crisp, compact and light.\n\nEnsure reduced-gameplay-scale readability, visible stone entrance, clear connected paved walking route, separate urn containers, low continuous mound, broad muted snow patches, compact spaced pines, and all cardinal/grid requirements.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\cd2aba6277a54515ac9dacd4c911e418\\5615bf87293b4dfca58df73882a73db7.json",
+  "generated_at": "2026-10-25T17:58:06Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

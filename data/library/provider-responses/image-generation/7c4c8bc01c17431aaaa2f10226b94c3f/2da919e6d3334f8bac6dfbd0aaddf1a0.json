@@ -1,0 +1,183 @@
+{
+  "responseId": "resp_0a4ba44ec3e1c9d4016ae00263ef0487d2a4654d79e9482d50",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 7336,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 463,
+    "output_tokens_details": {
+      "reasoning_tokens": 71
+    },
+    "total_tokens": 7799
+  },
+  "imageUsage": {
+    "input_tokens": 1283,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 387
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1626
+  },
+  "revisedPrompt": "Generate exactly one transparent PNG creature sprite sheet, 768x512, three equal vertical cells across one horizontal row, no visible borders. Exactly one adult male Great owl identity shown in left-to-right order: NORTH (true back view facing away), EAST (right-facing profile), SOUTH (front facing viewer). Same owl, scale, proportions, colors and vertical alignment in each cell; evenly centered with generous transparent margins. Unclothed wild owl, no garments or accessories. Compact pawn-like broad body composed of a rounded feathered torso and folded wings integrated within body outline; absolutely no arms, legs, feet, paws, hands, or implied limbs. Owl recognizable with large rounded facial disc, small hooked beak, layered broad brown feather masses, and subtle ear tufts. Per-art feature controls: Nose=0, so omit any nose/snount detail; Mouth=0, omit mouth opening or mouth line; Teeth=0, no teeth; Eyebrows=0, no separate brows; Ears=0, no ears (omit the owl's ear tufts too, since ears control is zero); Hands=0; Scars=0; Tattoos=0; Waist=0, continuous rounded torso with no waist division. Keep the required owl identity readable through rounded facial disc, eyes, hooked beak as an inherent beak feature rather than a nose, feathered body mass, and folded wings. Earthy rich brown feather palette, clean dark smooth outer contours, broad smooth layered feather groups with sparse low-contrast markings, modest matte cel shading with flatter stepped fills, simple restrained face, round gentle facial planes, clear crisp hand-rendered illustration. Outer contours bold and clear, interior lines faint, no clutter. No scene, ground, shadows, props, text, labels, UI, weapons, or background; transparent background.",
+  "imageToolCallIds": [
+    "ig_0a4ba44ec3e1c9d4016ae00264b40887d28d40853610ffb75d"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0a4ba44ec3e1c9d4016ae00264b40887d28d40853610ffb75d",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one transparent PNG creature sprite sheet, 768x512, three equal vertical cells across one horizontal row, no visible borders. Exactly one adult male Great owl identity shown in left-to-right order: NORTH (true back view facing away), EAST (right-facing profile), SOUTH (front facing viewer). Same owl, scale, proportions, colors and vertical alignment in each cell; evenly centered with generous transparent margins. Unclothed wild owl, no garments or accessories. Compact pawn-like broad body composed of a rounded feathered torso and folded wings integrated within body outline; absolutely no arms, legs, feet, paws, hands, or implied limbs. Owl recognizable with large rounded facial disc, small hooked beak, layered broad brown feather masses, and subtle ear tufts. Per-art feature controls: Nose=0, so omit any nose/snount detail; Mouth=0, omit mouth opening or mouth line; Teeth=0, no teeth; Eyebrows=0, no separate brows; Ears=0, no ears (omit the owl's ear tufts too, since ears control is zero); Hands=0; Scars=0; Tattoos=0; Waist=0, continuous rounded torso with no waist division. Keep the required owl identity readable through rounded facial disc, eyes, hooked beak as an inherent beak feature rather than a nose, feathered body mass, and folded wings. Earthy rich brown feather palette, clean dark smooth outer contours, broad smooth layered feather groups with sparse low-contrast markings, modest matte cel shading with flatter stepped fills, simple restrained face, round gentle facial planes, clear crisp hand-rendered illustration. Outer contours bold and clear, interior lines faint, no clutter. No scene, ground, shadows, props, text, labels, UI, weapons, or background; transparent background.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0a4ba44ec3e1c9d4016ae00263ef0487d2a4654d79e9482d50",
+    "object": "response",
+    "created_at": 1793065572,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793065597,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "ig_0a4ba44ec3e1c9d4016ae00264b40887d28d40853610ffb75d",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one transparent PNG creature sprite sheet, 768x512, three equal vertical cells across one horizontal row, no visible borders. Exactly one adult male Great owl identity shown in left-to-right order: NORTH (true back view facing away), EAST (right-facing profile), SOUTH (front facing viewer). Same owl, scale, proportions, colors and vertical alignment in each cell; evenly centered with generous transparent margins. Unclothed wild owl, no garments or accessories. Compact pawn-like broad body composed of a rounded feathered torso and folded wings integrated within body outline; absolutely no arms, legs, feet, paws, hands, or implied limbs. Owl recognizable with large rounded facial disc, small hooked beak, layered broad brown feather masses, and subtle ear tufts. Per-art feature controls: Nose=0, so omit any nose/snount detail; Mouth=0, omit mouth opening or mouth line; Teeth=0, no teeth; Eyebrows=0, no separate brows; Ears=0, no ears (omit the owl's ear tufts too, since ears control is zero); Hands=0; Scars=0; Tattoos=0; Waist=0, continuous rounded torso with no waist division. Keep the required owl identity readable through rounded facial disc, eyes, hooked beak as an inherent beak feature rather than a nose, feathered body mass, and folded wings. Earthy rich brown feather palette, clean dark smooth outer contours, broad smooth layered feather groups with sparse low-contrast markings, modest matte cel shading with flatter stepped fills, simple restrained face, round gentle facial planes, clear crisp hand-rendered illustration. Outer contours bold and clear, interior lines faint, no clutter. No scene, ground, shadows, props, text, labels, UI, weapons, or background; transparent background.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0a4ba44ec3e1c9d4016ae0027cc64487d292be6ab6127a0088",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq4AJ9ZbG7eqrRux8x7kztQ8gEUxfVjn1ZLMhiBTi2Y5oqxziu4QYvZbVQ5aG3rBdOY1JDa0_Ak56Sp9z64Ej6cFYPHLnZrl9hCTx3oJxUj2r5GjoR86zadWsrx3HVeP84FmyqQDKBqb8jhBmndXQFU3N_aIVLaC6QC7tOoB1FWfeSAw_0UdD3ClUiKSc_8GJOlRNww-95u71d1_otnnoDN4IMLev45ZH_ymhjOjHUGC6zlwxuPWjcXrgBvNOl9ydFY_RVVrnfo_uRIt0vWRQZRlahZfbLumQG-N2DgOcDfmPFlk02c_eJnj70-Clfiukv3hdvOx8UONdyQl3N3Zn3wNmMnqC7EkL_8GulA8DmjnjdGyrWWLmdgo2Ib8l55ecqzI6xXRS_g6s_im-W8RnfTgfzS4hFPnCW44uNMLUJotWDD0o7eFHqAppGiR-U80y-dFWQF8ViEuieOz4uo_Ex5PpRh2zy3_yyLPtdxZdCxGau0jRO2NqAepXC_1lFR9kGdpXguR8SscVEzpbUXL4ExL42w2-rmNakyWFDxiIa6Nh8C0yptjIh92WH0_8xvYDaoobWXeqpA5mciVNxv8l_eQyl3KBCYdowJ2KHdtAny5ljrvt8hezMxzA-wwUaNSo4pmnGqtxM2pw1EgV6tnsGcTB00_7rjjcopqdSWXpAtdEsJtfrGcBpqlmK-anxFQUY8HD-QMq-DfgEiRcZrBg45yd4TYso7YSJKr2ybH8nvbgp-hkriipkuN1KwT5Aiy4zRvx8PRl-S2Tml4Vh6Tj_mY2gVvgqpsz3HnvaciIWOkXF_z1PnUReQjDqtmahxdQETXWQG9L89cDsEIYZRW9G2ARE4mR23Gzi0IYV5wlcv0FOBaAEE6LqGDdI0HETUxFilDV0kD1Eol2wgTSiv9VlH4CGxKwLYrZ5yLGNV4n4K25uWDO5DMcHP7N1sbilPSabIYIcgq0nABuft3P3784vJK2N_anARMa8QRYZj8-c5iYK-HcQmarYl6c36VklOR0sXnSJTJfyUr2nIGMSCbldCJDFrV4oNhVj56MUbn1xLXp55EQ6ujTC_JoeNG-mtbHChb3qaSuCtrKZtUmF_w5c6ijf3KmTsWMPSXN4cyqhaJpOrPEkYXhaCQma4Zl96v9xj8YY2gUmZwj64cRdWS4mqG8fBqxFQ9BLXTjj2MpAIlH30Y2PVcvNEkg2FEf87Pvxnn8R1fc6ldaObqcl6uqiYAzm6daKN2Ck1ihfXC55TK5ac-QNkOhyzGeS8D7PSuVeu6fozx_GeVUi5Gq6qG_l9fUl4lX8Cvt0Q-4bB6AjbkRuLFmIrzfLOeCKpEwiWAL_PZc9F0yV0swh1vQ_VvTvkEXQRqPiRgouH_TlD9UTmaV7MVA4tyJorlHsyT3w87Gpk-v7Su-_9fFeLnRP9yHNflI5O2KRanpsZyVKDh85Pi-pSwzhER6mE0SpXGp-Qbj8N2S3P0EzXs0HrgGjmvmCqwr-necI5QTL1U5D0drHKs9EcyW4rZ06fSMfUsVMShr0DrAZSToEmm8Z14xrtqnP4ngAXcovSapp7y4xyfTA-_hxDRi-ouk-8M48M_sh29nJ5fwmPzqQgfNoBeEOmiByTQPYxtP6V37SyowQ2PaGwPIH6lcPdHkZUtRI0iqQt7Qshj1sTjSpS4p-IZSpPlIT5ZYFtaSU7ScI0fXK7cUsqNgbLEVU3oQsawU7uAGSVxLmdE28Lmnqb31H7GkqKiIrjV14yiGCnTHtjGHT-88k_LBDZtYdkTAps2p9ek2KKjFnqcKAhHWXLvpHmfTUqUr2TXYXmKWNBDPGCWAfttg2T-KCkc64Q7glCQd_zEhtzjfSJXMWvGgMFs1pBRVEfA364PtbHpiJGyTURDKdB-V_7UfRk89gulQ7zPGvQ9AJpGtcftDPXE3PnvHlsZ4UT-UiYXoQIqmrMOCiuGT6zHIw5BYNtTJPm-xpj1DcANKZbhv-aR1T1a3OndkhXnUE7MS-zGD7LaSdIYMixVCibOHXwK0khhUpbDFNqVDaRVekANFdkssC-XOzBa9UR3Z7xMmVprOz7DlbQfnJ0V20FryRwVjZj4tQujUNylNwPZhzFqcUCBS42pH9Ror82gbnzfFJ-zXFb3Y8PLnvCePGJs7-YCrzmyjAIY75XJRR-nunIC3hmuw4WdiWDCeFyfeOA0HRA93x4GCz4V6oEzHGfltW8r89YS4Ali4ezouNTrw-h1NBBA2pNb4iQh6WLVAS2wLl7S-A8TTMwwPwjIkn3d6YKJleKhjc0_pT2JOwsrCwRNmvASI9ZYBZiavWyBPKX924F36CPA==",
+        "summary": []
+      },
+      {
+        "id": "msg_0a4ba44ec3e1c9d4016ae0027dc32887d2bb4c9d5432522e99",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1283,
+        "input_tokens_details": {
+          "image_tokens": 896,
+          "text_tokens": 387
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 1626
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7336,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 463,
+      "output_tokens_details": {
+        "reasoning_tokens": 71
+      },
+      "total_tokens": 7799
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -1,3 +1,4 @@
+import { Help } from "./Help";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronLeft, ChevronRight, Columns2, Download, ImagePlus, Upload, X } from "lucide-react";
 import { DEFAULT_WEIGHTS } from "../shared/art";
@@ -61,7 +62,7 @@ export function ArtReviewWorkspace({ snapshot, run, notify, initialSetId, onCrea
     if (next) selectCase(next.id); else notify("No unanswered comparisons remain. You can revisit any saved answer.");
   }
   return <div className="page art-review-page" ref={pageRef}>
-    <div className="page-heading"><div><span className="eyebrow">YOUR VISUAL JUDGMENT</span><h1>Reviews<span className="heading-dot">.</span></h1><p>Compare the evidence, choose what works, and keep your reasoning with the artwork.</p></div>
+    <div className="page-heading"><div><span className="eyebrow">YOUR VISUAL JUDGMENT</span><h1>Reviews<span className="heading-dot">.</span></h1><Help summary="About reviews"><p>Compare the evidence, choose what works, and keep your reasoning with the artwork.</p></Help></div>
       <div className="row"><button onClick={() => void importSet()} disabled={importing}><Upload size={16} />{importing ? "Importing…" : "Import review set"}</button><button className="primary" onClick={onCreate} disabled={!snapshot.library.scenes.some(scene => snapshot.library.revisions.filter(revision => revision.scene_id === scene.id).length > 1)}><ImagePlus size={16} />Review versions</button></div>
     </div>
     {snapshot.artReviewWarnings?.map(message => <p className="job-notice failed" role="alert" key={message}>{message}</p>)}

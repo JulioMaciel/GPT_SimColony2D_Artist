@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_08e903c19af4ddd6016add57fe410487d286ce6584d90e626a",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7829,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1191
+    },
+    "output_tokens": 1030,
+    "output_tokens_details": {
+      "reasoning_tokens": 420
+    },
+    "total_tokens": 8859
+  },
+  "image_usage": {
+    "input_tokens": 2207,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 607
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2550
+  },
+  "revised_prompt": "Generate exactly one transparent PNG creature sheet, 768x512 composition. Use the attached parent sheet as the exact character and alignment reference; use the master collage only for its drawing language, never copy its extra characters or weapons. One adult male high-elf scout, outfitted, shown exactly three times in one horizontal row of equal-width cells, aligned and consistently scaled: NORTH rear/back view facing away in left cell, EAST true right-facing profile in center cell, SOUTH front view facing viewer in right cell. Same identity, hair, garments, palette, proportions, and scale in all views. Full compact body from head to garment hem with even transparent margins; preserve the reference's broad torso-only pawn silhouette, no arms, hands, legs, feet, paws, weapons, or implied limbs. Transparent background only: no scenery, floor, cast shadow, props, text, UI, labels, cell borders, or guides.\n\nKeep the parent's recognizable pale sandy-blond swept-back long hair gathered with a small dark tie, narrow adult masculine face, and scout outfit: dark olive/earth green short cloak over a brown light leather vest, practical brown belt and compact pouches, restrained small round cloak clasp, no extraneous equipment. On the back view show the actual back of the head, falling hair and cloak construction, not a mirrored front. Side view is exact right-facing profile. Front view faces forward. Preserve close cell alignment and head-to-body proportions from the parent.\n\nFeature targets apply exactly in every view: NO EARS AT ALL (omit even pointed elf ears); nose = 3, readable but lightly defined, appropriate small nose on visible face views; mouth = 2, a modest clear mouth line, calm restrained expression; teeth/fangs = 0; separate eyebrows = 0; hands = 0; scars = 0; tattoos = 0; waist definition = 0, with the upper-body garment covering the compact body and no separate pelvis or lower abdomen. Keep eyes clear and modestly readable. No separate brow marks. Hairline must not create eyebrow-like marks.\n\nStyle: clean dark crisp outer contours, compact readable forms, earthy palette; preserve the parent design but make the earthy colors clearly richer and more saturated. Slightly flatter matte shading than the parent with shallower form shadows, still clean stepped color planes and readable midtones, even ambient light, no gloss/glow/blur. Fewer quieter low-contrast surface marks; plain surfaces with reduced decorative trim and no extra ornaments. Make existing garment seams and material divisions clearly legible with selective interior lines, yet keep them finer and distinct from the outer contour. Outer contours slightly stronger and clearer than parent, crisp and material-appropriate. Expand coverage of existing accent colors modestly on existing forms only, without adding decorations or objects. No visual noise. Keep silhouette fidelity and same character identity across all views.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\ec52606f019545e89e0185fa3b2e9d89\\897b3ed4d37648f5961d9ef22401faaf.json",
+  "generated_at": "2026-10-25T01:14:02Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

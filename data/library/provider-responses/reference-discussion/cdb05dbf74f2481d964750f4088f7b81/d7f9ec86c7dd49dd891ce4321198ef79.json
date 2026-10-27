@@ -1,0 +1,132 @@
+{
+  "responseId": "resp_0107162c6bc647d3016adcf41ac01c87d2a0719f5809513412",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 3385,
+    "input_tokens_details": {
+      "cache_write_tokens": 113,
+      "cached_tokens": 3269
+    },
+    "output_tokens": 215,
+    "output_tokens_details": {
+      "reasoning_tokens": 110
+    },
+    "total_tokens": 3600
+  },
+  "imageUsage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "total_tokens": 0
+  },
+  "revisedPrompt": "",
+  "imageToolCallIds": [],
+  "imageToolCalls": [],
+  "envelope": {
+    "id": "resp_0107162c6bc647d3016adcf41ac01c87d2a0719f5809513412",
+    "object": "response",
+    "created_at": 1792865306,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792865309,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0107162c6bc647d3016adcf41b91bc87d29a97cca25eca535f",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3PQdAm_6Q9wH0FeZtPi2AY9Z83E5eOrCjDB54vVFhk46VobceJAyr7yGbFimtynMc0t4S1DRB7FCWj_UgtZnWd_lQq1xEiSn7YBZC7y0o8JM6aZXW88FvE-GGMw0DDJwB61CkT1ofGcShb7JjxPKKctJBMSJgQId1KH18uebEAB5TnIDhA6R-Gqt75Sb-Wi-NgPEiJTiAbMCEOEU3CtwAxGXidfPxrN1WWX8-In_bOWpDDsvl-44PpgcVnoCAu_8lUS-PhCE-Lao_Imdd5wbvjEAgCEhY58G2VXH_Z3xSNiplO1YeU10JLHl5hb_CrKP1QBmQLWoLOt6ij6VohFODai0c20R7fNONk5x2EqdyKMZfH-g4IE4OS0osselsyMKEGuUOEM60owN0witDsWx9JTKKqSs_PyvY1HOl0QwVLpjyG62rBfPVvCXbYaVMe7U9UBC3ZFJoGPHfOuwFzNWWiMEDyhlaZ1rauKXunLvg7unquq3JLpuyCJsaWdNZy6XEVR1bRzj3mEnkgeLHAH6Jl3Rl_pCvGzBmCDIk5GFUMvJ-VM1dWf21c7pIkqCxXYLdPE4vV0MqCyg5r2V8xjusHJJL5INO7G28yv7MRnRFHSalwe74NIIUtPOn5bXzldUBB5aTaI9TZ4epL1RX9hDd21lXZ-3kA030AMRICfXMbDK9IlRZdweke1Ri85-mJZljCppwg0imeqNM2cJr5Wix-keHpxlR4BG94GuWvo1ZNZVsVRLGLCEn15N-1A-9tU37W4k9ZOSOT82j6KRNL2E-HYitmgu-vQgv_fUW1PetrWXa1qK4d9BXyRmy1D0A9TenWE77Jn3gjNCoXyO6wnH6vohlwK_DX-IlFPetIM9XjzeG03ktZH2uYIp7TXtlsqo1epJijCQzVzlvivEakH6HS6F60dI7o25FRRC8RMZftI1DRdw2YXc7WYNzw0BJEyJcmwEShdl6HSJBGk3DGtCU-_etr-2WTmIYD7qKU2_rj_t4m5ALiySnGLD3oI3Zv_mevJPLq4W4wadyPt5DXtIBi_3A03ujKbF3OaQaX1irjEeNkLTllb5VtIgaoW3t-MukK2h4tnFxCD92b1rsz46eLYTBH4U7Q3WJF-d033-t1DdT4dppdKI5zbkjwBIXWq08XpA3aYdoGCREmsCZxdGxFCDHxCTOREt1bAObJW4_PQgaLvuKtmqaV-8fU-JmmtzAOL-Gc0QvkcLMsonhAm1MK7s1AZAahQHmE7ovkJhaC-0EcIKL6Uz6tr5XOIFpfGVxKINMnyQbZ0wiUpGBtCzzZ1cIaCehct6f2Dbn991ZeU7e8UKsxUMkuuMqw3UAhqcT-x3Jh56UGLpmJt9-C9af6ePgfL7wugnEim96gXT0l5ovFz6Xzl7goL5HSisfRsOu8xUecHcfiN_yv_GxWzlUf9ThEbYcIKFpUaA-9EboprMmjdPBGNrcSOCaCvfCk4kVeNIIVbDIX5m3yO6cIx45H65M8lUFcM2SZbrIpadcp2xsGNZLzRfSOaJrKSPRPw0uJ6PQSM9Tnz4KRzKYeUNnqWG8WxP1wgl9O3B7XeBdHicbXS5pBknXwLMBUVvP8ih62IfZUYF316lBqVx563CG7dujDwV5PgLwybvjvdQMyDi68XnmnN8r1-ZMc94Zc71JtsWF3p7dymNBKlGFqFcuh0SY2OGKoYByu1CDya2z1_DJfTijPeus886ZJz_Xfou9XjTuBwIHM2YWohu_cUhnj2c4UhvDpD7EkO0Sz-ajnebPJWf51WCZmuLi7NIQj7UDXkBkmeDzdVQWS_KiVVMLeYbfTI59XLQuZF8-frgIVPzQQi_LAagXfV5CGuNY7iv6CmSQxz19huhU3eeDaz7MkWlBHPGZjVsdqIteG77XOgQd1WJ-30b1tExnvjHvHx3fZP45LSbKLSd_x2NswTiKCywrE8-iqZt-KbmIcHDIEIDtsfhP1YSaHQwYGDERBIho85ePCe6Nh1wH0AM-k3HaOfobcnSLMPfGrvJ8ewDI_p6BXeSsxkLhOmWx7wJhwgwGH0K0QNqlTe9GKJUAeAl8sdvNfLw6SbrRO4jtk_jglRGaDbjPDcaak0e8iN2QHVYnr1YXOgD6ZCwiUjy1BeGxa5s-gMdHJjp5AHlSE1Ow0CQg7p1XWucEOAcQqENnnSOLVappqGsXHUAopeVZJ3PkHQAUhMDGFniwWFRS3pxoIBAzMk7oSrBRNViHX1iQYF-uTPZfORSSlSIKxOtmGwCU8EpenrIl7_PCQ6s456Z-wxli4Ow1_SPo11sni6wULCvTn21kmx_89zwN3qU3Uwsz8aU0PZUKP73jA1zUBP4IO0zvFiEhJICc69RDCAiPwX4TgEtM7FwKNzpC-d9NdFiN6xgUzve-g39xq4y_mgTzKsGEnHJk9AOr0NnaomfluCtBpxQscCqwkHVla5JV8m83iGP6aW0HZKanXkMkLiFq9XQz7r8V5f2MT4tzpwN5vWZLZp2TdtZ79J0Z2Q0ZiVjZ8jD_jFIDZB_3nK_98_iMNh8GSNGj3X5aFzj8RDAbVSzFv0fVKXHqQLnJTcXOiXpfgsr1pbp9BGCGOBIa2EIwzwZSBX7YRghG1k-KaNvMUkZRDL7Rw5N8mL56jHGyD2r_mDDF6xDGdQlVHcdhWSY7AKYeWojo_AG-1uBgqpjavqChUyyI73QZup59AWjlT8P4dg8M1ehXE6nSmdGDwKvzuiEzZOsZJrzJIjovB488h-8XsmWwq2RABhWTSB98IBh8Ct5zfOga_8vyBVqnrbK8rkiu9wADZRlPHkfbhG2UOPyQilMYXcjRPyPmVAdeptNjiCVBKZ8TZdNpYsmYDBmswtDLGAoeNbf8WLJFuqdtCcJAM-MPOMrjrJfAwf8zfTno3H6KWfHeS3YpPiYhouxWae5QzPeTUwlfbxcFHXFcnu331xAdQEnQVNKEMOeaHcBjFpeTQ==",
+        "summary": []
+      },
+      {
+        "id": "msg_0107162c6bc647d3016adcf41cd7f087d2b17b72eb0ccb735c",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"message\": \"Understood. We’ll focus on the reference’s top-down, grid-based layout: keep the view orthographic, align structures and props to the image axes, and place assets on consistent whole-cell footprints. These preferences are already covered by the guide, so I won’t add a draft rule.\",\n  \"highlights\": [],\n  \"quick_replies\": [],\n  \"instruction_proposals\": [],\n  \"explore_another_detail\": false\n}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 3385,
+      "input_tokens_details": {
+        "cache_write_tokens": 113,
+        "cached_tokens": 3269
+      },
+      "output_tokens": 215,
+      "output_tokens_details": {
+        "reasoning_tokens": 110
+      },
+      "total_tokens": 3600
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

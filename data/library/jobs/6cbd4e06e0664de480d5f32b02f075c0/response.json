@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_016adbb621421bf5016ae0c91fce1087d2a94b66b999d850e3",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8321,
+    "input_tokens_details": {
+      "cache_write_tokens": 1300,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1300
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1071,
+    "output_tokens_details": {
+      "reasoning_tokens": 547
+    },
+    "total_tokens": 9392
+  },
+  "image_usage": {
+    "input_tokens": 1409,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 513
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1752
+  },
+  "revised_prompt": "Generate exactly one transparent-background PNG creature sheet, 768x512, with THREE equal-width horizontal cells in one row, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front view, facing viewer). One and the same adult female orc scout in every cell; consistent scale, compact body template, head position, anchor, colors and outfit. Full figures centered with generous even transparent margins in each cell. No cell borders, guides, labels, text, scenery, ground, cast shadow or props. Crisp illustrated game character art: clean dark controlled contours, earthy palette, broad flat matte color areas with a few modest stepped cel-shading planes, quiet surface marks, clear readable outfit masses; polished hand-rendered but smooth uniform lines. The style reference is only a guide to drawing language; do not reproduce its characters, weapons, collage, layout, or backgrounds.\n\nIdentity: adult female orc, olive-green skin, broad jaw, sturdy compact adult body with a somewhat larger head relative to short compact torso. Subtle adult feminine cues only, no sexualized anatomy. Scout outfit: simple light brown leather sleeveless vest, short earth-toned cloak/mantle draped over shoulders and back, practical understated belt. Outfit is compact and coherent, matching in all views; cloak clearly visible from back and side, modestly visible over shoulders from front. Keep the whole compact body enclosed by the torso garment; no exposed lower abdomen, no separate pelvis or waist division. Use restrained broad areas of existing earthy accent color in the clothing, with minimal decoration and wear.\n\nStrict exclusions and per-art feature targets: NO arms, forearms, hands, fingers, legs, feet, paws, sleeves, gloves, dangling cuffs, weapons, shields, ammunition or quivers. NO nose or snout detail; NO mouth line or opening; NO teeth, tusks or fangs; NO separate eyebrow marks; NO ears; NO scars; NO tattoos. Eyes are present and species-appropriate, with a simple restrained adult expression. Keep facial detail sparse, facial planes gently rounded. Do not imply hidden limbs in the cloak or vest. North is a genuine back view, not a mirrored front: show the back of the head and short cloak, no face. East is a genuine right-facing profile. South is front-facing. Maintain the exact same head-to-body relationship and outfit construction across all three cells. Transparent pixels around the artwork.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\6cbd4e06e0664de480d5f32b02f075c0\\451b21b87dbe4c9894bc3ecfba368c99.json",
+  "generated_at": "2026-10-27T15:53:28Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

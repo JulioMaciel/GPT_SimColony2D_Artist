@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { defaultRandomOptions, loadRandomOptions, pickOption, pickSceneOption, resolveRandomCreature, validateRandomOptions, type RandomOption } from "../src/shared/random-options";
+import { defaultRandomOptions, loadRandomOptions, pickOption, pickSceneOption, randomSceneBrief, resolveRandomCreature, validateRandomOptions, type RandomOption } from "../src/shared/random-options";
+import { RANDOM_SCENE_SETTINGS, SETTINGS } from "../src/shared/art";
 import { creatureBrief, creatureName } from "../src/shared/creatures";
 import { LibraryStore, pngHeader } from "../src/main/library";
 import type { Library } from "../src/shared/types";
@@ -17,6 +18,43 @@ test("randomizer defaults preserve the catalog and produce independent editable 
   assert.deepEqual(validateRandomOptions(a), a);
   a.creatures.pawn[0].name = "Edited";
   assert.equal(b.creatures.pawn[0].name, "Human");
+});
+test("all forty scene settings have distinct playable briefs and stable saved identities", () => {
+  const options = defaultRandomOptions().scenes.options;
+  assert.deepEqual(options.map(({ id, name }) => [id, name]), SETTINGS.map((name, index) => [`scene-${index}`, name]));
+  assert.equal(options[20].name, "Bogside Herbalist Hamlet");
+  assert.equal(options[28].name, "Ancient Brassworks Vault");
+  assert.equal(new Set(options.map((item) => item.description)).size, 40);
+  for (const setting of RANDOM_SCENE_SETTINGS) {
+    const option = options.find((item) => item.name === setting.biome)!;
+    assert.equal(option.description, setting.brief);
+    assert.ok(option.description.trim().length > 200, `${option.name} needs a specific scene brief`);
+    const brief = randomSceneBrief(option, "Keep the central court empty.");
+    assert.ok(brief.includes(option.description));
+    assert.match(brief, /current global environment art guide/);
+    assert.match(brief, /inspiration informs subject matter only/);
+    assert.match(brief, /clear gameplay interactions/);
+    assert.match(brief, /without preserving the targeted defect/);
+    assert.ok(brief.endsWith("Keep the central court empty."));
+  }
+});
+test("scene previews, new drawings and style practice use the same current brief", (context) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "stronghold-scene-briefs-"));
+  const codec = { inspect: (bytes: Buffer) => ({ ...pngHeader(bytes), thumbnail: bytes }) };
+  const store = new LibraryStore(root, path.resolve("resources"), codec);
+  const options = defaultRandomOptions();
+  context.mock.method(Math, "random", () => 0);
+  try {
+    for (const option of options.scenes.options) {
+      const scene = store.createScene({ random: true, settingId: option.id, title: "", brief: "", tags: [], aspect: options.scenes.aspect }, options);
+      assert.equal(scene.brief, randomSceneBrief(option));
+    }
+    // Practice uses the built-in catalog even if the editable randomizer list was reduced.
+    options.scenes.options = options.scenes.options.slice(1);
+    const practice = store.createScene({ practice: true, title: "", brief: "Keep the central court empty.", tags: [], aspect: "1536x1024" }, options);
+    assert.equal(practice.biome, "Forest");
+    assert.equal(practice.brief, randomSceneBrief(defaultRandomOptions().scenes.options[0], "Keep the central court empty."));
+  } finally { store.close(); fs.rmSync(root, { recursive: true, force: true }); }
 });
 test("weighted selection excludes disabled choices and honors exact relative frequencies", () => {
   const rows = [row("a"), row("b", 3), { ...row("excluded", 100), enabled: false }];

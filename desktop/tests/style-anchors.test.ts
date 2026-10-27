@@ -70,7 +70,7 @@ test("style anchors save clean generated-image crops with provenance and no prov
   } finally { f.close(); }
 });
 
-test("new requests include only mentioned topics after Parent and Master style and freeze anchor provenance", async () => {
+test("scene requests include mentioned anchors after Parent, exclude the creature master and freeze provenance", async () => {
   const f = setup();
   try {
     const s = scene(f.store, "Abbey", "An old abbey with constructed walls."),
@@ -97,8 +97,8 @@ test("new requests include only mentioned topics after Parent and Master style a
     assert.equal(anchorRefs.some((reference) => reference.id === terrain.id), false);
     assert.equal(refs[0].role, "Parent image");
     const masterIndex = refs.findIndex((reference) => /master/i.test(reference.role));
-    assert.ok(masterIndex > 0);
-    assert.ok(anchorRefs.every((reference) => refs.indexOf(reference) > masterIndex));
+    assert.equal(masterIndex, -1);
+    assert.ok(anchorRefs.every((reference) => refs.indexOf(reference) > 0));
     assert.deepEqual(job.style_anchor_snapshot?.map((anchor) => anchor.id), [wall.id, plant.id]);
     assert.deepEqual(job.style_anchor_snapshot?.map((anchor) => anchor.sha256), anchorRefs.map((reference) => reference.sha256));
     assert.equal(job.style_anchor_snapshot?.[0].source_revision_id, parent.id);
@@ -107,7 +107,8 @@ test("new requests include only mentioned topics after Parent and Master style a
     const sent = JSON.stringify(requestCalls[0]);
     const parentAt = sent.indexOf("Parent image —"), masterAt = sent.indexOf("Master style —"),
       wallAt = sent.indexOf("STYLE ANCHOR — wall:"), plantAt = sent.indexOf("STYLE ANCHOR — plant:");
-    assert.ok(parentAt >= 0 && masterAt > parentAt && wallAt > masterAt && plantAt > wallAt);
+    assert.equal(masterAt, -1);
+    assert.ok(parentAt >= 0 && wallAt > parentAt && plantAt > wallAt);
     assert.match(sent, /Right face only: draw the left face as its mirror\. Cap about 3× one face\./);
 
     f.store.removeStyleAnchor(wall.id);
@@ -177,7 +178,7 @@ test("learning references save clean anchors without discussion, generation, or 
       bytes = pngWithDimensions(1536, 1024),
       sessionId = studio.createLearning(bytes, "Clipboard reference"),
       session = f.store.find("learn_sessions", sessionId),
-      before = JSON.stringify({ sessions: f.store.data.learn_sessions, guides: f.store.data.guides, jobs: f.store.data.jobs }),
+      before = JSON.parse(JSON.stringify({ sessions: f.store.data.learn_sessions, guides: f.store.data.guides, jobs: f.store.data.jobs })),
       anchor = f.store.saveLearningStyleAnchor(sessionId, { x: .1, y: .12, width: .24, height: .3 }, "wall", "Reference wall", "Match the block courses.");
     assert.equal(providerCalls, 0);
     assert.equal(session.reference_sha256, hash(bytes));
@@ -191,7 +192,8 @@ test("learning references save clean anchors without discussion, generation, or 
     assert.deepEqual(anchor.bounds, { x: 153 / 1536, y: 122 / 1024, width: 370 / 1536, height: 309 / 1024 });
     assert.deepEqual(pngHeader(fs.readFileSync(anchor.image_path)), { width: 370, height: 309 });
     assert.equal(anchor.sha256, hash(fs.readFileSync(anchor.image_path)));
-    assert.equal(JSON.stringify({ sessions: f.store.data.learn_sessions, guides: f.store.data.guides, jobs: f.store.data.jobs }), before);
+    // Lazy payload storage can reorder keys when a longer guide is externalized.
+    assert.deepEqual(JSON.parse(JSON.stringify({ sessions: f.store.data.learn_sessions, guides: f.store.data.guides, jobs: f.store.data.jobs })), before);
     assert.throws(() => f.store.saveLearningStyleAnchor(sessionId, anchor.bounds!, "wall", "Duplicate wall"), /active wall style anchor already exists/);
     f.store.updateStyleAnchor(anchor.id, "Renamed reference wall", false);
     assert.equal(anchor.title, "Renamed reference wall");

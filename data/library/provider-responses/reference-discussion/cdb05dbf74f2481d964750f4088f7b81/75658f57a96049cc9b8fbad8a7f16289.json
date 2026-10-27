@@ -1,0 +1,171 @@
+{
+  "responseId": "resp_0e812ffc017e4fa9016adcf440e20487d2ba2cfbff009ec303",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 5354,
+    "input_tokens_details": {
+      "cache_write_tokens": 3696,
+      "cached_tokens": 0
+    },
+    "output_tokens": 396,
+    "output_tokens_details": {
+      "reasoning_tokens": 52
+    },
+    "total_tokens": 5750
+  },
+  "imageUsage": {
+    "input_tokens": 1538,
+    "input_tokens_details": {
+      "image_tokens": 1250,
+      "text_tokens": 288
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 1977
+  },
+  "revisedPrompt": "Create a single PNG visual example illustrating a top-down, grid-based layout in the established Stronghold art direction. Environment only, no characters, creatures, UI, text, labels, or selection markers. Show a compact, readable fragment of a dark medieval-fantasy colony settlement from a fixed orthographic mostly top-down gameplay camera: a small roofless stone room with a clearly visible doorway connected to a straight grid-aligned stone path, a modest adjacent wooden storage/work structure, and a few sparse plants and rocks placed in distinct whole-cell footprints around open ground. Architecture and rectangular props align strictly to image axes; paths have right-angle intersections, walls follow straight cardinal cell rows, and all objects sit on an invisible consistent square placement grid. Do NOT draw grid lines, cell seams in natural terrain, checkerboard ground, or footprint boxes. Crisp clean SVG-like constructed outlines, dark brown/near-black contours, finer interior seams, broad flat color shapes, selective modest stepped matte cel shading. Simple consistent stone blocks, narrow continuous wall caps, thin faces; warm weathered wood, muted olive greens, charcoal stone, subdued earthy ground. Quiet sparse ground texture, no photo texture, grain, stippling, or micro-detail. Even ambient illumination, no glow, bloom, or light pools. Keep the scene uncluttered with clear gameplay readability. Wide landscape canvas.",
+  "imageToolCallIds": [
+    "ig_0e812ffc017e4fa9016adcf44247dc87d2bc023e3a4b68c174"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0e812ffc017e4fa9016adcf44247dc87d2bc023e3a4b68c174",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "generate",
+      "background": "opaque",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Create a single PNG visual example illustrating a top-down, grid-based layout in the established Stronghold art direction. Environment only, no characters, creatures, UI, text, labels, or selection markers. Show a compact, readable fragment of a dark medieval-fantasy colony settlement from a fixed orthographic mostly top-down gameplay camera: a small roofless stone room with a clearly visible doorway connected to a straight grid-aligned stone path, a modest adjacent wooden storage/work structure, and a few sparse plants and rocks placed in distinct whole-cell footprints around open ground. Architecture and rectangular props align strictly to image axes; paths have right-angle intersections, walls follow straight cardinal cell rows, and all objects sit on an invisible consistent square placement grid. Do NOT draw grid lines, cell seams in natural terrain, checkerboard ground, or footprint boxes. Crisp clean SVG-like constructed outlines, dark brown/near-black contours, finer interior seams, broad flat color shapes, selective modest stepped matte cel shading. Simple consistent stone blocks, narrow continuous wall caps, thin faces; warm weathered wood, muted olive greens, charcoal stone, subdued earthy ground. Quiet sparse ground texture, no photo texture, grain, stippling, or micro-detail. Even ambient illumination, no glow, bloom, or light pools. Keep the scene uncluttered with clear gameplay readability. Wide landscape canvas.",
+      "size": "1024x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0e812ffc017e4fa9016adcf440e20487d2ba2cfbff009ec303",
+    "object": "response",
+    "created_at": 1792865344,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792865373,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "ig_0e812ffc017e4fa9016adcf44247dc87d2bc023e3a4b68c174",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "generate",
+        "background": "opaque",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Create a single PNG visual example illustrating a top-down, grid-based layout in the established Stronghold art direction. Environment only, no characters, creatures, UI, text, labels, or selection markers. Show a compact, readable fragment of a dark medieval-fantasy colony settlement from a fixed orthographic mostly top-down gameplay camera: a small roofless stone room with a clearly visible doorway connected to a straight grid-aligned stone path, a modest adjacent wooden storage/work structure, and a few sparse plants and rocks placed in distinct whole-cell footprints around open ground. Architecture and rectangular props align strictly to image axes; paths have right-angle intersections, walls follow straight cardinal cell rows, and all objects sit on an invisible consistent square placement grid. Do NOT draw grid lines, cell seams in natural terrain, checkerboard ground, or footprint boxes. Crisp clean SVG-like constructed outlines, dark brown/near-black contours, finer interior seams, broad flat color shapes, selective modest stepped matte cel shading. Simple consistent stone blocks, narrow continuous wall caps, thin faces; warm weathered wood, muted olive greens, charcoal stone, subdued earthy ground. Quiet sparse ground texture, no photo texture, grain, stippling, or micro-detail. Even ambient illumination, no glow, bloom, or light pools. Keep the scene uncluttered with clear gameplay readability. Wide landscape canvas.",
+        "size": "1024x1024"
+      },
+      {
+        "id": "rs_0e812ffc017e4fa9016adcf45cdf6c87d29ffed4faf0bbecdd",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3PRd9y0wezNT_1uWGi6oG4Jgr6bdiImjQmtUENaKSl2dO94-c3yNOSpWAitcZGUNj--hVQ2IJllE5sHZPxFL4h2mYipC6dEBQSLiggpZ0sJ8hs6dV6Mbf_DMtrmDYP6mrXr_p6hNuOOo64h2h1DqocBkGQ1gQMsAYSIhY9rVznICSjcDilgvX3xA6049N_GujXBHICtYuyeOmclcGwpiidXoZGGaVU2D8RLu6OM1iuUyZ8WWHgSRDDU9zfaaDTj7fkreOC5KdYve4X6QV7nDxtOC_i5Exy7dTPOwjv_BysU5eBHCV7XWzFMaqSuKyw4PPBxxEHQs5lDc9GgGYLm8Ad5sR9FYr5Lgodp-tAquQI0gQQ5LrKdOcLvbvaSBZ994n8s6Dnr48AuJUCRJlajdTY1V3IqJHnwoOtmGx-VSg0irDVQHddYgiscOpxsaRM3g-b_3h6R4J8vd5soD1vuWkfBtge4H51vKPAU-rHVwb1VxWBbp3lOJgOTBnpsjwojnBTnJeoguxvBKv5MybKVGs06BRxrndTIZnkaxTi0JJyBHy2hUlfdJaiScnesagSYmJ6zlJcrPmVFIdQulZBHzRBwyMHlezJsu_d94ZtP0bn3SS9aq7ujMwZ_p3nIGmR8k3K-zUB73-VXQa46t90fz7qGZNe-3YLKXjtw3cYaK4H5UtTBdEMZ-pUOjev3xXUFc99AuP0WEMlLoS4M2d9C4suYcVZStzeo-m4f21WpgwgTUKg3B4VvY-ToySlGmDoeLXQrzW3-S37duMWEMHc1FrvtxowHJbt2CIQftsAdOOq1TVvbkJYv4i_gLOgxfu-oSaGvhvLdCSFdzCuyd_2dd-U8qMj93uNY-hEyRvPB8oPLDyBQMhrk_KnhetIcah36PK7NJ45TAhAUFJUQPhcD7x92mYPjfxR0_sNYLVWBmmpvygnOse0lycoXQPsxzKDyyimocYyCdzMamPNIUqyi9vVyqdqRpiLDYV_vEaOK3LtnIhY7tDw-lhAqt-NIP0XgAfTQQtrHEzzHqhAAvPcWGETH4RlmJqc3rTq3jPqR2J2vvj-gKs5n3xjQNrZzbi_hBZCXMKMvJ4TMiVmOw2GAKyuR9sNbMQRp9EJEF4HT3bNFEL6E3z5HyVrk-TvD_fGIBGkwju8cuB1ATdkSZNRd_3W92IFaqDlM7e2qg6F-RxCGxfiuTHwHwLEcbYSQ4RlFEqpwhmXtQW2ijOAQuOdNxJr0tOgs4ibcgZlseqTsv6MiqAzeAK0Vk4jWCyRah-NomBFU27L1dtY7n3Ur3qXyDmX8011Vt1W-fJiEuIFRpWiqMUNud_-mZmAE_gNqyAQa_9HCXwTBA2senoeMNCPl6-UaFXlzardswb3CUVqlyJZEhK076v7rfTbk2jzwjmufdimAAE1rIYsuxh5DmtqhxPOqopW5kLUzf3ye__g8Wibp1RrsVNUr_GNvQr4AsH2RalLqZWsTMERQ8lB40ZIAcb_a4k-WM6J55SFzQQtidG44jQG6KwI8-6uA024VMPvYjiHSgp7uxDgf5L9GYAy11BGiDw93BiVR_Z3rwSq3pqjadSmHrm90BTDSySWREgMvewGR39yTjtsLq8HTkZkGkiYrDj5-3pKox9ypg7u1SEepHHJk88I--CJCFdUyUoBF4Rca9JSw___kt6nhvVeMCUFvLUHeIVR2liZWwoxAzNqxZpMzGyZvSjAXXGJTA5q6CHbup2MD3kCM9kLIQnxQ5ych0EwxTvS66khan1Uc_m-GD10lujctFiv8nOlfrWGwyulytTYBqEtmi5BPhiI1YI2S5mZjfIijDXgUltZlem7WloqT3tJkt1DX4brOhV5eCSVcBNAsWkhb2bma5AazLh6J0ZC_Unvi97CaiCcm5i-R7BlzVOuwIhEUaOyYmNZpJAwmunMcoUExBkCUlsmZyEpERFpkt6UjYJO7MIN4jii1drYAgmk2UR6h5XBfyF7LvzAmzpqcy_vR7kaKb6oL_IwO-5fULCKpVCm0-_6a2DrhjQ3s7zba139P3A7XlwV_OzMEtNGQj5CS_Gy3QNMxu6oMraNxtKLqNwfQRcpUe7sfa_LZYU6FDyXcKoc4K_7gn3W99",
+        "summary": []
+      },
+      {
+        "id": "msg_0e812ffc017e4fa9016adcf45d65f487d28d9ac5610bfa03f6",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\"message\":\"Generated one PNG example focused on the top-down, grid-aligned layout, keeping the established drawing language and leaving instruction proposals unchanged.\",\"highlights\":[],\"quick_replies\":[],\"instruction_proposals\":[],\"explore_another_detail\":false}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 1538,
+        "input_tokens_details": {
+          "image_tokens": 1250,
+          "text_tokens": 288
+        },
+        "output_tokens": 439,
+        "output_tokens_details": {
+          "image_tokens": 439,
+          "text_tokens": 0
+        },
+        "total_tokens": 1977
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "auto",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1024x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 5354,
+      "input_tokens_details": {
+        "cache_write_tokens": 3696,
+        "cached_tokens": 0
+      },
+      "output_tokens": 396,
+      "output_tokens_details": {
+        "reasoning_tokens": 52
+      },
+      "total_tokens": 5750
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

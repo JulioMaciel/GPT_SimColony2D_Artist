@@ -22,9 +22,9 @@ function setup() {
   return { root, store, close() { store.close(); fs.rmSync(root, { recursive: true, force: true }); } };
 }
 
-test("all optional scene controls and two creature controls restore at inherit for legacy settings", () => {
+test("optional scene controls and per-art creature controls restore legacy settings", () => {
   assert.equal(CONTROLS.length, 38);
-  assert.equal(CREATURE_CONTROLS.length, 28);
+  assert.equal(CREATURE_CONTROLS.length, 31);
   assert.equal(new Set(CONTROLS.map(([key]) => key)).size, 38);
   const old = normalizeWeights({ texture: -125, structure: 730 });
   for (const { key } of SCENE_DIRECTION_PARAMETERS) {
@@ -51,7 +51,8 @@ test("inherit keeps new and refinement prompts stable for the version 3 composer
     const prompt = composeCreature(c, parent, CREATURE_WEIGHTS, "", [], [], []);
     assert.match(prompt, /PER-ART CREATURE FEATURES/);
     assert.match(prompt, /Nose = 0 \(none\): omit/);
-    assert.match(prompt, /Waist definition = 0 \(none\)/);
+    assert.match(prompt, /Waist position = 0 \(none\)/);
+    assert.match(prompt, /Bottom roundness = 0 \(Current \/ inherit\)/);
     assert.doesNotMatch(prompt, /ART-DIRECTION CONTROL INTENT/);
   }
 });
@@ -97,6 +98,196 @@ test("absolute controls distinguish base style, parent change and the final base
   const restored = controlInstructions("scenes", defaultParent, lowParent);
   assert.match(restored, /return to the documented base-style level/);
   assert.match(restored, /increase relative to the Parent/);
+});
+
+test("SVG coordinates three environment properties without rewriting sibling values", () => {
+  const parent = { ...DEFAULT_WEIGHTS, texture: 48, gradient_colors: 32 };
+  const selected = { ...parent, svg_style: 65 };
+  const saved = structuredClone(selected);
+  const svg = controlInstructions("scenes", selected, parent);
+  assert.match(svg, /cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas/);
+  assert.match(svg, /No specific fine adjustment was submitted/);
+  assert.match(svg, /Preserve unchanged properties except the contour treatment, surface marks and matte color-area simplification/);
+  assert.doesNotMatch(svg, /preserve every unchanged control's visible treatment|Specifically submitted fine adjustments/);
+  assert.deepEqual(selected, saved);
+  const fresh = controlInstructions("scenes", { ...DEFAULT_WEIGHTS, svg_style: 65 });
+  assert.match(fresh, /compared with the documented base style \(clean, crisp SVG-like contours/);
+  const decrease = controlInstructions("scenes", { ...selected, svg_style: 20 }, selected);
+  assert.match(decrease, /decrease relative to the Parent, toward more organic controlled contours, more selective material marks and smaller matte color areas/);
+  assert.equal(controlInstructions("scenes", parent, parent), "");
+  const fine = controlInstructions("scenes", { ...selected, texture: 55, ground_detail: 3 }, parent);
+  assert.match(fine, /Specifically submitted fine adjustments \(Surface texture, Ground detail density\)/);
+  assert.match(fine, /Ground-specific marks take precedence over general Surface texture on natural ground/);
+  const inherit = controlInstructions("scenes", { ...selected, ground_detail: 0 }, { ...parent, ground_detail: 3 });
+  assert.match(inherit, /Current \/ inherit withdraws this fine override/);
+  assert.match(inherit, /No specific fine adjustment was submitted/);
+  const scoped = controlInstructions("scenes", { ...selected, ground_detail: 3 }, parent, { keys: ["svg_style", "texture"] });
+  assert.doesNotMatch(scoped, /Ground detail density:/);
+  assert.match(scoped, /No specific fine adjustment was submitted/);
+  assert.doesNotMatch(controlInstructions("creatures", { ...CREATURE_WEIGHTS, svg_style: 80, shading: 20 }), /environment materials|pronounced shared direction/);
+});
+
+
+test("creature SVG treatment coordinates drawing while submitted fine controls retain their scopes", () => {
+  const parent = { ...CREATURE_WEIGHTS, texture: 48, line_cleanliness: 4 };
+  const targets = { ...parent, svg_style: 65 };
+  const original = structuredClone(targets);
+  const svg = controlInstructions("creatures", targets, parent);
+  assert.match(svg, /SVG drawing style: make a pronounced increase/);
+  assert.match(svg, /creature materials/);
+  assert.match(svg, /No specific fine adjustment was submitted/);
+  assert.match(svg, /When increasing SVG drawing style, redraw existing shell scutes/);
+  assert.match(svg, /Reduce mottling, fine grain, scratchy marks and painterly color variation/);
+  assert.match(svg, /independent feature targets explicitly require a change/);
+  assert.match(svg, /Preserve unchanged properties except the contour treatment/);
+  assert.doesNotMatch(svg, /environment materials|Ground-specific/);
+  assert.deepEqual(targets, original);
+  const paired = controlInstructions("creatures", { ...targets, texture: 55, line_cleanliness: 8, matte_transitions: 3 }, parent);
+  assert.match(paired, /Specifically submitted fine adjustments \(Surface texture, Line cleanliness, Matte color transitions\)/);
+  const reset = controlInstructions("creatures", { ...targets, line_cleanliness: 0 }, parent);
+  assert.match(reset, /Current \/ inherit withdraws this fine override/);
+  assert.match(reset, /No specific fine adjustment was submitted/);
+  assert.match(controlInstructions("creatures", { ...targets, svg_style: 20 }, targets), /decrease relative to the Parent/);
+  const legacy: Record<string, number> = { ...parent }; delete legacy.svg_style;
+  assert.equal(normalizeCreatureWeights(legacy).svg_style, CREATURE_WEIGHTS.svg_style);
+  assert.equal(controlInstructions("creatures", CREATURE_WEIGHTS, legacy), controlInstructions("creatures", CREATURE_WEIGHTS, normalizeCreatureWeights(legacy)));
+  assert.match(controlDescription("svg_style", "", "creatures"), /transparent PNG/);
+});
+
+test("creature SVG submission, deferral and carried controls compile into frozen requests", () => {
+  const f = setup();
+  try {
+    const scene = f.store.createCreature({ kind: "pawn", species: "human" });
+    const root = f.store.prepare(scene.id, "", { ...CREATURE_WEIGHTS, texture: 48 }, "", "legacy frozen request", []);
+    const parent = f.store.importResult(root.id, png);
+    delete parent.targets.svg_style;
+    const studio = new Studio(f.store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
+    const input = { sceneId: scene.id, parentId: parent.id, targets: { ...normalizeCreatureWeights(parent.targets), svg_style: 65, texture: 55 }, note: "", annotationIds: [] };
+    const both = studio.prepare({ ...input, controlChoices: { svg_style: "submit", texture: "submit" } });
+    assert.match(both.prompt, /Specifically submitted fine adjustments \(Surface texture\)/);
+    assert.match(both.prompt, /creature materials/);
+    assert.match(both.prompt, /When increasing SVG drawing style, redraw existing shell scutes/);
+    const deferred = studio.prepare({ ...input, controlChoices: { svg_style: "submit", texture: "defer" } });
+    assert.equal(deferred.targets.texture, 48);
+    assert.match(deferred.prompt, /No specific fine adjustment was submitted/);
+    const svgDeferred = studio.prepare({ ...input, controlChoices: { svg_style: "defer", texture: "submit" } });
+    assert.doesNotMatch(svgDeferred.prompt, /SVG treatment precedence|SVG drawing style: make/);
+    const result = f.store.importResult(both.id, png);
+    // Simulate a request saved before the improved shell instructions existed.
+    const originalSvg = both.control_requests!.find((item) => item.control_key === "svg_style")!;
+    originalSvg.instruction = originalSvg.comment = "- SVG drawing style: increase clean contours, quiet marks and flat fills.";
+    const carried = studio.prepare({ ...input, parentId: result.id });
+    assert.match(carried.prompt, /Specifically submitted fine adjustments \(Surface texture\)/);
+    assert.match(carried.prompt, /Creature SVG material guidance for the carried direction:.*redraw existing shell scutes/);
+    const frozen = JSON.parse(fs.readFileSync(path.join(f.root, "jobs", both.id, "request.json"), "utf8"));
+    assert.match(frozen.prompt_structure.user_content, /Specifically submitted fine adjustments \(Surface texture\)/);
+  } finally { f.close(); }
+});
+
+test("submitted and deferred SVG fine-tuning freezes correctly against a legacy parent", () => {
+  const f = setup();
+  try {
+    const scene = f.store.createScene({ title: "Workshop", brief: "A tree, rock and wooden chest.", tags: [], aspect: "1536x1024" });
+    const root = f.store.prepare(scene.id, "", { ...DEFAULT_WEIGHTS, texture: 48 }, "", "legacy frozen request", []);
+    const parent = f.store.importResult(root.id, png);
+    delete parent.targets.svg_style;
+    const original = fs.readFileSync(path.join(f.root, "jobs", root.id, "request.json"), "utf8");
+    const guides = structuredClone(f.store.data.guides);
+    const studio = new Studio(f.store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
+    const input = { sceneId: scene.id, parentId: parent.id, targets: { ...normalizeWeights(parent.targets), svg_style: 65, texture: 55 }, note: "", annotationIds: [] };
+    const both = studio.prepare({ ...input, controlChoices: { svg_style: "submit", texture: "submit" } });
+    assert.match(both.prompt, /Specifically submitted fine adjustments \(Surface texture\)/);
+    assert.doesNotMatch(both.prompt, /No specific fine adjustment was submitted|preserve every unchanged control's visible treatment/);
+    assert.equal(both.targets.texture, 55);
+    const deferred = studio.prepare({ ...input, controlChoices: { svg_style: "submit", texture: "defer" } });
+    assert.equal(deferred.targets.texture, 48);
+    assert.match(deferred.prompt, /No specific fine adjustment was submitted/);
+    assert.doesNotMatch(deferred.prompt, /Specifically submitted fine adjustments|Surface texture: make/);
+    const svgDeferred = studio.prepare({ ...input, controlChoices: { svg_style: "defer", texture: "submit" } });
+    assert.doesNotMatch(svgDeferred.prompt, /SVG treatment precedence|SVG drawing style: make/);
+    const result = f.store.importResult(both.id, png);
+    const carried = studio.prepare({ ...input, parentId: result.id });
+    assert.match(carried.prompt, /CONTROL OUTCOMES STILL TO VERIFY/);
+    assert.match(carried.prompt, /Specifically submitted fine adjustments \(Surface texture\)/);
+    assert.doesNotMatch(carried.prompt, /No specific fine adjustment was submitted|preserve every unchanged control's visible treatment/);
+    assert.deepEqual(f.store.data.guides, guides);
+    assert.equal(fs.readFileSync(path.join(f.root, "jobs", root.id, "request.json"), "utf8"), original);
+    const frozen = JSON.parse(fs.readFileSync(path.join(f.root, "jobs", both.id, "request.json"), "utf8"));
+    assert.match(frozen.prompt_structure.user_content, /Specifically submitted fine adjustments \(Surface texture\)/);
+    assert.equal(frozen.control_intent.controls.find((control: any) => control.control_key === "texture").disposition, "submitted");
+  } finally { f.close(); }
+});
+
+test("environment outline and shading defaults remain distinct from creature and lighting choices", () => {
+  assert.match(controlDescription("outlines"), /standalone natural and built objects/);
+  assert.match(controlDescription("outline_hierarchy"), /Trees, rocks and other standalone natural assets belong with built gameplay objects/);
+  assert.match(controlDescription("shading"), /subtle matte stepped form shading under even ambient illumination/);
+  assert.doesNotMatch(controlDescription("shading", "", "creatures"), /pronounced shared direction|top\/side planes/);
+  const increased = { ...DEFAULT_WEIGHTS, lighting_directionality: 5 };
+  assert.doesNotMatch(controlInstructions("scenes", increased), /Shared form-shading direction:|from Current/);
+  const chosen = { ...increased, lighting_direction: 4 };
+  assert.match(controlInstructions("scenes", chosen, increased), /Shared form-shading direction: from South-east/);
+  assert.doesNotMatch(controlInstructions("scenes", chosen, DEFAULT_WEIGHTS, { keys: ["texture"] }), /Shared form-shading direction/);
+});
+
+test("workshop environment defaults and scoped refinements preserve parent content and frozen history", () => {
+  const f = setup();
+  try {
+    const studio = new Studio(f.store, { async request() { throw Error("No provider call expected"); } }, () => {}, () => {});
+    const scene = f.store.createScene({ title: "Workshop banks and props", brief: "A riverbank, a natural rock wall, loose boulders, a door and a chest.", tags: [], aspect: "1536x1024" });
+    const fresh = studio.prepare({ sceneId: scene.id, parentId: "", targets: DEFAULT_WEIGHTS, note: "", annotationIds: [] });
+    assert.match(fresh.prompt, /banks restrained natural bends and irregular contours within the assigned occupied cells/);
+    assert.match(fresh.prompt, /default to a continuous geological mass/);
+    assert.match(fresh.prompt, /loose individual rocks distinct silhouettes/);
+    assert.match(fresh.prompt, /default doors, chests, furniture and their frames to plain functional construction/i);
+    assert.doesNotMatch(fresh.prompt, /with orthogonal runs, stepped banks|favor a formation of individual rocks over/);
+    assert.equal(fresh.targets.ornament, 25);
+    assert.equal(fresh.targets.natural_boundaries, 0);
+    const frozenPath = path.join(f.root, "jobs", fresh.id, "request.json");
+    const original = fs.readFileSync(frozenPath, "utf8");
+    const parent = f.store.importResult(fresh.id, png);
+    const guides = structuredClone(f.store.data.guides);
+    const input = { sceneId: scene.id, parentId: parent.id, note: "", annotationIds: [] };
+    for (const natural_boundaries of [-6, 6]) {
+      const changed = studio.prepare({ ...input, targets: { ...DEFAULT_WEIGHTS, natural_boundaries }, controlChoices: { natural_boundaries: "submit" } });
+      assert.match(changed.prompt, natural_boundaries > 0 ? /toward More clearly stepped cell boundaries/ : /toward More natural contours within occupied cells/);
+      assert.match(changed.prompt, /changing squareness alone must not fuse separate rocks or split a continuous formation/);
+      assert.match(changed.prompt, /takes precedence over generic contour-preservation wording/);
+    }
+    const ornateTargets = { ...DEFAULT_WEIGHTS, ornament: 35 };
+    const ornate = studio.prepare({ ...input, targets: ornateTargets, controlChoices: { ornament: "submit" } });
+    assert.match(ornate.prompt, /Decorative trim: make a clear increase relative to the Parent/);
+    assert.match(ornate.prompt, /may override the plain default within this scope/);
+    assert.match(ornate.prompt, /Preserve functional hinges, bolts, fasteners, plank divisions, joints/);
+    assert.equal(ornate.targets.hardware, DEFAULT_WEIGHTS.hardware);
+    assert.equal(ornate.targets.structure, DEFAULT_WEIGHTS.structure);
+    assert.equal(ornate.targets.texture, DEFAULT_WEIGHTS.texture);
+    const ornamentParent = { ...ornateTargets, natural_boundaries: 6 };
+    const unrelated = controlInstructions("scenes", { ...ornamentParent, shading: 30 }, ornamentParent);
+    assert.doesNotMatch(unrelated, /Decorative trim:|Natural-boundary squareness:/);
+    assert.match(unrelated, /preserve every unchanged control's visible treatment/);
+    assert.equal(controlInstructions("scenes", ornamentParent, ornamentParent), "");
+    const inherit = directionParameterInstructions("scenes", ornateTargets, ornamentParent);
+    assert.match(inherit, /withdraw this explicit adjustment and use Current \/ inherit/);
+    assert.match(inherit, /zero does not mean to undo or reverse an earlier image change/);
+    const trimLess = controlInstructions("scenes", DEFAULT_WEIGHTS, ornateTargets);
+    assert.match(trimLess, /Decorative trim: make a clear decrease relative to the Parent/);
+    assert.match(trimLess, /return to the documented base-style level \(plain functional doors/);
+    const conversion = studio.prepare({ ...input, targets: DEFAULT_WEIGHTS, note: "Convert only the natural rock wall into one continuous formation within its footprint; preserve the loose rocks." });
+    assert.match(conversion.prompt, /unless an explicit request targets their conversion/);
+    assert.match(conversion.prompt, /Convert only the natural rock wall into one continuous formation/);
+    assert.equal(fs.readFileSync(frozenPath, "utf8"), original);
+    assert.deepEqual(f.store.data.guides, guides);
+  } finally { f.close(); }
+});
+
+test("environment decoration and rock controls remain independent from creature semantics", () => {
+  assert.match(controlDescription("ornament"), /Base: plain functional doors, chests, furniture/);
+  assert.match(controlDescription("ornament", "", "creatures"), /Base: mostly plain materials with rare, restrained decoration/);
+  assert.doesNotMatch(controlInstructions("creatures", { ...CREATURE_WEIGHTS, ornament: 35 }, CREATURE_WEIGHTS), /doors, chests|plain default|geological/);
+  const facets = directionParameterInstructions("scenes", { ...DEFAULT_WEIGHTS, rock_facets: 5 });
+  assert.match(facets, /subdivisions are facets, not extra rock objects/);
+  assert.match(facets, /Keep silhouettes, snapped footprints and camera fixed/);
 });
 
 test("control semantics cover large legacy values, material precedence, and module scope", () => {

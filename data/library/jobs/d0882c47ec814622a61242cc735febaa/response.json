@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_07dbe922a03e7ca2016ae0040f014087d2aa2b7950b61c2528",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 13470,
+    "input_tokens_details": {
+      "cache_write_tokens": 1195,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1195
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 621,
+    "output_tokens_details": {
+      "reasoning_tokens": 118
+    },
+    "total_tokens": 14091
+  },
+  "image_usage": {
+    "input_tokens": 6061,
+    "input_tokens_details": {
+      "image_tokens": 5529,
+      "text_tokens": 532
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 6404
+  },
+  "revised_prompt": "Refine the supplied Parent image, Cursed Woodland · 37, using it as the exact starting canvas. Produce exactly one PNG at 1536×1024. This is a drawing-treatment refinement, not a redesign or file-format change.\n\nKeep the scene identity, object count, overall composition and placement, camera, orthographic mostly top-down view, cardinal orientation, square invisible grid alignment, snapped footprints, and all unrelated geometry unchanged. Retain the roofless single-level timber workroom, its visible south-facing entrance, the central work area and functional furnishings, separate preparation bench, sealed resin casks on their stand, woodcutting block and logs, and the connected cardinal hauling path with clear access. Keep the existing compact twisted trees, thorn shrubs, selective dead branches, restrained burgundy foliage, open clearing, quiet dark soil, and perimeter gaps. No new objects or removals. Do not add people, creatures, UI, text, labels, selection markers, snow, glow, flames, or supernatural effects.\n\nApply the requested pronounced increase in clean SVG-like drawing treatment relative to the Parent, visibly above the baseline: cleaner, more controlled crisp contours; much quieter, sparse low-contrast fine surface marks; broader, flatter matte color areas. Coordinate this treatment across timber, stone, ground, and foliage. Simplify excessive tiny grain, mottling, and speckled ground variation without blurring or smearing. Preserve material identity and structural richness: clear plank divisions, timber joints and hardware; readable wall edges and capstones; broad distinct leaf groups, recognizable twisted tree silhouettes and branches; broad wood and stone facets; legible props and their functional construction. Retain strong, clean dark outer contours on standalone trees, shrubs and objects, with finer interior divisions. Keep the forest soil continuous and quiet, with no grid lines, checkerboard, square ground patches, or cell-boundary seams.\n\nPreserve the Parent's muted dark medieval-fantasy palette, ambient brightness, even ambient illumination, subtle matte stepped shading and small contact shadows. Maintain readable midtones and clear top/side planes without adding directional lighting, dramatic contrast, gradients, bloom, or local light pools. The result should read clearly at gameplay scale, with a calm playable clearing and connected walking space. The selected reference images provide drawing-language inspiration only; do not copy their layouts or incidental contents.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\d0882c47ec814622a61242cc735febaa\\9ec7c0cd6dab45ffabe93551748b1da4.json",
+  "generated_at": "2026-10-27T01:52:39Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

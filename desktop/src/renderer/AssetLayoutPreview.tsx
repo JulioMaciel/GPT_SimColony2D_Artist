@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Grid2X2, MousePointer2 } from "lucide-react";
 import type { Revision, Scene } from "../shared/types";
+import { Help } from "./Help";
 import { PATH_TILES, pathMaskAt } from "../shared/paths";
 import { WALL_TILES } from "../shared/walls";
 
@@ -152,7 +153,7 @@ export function AssetLayoutPreview({ scenes, revisions }: { scenes: Scene[]; rev
     <div className="page asset-layout-page">
       <div className="page-heading">
         <div><span className="eyebrow">LOCAL ASSET COMPOSITION</span><h1>Combined layout preview<span className="heading-dot">.</span></h1>
-          <p>Place connected paths and walls over a repeating terrain texture to inspect how the materials work together.</p></div>
+          <Help summary="About layout preview"><p>Place connected paths and walls over a repeating terrain texture to inspect how the materials work together.</p></Help></div>
       </div>
       <div className="asset-layout-controls">
         {(["terrain", "paths", "walls"] as AssetKind[]).map((kind) => {

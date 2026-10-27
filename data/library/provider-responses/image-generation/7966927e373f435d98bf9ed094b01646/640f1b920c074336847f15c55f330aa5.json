@@ -1,0 +1,190 @@
+{
+  "responseId": "resp_0c3d170c8909db28016adff989071487d2be18fa2256992344",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 6852,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 773,
+    "output_tokens_details": {
+      "reasoning_tokens": 276
+    },
+    "total_tokens": 7625
+  },
+  "imageUsage": {
+    "input_tokens": 2094,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 494
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2437
+  },
+  "revisedPrompt": "Generate exactly one PNG sprite sheet, 768×512, transparent background. Exactly one adult female high elf farmer identity shown in THREE equal horizontal cells, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Same identity, outfit, proportions, scale and alignment in all views. Full compact torso-only creature silhouettes, centered with even transparent margins. No arms, hands, fingers, legs, feet, paws, weapons or props. No scenery, ground, cast shadow, text, labels, cell borders or guides.\n\nCharacter: adult female high elf farmer, narrow elegant face, swept pale-blond hair in a tidy low bun/braid grouping, wearing a broad woven straw sunhat with dark simple band, a homespun earthy brown/olive farmer tunic covering the whole compact body, and a plain brown work belt. Restrained elegant trim, practical fabric, modest matte cel shading, clean dark contours, selective interior lines, high-detail but compact readable forms. Maintain the parent's body anchor and compact torso silhouette; no separate waist/pelvis division. North view must show the back of hat, hair and tunic; east is strict profile facing right; south is front. Keep the three views aligned and same scale.\n\nApply exact per-art feature targets in every relevant view: nose clearly defined and prominent (5), mouth line clearly defined and prominent (5), separate clearly defined prominent eyebrows (5), one readable clearly defined prominent scar mark (5), preferably a small scar across one cheek with consistent placement in profile/front and matching visible placement logic on back. Teeth/fangs none (0); ears none at all (0), even though elf; hands none (0); tattoos none (0); no visible waist division (0). Preserve the same eyes and hairstyle. Neutral restrained adult expression, no other changes to expression. No teeth, no ears peeking through hair or hat. Scar is a clean healed mark, no wound or gore.\n\nUse the provided master collage only as drawing-language guidance: polished fantasy character-sheet illustration, warm earthy palette, clean dark linework, refined grouped hair, selectively textured cloth, subtle matte cel shading. Do not copy any extra character, weapons, or objects from the collage. Do not reproduce the source black background; output transparent.",
+  "imageToolCallIds": [
+    "ig_0c3d170c8909db28016adff98e382c87d299257b6c7c6bc397"
+  ],
+  "imageToolCalls": [
+    {
+      "id": "ig_0c3d170c8909db28016adff98e382c87d299257b6c7c6bc397",
+      "type": "image_generation_call",
+      "status": "completed",
+      "action": "edit",
+      "background": "transparent",
+      "output_format": "png",
+      "quality": "medium",
+      "revised_prompt": "Generate exactly one PNG sprite sheet, 768×512, transparent background. Exactly one adult female high elf farmer identity shown in THREE equal horizontal cells, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Same identity, outfit, proportions, scale and alignment in all views. Full compact torso-only creature silhouettes, centered with even transparent margins. No arms, hands, fingers, legs, feet, paws, weapons or props. No scenery, ground, cast shadow, text, labels, cell borders or guides.\n\nCharacter: adult female high elf farmer, narrow elegant face, swept pale-blond hair in a tidy low bun/braid grouping, wearing a broad woven straw sunhat with dark simple band, a homespun earthy brown/olive farmer tunic covering the whole compact body, and a plain brown work belt. Restrained elegant trim, practical fabric, modest matte cel shading, clean dark contours, selective interior lines, high-detail but compact readable forms. Maintain the parent's body anchor and compact torso silhouette; no separate waist/pelvis division. North view must show the back of hat, hair and tunic; east is strict profile facing right; south is front. Keep the three views aligned and same scale.\n\nApply exact per-art feature targets in every relevant view: nose clearly defined and prominent (5), mouth line clearly defined and prominent (5), separate clearly defined prominent eyebrows (5), one readable clearly defined prominent scar mark (5), preferably a small scar across one cheek with consistent placement in profile/front and matching visible placement logic on back. Teeth/fangs none (0); ears none at all (0), even though elf; hands none (0); tattoos none (0); no visible waist division (0). Preserve the same eyes and hairstyle. Neutral restrained adult expression, no other changes to expression. No teeth, no ears peeking through hair or hat. Scar is a clean healed mark, no wound or gore.\n\nUse the provided master collage only as drawing-language guidance: polished fantasy character-sheet illustration, warm earthy palette, clean dark linework, refined grouped hair, selectively textured cloth, subtle matte cel shading. Do not copy any extra character, weapons, or objects from the collage. Do not reproduce the source black background; output transparent.",
+      "size": "1536x1024"
+    }
+  ],
+  "envelope": {
+    "id": "resp_0c3d170c8909db28016adff989071487d2be18fa2256992344",
+    "object": "response",
+    "created_at": 1793063305,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1793063337,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0c3d170c8909db28016adff989e5d487d2909ee2b53802dd2e",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_mpfMy0K-D6b5rjrQ1Pz7g-feM_Ooqbd3PYaVpql0N2_3g8Qtrcs0Kg7nb8aXSc2tAeDV--KnLXW0pZJL3BwjVAd87p1jG8O7-HC9Dh5oiK6sUkKQiMqQubJsJJMJHViq1mWF2eIE6oClS_fHjnMs9-Lt25l8kU3GCkzTyUQ-DY7XQrTm1syoHchmL7xF4pgcv-4ir9u0N8n6qkiZKRrsM_n_NN6V2Pn_P6qOCEhKy8b124FRbyv0kervempaIQwOMbJDUOhHRCZaT6bSZv61slt60iaJX6QHKg24WvQXIIzsYVeyWcrSA3d3QJEh2mypX9gJErt5zjRkVvSP-OpJZLJbE2dh9A0yIDwajy4qqa26Ps6ArTWmGgmdsFPKOTE9y7XKm2V-mIe6sRyRROQseN6qAIPlbYnOd0waFpPj2xzqgCyMXrzMOe6uXqbD8CjQCoEzwJi6RZPDtT7zUyE6QhLw2QwBPRpiJyzirkeg7V3fWYcsNLtv74qbgc6W_jqCuY8L2aOMJoEBNkaFkghVdRI0ydsFUZr-2esN6Q8m46mQJ5FF44o-3CSYxrzTNLWNc9OZXOQ8MopT8XAxbiCubeeuhvhYfIp8ERvBTBb9i9f2qR5Es-zd9aAtKosXUTiUbg7oMBzpaW0FovjxZTtOdlSHvrLg20Ml9gA5H2HZ4LnB6_Yb3PDrdo_71NoJ5DHi27GVk2C85EwzeQAWpKN-7CI7m56_6y6dOYeoDg-G5mRYbhHdzdhhX3kstvTZdunb4RJbHkaZa2OBgg-Di5N-VqRnwSj66nsLCRCfzDFfRKGGJLVXplCipI856HmPnFlEHxbHcEy3yDz8-ngHPTaCFMjbGNUxo1RCtR5c6yn8tBaNO8bun0i6r1ZVqe39rccKIlPnE_fjt9sE7ojzz9SXWdMhkOofok0E8ZMjvvOf94ZLBxzJ2fFQDYMgUqRXhZarrwRMEqbXLsuIL5MOeGjz00cNxsY9ls_dKmvn2ZOYKuOgaf_IwF54fXM4nNqeQpJT2HPcWA82ZIbnU5Ck-_qW0PGeuBrQRj2qmh-4sGt2vdCqmHpzQRfnqrUt8LDronHqavrC2UDsPG7KG9I2A6dpg3uI7CvYDWt2kT7rCJXvviNptddeazes0lNckkvHwN9UmPOoUzPnTwGtEaICMJRWM4tos0nMrlVgPQqdsMSxARB3WzuVXkUgvg9bgs4sNM6vCznvIspAkValgDC4fgsuiLkCEPRyL7-Movw-4Y1aGDHfDujyk9GVCNJXSCyIGWFyDmqXZh-Y9dBlgEpeNZSA8ZIavrDhh7hNRZMH3vt82_-pr2CCPBFSR2ASINRp4Lx77-INxl0VjdUasb9vp0_wAr3hGA1TI2gS1BeNYteCOS5gPmV4V6iQU1Ks62aK2hTG4-EjXFMUpASEGJmIALKg1DKbZVdaAIb9xUnMOilLsebBdVHm03q9MoQrSEnZ-Cw-RUQYAFYBnfKR2ZTwH4ij7RwRbyyX82Ng9m6Yv8-v5ErfPoQ2Zcr_peez5kbC4FiyFGcFZce-UIYWKrIPqIDRNKUgj75HgxQX89eg1YGzee_1lMPZZSxNmSoqY6qaQRxglBuE6Jjeb-rDIKC1zeRq2W6kchXHeHEdcusxKf6oKltOwzMC9pic4wjjebAoaMeOIeICSN12JDJRcOp6iNygvPkYjS9UI9kymPkyr000YEBadjzv2zLb-yI-pOnMWV-nswggN5bKqeeE5S30sJf-IM_b54IgRGevq3xMG-ZeYMoSlEWmG4sLqp_v5e64kfAUWXX2uLJAZgCMS7y-Cf3Ld47p9hP9aP8t4tHEbLClVz6IY0MBdKYmXUH4AsIqj3aLOnc37r13FCNrd-w_iolSQoUr-5dpOwX3kz_XLGw5FsCoFCNw-asaI-dWCLvQ2Fz-fZYSfpGGFKMw2j5inO6AoZVAo_AKsJc9zFkRUUy-dC0L1sgbqZK2Af_mIKGbhiWn3UglYH_aka4mtQJEpF2tF_3_bQbExZ8bh7zUgTF1I8O1aFhsbXE9Z2qtkneA1T0sd6nauuAZTvgdp2Gxh-EX30pS2xjXGIraaYqDPr8Oaxyw94ME0copXG5OpNHlp9EZoXarzkqg1LMl-pWaRlzpXZzXpaCzT3SSQynB3qoPkQYTd36PWnv903mxGmhBSEhZP3lbOU4VTreWQoX00l0AGQGzod_wIxuGZgeiCKP-h9GRjG_bJEEUHAmRV43z3O6nDFOwjdJfkmv9t0UZxiBkox3BdPaQ4Mdd_rnBUiVGSSL9ttMLmSeGymDE81Ve7V99JmLmHINYcU2BjEvU3Jy8PdyCpPUww5E59DzJYKgCS7nNsL9KWmFRKzLYpSoBhlsHV33d5UsV3YZ1-PcRKj0eEBIfSr8ITLecun_XLKFWsHaejujW98nKWFstGVhv0FplYOq5Nx6havLA99WuF9tcNkzZsZe0decEKTqtmbehG-YhPqnKxRKpDjyK7NST8ezz59CKPaP4VgeBnPO5UlPN0Ss6ZEY_5w-_Rc8tMkfwCIQtD0fRgDfnkMeVM0JXyEc6Qvj3J3xjlP_br61AyThg96EhNjgvSLkuFVAc4gM3oeusX0T8vsDs0S-i_3IpVefvFzwDYB8Ltw-aFuLsgO9XM0Dr0IfTezn5bDV4ArHfakPKB8jOj4SJG_5itjhoOOwoDlmbv0zU9Pjx4-qoT8aUdEB5sGVpAgyUj-LEHxXyn-Y1TNOw0tCDETz9eDhDtGq2mZcTXcRJH4DrAz7cywSgIp9GdgJ2UO7WwA3l2DuYmeJYkhkWIQkrhzViMgdynohWWedUu6r5rtzQVL0Mm0w40Uhe7jLcLzvCCO5aM3JGn23riY-GI9QLn9V1TffaHl3iV5kwddHZu4Q7rAaA2eNmCWjtKHlvOZwXQlyhd7lM_d9ErnaHexRA_vow2kyq9encHIGu2MeH_j62RIakVw4N91yu5EyRk3jTD8SKgey2JEc2H7TpIyy_8lBIPlJ6Vq7bXtPasulSQavhtRnmbqwfn7LZOI2TnO933bNqFuuRzhWnBRiuVdWMCwg2uakzvbXM09j3tV_AVom0X66pSLJ9Thh_xBGEKioTnhKgbAY0VDf5PvxPGsSr01amznCtMveAGwv5VKb0gm8JFwBAZxC0b8hWwKOcFf9xS8vEZJNp3bsL2fuvnp1SfwI48xmukSGrBtPrNfWzg4Zx3jigSnp-mK24llfzOZ5_TpVXaYuuKpy7ccsqGqUmsvimL1rIH_iRYgKEmd1VihgHCGRjo-0r8PGMRNN2Hv2ugMPzRdzGFnDjvCRPIdpSOiIrJn8nzp1VMcWqfrSkthX1SP2GDGCMBZxTRDNjgXfDF6-ab8VLUlBfGQv_ITYlexFe_THdIyb_A0D7YO4V-OHVYILh8c-8HBiiLRw8JGNII4UmGLeK-88AFbHPGTyUuW83aeBPmwXLAhqQPaf--Bb8ut8VcwzJdEuEuMlAB3yDS1eOLahRmYFn0raQgVok3fhdQxNQylebl8QK8mW6nDg4w-W52I--ajHto1PufXjpbte8Rui2dPIHZyGQRAfzXcPF_7B2s5wBZN7J3RMtXJ9Q-CKOFIMl1WqRpNScOm0VGm5fdS2svinbv4muAe76SMDciH9sgmQ47GTea9EuaHVrEM3vuAy_Pp7GoEN7j24BlIqgRnvomSbGb6tcrzu0YiaNLRm59m66OQOgmyHcY6TZRLPIG79LqIxv3UwO2jbl4x9q1MyIAZUGDJTv1VYNIpLp_CsfD6Wjikn8YIFb3J_Kg9aAsDLGEccK5C7YeeZkXX0A1nSc_0vznhI3wR8B5ESIDo_h0scfE9hbmyh3uH-oA-CkTF3D45FVYV0gN9paADDGhPtzqbs_01L16R3SkZ5OLnmPDZWPq3yKGqR_xnCq2wgj-ZcIKO5D2eEdbfJnV_iJV0BtREn5zETNaft7x8WkEg5C_WiEykA6OmT2NowFAybnYLNJPQSYRbOqBvPxCh3k74Njj90YBPhG3V2zKP5FgguywSWy97XmniA8UHgQE07jE-vmrUSpjEuPe5ANlAFBvYzAXwhF60YpI8ecHC5_UZKZwQddOWe5_aAfrmgHfHSdGKPDOwdpdiRYYpks1agfqTf8T2YbcNOEStyJUcNfAupc6OAgyS5-SoI5wLIMGi2oEZq5z9j7A90vjl2yAbUwAYz8As2Xei-Afr2b38jQt4IG69X-7cKEfQ8njPjIwwIg7U81_IVTDbEN9R6vIeCxV2nx2yQHjvJH91EnKAXBdKuKbRSSgD1x_wwNw-FcovfIAuetKlRGJZa-fKY_taO823DL6DtTTDe8hKviy74pren3XlwWlIW-zD8vlE8moqBLvQThxC_bVW3qSJbYP37d3q1CYJcEMA0AaLMgsM1NQYGGjqICx6XmCAB-kpHI6_l1IJLendIEj4OnD8YdrWPM28yPAFOzEpYfcetU0BQ58QGfCnOTew6GbqReiiLG-HaaANUAsze2hsJ1umwFxM2LTM8ID9t0Il4RorHp9DujctPhpzYqL5bU9f-OhpVFJF7jYCgW33kO5m3wPxNvUxcqmgROlKIwWgzdmr-4PNKRhapHYExDuSvhTgUuNkZyt-o0dbmeBWDrEZZ7A938HinMkSlE9F42_T02yIKxAbVljZjCmtatCPgdni6xWSRYuYpZef87V2wunGeSjjBMf3ojjvlAjLB6m99i8YHp1ux2s4ybh9Sib4Ij_e5V7HHJSOmkrqq0-9YVi08-VVSQnlbqkarMr9KmHg0z2sGwRy9rpG9WcF8I8zZgoH2lCtsFRCYfgzhKUlDaxz5akL7gxT4m-ib2Df5ReyJbLZYEqqS_-975VZG8tUyfQbzHUt2mE9ixQz61EuBlTsEVidlPFXFMTjVw34iKbxV4IHf4UOTR4kDX8K5ZF-OjXAy8EM1EV5kS5erJQW0w==",
+        "summary": []
+      },
+      {
+        "id": "ig_0c3d170c8909db28016adff98e382c87d299257b6c7c6bc397",
+        "type": "image_generation_call",
+        "status": "completed",
+        "action": "edit",
+        "background": "transparent",
+        "output_format": "png",
+        "quality": "medium",
+        "revised_prompt": "Generate exactly one PNG sprite sheet, 768×512, transparent background. Exactly one adult female high elf farmer identity shown in THREE equal horizontal cells, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Same identity, outfit, proportions, scale and alignment in all views. Full compact torso-only creature silhouettes, centered with even transparent margins. No arms, hands, fingers, legs, feet, paws, weapons or props. No scenery, ground, cast shadow, text, labels, cell borders or guides.\n\nCharacter: adult female high elf farmer, narrow elegant face, swept pale-blond hair in a tidy low bun/braid grouping, wearing a broad woven straw sunhat with dark simple band, a homespun earthy brown/olive farmer tunic covering the whole compact body, and a plain brown work belt. Restrained elegant trim, practical fabric, modest matte cel shading, clean dark contours, selective interior lines, high-detail but compact readable forms. Maintain the parent's body anchor and compact torso silhouette; no separate waist/pelvis division. North view must show the back of hat, hair and tunic; east is strict profile facing right; south is front. Keep the three views aligned and same scale.\n\nApply exact per-art feature targets in every relevant view: nose clearly defined and prominent (5), mouth line clearly defined and prominent (5), separate clearly defined prominent eyebrows (5), one readable clearly defined prominent scar mark (5), preferably a small scar across one cheek with consistent placement in profile/front and matching visible placement logic on back. Teeth/fangs none (0); ears none at all (0), even though elf; hands none (0); tattoos none (0); no visible waist division (0). Preserve the same eyes and hairstyle. Neutral restrained adult expression, no other changes to expression. No teeth, no ears peeking through hair or hat. Scar is a clean healed mark, no wound or gore.\n\nUse the provided master collage only as drawing-language guidance: polished fantasy character-sheet illustration, warm earthy palette, clean dark linework, refined grouped hair, selectively textured cloth, subtle matte cel shading. Do not copy any extra character, weapons, or objects from the collage. Do not reproduce the source black background; output transparent.",
+        "size": "1536x1024"
+      },
+      {
+        "id": "rs_0c3d170c8909db28016adff9a8d22887d2a7c4ccf0fab9047c",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3_mp6Cx0EphNteqAWCr-235gjK6857WRIq91j8UIq4c0ZAlHpdxXgFtT738Dqpu31fsoo6JGozZy-Ndg7m0Oz02fy1GeqnTkwYVm_z0V03nZpMmcdiNiCwiQNkPmB301RNkV65XRjLofCPlKqtIu6zU20TT4X3kcqpIyL-G538vAtIvp4pD3UUECwMHyxj_2M61Fzm-OPSbR_k8P90E7P12KpCuVOAqAIsZ07gQFVmhvD7OSW9SBR_2s6Ax-lZIxlLHgCw9B2UG73AedfXTXqjHChpw55OJyZjvtPs-Z6j_SizEcx22xsRlJbktsHQcam9-3B-yvR6H_W48C6YhmJ3dpJLibJ9JH5NBbf9CAlTHDLH4wwVHe0g6TXdMUpElqgcrMAZiYDzUZpb40_4Q0ZH39IONjwhilroIweP8uoMuI28Jg3Fd4t7MogQQG34gB_13mXrenEteq4YCLm9iyRPJIrUwPzUAgWyNXKZjJeeVtQhTkNbnf4OOD424rP-FUjI3VT8A79eyyJSPGa79GSoElf7vQZ0mWMPmKzHgLhrzMUxWk6oBJ1xrjtjKi16oCkl_OO3ET8KLQa2Orxw_jT7P2VLwm3s7Fgso_2Z9lsjuA8M2O83t4VyDPPYC8_bjHs3YFpHPlcwg_eRQRdhn1SIag9xOD0tC_WECL5oPCsowWPM-UK7HFrIQSs0qTqkhn9ufGWZsRTRYJyYOPJEKoiK-6jaTHWAlUFyCABSN3x4yQxKak96ZiH_jy6gM6wQsqAkfWZOs-amI7Fx3UOOmkGI_3IAxBWXpRhpcf8c4Ni7sKkQOl3m53ZkSDBFDc87J46mEnhuF9326S9s7GeUzined992rWQkldriescsSrKG1vz0Sq8Yi03H0p_5q0Xh88pNFD0Kewq7M0722b7CYDvgsU4P9KIjGVehhopGWuMb_CybSBCld2X8NudkiNvPFI1Bt3MvP72u3cbnLdCYjFW3u2yz2uyOpbbcmqLoeIvyGvTmnGNEgpzcEdC4CXw6SaZHnCv6NvJNOQBnwTZfvYBZH8EqHLsRU7O69DrGiocE08KdFH3kFYnIvsn0mdPDIhVL4B1bNgI3XqzSpjtKdm-x6v5LsbSd0rXWQz0JK6QAMQcBxIfaXaIuGkZQ26W68TjH2pd7t7Oow9R5logRS4JTbctzbVaDZO25NC7_bAI5VsrsertUAq9RAusnr6ezHjB5BRmD2J2ujlEQyukJcG3cQMnio1SnSFdjSFEDHtu5YwJ_2fRkDAmzhk3BGfFtjJly_DmmhEEh82_v90wN6LqoJnX0nPECLYR2nBndHkS9t5LhkookDfT1bQFgMplqxy792KSjcpET_lrESMHLDnC98_TtjI0vlIsQB8hpnUhmSElOh1tg4xJtw9udgaEia9nYCH-DX7hSEVHdI5md3LhbqTCrLTl0OAzboOTre5QLGitw8eov5cR3LxVrz0M9Hc4QFIJpOmex1VNeev7cLk4EP_Xpgnx0W_8pyCIhILpeeUo_53wssa3eSJcOSVYoz9jkq6ht1lO6jGDsRim1X6hkX7yZYyhxd_f6wjcHIIHsAcYJtpBfv0l_8dqhBXX0N3YONq_DwhppAG7QPXcJRyTOLvoKiP1l6M7mLjN4yeF2s870Z01y9wG-W5nkYoIWk0PHGh",
+        "summary": []
+      },
+      {
+        "id": "msg_0c3d170c8909db28016adff9a918e887d2955bcacb5e0e3fd4",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": ""
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": {
+      "type": "image_generation"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 2094,
+        "input_tokens_details": {
+          "image_tokens": 1600,
+          "text_tokens": 494
+        },
+        "output_tokens": 343,
+        "output_tokens_details": {
+          "image_tokens": 343,
+          "text_tokens": 0
+        },
+        "total_tokens": 2437
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [
+      {
+        "type": "image_generation",
+        "background": "transparent",
+        "model": "gpt-image-2.5-sunburst",
+        "moderation": "auto",
+        "n": 1,
+        "output_compression": 100,
+        "output_format": "png",
+        "quality": "medium",
+        "size": "1536x1024"
+      }
+    ],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 6852,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1300
+      },
+      "output_tokens": 773,
+      "output_tokens_details": {
+        "reasoning_tokens": 276
+      },
+      "total_tokens": 7625
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

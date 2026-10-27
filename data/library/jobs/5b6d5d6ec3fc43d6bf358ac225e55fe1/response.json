@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_01d6f8f6f5956b7c016adff8968d4c87d292c1192d9d907260",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 7700,
+    "input_tokens_details": {
+      "cache_write_tokens": 1300,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1300
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 813,
+    "output_tokens_details": {
+      "reasoning_tokens": 249
+    },
+    "total_tokens": 8513
+  },
+  "image_usage": {
+    "input_tokens": 1447,
+    "input_tokens_details": {
+      "image_tokens": 896,
+      "text_tokens": 551
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 1790
+  },
+  "revised_prompt": "Generate exactly ONE transparent PNG creature sheet, 768×512, crisp high-detail hand-rendered fantasy game pawn art. A single adult female high-elf farmer identity shown in exactly three equal-width horizontal cells, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Keep all three depictions identically scaled and aligned, same compact body anchor, head position, clothing, colors and proportions. One character only, repeated in three directions. Transparent background with generous even margins inside each cell, no scenery, ground, cast shadow, props, UI, labels, text, borders or visible guides.\n\nDesign: adult female high elf with narrow gently rounded face, swept-back pale blond hair gathered simply, elegant but restrained. Farmer outfit: plain homespun earthy tunic covering the entire compact torso/body, a simple straw farmer's hat, and a plain practical work belt. Keep clothing construction simple and readable. Full upper-body garment silhouette only; compact pawn-like body, slightly enlarged head and short compact torso (adult, not childlike). No separate pelvis or visible waist division; belt sits unobtrusively over the tunic without defining a lower body. No legs, feet, arms, forearms, sleeves implying limbs, hands, fingers, paws, boots, gloves, dangling cuffs, weapons, shields or accessories beyond the stated hat, tunic and belt.\n\nApply per-art feature targets consistently in all views: nose absent; mouth absent; teeth/fangs absent; separate eyebrows absent; ears absent entirely (no pointed ears in any direction); hands absent; scars absent; tattoos absent; no waist definition. Preserve eyes and hair; the elf identity should read through the refined narrow facial structure, swept hair, mature elegant presence and outfit, without restoring any omitted feature. Front and profile faces have eyes only as facial features, with no nose, mouth, brows, ears or teeth. Back view is a genuine rear view, showing hair gathered at back, hat from behind and back of tunic, no face.\n\nStyle: use only the visual drawing language of the supplied master-style collage, not its characters, costumes, weapons or layout. Clean strong dark outer contours, finer subdued interior seams, earthy muted-but-rich colors, compact readable shapes, broad smooth hair masses, sparse quiet surface marks, restrained matte cel shading with flatter fills and clear cel steps. Slightly simplified bold silhouette, pronounced clear outer contour, fainter interior lines, smooth uniform contours, modest stepped shadows, plain surfaces with rare restrained trim. Keep artwork crisp, polished hand-drawn fantasy pawn-sheet illustration. No extra characters or objects.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\5b6d5d6ec3fc43d6bf358ac225e55fe1\\0264e9afbdfc4548af13c76d6efa348a.json",
+  "generated_at": "2026-10-27T01:03:44Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

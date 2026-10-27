@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_071eaca1cee25ccd016ade2905305c87d298e9cc99576d564b",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 8603,
+    "input_tokens_details": {
+      "cache_write_tokens": 1191,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1191
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1035,
+    "output_tokens_details": {
+      "reasoning_tokens": 543
+    },
+    "total_tokens": 9638
+  },
+  "image_usage": {
+    "input_tokens": 2091,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 491
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2434
+  },
+  "revised_prompt": "Generate exactly one transparent PNG sheet, 768x512, using the supplied source creature image only as the source for garment identity, pixel placement, scale, alignment, and visible construction. The requested asset is EQUIPMENT ONLY: isolate only the existing torso tunic / leather vest / torso armor from that source. Exclude the green cloak completely, exclude the belt and pouches, and show no creature, head, hair, face, skin, mannequin, body, limbs, hands, weapons, or props. No other items.\n\nLayout: three equal 256x512 horizontal cells, NORTH back view in left cell, EAST right-facing profile in middle cell, SOUTH front view in right cell. Preserve the source's original body anchor, garment scale, and normalized placement: garments sit low in their cells in the same torso position as in the source, not centered or enlarged. The east garment is a narrow right-facing side-profile view; the south garment is the front view. The source north/back view is fully occluded by the excluded cloak, with no torso garment visible; therefore leave the entire north cell empty and transparent rather than inventing a back garment. Keep empty transparent space around and inside the isolated garment wherever the body would be.\n\nIn the east and south cells, reproduce only the source's visible existing dark brown leather torso garment: high dark brown collar/neck opening, fitted chest panels with the existing subtle crossing leather seams/panel divisions, understated warm brown leather shading and restrained edge seams. Preserve the garment’s visible cut-off/occlusion at the waist where the belt covered it in the source; do not add a belt or extend the garment into unseen regions. The front garment should occupy approximately the source front torso location and width (within the rightmost cell, around x=570–684 and y=210–444 in the original 768x512 sheet); the profile garment similarly matches the source middle-cell location and silhouette (around x=392–472 and y=215–444). Strong clean dark contours, earthy palette, modest matte stepped shading, crisp hand-rendered fantasy game asset style. Transparent background with genuine alpha, no black backdrop, no shadows, no scenery, no text, no labels, no borders, no cell guides. All three views in strict NORTH | EAST | SOUTH order.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\31e82278b32545b6a5f50745168dc4ad\\243f969a867e4ed0bf907794755064a9.json",
+  "generated_at": "2026-10-25T16:05:56Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

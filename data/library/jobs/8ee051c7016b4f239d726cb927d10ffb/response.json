@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_013f6e63b4b2c04e016add51ec15a887d2af15adb80e72eb80",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 10974,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1377
+    },
+    "output_tokens": 1165,
+    "output_tokens_details": {
+      "reasoning_tokens": 300
+    },
+    "total_tokens": 12139
+  },
+  "image_usage": {
+    "input_tokens": 4185,
+    "input_tokens_details": {
+      "image_tokens": 3305,
+      "text_tokens": 880
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 4528
+  },
+  "revised_prompt": "Concrete missing outcomes and reconstruction strategy: the Parent’s perimeter masonry walls read mostly as a single top strip with only one visible front face. Rebuild the entire scene from scratch as a fresh complete reconstruction, not a pixel-preserving edit, and replace every perimeter wall run with the requested two-face-wall/v1 construction. On every north–south wall run, visibly build a continuous central cap with two distinct, symmetric, readable masonry faces on its LEFT and RIGHT. On every east–west run, visibly build its own continuous central cap with distinct, symmetric, readable NORTH and SOUTH masonry faces. The cap and each face should be approximately equal in projected width/plane proportion; faces must have visible block courses, not just outlines, bevels, dark edges, or shadows. Keep the shared combined cap-and-faces height slightly increased relative to the Parent, consistently for every orientation. Continue both faces coherently around corners, ends, and junctions. Rebuild targeted wall geometry and internal top/side planes as needed; do not preserve the defective single-face wall geometry. Preserve wall cardinal axes, snapped anchors, cell footprints, gates/openings, and the scene’s playable layout.\n\nCreate exactly one PNG, 1536×1024. Freshly reconstruct the current scene of “Blighted Farmland · 33” as a paused 2D dark medieval fantasy colony-simulator environment, using the Parent as the reference for scene identity, arrangement, palette, and unrelated content. Maintain the fixed orthographic mostly top-down camera, square cells, north–south vertical and east–west horizontal. No isometric view, no horizon, no tilted map. Use a shared invisible grid and snapped whole-cell footprints for all walls, buildings, props, crops, rocks, and perimeter shrubs; never draw grid lines or footprint boxes.\n\nDepict one coherent failing farmstead: a single-level roofless timber granary toward upper center, visible entrance and short steps, interior sacks, grain bins and a plain worktable; seed-sorting yard with separate functional seed bins, plain workbench, small separate stool and repairable handcart; cardinal dirt lanes with clear connected walking space; compact orderly crop rows alternating with quiet bare soil, every crop contained within its own cell and not overlapping the crop above. Muted yellow-olive blighted crops, a few damaged fence sections and sparse edge shrubs. Preserve the parent’s useful object identities and general placement, with quiet open ground and compact, spaced foliage groupings. Do not introduce characters, creatures, UI, words, labels, markers, or decorative clutter.\n\nWalls are the primary correction. Perimeter stone walls should clearly demonstrate the required two-face geometry on both horizontal and vertical portions: each run has a separate, uninterrupted cap plane and both opposite masonry face planes, with equal and readable projected exposure, crisp interlocking corners, and visible block courses on each face. The facing planes must be genuinely distinct broad planes, not a single lateral plane and not thin edge shading. Make cap-to-face proportions visibly balanced, approximately equal, with one consistent combined projected wall height relative to cells on all orientations. Keep wall faces within assigned footprints and preserve the existing gate gaps / damaged fence openings. Their readable construction should remain clear at gameplay scale. Wall-specific two-face perspective applies to walls only; the ground, roofless granary, furniture, paths, crops, and props retain a mostly orthographic overhead view.\n\nStyle: clean crisp SVG-like contours, broad flat matte color regions, sparse low-contrast surface marks, distinct masonry boundaries, visible timber joints, hardware, crop leaf groups and broad rock facets. Match the master reference’s muted earthy palette and clear shape design, not its characters. Charcoal and weathered gray stone, warm weathered wood, subdued olive/forest greens, quiet brown soil, occasional dull ochre and restrained burgundy. Even ambient illumination and subtle stepped matte shading; no dramatic shared directional light, no glow, no bloom, no photorealistic grain, no blur, no checkerboard ground. Strong dark outer contours on standalone natural assets, but keep background terrain quiet. Maintain gameplay readability and the dark medieval mood.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\8ee051c7016b4f239d726cb927d10ffb\\940dfbf30fbc489a90e6637a943b5f51.json",
+  "generated_at": "2026-10-25T00:48:16Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

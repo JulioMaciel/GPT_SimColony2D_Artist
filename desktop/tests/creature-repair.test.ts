@@ -58,7 +58,7 @@ test("creature location plans require every requested view and stay inside their
   assert.throws(() => parse({ status: "located", regions: regions.map((item, index) => ({ ...item, rect: { ...item.rect, x: index * 256 + 40, width: 200, height: 300 } })) }), /too broad|too much/);
 });
 
-function fixture() {
+function fixture(options: { alternateCreature?: boolean; comment?: string; instruction?: string } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "creature-repair-"));
   const codec: ImageCodec = {
     inspect: (bytes) => ({ ...pngHeader(bytes), thumbnail: bytes }),
@@ -71,15 +71,21 @@ function fixture() {
       boundary_pixels: 150, boundary_changed_pixels: 12, boundary_changed_percent: 8 }),
   };
   let store = new LibraryStore(root, resources, codec);
-  const scene = store.createCreature({ kind: "pawn", species: "human", gender: "female", profession: "blacksmith", aspect: "768x512" });
+  const scene = store.createCreature(options.alternateCreature
+    ? { kind: "monster", species: "lich", gender: "female", aspect: "768x512" }
+    : { kind: "pawn", species: "human", gender: "female", profession: "blacksmith", aspect: "768x512" });
   const parentBytes = png(768, 512, "clean-parent-v5");
   const parentJob = store.prepare(scene.id, "", CREATURE_WEIGHTS, "", "synthetic parent", []);
   const parent = store.importResult(parentJob.id, parentBytes);
   const mark = store.createAnnotation(scene.id, parent.id,
-    [{ x: .895, y: .5 }, { x: .916, y: .5 }, { x: .916, y: .65 }], blacksmithCase.original_comment,
+    [{ x: .895, y: .5 }, { x: .916, y: .5 }, { x: .916, y: .65 }], options.comment ?? blacksmithCase.original_comment,
     png(768, 512, "highlight-locator"), DEFAULT_WEIGHTS);
   store.commit(() => Object.assign(mark, { status: "ready", instruction: blacksmithCase.interpreted_instruction,
     turns: [{ role: "assistant", text: blacksmithCase.interpreted_instruction }] }));
+  if (options.instruction) store.commit(() => {
+    mark.instruction = options.instruction!;
+    mark.turns = [{ role: "assistant", text: options.instruction! }];
+  });
   return { root, get store() { return store; }, scene, parent, parentBytes, mark,
     reopen: () => { store.close(); store = new LibraryStore(root, resources, codec); },
     close: () => { store.close(); fs.rmSync(root, { recursive: true, force: true }); } };
@@ -95,7 +101,9 @@ test("targeted repair is frozen, uses current Parent crops, reuses localization 
   try {
     const regions = (["north", "east", "south"] as CreatureView[]).map((view, index) => ({ annotation_id: f.mark.id, view,
       rect: { x: index * 256 + 40, y: 190, width: 24, height: 14 } }));
+    const contract = createCreatureRepairContract(annotation(), "", { id: f.parent.id, sha256: f.parent.sha256 });
     let locations = 0, imageCalls = 0, reviews = 0;
+    let failImport = true;
     const imagePayloads: unknown[][] = [];
     const provider: Provider = { async request(input, options) {
       if (options.image) {
@@ -118,10 +126,20 @@ test("targeted repair is frozen, uses current Parent crops, reuses localization 
         return providerResult(JSON.stringify({ status: "located", regions }));
       }
       reviews++;
+      const evidenceBasis = reviews === 1 ? "whole_sheet" : "paired_closeup";
       return providerResult(JSON.stringify({ corrections: [{ annotation_id: f.mark.id, status: "unmet",
         evidence: "The boundary is a little less prominent but remains visible.", repair_instruction: "Soften the internal boundary further.",
         visible_change: "changed", progress: { version: 1, outcome: "improved", evidence: "The torso-arm boundary is less distinct." },
-        remaining_regions: [{ x: .4, y: .3, width: .05, height: .2 }], features: [] }] }));
+        remaining_regions: [{ x: .4, y: .3, width: .05, height: .2 }], features: [] }],
+        creature_visual_checks: { version: 1, views: contract.requested_views.map((view) => ({
+          view, boundary: { status: "unmet", progress: { version: 1, outcome: "improved",
+            evidence: "The torso-arm boundary is less distinct in this view." },
+            evidence: "The boundary is still visible in this view.", evidence_basis: evidenceBasis },
+          preservation: contract.preserved_features.map((feature) => ({ feature, status: "preserved",
+            evidence: "The listed feature remains visible in this view." })),
+          active_targets: [],
+        })) },
+      }));
     } };
     const studio = new Studio(f.store, provider, () => {}, () => {});
     const id = studio.generate({ sceneId: f.scene.id, parentId: f.parent.id, targets: CREATURE_WEIGHTS,
@@ -131,6 +149,8 @@ test("targeted repair is frozen, uses current Parent crops, reuses localization 
     assert.equal(job.generation_strategy, "creature_masked_edit");
     assert.equal(job.creature_repair_contract?.original_comment, blacksmithCase.original_comment);
     assert.deepEqual(job.creature_repair_contract?.requested_views, ["north", "east", "south"]);
+    assert.match(job.prompt_structure?.checks?.overview_content || "", /CREATURE VISUAL REVIEW CONTRACT — VERSION 1/);
+    assert.ok(contract.preserved_features.every((feature) => job.prompt_structure?.checks?.overview_content.includes(feature)));
     assert.equal(job.creature_repair_plan?.status, "completed");
     assert.deepEqual(job.creature_repair_plan?.crops?.map((crop) => crop.view), ["north", "east", "south"]);
     assert.equal(imageCalls, 1);
@@ -138,20 +158,84 @@ test("targeted repair is frozen, uses current Parent crops, reuses localization 
     assert.equal(job.state, "generation_failed");
 
     f.reopen();
+    const reopenedImportResult = f.store.importResult.bind(f.store);
+    f.store.importResult = (...args: Parameters<typeof f.store.importResult>) => {
+      if (failImport) { failImport = false; throw Error("Temporary import failure"); }
+      return reopenedImportResult(...args);
+    };
     const restartedStudio = new Studio(f.store, provider, () => {}, () => {});
     restartedStudio.runJob(id);
     await restartedStudio.pending;
-    const recoveredJob = f.store.find("jobs", id);
+    const failedImportJob = f.store.find("jobs", id);
     assert.equal(locations, 1, "saved locations and masks are reused after retry");
     assert.equal(imageCalls, 2);
     assert.deepEqual(imagePayloads[0], imagePayloads[1], "the frozen image request is identical after retry");
-    assert.equal(recoveredJob.state, "imported", recoveredJob.generation_error);
+    assert.equal(failedImportJob.state, "generation_failed");
+    assert.match(failedImportJob.generation_error || "", /Temporary import failure/);
     assert.equal(reviews, 2, "only the overview and detail checks run after the saved image");
+    assert.ok(failedImportJob.correction_review?.creature_visual_checks?.views.length);
+    assert.ok(failedImportJob.correction_review?.assessments?.every((item) =>
+      typeof item.duration_ms === "number" && item.usage?.input_tokens === 2));
+
+    f.reopen();
+    const importRecoveryStudio = new Studio(f.store, provider, () => {}, () => {});
+    importRecoveryStudio.runJob(id);
+    await importRecoveryStudio.pending;
+    const recoveredJob = f.store.find("jobs", id);
+    assert.equal(imageCalls, 2, "the saved generated PNG is imported without another image request");
+    assert.equal(reviews, 2, "both saved assessments survive import failure without duplicate calls");
+    assert.equal(recoveredJob.state, "imported", recoveredJob.generation_error);
     assert.equal(recoveredJob.automatic_correction?.stop_reason, "targeted_repair_review", "a broad automatic redraw must not follow the targeted candidate");
     assert.equal(recoveredJob.creature_repair_plan?.preservation_measurement?.status, "measured");
     assert.ok(recoveredJob.creature_repair_plan?.preservation_measurement?.exterior_changed_pixels);
     assert.ok(recoveredJob.creature_repair_plan?.crops?.every((crop) => crop.result_image_path && crop.result_sha256));
     assert.equal(recoveredJob.correction_review?.status, "needs_changes");
+  } finally { f.close(); }
+});
+
+test("a non-blacksmith creature can receive a localized single-view repair offline", async () => {
+  const instruction = "Soften the cheek-to-mane boundary only on the south/front view. Preserve the eye, mane silhouette, and all other views.";
+  const f = fixture({ alternateCreature: true, comment: "The cheek and mane merge too sharply in the front view.", instruction });
+  try {
+    let locations = 0, images = 0, reviews = 0;
+    const provider: Provider = { async request(input, options) {
+      if (options.image) {
+        images++;
+        assert.equal(options.edit, true);
+        assert.deepEqual(pngHeader(options.mask!), { width: 768, height: 512 });
+        return providerResult("", png(768, 512, "localized-lich-result"));
+      }
+      if (JSON.stringify(input).includes("LOCATE A TARGETED CREATURE REPAIR")) {
+        locations++;
+        return providerResult(JSON.stringify({ status: "located", regions: [{ annotation_id: f.mark.id, view: "south",
+          rect: { x: 560, y: 190, width: 24, height: 14 } }] }));
+      }
+      reviews++;
+      const contract = f.store.find("jobs", f.store.data.jobs.at(-1)!.id).creature_repair_contract!;
+      return providerResult(JSON.stringify({ corrections: [{ annotation_id: f.mark.id, status: "unmet",
+        evidence: "The cheek-to-mane transition is softer but still visible.", repair_instruction: "Soften the front-view transition further.",
+        visible_change: "changed", progress: { version: 1, outcome: "improved", evidence: "The front-view transition is less distinct." },
+        remaining_regions: [{ x: .72, y: .35, width: .06, height: .08 }], features: [] }],
+        creature_visual_checks: { version: 1, views: [{ view: "south", boundary: { status: "unmet",
+          progress: { version: 1, outcome: "improved", evidence: "The cheek-to-mane transition is softer." },
+          evidence: "A visible boundary remains in the front view.", evidence_basis: reviews === 1 ? "whole_sheet" : "paired_closeup" },
+          preservation: contract.preserved_features.map((feature) => ({ feature, status: "preserved",
+            evidence: "The listed feature remains unchanged." })), active_targets: [] }] } }));
+    } };
+    const studio = new Studio(f.store, provider, () => {}, () => {});
+    const id = studio.generate({ sceneId: f.scene.id, parentId: f.parent.id, targets: CREATURE_WEIGHTS,
+      note: "", annotationIds: [f.mark.id], targetedCreatureRepair: true });
+    await studio.pending;
+    const job = f.store.find("jobs", id);
+    assert.equal(job.state, "imported", job.generation_error);
+    assert.equal(job.creature_repair_contract?.original_comment, "The cheek and mane merge too sharply in the front view.");
+    assert.equal(job.creature_repair_contract?.interpreted_instruction, instruction);
+    assert.deepEqual(job.creature_repair_contract?.requested_views, ["south"]);
+    assert.deepEqual(job.creature_repair_plan?.crops?.map((crop) => crop.view), ["south"]);
+    assert.equal(locations, 1);
+    assert.equal(images, 1);
+    assert.equal(reviews, 2);
+    assert.equal(job.automatic_correction?.stop_reason, "targeted_repair_review");
   } finally { f.close(); }
 });
 

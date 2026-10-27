@@ -1,0 +1,132 @@
+{
+  "responseId": "resp_0bf05faa99652539016add4d6a63ec87d28036557d4ec87815",
+  "status": "completed",
+  "httpStatus": 200,
+  "usage": {
+    "input_tokens": 21443,
+    "input_tokens_details": {
+      "cache_write_tokens": 21440,
+      "cached_tokens": 0
+    },
+    "output_tokens": 271,
+    "output_tokens_details": {
+      "reasoning_tokens": 73
+    },
+    "total_tokens": 21714
+  },
+  "imageUsage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 0
+    },
+    "total_tokens": 0
+  },
+  "revisedPrompt": "",
+  "imageToolCallIds": [],
+  "imageToolCalls": [],
+  "envelope": {
+    "id": "resp_0bf05faa99652539016add4d6a63ec87d28036557d4ec87815",
+    "object": "response",
+    "created_at": 1792888170,
+    "status": "completed",
+    "access_programs": null,
+    "background": false,
+    "completed_at": 1792888174,
+    "error": null,
+    "frequency_penalty": 0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "output": [
+      {
+        "id": "rs_0bf05faa99652539016add4d6c27bc87d2b11aa6ee6b667dff",
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABq3U1uKjuYySqGwlFwpowzYWCsV1ve3EGnZUE0NU0hCbHOPVnBMwPZZZDnVhRA2x3iKk8GR6vKK0csFILjpe3QR5bp490GVOKEOyjl5iPNdyy-XMukUuedx_ZBtoxLT73qT8v-ifpxdIc3jjsXv8hbOYyWI-IDJSkCV_Se50dv05FO8-5Hvbh0ytgSzkrHswwb8M88NQeG46z6IB-J9ZcqhKux5gCJhpZ11KiPmHTYou12DskCVqktYOasKK6vvMgMJQhgoRzf9Ajko7uHM05kL1XlhN_5lxAdPz-6Fk-D4eRSp1KhVQR5ilHUb_FYkXk9js280kuNVjuaYpnB_giNJ7dyLu4Yvh607jkB2t0cxxAAjHHufUHmQQ54HNa6hXc85stEelLbcivL9CBqP8uauXmyHEmjcb4MS_IQ0EbKEDIg29tU3cuqzX6j2vGHffhutR6g2iUDSKE1X84IOPL0mMHTFWDPNa2WXGUsJ4vguHFon7GDriU2UgxpAioOnXQoP4m_6MyqTGqPu9pA8FXHCBK-X1FphsvuL4k76nIx4KjrYUOZaEFUiphHiR9eVoNV76vjQoeiUpYmm7CRngI_rCDj_WVLn8sf6mE9Gg1z8rhxXLNgAMWhwuHjgAvWp3W7gcb-_oihH_6ykh9ppn57-sajIFqRYolKPg02kSoE_K6WjfRQKV4rMjWUhSrKbIlLtmxDAsyAftq-Vb9QeaBWv-tyk2lg8_5_zm4xYIfsrrQ7vTTjpu50mSp9UsY_v78X9buaI4rg3dEI_iCn4D5Ff61ZIvROsGsh3aGI5aK7IDJ-SFAkwkL-SSJNbwdd9DAmjIHO736DSTrpoUdoBf5q-dcf4vwEsoXVNVifteXSKQD1v-O1N-xF0ChbqlCUHZziZlxWuD8JW5Ssuaz1Dwc2PQuocQyzcpqOBKk9KKou39Jc0hP7d5HgKvrrSgz75MogZ_9vi77cqf2QF4REBOupK9dkrLNLm4MCkXBdPkkYipjqILicg7dv_E1Vas9VSOXLvNvgLIYQV3KZGmT0hyg0o1zNGszBBvM4G2kDy2oTKQh3mOu59ObuQxZKPpXh5X_pITpVZzmJiULBV-U98HAKNZtSyv8kRj17qESav9IRQWTq5VkvZRVryN-CtZuVwpZQ4hQkhbDDeptFV6zLh_Sl2mIbGlwZn9Ptxo3_OdT5VLWL-fopbg3MDpItJXayUHmGsh2gFOuc59jErV4vlWduW5gtLQnOdoYyiaXQS-napbBdJ9m6xyN_3_teCxmQjekwpsaOvUBQADar6tlcqzOg4KrY1RMN0mfhnO6yKvCoz0ZwADsdw5K7WLmz8uDqgM7QlfCDSw4xfkgC9XhZCoCXLGati0u8dTkHydVdydwN5lE6PjK0dc-sl3NsfjHqZgZVYK5TqSK-9cIcMvMg6fxSPBv5MpUI4F7awaYrEQdDxFv_Em9SLLG3pAn4dxd6OtzGkk6yX3rtpEKk4OpLXBTh2ijBktHgmOxdsSXlBNqgEEanOHeoFKYEGE-RJqEsz3RcWnsBi8bQ9c9qrLzSzE3kLr3iKxLinvdxvPkdzkwglTSDVkXB12OWJEV5eVdxceIXom3aRkMN56TvBEUm9nSexipfQQTpP6oI88lSO_HBgq27C37MlUa8W5py0TzmxIiRY_2kScxsjxXadH4E5MrQyz4TjABQrO-oATJ8RSapb7RsDcNm-oxLXtwF10ud2PuVOb4AhBnZwKoFpSjYBdjxccxCtqQP0H06x_MW1aZCeRsYKEP5E1q_B2wUthmwOd_3DwzOB0mCekCaoH481uGnT4E_QIbOhZYnb2UakISLBt2HAjg3aSyovs9X7X-Mo1Uae70BPU83LgsyPHYuDAQKImkNBgj-3h5bqe_YcjXOEKOo3-aX_YMl9icg1DZKXqwKgluePs-2KaNNEadAEW6Kcmcs14dtQIAKsNHaKV1KEb7CqjvESa9cgOk8dOBxkQVuUsqHkZblavOYeuyJKqISJB5ApRHu4bEEgKxMR9_A0al9V4-JrfXZAtV3bq5K1B3YLh0HJv5yNALLY4zsjUsBR7EfbBLQfQcJ0i366ViXAh9D-ADhvQ3GMvYys4O1cD6gujFnVUCLDFf2twhZ5tlaeFpLkU5w8A7kc_6EydrZIL7IQG413uMJ-uj1W-eSEhQNClLRH3LSgW_-65syHExiN0UkP1ds2wqLzOapYiey5dm9GSwqTu-orsBdCDnse7nbO5XOxWHOjBiq24lxjuu9cS9CaDqtuvmD-XV_1KqfRquGfNVg39WePUgms5wUoiQ0ADkFf-n10yvhjBM62_P8FjPlmmStWrxo8wtidphuyuF6p9fOD1wokSUFAKROGTiFOlwDJG1wJk8Sppqzs71Ahmgn-BQhldzxA-4x-MXEn_BJPbRS0VgpcBtNXFsqhiITrG_FMFpYPiYTeMeN-BlUPWYdqOw14LDdkO4uROGwvBfs2DxTvuXjlkMCCE8l0j6Bqrmd",
+        "summary": []
+      },
+      {
+        "id": "msg_0bf05faa99652539016add4d6cf1d087d2bd6c3d2c058f265e",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"contract_version\": \"preference-review/v2\",\n  \"catalog_id\": \"6fbb5b027ffca9efa60cbd8436f815249edbbdecdfca8b546fc9166cf9beafa1\",\n  \"module\": \"scenes\",\n  \"decision\": \"covered\",\n  \"reason\": \"The active masonry-wall rule already specifies two readable lateral faces on vertical wall runs.\",\n  \"citation_id\": \"editable-guide|scenes|02eccb072b16417cb8aed3156aad7cb8|9bcf00beb0c4fdb9cb6b4e2ef3916024248adb84b142555326a7d2b948dcdb2c|81269a961fe57d2a563c\",\n  \"applies_to\": \"Vertical-oriented masonry walls\",\n  \"replacement_quote\": \"\"\n}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": false,
+    "temperature": 1,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 21443,
+      "input_tokens_details": {
+        "cache_write_tokens": 21440,
+        "cached_tokens": 0
+      },
+      "output_tokens": 271,
+      "output_tokens_details": {
+        "reasoning_tokens": 73
+      },
+      "total_tokens": 21714
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

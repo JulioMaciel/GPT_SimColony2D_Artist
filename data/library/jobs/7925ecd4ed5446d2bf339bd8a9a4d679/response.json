@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0341e47f444a437f016adff71ccf5487d2be64e8d8e62e2227",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 15369,
+    "input_tokens_details": {
+      "cache_write_tokens": 1195,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1195
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1850,
+    "output_tokens_details": {
+      "reasoning_tokens": 940
+    },
+    "total_tokens": 17219
+  },
+  "image_usage": {
+    "input_tokens": 4918,
+    "input_tokens_details": {
+      "image_tokens": 3993,
+      "text_tokens": 925
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 5261
+  },
+  "revised_prompt": "Create exactly one PNG image, 1536x1024 landscape, an original paused-game environment illustration titled Cursed Woodland: an abandoned medieval-fantasy woodland resin camp. Environment only: absolutely no characters, creatures, UI, text, labels, icons, selection markers, glowing effects, or screenshot/reference layout copying.\n\nCAMERA / GRID: fixed orthographic mostly top-down colony-simulator view, north at top, east right, square ground tiles, no isometric projection, no horizon, no perspective convergence, no tilted map. Use one consistent invisible square construction grid and snap every object including perimeter vegetation to whole-cell footprints; align all architecture, paths and rectangular props to cardinal axes. Do not draw grid lines, tile seams, boxes, checkerboard terrain or square ground patches. Keep shapes within their footprints. Use a small consistent sprite front-face perspective only to communicate wall height. One coherent playable location, orderly spaced composition, clear open walking room.\n\nLAYOUT: The focal centerpiece is a single-level roofless timber resin workroom near the center of the scene, rectangular and aligned to the image axes, with a plainly visible south-facing entrance door replacing its wall cell. Show the full interior from above: simple plank floor, structural timber frame and joints, readable substantial walls with a narrow cap and noticeably taller, broad visible side faces; show both opposite face planes on every horizontal and vertical wall run, consistently, with clear inner/outer surfaces, block/plank courses, proper corners and no wall run diagonal. Do not let walls obscure the room or cover neighboring cells. A plain functional preparation bench inside or just outside the doorway, with clear access to its working side. Outside the south entrance, a continuous straight cardinal packed-earth hauling path with right-angle connections reaches all work stations. Include a few sealed resin casks grouped separately on snapped footprints and a separate woodcutting block; leave clear standing space at each object's usable side, no object-to-object merging. Put the bench, casks and block in a legible, practical arrangement along/across a small clearing connected by the path. Each prop is an independent object with visible padding inside its footprint. Make the door unmistakable. Keep the path unobstructed and connected, and leave quiet open ground around the work area.\n\nWOODLAND: a few compact twisted woodland trees with broad, exposed crowns and minimal visible trunk, each snapped into its own footprint, roots contained within that footprint. Include separated compact thorn shrubs in small, distinct groupings with gaps and quiet open ground between them. Give existing plant groupings a slightly more varied mix of biome-suitable plant forms, but do not increase crowding, plant count or density. Broad simplified leaf masses, distinct leaf groups, clear standalone silhouettes; restrained burgundy leaves among subdued olive and forest greens, plus a few selective dead branches to imply a curse. Do not add flowers, fruit, extra plants, fences, rubble, unrelated props, or crowd the perimeter. No supernatural effects. No water, snow, crops or terrain formations. Keep natural soil continuous, dark and quiet with very few tiny ground marks, minimal broad tonal variation and only sparse existing ground-cover patches; no moss objects or physical clutter.\n\nART STYLE: dark medieval fantasy game illustration, crisp controlled SVG-like contours rendered as PNG, strong clear dark outer contours on standalone trees, shrubs, built objects and props, finer but clearly readable interior construction seams. Clear object/background contour hierarchy: standalone assets prominent, continuous ground quiet. Warm, slightly richer and more saturated earthy material colors, but maintain dark readable midtones and charcoal stone details. Warm timber, dark brown packed earth, olive/forest foliage and restrained burgundy accents. Substantial readable construction divisions and joints; plain functional furniture and modest hardware, with few small hinges/bolts. Broad flat matte color areas, clean edges, sparse extremely quiet surface marks, no grainy noise, no stippling, no blur. Matte, flatter stepped color planes and shallow form shadows; even ambient illumination with very little shared face-orientation bias, subtle top/side separation, crisp compact grounding shadows that are lighter rather than heavy. No local light pools, cast lighting, glow, halos, bloom, dramatic directionality, glossy highlights or elaborate gradients. Natural rock not needed. Keep the clearing highly legible at gameplay scale and the entire scene coherent, calm, dark and playable.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\7925ecd4ed5446d2bf339bd8a9a4d679\\d1db04d3fe5143e49ef9d1a1bc6b6c60.json",
+  "generated_at": "2026-10-27T00:57:34Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

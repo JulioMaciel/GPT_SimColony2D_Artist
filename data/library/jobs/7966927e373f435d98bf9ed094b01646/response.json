@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_0c3d170c8909db28016adff989071487d2be18fa2256992344",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 6852,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1300
+    },
+    "output_tokens": 773,
+    "output_tokens_details": {
+      "reasoning_tokens": 276
+    },
+    "total_tokens": 7625
+  },
+  "image_usage": {
+    "input_tokens": 2094,
+    "input_tokens_details": {
+      "image_tokens": 1600,
+      "text_tokens": 494
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2437
+  },
+  "revised_prompt": "Generate exactly one PNG sprite sheet, 768×512, transparent background. Exactly one adult female high elf farmer identity shown in THREE equal horizontal cells, left to right: NORTH (true back view, facing away), EAST (true right-facing profile), SOUTH (front, facing viewer). Same identity, outfit, proportions, scale and alignment in all views. Full compact torso-only creature silhouettes, centered with even transparent margins. No arms, hands, fingers, legs, feet, paws, weapons or props. No scenery, ground, cast shadow, text, labels, cell borders or guides.\n\nCharacter: adult female high elf farmer, narrow elegant face, swept pale-blond hair in a tidy low bun/braid grouping, wearing a broad woven straw sunhat with dark simple band, a homespun earthy brown/olive farmer tunic covering the whole compact body, and a plain brown work belt. Restrained elegant trim, practical fabric, modest matte cel shading, clean dark contours, selective interior lines, high-detail but compact readable forms. Maintain the parent's body anchor and compact torso silhouette; no separate waist/pelvis division. North view must show the back of hat, hair and tunic; east is strict profile facing right; south is front. Keep the three views aligned and same scale.\n\nApply exact per-art feature targets in every relevant view: nose clearly defined and prominent (5), mouth line clearly defined and prominent (5), separate clearly defined prominent eyebrows (5), one readable clearly defined prominent scar mark (5), preferably a small scar across one cheek with consistent placement in profile/front and matching visible placement logic on back. Teeth/fangs none (0); ears none at all (0), even though elf; hands none (0); tattoos none (0); no visible waist division (0). Preserve the same eyes and hairstyle. Neutral restrained adult expression, no other changes to expression. No teeth, no ears peeking through hair or hat. Scar is a clean healed mark, no wound or gore.\n\nUse the provided master collage only as drawing-language guidance: polished fantasy character-sheet illustration, warm earthy palette, clean dark linework, refined grouped hair, selectively textured cloth, subtle matte cel shading. Do not copy any extra character, weapons, or objects from the collage. Do not reproduce the source black background; output transparent.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\7966927e373f435d98bf9ed094b01646\\640f1b920c074336847f15c55f330aa5.json",
+  "generated_at": "2026-10-27T01:07:46Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

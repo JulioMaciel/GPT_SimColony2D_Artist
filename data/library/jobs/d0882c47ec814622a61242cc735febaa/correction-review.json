@@ -1,0 +1,182 @@
+{
+  "id": "abdfd28a58fd4438a2025e6afbf20eea",
+  "created_at": "2026-10-27T01:52:41Z",
+  "status": "uncertain",
+  "corrections": [
+    {
+      "annotation_id": "control-svg_style",
+      "status": "uncertain",
+      "evidence": "overview: The Generated result has visibly smoother, flatter ground than the Parent, but the cabin wood still shows many fine plank and grain marks and the foliage retains dense, individually outlined leaf detail.\ndetail: Across the scene, the Generated result has cleaner, more controlled contours and broader, flatter matte color areas with quieter fine surface marks than the Parent, visible in the ground, wood, stone, and foliage; no additional crop evidence was supplied.",
+      "visible_change": "uncertain",
+      "progress": {
+        "version": 1,
+        "outcome": "improved",
+        "evidence": "overview: Fine ground texture is substantially quieter and its color areas are broader in the Generated result, though fine marks remain prominent in wood and foliage.\ndetail: Contours are cleaner and surface marks quieter, with broader flatter color areas, in the Generated result compared with the Parent."
+      },
+      "remaining_regions": [],
+      "repair_instruction": "Further quiet fine surface marks and simplify color areas across the wood and foliage to match the smoother matte ground, while retaining clean controlled contours and material identity."
+    }
+  ],
+  "assessments": [
+    {
+      "id": "1862a9fd198741f1a4df94afa352d389",
+      "created_at": "2026-10-27T01:52:43Z",
+      "pass": "overview",
+      "prompt": "INDEPENDENT OVERVIEW: Inspect the whole clean images. Do not assume a later detail check will establish success.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-svg_style\",\"source_revision_id\":\"f569aae2684840749b337d9798c3b650\",\"locator\":\"SVG drawing style [control-svg_style]\",\"original_user_comment\":\"- SVG drawing style: make a pronounced increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas across environment materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, surface marks and color-area simplification across wood, stone, ground and foliage. Explicitly submitted fine controls refine only their named property and material: Surface texture may restore grain while clean contours and broad color areas remain. Historical nondefault values alone are not new fine adjustments. Preserve overall outline strength, construction, material identity, object count, geometry, ambient brightness and lighting direction. This is a drawing treatment, not a file-format control. Preserve PNG output.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.",
+      "status": "needs_changes",
+      "corrections": [
+        {
+          "annotation_id": "control-svg_style",
+          "status": "unmet",
+          "evidence": "The Generated result has visibly smoother, flatter ground than the Parent, but the cabin wood still shows many fine plank and grain marks and the foliage retains dense, individually outlined leaf detail.",
+          "repair_instruction": "Further quiet fine surface marks and simplify color areas across the wood and foliage to match the smoother matte ground, while retaining clean controlled contours and material identity.",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Fine ground texture is substantially quieter and its color areas are broader in the Generated result, though fine marks remain prominent in wood and foliage."
+          }
+        }
+      ],
+      "response_id": "resp_03ae6a4847a61851016ae00435b12c87d2beef430cfcd7bc14",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 4977,
+        "input_tokens_details": {
+          "cache_write_tokens": 3889,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 3889
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 892,
+        "output_tokens_details": {
+          "reasoning_tokens": 580
+        },
+        "total_tokens": 5869
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\d0882c47ec814622a61242cc735febaa\\1862a9fd198741f1a4df94afa352d389.json",
+      "response_text": "{\n  \"corrections\": [\n    {\n      \"annotation_id\": \"control-svg_style\",\n      \"status\": \"unmet\",\n      \"evidence\": \"The Generated result has visibly smoother, flatter ground than the Parent, but the cabin wood still shows many fine plank and grain marks and the foliage retains dense, individually outlined leaf detail.\",\n      \"repair_instruction\": \"Further quiet fine surface marks and simplify color areas across the wood and foliage to match the smoother matte ground, while retaining clean controlled contours and material identity.\",\n      \"visible_change\": \"changed\",\n      \"progress\": {\n        \"version\": 1,\n        \"outcome\": \"improved\",\n        \"evidence\": \"Fine ground texture is substantially quieter and its color areas are broader in the Generated result, though fine marks remain prominent in wood and foliage.\"\n      }\n    }\n  ],\n  \"remaining_regions\": [\n    {\n      \"x\": 0.34,\n      \"y\": 0.15,\n      \"width\": 0.3,\n      \"height\": 0.38\n    },\n    {\n      \"x\": 0.68,\n      \"y\": 0.02,\n      \"width\": 0.2,\n      \"height\": 0.3\n    },\n    {\n      \"x\": 0.68,\n      \"y\": 0.35,\n      \"width\": 0.14,\n      \"height\": 0.14\n    }\n  ]\n}",
+      "review_rules_version": 2,
+      "duration_ms": 16785
+    },
+    {
+      "id": "f18beae863bb466cae991dc973955b9b",
+      "created_at": "2026-10-27T01:52:43Z",
+      "pass": "detail",
+      "prompt": "INDEPENDENT DETAIL CHECK: Inspect the paired comparison-canvas crops as additional evidence, together with the whole images. Parent and result crops use the same declared rectangle after proportional normalization to the saved Parent dimensions. Resized comparison crops are not native provider pixels. For creature sheets, inspect corresponding N/E/S cell crops; their mapped positions are localization aids, not proof that a feature stayed aligned. If a feature moved or a crop misses it, relocate it in the whole sheet and use uncertain if it cannot be established. If crop evidence is unavailable, say so and assess only the valid whole-image evidence. Both passes judge the entire requested scope: local improvements cannot satisfy a scene-wide request when uncorrected instances remain elsewhere. Never judge a tinted locator as an edit. Cite visible shape/side-face/material differences. You have no earlier verdict to follow.\nCHECK HIGHLIGHTED CORRECTIONS\nVisually compare the clean Parent image with the Generated result. This is text-only inspection; do not generate an image. Target region guides locate examples and may show earlier versions. They are not the result. Use the original comments and clarifications to judge the requested visible outcome; reviewed instructions are secondary. The latest USER EDIT NOTE supersedes earlier conflicting requests.\nCORRECTION PROGRESS CONTRACT — VERSION 1. Return JSON with corrections: an array containing exactly one entry for every annotation_id below. Each entry has annotation_id, status (satisfied, unmet, uncertain, or superseded), evidence (specific visible observations), repair_instruction (a concrete requested edit when unmet; otherwise empty string), visible_change (changed, unchanged, or uncertain), and progress: {version: 1, outcome: improved | unchanged | regressed | uncertain, evidence: string}. Progress evidence must be one concise sentence that names the requested visible property and compares its direction of change between the clean Parent and Generated result. Improved means movement toward the requested outcome, even if it remains unmet; regressed means movement farther from it; unchanged means no relevant movement; uncertain means evidence cannot establish direction. Do not use unrelated visual changes as progress. Completion status, generic visible change, and progress are separate: an already correct feature can be satisfied and unchanged; a changed feature can remain unmet; a visibly changed feature can also regress.\nDo not infer success from the prompt, the provider's description, or unrelated visual improvement. Inspect the actual result. A missing structural edit is unmet even if a separate material cleanup succeeded. Check all clearly matching instances, unless explicitly local. Mark satisfied only when the requested outcome is clearly visible, including when already satisfied in the parent. Mark uncertain when the comparison cannot establish the outcome. Later corrections and clarifications supersede conflicting earlier requests. Mark superseded only for a request explicitly overridden by later user instructions, and explain which instruction overrides it. Do not invent extra preferences or constraints. Never mistake locator tint for an edit.\nCOMPLETION AND SCOPE\nJudge every separately requested outcome in each comment. Mark the correction unmet if any required outcome is visibly missing; describe achieved and missing parts separately. An improvement toward the target is not completion of the target. Local close-ups establish local details only: a camera, wall-height or other image-wide request must also hold across the full result. A corrected example cannot certify unchanged matching instances elsewhere. For angle and camera requests compare visible top and side planes across multiple objects and architecture, rather than treating one straighter beam or shorter wall as proof of a changed camera. If a requested value such as 75 degrees cannot be established visually, say so; do not invent a measurement or certify the value from a relative improvement. Cite concrete remaining counterexamples when unmet. Use uncertain for insufficient evidence, not for a clearly visible uncorrected defect.\nFor wall-side requests, identify the capstone top plane and a separate lateral wall plane. Dark outlines, contact shadows, beveled block edges and stronger contrast alone cannot establish a lateral face showing the wall's height. Describe which side plane is visible and where; if only a column of top-facing blocks remains, the structural request is unmet.\nUSER EDIT NOTE\n\nFROZEN USER CORRECTIONS\n{\"correction\":1,\"annotation_id\":\"control-svg_style\",\"source_revision_id\":\"f569aae2684840749b337d9798c3b650\",\"locator\":\"SVG drawing style [control-svg_style]\",\"original_user_comment\":\"- SVG drawing style: make a pronounced increase relative to the Parent, toward cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas; finish above the documented base-style level (clean, crisp SVG-like contours, quiet surface marks and broad flat matte color areas across environment materials) with cleaner controlled contours, quieter fine surface marks and broader flatter matte color areas. Coordinate contour cleanliness, surface marks and color-area simplification across wood, stone, ground and foliage. Explicitly submitted fine controls refine only their named property and material: Surface texture may restore grain while clean contours and broad color areas remain. Historical nondefault values alone are not new fine adjustments. Preserve overall outline strength, construction, material identity, object count, geometry, ambient brightness and lighting direction. This is a drawing treatment, not a file-format control. Preserve PNG output.\",\"user_clarifications\":[],\"reviewed_instruction\":\"\"}\nCLEAN RESULT EVIDENCE\nFirst inspect the clean Generated result for each requested outcome, then compare the clean Parent. A request describes a possible defect, not proof that it remains. Outcome already present means satisfied, even when unchanged. For every unmet entry also return remaining_regions: one to sixteen tight rectangles locating the remaining defect in the clean result, normalized x, y, width, height from 0 to 1. Each rectangle must be an object {\"x\":0.1,\"y\":0.2,\"width\":0.3,\"height\":0.4}. Return [] for satisfied, superseded or uncertain. Name the visible remaining feature in evidence; if you cannot locate it confidently, use uncertain. Control entries describe user-selected drawing changes and must be assessed separately; saved numeric targets are not evidence of visual success.\n\nCOMPARISON EVIDENCE ADDENDUM: Status unavailable. Canvas 1536×1024, normalized to saved Parent dimensions.\nParent source 1536×1024 (identity; sha256 c9916ec9b5f3715b62275c7c41621b5d06661e85e6850d8551d4fbb017b9e8e9).\nGenerated provider PNG 1536×1024 (sha256 3d22d1bf73ba27b70db909cf9fba28a73c706a0e4b67d1f33f36707bcef5bb2a); identity transform to 1536×1024, scale 1×1.\nUnavailable or skipped evidence: control-svg_style: no valid localized bounds.\nResized crops are comparison-scale pixels, never native provider pixels. N/E/S corresponding-cell crops are approximate localization aids. The clean whole images remain valid evidence; locate moved or uncertain features there and report uncertainty when alignment cannot be established.\nNo additional crop evidence is supplied for this detail pass; say so explicitly.",
+      "status": "passed",
+      "corrections": [
+        {
+          "annotation_id": "control-svg_style",
+          "status": "satisfied",
+          "evidence": "Across the scene, the Generated result has cleaner, more controlled contours and broader, flatter matte color areas with quieter fine surface marks than the Parent, visible in the ground, wood, stone, and foliage; no additional crop evidence was supplied.",
+          "repair_instruction": "",
+          "visible_change": "changed",
+          "progress": {
+            "version": 1,
+            "outcome": "improved",
+            "evidence": "Contours are cleaner and surface marks quieter, with broader flatter color areas, in the Generated result compared with the Parent."
+          },
+          "remaining_regions": []
+        }
+      ],
+      "response_id": "resp_00f4d4099ed40cda016ae0043678bc87d29baabf2bc254d436",
+      "provider_status": "completed",
+      "provider_http_status": 200,
+      "usage": {
+        "input_tokens": 5354,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 3889
+        },
+        "output_tokens": 430,
+        "output_tokens_details": {
+          "reasoning_tokens": 300
+        },
+        "total_tokens": 5784
+      },
+      "image_usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "revised_prompt": "",
+      "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\correction-assessment\\d0882c47ec814622a61242cc735febaa\\f18beae863bb466cae991dc973955b9b.json",
+      "response_text": "{\"corrections\":[{\"annotation_id\":\"control-svg_style\",\"status\":\"satisfied\",\"evidence\":\"Across the scene, the Generated result has cleaner, more controlled contours and broader, flatter matte color areas with quieter fine surface marks than the Parent, visible in the ground, wood, stone, and foliage; no additional crop evidence was supplied.\",\"repair_instruction\":\"\",\"visible_change\":\"changed\",\"progress\":{\"version\":1,\"outcome\":\"improved\",\"evidence\":\"Contours are cleaner and surface marks quieter, with broader flatter color areas, in the Generated result compared with the Parent.\"},\"remaining_regions\":[]}]}",
+      "review_rules_version": 2,
+      "duration_ms": 10387
+    }
+  ],
+  "crops": [],
+  "crop_evidence": {
+    "version": 1,
+    "status": "unavailable",
+    "reason": "control-svg_style: no valid localized bounds",
+    "canvas": {
+      "policy": "saved_parent_dimensions",
+      "width": 1536,
+      "height": 1024
+    },
+    "parent": {
+      "sha256": "c9916ec9b5f3715b62275c7c41621b5d06661e85e6850d8551d4fbb017b9e8e9",
+      "width": 1536,
+      "height": 1024,
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    },
+    "result": {
+      "sha256": "3d22d1bf73ba27b70db909cf9fba28a73c706a0e4b67d1f33f36707bcef5bb2a",
+      "width": 1536,
+      "height": 1024,
+      "comparison_sha256": "3d22d1bf73ba27b70db909cf9fba28a73c706a0e4b67d1f33f36707bcef5bb2a",
+      "transform": {
+        "method": "identity",
+        "source_width": 1536,
+        "source_height": 1024,
+        "comparison_width": 1536,
+        "comparison_height": 1024,
+        "scale_x": 1,
+        "scale_y": 1
+      }
+    }
+  },
+  "disagreements": [
+    "control-svg_style"
+  ]
+}

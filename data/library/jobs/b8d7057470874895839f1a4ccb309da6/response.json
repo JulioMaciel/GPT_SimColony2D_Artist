@@ -1,0 +1,39 @@
+{
+  "response_id": "resp_02ca999f873857a4016add4d81d22c87d2aa009c6a8c1d606e",
+  "provider_status": "completed",
+  "provider_http_status": 200,
+  "usage": {
+    "input_tokens": 18017,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1180
+    },
+    "output_tokens": 996,
+    "output_tokens_details": {
+      "reasoning_tokens": 411
+    },
+    "total_tokens": 19013
+  },
+  "image_usage": {
+    "input_tokens": 9261,
+    "input_tokens_details": {
+      "image_tokens": 8617,
+      "text_tokens": 644
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 9604
+  },
+  "revised_prompt": "Edit the supplied Parent image, Storm Coast · 32, as the scene source. Return one finished 1536×1024 PNG. Keep its fixed orthographic mostly top-down camera, storm-coast layout, architecture, furniture, dock, path, shoreline, palette, and overall composition. Environment only: no characters, creatures, UI, labels, text, guide marks, or grid lines.\n\nPRIMARY REQUIRED WALL RECONSTRUCTION: On every north–south (vertical in the image) masonry wall run, including the stronghold's left and right vertical walls and all matching vertical wall segments elsewhere, visibly rebuild the wall-top cross-section. Inside each existing wall footprint, show THREE distinct structural planes: a narrow continuous central top capstone, plus a substantial readable masonry side face on BOTH the left and right sides of that cap. Each of the two lateral faces must have visible area with clear horizontal masonry courses/block joints, not merely an outline, bevel, dark edge, seam, or ground shadow. The central cap must be narrower than the complete wall footprint, with both side faces clearly flanking it independently. Give each vertical orientation its own correctly oriented narrow cap, continuing consistently along each wall run. Change the current full-width block tops; do not retain them as the sole top plane. Preserve wall anchors, footprint, alignment to the image axes, and existing connections/doors; redraw internal plane division and side geometry as needed. Keep walls low-profile, but do not let low-profile styling erase either face. Use the construction diagram only for this three-plane geometry; do not reproduce its words, arrows, background, or graphic appearance.\n\nSECOND REQUIRED CORRECTION: Rebuild the natural perimeter cliff and rock formations so each occupies snapped whole-cell footprints on the shared invisible square world grid, with natural silhouettes contained within assigned occupied cells. Keep connected cliff masses geologically continuous and naturally faceted rather than separating them into rows of boulders. Keep all perimeter rocks and formations grid-anchored; do not draw visible grid lines, footprint boxes, or tile seams on natural terrain. Preserve the overall coastline and composition.\n\nUse the Parent as the sole scene composition reference; do not use highlighted locator tints or marks. Preserve unrelated scene elements. Dark medieval fantasy colony-simulator illustration, crisp clean dark contours, muted earthy charcoal stone, subdued olive ground and forest foliage, dark blue-green storm sea, broad matte color areas and sparse quiet surface marks. Maintain readable stone block boundaries, timber joints, dock planks, clear walkable paths, and natural rock facets. Even ambient illumination with subtle matte stepped shading and legible top/side planes. Keep square ground cells square, north–south vertical and east–west horizontal; no isometric view, perspective tilt, horizon, or camera change.",
+  "provider_response_file": "C:\\Users\\User\\Documents\\GPT_SimColony2D_Artist\\data\\library\\provider-responses\\image-generation\\b8d7057470874895839f1a4ccb309da6\\89e64a811c894e75bef6b3e8094e34e0.json",
+  "generated_at": "2026-10-25T00:29:29Z",
+  "cost_usd_estimate": null,
+  "cost_estimate_complete": false
+}

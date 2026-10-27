@@ -1,6 +1,6 @@
 import type { Scene, Weights } from "./types";
 import { CREATURE_PARAMETER_CONTROLS } from "./direction-parameters.ts";
-import { CREATURE_FEATURE_CONTROLS, isCreatureFeature, normalizeFeatureValue } from "./creature-features.ts";
+import { CREATURE_FEATURE_CONTROLS, isCreatureFeature, normalizeCreatureFeatureValue } from "./creature-features.ts";
 
 export type StudioModule = "scenes" | "creatures";
 export type CreatureKind = "pawn" | "wild" | "monster";
@@ -13,6 +13,7 @@ export interface CreatureDesign {
   profession: string;
   age: "adult";
   asset: CreatureAsset;
+  /** "all" is a complete clothing sheet; individual keys belong to older saved assets. */
   equipment?: string;
   source_scene_id?: string;
   source_revision_id?: string;
@@ -151,6 +152,23 @@ export const EQUIPMENT_SLOTS = [
   ["apron", "Apron / outer vest", "Only the apron or outer vest; exclude the underlying tunic, cloak, headwear and belt."],
   ["belt", "Belt / pouches", "Only the belt and its attached pouches; exclude all other garments."],
 ] as const;
+export const EQUIPMENT_SHEET_FORMAT = "960x1440";
+export function creatureSheetLayout(design: CreatureDesign, width: number, height: number) {
+  const directions = ["north", "east", "south"] as const;
+  const complete = design.asset === "equipment" && design.equipment === "all";
+  const rows = complete ? EQUIPMENT_SLOTS.map(([equipment]) => equipment) : [design.equipment];
+  return {
+    directions,
+    ...(complete ? { columns: 3, rows: rows.length, equipment_rows: rows } : {}),
+    cells: rows.flatMap((equipment, row) => directions.map((direction, column) => ({ direction,
+      ...(complete ? { equipment } : {}),
+      x: column * width / 3, y: row * height / rows.length, width: width / 3, height: height / rows.length,
+    }))),
+    anchor_convention: complete
+      ? "Fit the same source body template uniformly inside every cell, with shared scale, center and baseline; only the row's garment is visible. Artwork alignment requires visual verification."
+      : "Shared body center and baseline in each equal cell; artwork alignment requires visual verification.",
+  };
+}
 export const CREATURE_FORMATS = ["768x512", "1536x1024"] as const;
 export const CREATURE_CHOICE_CONTROLS = [
   { key: "eye_treatment", label: "Eye treatment", default: 0,
@@ -161,11 +179,13 @@ export function isCreatureChoice(key: string): key is (typeof CREATURE_CHOICE_CO
 }
 export const CREATURE_CONTROLS = [
   ["silhouette", "Silhouette simplicity", 65, "Layered shapes → fewer, bolder body masses"],
-  ["head_body_ratio", "Head-to-body ratio", 35, "Smaller head → larger head, compact adult proportions"],
+  ["head_size", "Head size", 35, "Smaller head → larger head; body height stays fixed"],
+  ["body_height", "Body height", 35, "Shorter body → taller body; head size stays fixed"],
   ["face", "Face detail", 35, "Simple facial marks → clearer brows, muzzle and expression"],
   ["expression_intensity", "Expression intensity", 35, "Softer expression → more defined, stern expression"],
   ["facial_angularity", "Facial angularity", 30, "Rounded planes → sharper, more angular facial planes"],
   ["eye_treatment", "Eye treatment", 0, "Current / inherit → solid dark, outlined, hollow, pale or softly luminous eyes"],
+  ["svg_style", "SVG drawing style", 35, "More organic contours, selective marks and smaller color areas → cleaner contours, quieter marks and broader flat matte areas; fine controls remain independent"],
   ["outlines", "Outline emphasis", 60, "Lighter ink → stronger outer contour"],
   ["shading", "Shading depth", 40, "Flat fills → deeper matte cel shading"],
   ["saturation", "Palette saturation", 30, "Muted color → richer earthy color"],
@@ -181,18 +201,37 @@ export const CREATURE_CONTROLS = [
 export const CREATURE_WEIGHTS: Weights = Object.fromEntries(CREATURE_CONTROLS.map(([key,, value]) => [key, value]));
 export const isCreature = (scene?: Pick<Scene, "module">) => scene?.module === "creatures";
 export function normalizeCreatureWeights(values: Weights = {}): Weights {
-  return Object.fromEntries(CREATURE_CONTROLS.map(([key,, value]) => {
-    if (isCreatureFeature(key)) return [key, normalizeFeatureValue(values[key])];
+  const legacyRatio = values.head_body_ratio;
+  const legacyWaist = Number.isFinite(values.waist) ? Math.max(0, Math.round(values.waist)) : undefined;
+  const normalized: Weights = Object.fromEntries(CREATURE_CONTROLS.map(([key,, value]) => {
+    if (isCreatureFeature(key)) {
+      const raw = key === "waist_position" && values[key] === undefined
+        ? (legacyWaist && legacyWaist > 0 ? 50 : legacyWaist ?? values[key])
+        : values[key];
+      return [key, normalizeCreatureFeatureValue(key, raw)];
+    }
+    if (key === "head_size" || key === "body_height") {
+      const raw = values[key] !== undefined ? values[key]
+        : Number.isFinite(legacyRatio) ? (key === "head_size" ? legacyRatio : 70 - legacyRatio!)
+        : value;
+      return [key, Number.isFinite(raw) ? Math.max(0, Math.min(100, Number(raw.toFixed(6)))) : value];
+    }
     if (isCreatureChoice(key)) return [key, Number.isFinite(values[key])
       ? Math.max(0, Math.min(CREATURE_CHOICE_CONTROLS.find((choice) => choice.key === key)!.options.length - 1, Math.round(values[key])))
       : value];
     return [key, Number.isFinite(values[key]) ? Number(values[key].toFixed(6)) || 0 : value];
   }));
+  if (Number.isFinite(values._legacy_waist_definition) && values._legacy_waist_definition! >= 0) {
+    normalized._legacy_waist_definition = values._legacy_waist_definition;
+  } else if (legacyWaist !== undefined && values.waist_position === undefined) {
+    normalized._legacy_waist_definition = legacyWaist;
+  }
+  return normalized;
 }
 export const CREATURE_RULES = `CREATURE DRAWING RULES — LOCKED
-Draw exactly ONE adult creature identity in THREE views, one horizontal row with equal cells: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Never copy the multiple subjects or the front-first order from the reference collage. All three views must show the SAME creature, gender, outfit, colors, proportions and scale.
+Draw exactly ONE adult creature identity in THREE views: NORTH (back, facing away), EAST (right-facing profile), SOUTH (front, facing viewer), from left to right. Outfitted creatures and base bodies use one horizontal row with equal cells. COMPLETE CLOTHING SHEET EXCEPTION: equipment="all" uses exactly one PNG with three direction columns and five equal category rows, top to bottom: headwear, torso clothing/armor, cloak/mantle, apron/outer vest, belt/pouches. Isolate each category in its own row with no body; absent categories stay transparent. This asset layout overrides single-row instructions in source briefs or guides. Never copy the multiple subjects or the front-first order from the reference collage. All views must use the SAME source identity, gender, colors, proportions and scale.
 Use the shared creature guide and master character sheet as the base drawing language: clean dark contours, earthy colors, selective interior lines, modest matte cel shading and compact readable forms. Use restrained, readable adult expressions, gently defined facial planes, clear broad groupings for existing hair and natural coverings, restrained species-appropriate natural markings, and selective wear suited to the existing materials. Eye treatment is inherited from the species and creature guide unless explicitly selected. Named creature controls may adjust only their specific drawing property; all fixed body, view, identity and output rules remain in force. By default, NO arms, hands, fingers, legs, feet or paws on ANY creature, including wild animals, birds and monsters. The explicit Hands presence control is the sole exception: a positive value permits small detached hands on humanoid pawns or humanoid monsters only, without arms or forearms. No legs, feet or paws at any setting. Do not imply hidden limbs with sleeves, boots, gloves or dangling cuffs. Wild species remain recognizable through their selected head features, horns, body mass, mane, shell, scales and folded wing masses within the body outline. Feature presence controls take precedence over incidental nose, mouth, brow, ear or tooth descriptions in species briefs. No weapons, shields, ammunition or quivers.
-Show the full creature with even transparent margins; no scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep the selected head-to-body ratio, body anchor and head position consistent across all three cells. Keep each creature within its compact body template and cell. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.
+Show the full creature with even transparent margins, except equipment assets show garments only with no creature, body, head, hair, face, skin or mannequin. No scenery, ground, cast shadow, props, UI, labels, text, cell borders or visible guides. Transparent background. North is a real back view, not a mirrored front; east is a true right-facing profile. Keep selected Head size, Body height and any visible Waist position consistent across direction cells. Head size and Body height are independent: changing Body height holds head size fixed, and changing Head size holds body height fixed. Keep the lower body anchor fixed; when the body grows taller, extend it upward and carry a positive Waist position at the same relative height. Allow head position and the overall silhouette height to shift as required by the selected values. Keep all views within their cells with even transparent margins, and retain species identity and compact adult form. Adult male and female variants use subtle face and body-shape cues, never sexualized anatomy. A base body is a smooth sexless doll form: no genitals, nipples, breasts, anatomical nudity or underwear details.
 Keep the fixed anatomy, identity, view, alignment and transparent-output rules above style preferences. References are visual evidence only. Equipment follows the same creature's body proportions and anchors; garments never introduce limbs.`;
 
 function choose<T>(items: readonly T[], random: () => number): T {
